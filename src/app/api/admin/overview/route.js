@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
-import { readEnquiriesFromDisk, readDocRequestsFromDisk } from '@/lib/storage';
+import fs from 'node:fs';
+import path from 'node:path';
+import { STORAGE_DIR, readEnquiriesFromDisk, readDocRequestsFromDisk } from '@/lib/storage';
 import { getAllPosts } from '@/lib/posts-store';
 import {
   getMongoStatus,
@@ -9,6 +11,19 @@ import {
 
 export const dynamic = 'force-dynamic';
 
+function readSubscriberCount() {
+  try {
+    const p = path.join(STORAGE_DIR, 'newsletter-subscribers.json');
+    if (fs.existsSync(p)) {
+      const arr = JSON.parse(fs.readFileSync(p, 'utf8'));
+      if (Array.isArray(arr)) return arr.length;
+    }
+  } catch (_) {
+    // ignore
+  }
+  return 0;
+}
+
 export async function GET() {
   try {
     const [mongoStatus, posts] = await Promise.all([
@@ -17,6 +32,7 @@ export async function GET() {
     ]);
     const enquiries = readEnquiriesFromDisk();
     const docRequests = readDocRequestsFromDisk();
+    const subscriberCount = readSubscriberCount();
 
     return NextResponse.json({
       ok: true,
@@ -26,16 +42,18 @@ export async function GET() {
         receivedEnquiries: enquiries.filter((e) => (e.status || 'received') === 'received').length,
         inReviewEnquiries: enquiries.filter((e) => e.status === 'in-review').length,
         quotedEnquiries: enquiries.filter((e) => e.status === 'quoted').length,
-        starwoodsEnquiries: enquiries.filter((e) => e.requirement?.brand === 'Starwoods').length,
-        packingPlywoodEnquiries: enquiries.filter(
-          (e) => e.requirement?.brand === 'NEOM Packing Plywood'
+        starwoodsEnquiries: enquiries.filter((e) =>
+          String(e.requirement?.brand || '').toLowerCase().includes('starwood')
+        ).length,
+        packingPlywoodEnquiries: enquiries.filter((e) =>
+          String(e.requirement?.brand || '').toLowerCase().includes('packing')
         ).length,
         totalDocRequests: docRequests.length,
         pendingDocRequests: docRequests.filter((d) => (d.status || 'pending') === 'pending').length,
         totalPosts: posts.length,
         publishedPosts: posts.filter((p) => (p.status || 'published') === 'published').length,
-        newsPosts: posts.filter((p) => p.type === 'Company News').length,
-        seoArticles: posts.filter((p) => p.type !== 'Company News').length
+        draftPosts: posts.filter((p) => p.status === 'draft').length,
+        subscriberCount
       }
     });
   } catch (_) {

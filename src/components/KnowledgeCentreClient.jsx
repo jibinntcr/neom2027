@@ -5,7 +5,10 @@ import Link from 'next/link';
 import { Search, ArrowRight } from 'lucide-react';
 import { KNOWLEDGE_CATEGORIES } from '@/lib/neom-data';
 
-export default function KnowledgeCentreClient({ posts = [] }) {
+export default function KnowledgeCentreClient({
+  posts = [],
+  baseHref = '/materials-intelligence'
+}) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [query, setQuery] = useState('');
 
@@ -99,7 +102,7 @@ export default function KnowledgeCentreClient({ posts = [] }) {
           {filteredPosts.map((post) => (
             <Link
               key={post.slug}
-              href={`/materials-intelligence/${post.slug}`}
+              href={`${baseHref}/${post.slug}`}
               className="media-card"
             >
               <div className="media-card-img">

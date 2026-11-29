@@ -77,11 +77,6 @@ const nextConfig = {
         permanent: true
       },
       {
-        source: '/blog',
-        destination: '/materials-intelligence',
-        permanent: true
-      },
-      {
         source: '/resources',
         destination: '/materials-intelligence',
         permanent: true

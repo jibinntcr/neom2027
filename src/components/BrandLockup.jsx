@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { COMPANY_INFO } from '@/lib/neom-data';
 
 /**
- * NEOM Panels Brand Lockup with approved tagline:
- * "Engineered for Excellence" set on its own line beneath the wordmark.
- * Supports light (on ivory/white), dark (on deep forest/charcoal), and compact (mobile) variants.
+ * Official NEOM Panels Logo Lockup:
+ * Uses the actual horizontal logo graphic (`logo-horizontal.png` on light surfaces,
+ * `logo-horizontal-dark.png` on dark surfaces) with ONLY the approved tagline
+ * "Engineered for Excellence" aligned cleanly underneath — zero duplicate HTML brand text.
  */
 export default function BrandLockup({
   variant = 'light',
@@ -13,58 +13,45 @@ export default function BrandLockup({
   href = '/'
 }) {
   const isDark = variant === 'dark';
+  const imgSrc = isDark ? '/assets/logo-horizontal-dark.png' : '/assets/logo-horizontal.png';
 
   const content = (
     <span
-      className={`brand-lockup brand-lockup-${variant}${compact ? ' brand-lockup-compact' : ''}`}
+      className={`neom-brand-lockup${compact ? ' is-compact' : ''}`}
       style={{
         display: 'inline-flex',
-        alignItems: 'center',
-        gap: compact ? '0.55rem' : '0.75rem',
-        lineHeight: 1
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+        gap: compact ? '3px' : '4px',
+        lineHeight: 1,
+        flexShrink: 0
       }}
     >
       <img
-        src={COMPANY_INFO.logoMark}
-        alt=""
-        aria-hidden="true"
-        width={compact ? 30 : 36}
-        height={compact ? 30 : 36}
+        src={imgSrc}
+        alt="NEOM Panels"
+        width={compact ? 124 : 148}
+        height={compact ? 38 : 46}
         style={{
-          height: compact ? 30 : 36,
+          height: compact ? 34 : 40,
           width: 'auto',
           objectFit: 'contain',
-          flexShrink: 0,
-          filter: isDark ? 'brightness(0) invert(1)' : 'none'
+          display: 'block'
         }}
       />
-      <span style={{ display: 'flex', flexDirection: 'column', gap: compact ? '0.18rem' : '0.24rem' }}>
-        <span
-          style={{
-            fontFamily: 'var(--font-sans)',
-            fontWeight: 700,
-            fontSize: compact ? '0.96rem' : '1.12rem',
-            letterSpacing: '0.16em',
-            color: isDark ? '#FFFFFF' : '#103F2C',
-            textTransform: 'uppercase',
-            lineHeight: 1
-          }}
-        >
-          NEOM PANELS
-        </span>
-        <span
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontWeight: 500,
-            fontSize: compact ? '0.58rem' : '0.65rem',
-            letterSpacing: '0.13em',
-            color: isDark ? '#C7A86F' : '#8D6D36',
-            textTransform: 'uppercase',
-            lineHeight: 1.1
-          }}
-        >
-          Engineered for Excellence
-        </span>
+      <span
+        style={{
+          fontFamily: 'var(--font-mono)',
+          fontSize: compact ? '0.53rem' : '0.58rem',
+          fontWeight: 500,
+          letterSpacing: '0.135em',
+          textTransform: 'uppercase',
+          color: isDark ? '#C7A86F' : '#6E5529',
+          paddingLeft: '2px',
+          whiteSpace: 'nowrap'
+        }}
+      >
+        Engineered for Excellence
       </span>
     </span>
   );
@@ -72,7 +59,12 @@ export default function BrandLockup({
   if (!asLink) return content;
 
   return (
-    <Link href={href} className="nav-brand" aria-label="NEOM Panels — Engineered for Excellence">
+    <Link
+      href={href}
+      className="nav-brand-link"
+      aria-label="NEOM Panels — Engineered for Excellence"
+      style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}
+    >
       {content}
     </Link>
   );

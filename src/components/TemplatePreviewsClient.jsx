@@ -115,41 +115,28 @@ const PRODUCT_GALLERY_VIEWS = [
 
 function PreviewWordmark({ dark = false, compact = false, accentColor = '#B39054' }) {
   return (
-    <div style={{ display: 'inline-flex', alignItems: 'center', gap: compact ? 8 : 10 }}>
+    <div style={{ display: 'inline-flex', flexDirection: 'column', gap: 3 }}>
       <img
-        src={COMPANY_INFO.logoMark}
-        alt=""
+        src={dark ? '/assets/logo-horizontal-dark.png' : '/assets/logo-horizontal.png'}
+        alt="NEOM Panels"
         style={{
-          height: compact ? 24 : 28,
+          height: compact ? 28 : 34,
           width: 'auto',
-          filter: dark ? 'brightness(0) invert(1)' : 'none'
+          objectFit: 'contain'
         }}
       />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-        <span
-          style={{
-            fontWeight: 700,
-            fontSize: compact ? '0.78rem' : '0.9rem',
-            letterSpacing: '0.16em',
-            color: dark ? '#FFFFFF' : '#103F2C',
-            lineHeight: 1
-          }}
-        >
-          NEOM PANELS
-        </span>
-        <span
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: compact ? '0.52rem' : '0.58rem',
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: accentColor,
-            lineHeight: 1
-          }}
-        >
-          Engineered for Excellence
-        </span>
-      </div>
+      <span
+        style={{
+          fontFamily: 'var(--font-mono)',
+          fontSize: compact ? '0.5rem' : '0.55rem',
+          letterSpacing: '0.13em',
+          textTransform: 'uppercase',
+          color: accentColor,
+          lineHeight: 1
+        }}
+      >
+        Engineered for Excellence
+      </span>
     </div>
   );
 }

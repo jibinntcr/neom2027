@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, PhoneCall, X, FileText } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, PhoneCall, X, FileText, PackageCheck } from 'lucide-react';
 import { PRODUCT_CATALOG, getWhatsAppHref } from '@/lib/neom-data';
+import SampleDatasheetModal from '@/components/SampleDatasheetModal';
 
 const CATEGORIES = [
   'All Solutions',
@@ -14,9 +15,27 @@ const CATEGORIES = [
 ];
 
 export default function ProductsExplorerClient() {
+  const [products, setProducts] = useState(PRODUCT_CATALOG);
   const [activeCategory, setActiveCategory] = useState('All Solutions');
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
+  const [sampleModalProduct, setSampleModalProduct] = useState(null);
+
+  useEffect(() => {
+    fetch('/api/products')
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.ok && Array.isArray(d.products) && d.products.length > 0) {
+          setProducts(d.products);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const visibleProducts =
+    activeCategory === 'All Solutions'
+      ? products
+      : products.filter((p) => p.category === activeCategory);
 
   const openProductDrawer = (product) => {
     setActiveGalleryIdx(0);
@@ -40,19 +59,14 @@ export default function ProductsExplorerClient() {
     ];
   };
 
-  const visibleProducts =
-    activeCategory === 'All Solutions'
-      ? PRODUCT_CATALOG
-      : PRODUCT_CATALOG.filter((p) => p.category === activeCategory);
-
   return (
     <>
       <div
         style={{
           display: 'flex',
           flexWrap: 'wrap',
-          gap: '0.6rem',
-          marginBottom: '2.25rem'
+          gap: '0.5rem',
+          marginBottom: '2rem'
         }}
         role="tablist"
         aria-label="Filter panel solutions by category"
@@ -71,7 +85,7 @@ export default function ProductsExplorerClient() {
         ))}
       </div>
 
-      <div className="grid-2" style={{ gap: '2rem' }}>
+      <div className="grid-2" style={{ gap: '1.75rem' }}>
         {visibleProducts.map((product) => (
           <article key={product.id} id={product.id} className="media-card">
             <div className="media-card-img">
@@ -85,7 +99,7 @@ export default function ProductsExplorerClient() {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: '0.75rem',
-                  marginBottom: '0.75rem'
+                  marginBottom: '0.65rem'
                 }}
               >
                 <span className="mono-label" style={{ color: 'var(--gold-600)' }}>
@@ -100,39 +114,42 @@ export default function ProductsExplorerClient() {
                 </span>
               </div>
 
-              <h3 className="font-serif" style={{ fontSize: '1.65rem', marginBottom: '0.45rem' }}>
+              <h3 className="font-serif" style={{ fontSize: '1.55rem', marginBottom: '0.4rem' }}>
                 {product.name}
               </h3>
               <p
                 style={{
-                  fontSize: '0.92rem',
+                  fontSize: '0.9rem',
                   fontWeight: 600,
                   color: 'var(--forest-900)',
-                  margin: '0 0 0.7rem'
+                  margin: '0 0 0.65rem'
                 }}
               >
                 {product.shortDesc}
               </p>
-              <p className="body-muted" style={{ margin: '0 0 1.25rem' }}>
+              <p className="body-muted" style={{ margin: '0 0 1.2rem' }}>
                 {product.description}
               </p>
 
               <div
                 style={{
                   borderTop: '1px solid var(--ivory-200)',
-                  paddingTop: '1rem',
-                  marginBottom: '1.35rem'
+                  paddingTop: '0.95rem',
+                  marginBottom: '1.25rem'
                 }}
               >
                 <span
                   className="mono-label"
-                  style={{ color: 'var(--gold-600)', display: 'block', marginBottom: '0.55rem' }}
+                  style={{ color: 'var(--gold-600)', display: 'block', marginBottom: '0.5rem' }}
                 >
                   Potential Applications
                 </span>
-                <ul className="check-list" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+                <ul
+                  className="check-list"
+                  style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))' }}
+                >
                   {product.applications.slice(0, 6).map((app) => (
-                    <li key={app} style={{ fontSize: '0.84rem' }}>
+                    <li key={app} style={{ fontSize: '0.83rem' }}>
                       <span className="check-list-dot" />
                       <span>{app}</span>
                     </li>
@@ -140,35 +157,30 @@ export default function ProductsExplorerClient() {
                 </ul>
               </div>
 
-              <div
-                className="btn-group"
-                style={{ marginTop: 'auto', paddingTop: '0.5rem' }}
-              >
+              <div className="btn-group" style={{ marginTop: 'auto', paddingTop: '0.4rem' }}>
                 <button
                   type="button"
                   onClick={() => openProductDrawer(product)}
                   className="btn btn-primary btn-sm"
                 >
                   <FileText size={14} />
-                  View Specifications
+                  Specifications
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSampleModalProduct(product.name)}
+                  className="btn btn-outline btn-sm"
+                >
+                  <PackageCheck size={14} />
+                  Sample / Datasheet
                 </button>
                 <Link
                   href={`/contact?${product.enquiryParams}`}
-                  className="btn btn-outline btn-sm"
+                  className="btn-ghost"
+                  style={{ marginLeft: '0.25rem' }}
                 >
-                  Enquire
-                  <ArrowUpRight size={14} />
+                  Enquire <ArrowUpRight size={13} />
                 </Link>
-                <a
-                  href={getWhatsAppHref(product.whatsappType)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-ghost"
-                  style={{ fontSize: '0.82rem' }}
-                >
-                  <PhoneCall size={13} />
-                  WhatsApp
-                </a>
               </div>
             </div>
           </article>
@@ -191,16 +203,16 @@ export default function ProductsExplorerClient() {
                 alignItems: 'flex-start',
                 justifyContent: 'space-between',
                 gap: '1rem',
-                marginBottom: '1.5rem',
-                paddingBottom: '1.25rem',
+                marginBottom: '1.25rem',
+                paddingBottom: '1rem',
                 borderBottom: '1px solid var(--ivory-200)'
               }}
             >
               <div>
-                <span className="mono-label" style={{ color: 'var(--gold-600)', display: 'block', marginBottom: '0.35rem' }}>
+                <span className="mono-label" style={{ color: 'var(--gold-600)', display: 'block', marginBottom: 4 }}>
                   {selectedProduct.category} · {selectedProduct.brand}
                 </span>
-                <h2 className="font-serif" style={{ fontSize: '1.9rem', margin: 0 }}>
+                <h2 className="font-serif" style={{ fontSize: '1.75rem', margin: 0 }}>
                   {selectedProduct.name}
                 </h2>
               </div>
@@ -211,9 +223,9 @@ export default function ProductsExplorerClient() {
                 style={{
                   background: 'var(--white)',
                   border: '1px solid var(--ivory-300)',
-                  width: 38,
-                  height: 38,
-                  borderRadius: '2px',
+                  width: 36,
+                  height: 36,
+                  borderRadius: 4,
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -224,7 +236,7 @@ export default function ProductsExplorerClient() {
               </button>
             </div>
 
-            <div style={{ marginBottom: '1.25rem' }}>
+            <div style={{ marginBottom: '1rem' }}>
               <span
                 className={`status-badge ${
                   selectedProduct.status === 'Available' ? 'status-available' : 'status-development'
@@ -234,19 +246,19 @@ export default function ProductsExplorerClient() {
               </span>
             </div>
 
-            {/* Interactive Multi-View Panel Gallery */}
             {(() => {
               const views = getProductGallery(selectedProduct);
               const current = views[activeGalleryIdx] || views[0];
               return (
-                <div style={{ marginBottom: '1.5rem' }}>
+                <div style={{ marginBottom: '1.35rem' }}>
                   <div
                     style={{
                       aspectRatio: '16 / 10',
                       overflow: 'hidden',
                       border: '1px solid var(--ivory-200)',
+                      borderRadius: 4,
                       backgroundColor: 'var(--white)',
-                      marginBottom: '0.6rem'
+                      marginBottom: '0.55rem'
                     }}
                   >
                     <img
@@ -255,14 +267,14 @@ export default function ProductsExplorerClient() {
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.45rem' }}>
                     {views.map((v, idx) => (
                       <button
                         key={v.label}
                         type="button"
                         onClick={() => setActiveGalleryIdx(idx)}
                         className={`chip-filter${activeGalleryIdx === idx ? ' active' : ''}`}
-                        style={{ justifyContent: 'center', fontSize: '0.76rem', padding: '0.45rem 0.5rem' }}
+                        style={{ justifyContent: 'center', fontSize: '0.75rem', padding: '0.42rem 0.5rem' }}
                       >
                         {v.label}
                       </button>
@@ -272,14 +284,14 @@ export default function ProductsExplorerClient() {
               );
             })()}
 
-            <p className="body-muted" style={{ marginBottom: '1.5rem' }}>
+            <p className="body-muted" style={{ marginBottom: '1.35rem' }}>
               {selectedProduct.description}
             </p>
 
-            <h3 className="heading-sm" style={{ marginBottom: '0.75rem', color: 'var(--forest-950)' }}>
+            <h3 className="heading-sm" style={{ marginBottom: '0.65rem', color: 'var(--forest-950)' }}>
               Structured Specification Profile
             </h3>
-            <table className="spec-table" style={{ marginBottom: '1.5rem' }}>
+            <table className="spec-table" style={{ marginBottom: '1.35rem' }}>
               <tbody>
                 <tr>
                   <th style={{ width: '36%' }}>Construction</th>
@@ -316,54 +328,46 @@ export default function ProductsExplorerClient() {
               </tbody>
             </table>
 
-            <h3 className="heading-sm" style={{ marginBottom: '0.75rem', color: 'var(--forest-950)' }}>
-              Application Scope
-            </h3>
-            <ul className="check-list" style={{ marginBottom: '1.75rem' }}>
-              {selectedProduct.applications.map((app) => (
-                <li key={app}>
-                  <span className="check-list-dot" />
-                  <span>{app}</span>
-                </li>
-              ))}
-            </ul>
-
-            <p
-              style={{
-                fontSize: '0.8rem',
-                color: 'var(--charcoal-600)',
-                background: 'var(--white)',
-                border: '1px solid var(--ivory-200)',
-                padding: '0.85rem 1rem',
-                marginBottom: '1.5rem'
-              }}
-            >
-              <strong>Specification Notice:</strong> Verified technical specifications, exact nominal
-              thicknesses, sheet dimensions and documentation are confirmed by the NEOM Panels team
-              prior to order confirmation.
-            </p>
-
             <div className="btn-group">
               <Link
                 href={`/contact?${selectedProduct.enquiryParams}`}
-                className="btn btn-primary"
+                className="btn btn-primary btn-sm"
                 onClick={() => setSelectedProduct(null)}
               >
-                Request Product Specification &amp; Quote
-                <ArrowRight size={15} />
+                Request Quote
+                <ArrowRight size={14} />
               </Link>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => {
+                  const name = selectedProduct.name;
+                  setSelectedProduct(null);
+                  setSampleModalProduct(name);
+                }}
+              >
+                <PackageCheck size={14} />
+                Request Sample / Datasheet
+              </button>
               <a
                 href={getWhatsAppHref(selectedProduct.whatsappType)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-outline"
+                className="btn btn-outline btn-sm"
               >
-                <PhoneCall size={15} />
-                Discuss on WhatsApp
+                <PhoneCall size={14} />
+                WhatsApp
               </a>
             </div>
           </div>
         </div>
+      )}
+
+      {sampleModalProduct && (
+        <SampleDatasheetModal
+          productTitle={sampleModalProduct}
+          onClose={() => setSampleModalProduct(null)}
+        />
       )}
     </>
   );
