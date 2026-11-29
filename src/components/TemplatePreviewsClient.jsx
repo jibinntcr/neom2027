@@ -113,30 +113,63 @@ const PRODUCT_GALLERY_VIEWS = [
   }
 ];
 
-function PreviewWordmark({ dark = false, compact = false, accentColor = '#B39054' }) {
+function PreviewWordmark({ dark = false, compact = false, accentColor = '#1B4228' }) {
+  const iconHeight = compact ? 35 : 42;
+  const wordmarkHeight = compact ? 27 : 32;
+  const wordmarkWidth = Math.round(wordmarkHeight * (689 / 245) * 10) / 10;
+
   return (
-    <div style={{ display: 'inline-flex', flexDirection: 'column', gap: 3 }}>
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: compact ? 7 : 8.5 }}>
       <img
-        src={dark ? '/assets/logo-horizontal-dark.png' : '/assets/logo-horizontal.png'}
-        alt="NEOM Panels"
+        src="/assets/neom-icon-n.png"
+        alt=""
         style={{
-          height: compact ? 28 : 34,
+          height: iconHeight,
           width: 'auto',
-          objectFit: 'contain'
+          objectFit: 'contain',
+          display: 'block'
         }}
       />
-      <span
+      <div
         style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: compact ? '0.5rem' : '0.55rem',
-          letterSpacing: '0.13em',
-          textTransform: 'uppercase',
-          color: accentColor,
-          lineHeight: 1
+          display: 'inline-flex',
+          flexDirection: 'column',
+          alignItems: 'stretch',
+          width: wordmarkWidth,
+          gap: compact ? 3 : 4
         }}
       >
-        Engineered for Excellence
-      </span>
+        <img
+          src={dark ? '/assets/neom-wordmark-dark.png' : '/assets/neom-wordmark-light.png'}
+          alt="NEOM Panels"
+          style={{
+            width: '100%',
+            height: wordmarkHeight,
+            objectFit: 'contain',
+            display: 'block'
+          }}
+        />
+        <span
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            width: '100%',
+            fontFamily: 'var(--font-sans)',
+            fontSize: compact ? '4.25px' : '5.05px',
+            fontWeight: 600,
+            letterSpacing: '0.058em',
+            textTransform: 'uppercase',
+            color: dark ? 'rgba(232,241,236,0.88)' : accentColor,
+            lineHeight: 1,
+            whiteSpace: 'nowrap'
+          }}
+        >
+          <span>Engineered</span>
+          <span>For</span>
+          <span>Excellence</span>
+        </span>
+      </div>
     </div>
   );
 }

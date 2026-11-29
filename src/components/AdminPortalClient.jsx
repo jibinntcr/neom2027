@@ -22,6 +22,7 @@ import {
   EyeOff
 } from 'lucide-react';
 import { KNOWLEDGE_CATEGORIES } from '@/lib/neom-data';
+import BrandLockup from '@/components/BrandLockup';
 
 const ADMIN_AUTH_EMAIL = 'jibintcr@gmail.com';
 const ADMIN_AUTH_PASS = 'jibin@neom';
@@ -336,11 +337,9 @@ export default function AdminPortalClient({
           style={{ width: 'min(430px, 100%)', padding: '2.25rem', borderRadius: 8 }}
         >
           <div style={{ marginBottom: '1.5rem' }}>
-            <img
-              src="/assets/logo-horizontal.png"
-              alt="NEOM Panels"
-              style={{ height: 38, width: 'auto', marginBottom: 6 }}
-            />
+            <div style={{ marginBottom: 8 }}>
+              <BrandLockup variant="light" asLink={false} />
+            </div>
             <span className="mono-label" style={{ color: 'var(--gold-600)' }}>
               Enterprise CMS &amp; Lead CRM
             </span>
@@ -443,11 +442,9 @@ export default function AdminPortalClient({
       >
         <div>
           <div style={{ padding: '0 0.5rem 1.4rem', borderBottom: '1px solid rgba(255,255,255,0.1)', marginBottom: '1.2rem' }}>
-            <img
-              src="/assets/logo-horizontal-dark.png"
-              alt="NEOM Panels"
-              style={{ height: 34, width: 'auto', marginBottom: 4 }}
-            />
+            <div style={{ marginBottom: 6 }}>
+              <BrandLockup variant="dark" compact asLink={false} />
+            </div>
             <span className="mono-label" style={{ color: '#CAA96E', fontSize: '0.6rem' }}>
               CMS &amp; Lead Management
             </span>
