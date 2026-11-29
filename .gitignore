@@ -19,9 +19,9 @@ storage/
 .env*
 
 # Raw source design/document folders (website assets live in public/assets/)
-Assets/
-Team/
-Neom_Logo/
-Website/
-NEOM PANELS PitchDeck.pdf
-NEOM_Panels_Antigravity_Redesign_Prompt.md
+/Assets/
+/Team/
+/Neom_Logo/
+/Website/
+/NEOM PANELS PitchDeck.pdf
+/NEOM_Panels_Antigravity_Redesign_Prompt.md
