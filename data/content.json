@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1.1.0",
+  "lastReviewed": "2026-11-04",
+  "company": {
+    "legalAndCorporateName": "NEOM Panels",
+    "tagline": "ENGINEERED EXCELLENCE, DESIGNED FOR SPACES",
+    "summary": "NEOM Panels manufactures wood-panel products for furniture, interior projects and industrial packaging. Our brands, Starwoods and NEOM Packing Plywood, serve manufacturers, contractors, procurement teams and trade partners.",
+    "country": "India",
+    "manufacturing": {
+      "hasOwnFactory": true,
+      "country": "India",
+      "verifiedLocation": null,
+      "verifiedCapacity": null,
+      "verifiedCertifications": [],
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04",
+      "editorialNote": "Add verified factory postal address, actual manufacturing capacity, approved process metrics and real factory photographs only when formally approved."
+    },
+    "verifiedContactDetails": {
+      "enquiryRouteUrl": "/enquiry",
+      "verifiedEmail": "neompanels@gmail.com",
+      "verifiedPhone": "+91 97454 50618",
+      "verifiedWhatsapp": null,
+      "verifiedRegisteredAddress": "India",
+      "verifiedFactoryLocation": "India (Own factory forms part of NEOM’s manufacturing foundation)",
+      "verifiedWebsite": "https://www.neompanels.com",
+      "verifiedSocialLinks": [
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/company/neom-panels"
+        }
+      ],
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-14",
+      "dependencyNote": "Verified corporate contact records from NEOM Panels Strategic Blueprint."
+    }
+  },
+  "navigation": {
+    "companySubmenu": [
+      {
+        "id": "about",
+        "label": "About NEOM",
+        "href": "/about",
+        "publicationStatus": "published",
+        "reviewDate": "2026-11-04"
+      },
+      {
+        "id": "leadership",
+        "label": "Leadership",
+        "href": "/team",
+        "publicationStatus": "published",
+        "reviewDate": "2026-11-04"
+      },
+      {
+        "id": "governance",
+        "label": "Governance & Corporate Information",
+        "href": "/governance",
+        "publicationStatus": "published",
+        "reviewDate": "2026-11-04"
+      }
+    ],
+    "optionalModules": {
+      "leadership": { "publicationStatus": "published", "reviewDate": "2026-11-04" },
+      "gallery": { "publicationStatus": "pending_verification", "reviewDate": "2026-11-04" },
+      "news": { "publicationStatus": "pending_verification", "reviewDate": "2026-11-04" },
+      "directDownloads": { "publicationStatus": "pending_verification", "reviewDate": "2026-11-04" }
+    }
+  },
+  "brands": [
+    {
+      "id": "starwoods",
+      "name": "Starwoods",
+      "parentCompany": "NEOM Panels",
+      "relationship": "Product brand of NEOM Panels",
+      "description": "Starwoods is a NEOM Panels brand serving furniture manufacturers, modular interior fabricators, commercial contractors and trade partners.",
+      "verifiedWebsiteUrl": "/brands#starwoods",
+      "fallbackActionLabel": "Enquire About Starwoods",
+      "fallbackActionHref": "/enquiry?brand=Starwoods",
+      "verifiedProductCategories": [
+        "Wood-panel products for furniture manufacturing, modular interiors and commercial fit-outs"
+      ],
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04",
+      "scopeNote": "Specific product grades, thicknesses and technical data sheets are shared on request against requirement scope."
+    },
+    {
+      "id": "neom-packing-plywood",
+      "name": "NEOM Packing Plywood",
+      "parentCompany": "NEOM Panels",
+      "relationship": "Product brand of NEOM Panels",
+      "description": "Moisture-resistant packaging-grade plywood for business buyers sourcing material for packing cases, crates, dividers and protective enclosures.",
+      "verifiedWebsiteUrl": "/brands/neom-packing-plywood",
+      "fallbackActionLabel": "Enquire About NEOM Packing Plywood",
+      "fallbackActionHref": "/enquiry?brand=neom-packing-plywood&category=industrial-packaging",
+      "verifiedProductCategories": ["Packaging-grade plywood (Moisture Resistant — MR)"],
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04",
+      "scopeNote": "Request current sizes, thicknesses, availability and technical details from our team."
+    }
+  ],
+  "leadershipProfiles": {
+    "publicationStatus": "published",
+    "reviewDate": "2026-11-04",
+    "editorialRule": "Publish only approved executive profiles.",
+    "profiles": [
+      {
+        "id": "jibin-n",
+        "name": "Jibin N",
+        "role": "Managing Director",
+        "profileUrl": "/team/jibin-n",
+        "portrait": "/assets/team/jibin-n-neom-panels-managing-director.webp",
+        "linkedin": "https://www.linkedin.com/in/jibintcr/"
+      },
+      {
+        "id": "muneer-k-h",
+        "name": "Muneer K H",
+        "role": "Chief Executive Officer",
+        "linkedin": "https://www.linkedin.com/in/muneerply/",
+        "phone": "+91 97454 50618"
+      },
+      {
+        "id": "muhamad-raneef-t-a",
+        "name": "Muhamad Raneef T A",
+        "role": "Chief Financial Officer",
+        "linkedin": "https://www.linkedin.com/in/muhamad-raneef-t-a-752832232/",
+        "phone": "+91 90749 34014"
+      },
+      {
+        "id": "muhammed-jabir",
+        "name": "Muhammed Jabir",
+        "role": "Chief Technology Officer",
+        "linkedin": "https://www.linkedin.com/in/muhammed-jabir-09579927b/",
+        "phone": "+91 97441 16147"
+      }
+    ]
+  },
+  "governance": {
+    "verifiedCompanyInformation": {
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04",
+      "records": [
+        {
+          "label": "Corporate Identity",
+          "value": "NEOM Panels",
+          "status": "verified",
+          "reviewDate": "2026-11-04"
+        },
+        {
+          "label": "Core Business Activity",
+          "value": "Wood-panel manufacturing in India and corporate parent of product brands",
+          "status": "verified",
+          "reviewDate": "2026-11-04"
+        },
+        {
+          "label": "Operating Asset",
+          "value": "Company-owned panel manufacturing facility in India",
+          "status": "verified",
+          "reviewDate": "2026-11-04"
+        },
+        {
+          "label": "Active Product Brands",
+          "value": "Starwoods and NEOM Packing Plywood",
+          "status": "verified",
+          "reviewDate": "2026-11-16"
+        },
+        {
+          "label": "Commercial Focus",
+          "value": "B2B supply for furniture manufacturing, modular interiors, commercial fit-outs, industrial packaging, institutional procurement and channel distribution",
+          "status": "verified",
+          "reviewDate": "2026-11-04"
+        }
+      ],
+      "pendingStatutoryFields": [
+        "Corporate Identification Number (CIN)",
+        "Goods and Services Tax Identification Number (GSTIN)",
+        "Registered Office & Factory Postal Addresses"
+      ]
+    },
+    "adoptedPolicies": {
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04",
+      "items": [
+        {
+          "id": "policy-product-info",
+          "title": "Product Specification & Document Scope Standard",
+          "summary": "Requires product dimensions, construction details and performance references to be read together with the current technical document for the exact product and grade.",
+          "publicationStatus": "published",
+          "reviewDate": "2026-11-04",
+          "linkHref": "/manufacturing#specification-parameters"
+        },
+        {
+          "id": "policy-sustainability-reporting",
+          "title": "Sustainability & Resource Reporting Principle",
+          "summary": "Distinguishes between current operational practices and planned initiatives, identifying the exact period and scope whenever figures are published.",
+          "publicationStatus": "published",
+          "reviewDate": "2026-11-04",
+          "linkHref": "/responsibility#material-sourcing"
+        },
+        {
+          "id": "policy-privacy",
+          "title": "Privacy Notice & Business Enquiry Data Governance",
+          "summary": "Governs how B2B contact details, project specifications and supporting attachments submitted to NEOM Panels are stored and protected.",
+          "publicationStatus": "published",
+          "reviewDate": "2026-11-04",
+          "linkHref": "/privacy"
+        },
+        {
+          "id": "policy-terms",
+          "title": "Website Terms of Use",
+          "summary": "Defines conditions for using NEOM Panels digital resources, brand references and technical enquiry channels.",
+          "publicationStatus": "published",
+          "reviewDate": "2026-11-04",
+          "linkHref": "/terms"
+        }
+      ]
+    },
+    "futureInvestorDocumentArchitecture": {
+      "publicationStatus": "internal_architecture_only",
+      "reviewDate": "2026-11-04",
+      "publicVisibility": false,
+      "editorialRule": "Maintained internally to support long-term corporate governance readiness without exposing an unverified investor-relations section on the public website.",
+      "plannedCategories": [
+        { "id": "statutory-filings", "title": "Statutory & Annual Filings", "publicationStatus": "internal_architecture_only", "items": [] },
+        { "id": "board-committees", "title": "Board Composition & Committee Charters", "publicationStatus": "internal_architecture_only", "items": [] },
+        { "id": "financial-disclosures", "title": "Audited Financial Statements", "publicationStatus": "internal_architecture_only", "items": [] },
+        { "id": "shareholder-governance", "title": "Corporate Governance Codes & Disclosures", "publicationStatus": "internal_architecture_only", "items": [] }
+      ]
+    }
+  },
+  "documents": [
+    {
+      "id": "doc-company-overview",
+      "category": "Company information",
+      "title": "NEOM Panels — Corporate & Manufacturing Introduction",
+      "scope": "Corporate identity, manufacturing perspective and B2B buyer engagement routes",
+      "version": "Individual review",
+      "publicationStatus": "request_only",
+      "fileUrl": null,
+      "reviewDate": "2026-11-04",
+      "availabilityNote": "Provided on request for commercial introductions and vendor registration."
+    },
+    {
+      "id": "doc-brand-literature",
+      "category": "Brand information",
+      "title": "Starwoods & NEOM Packing Plywood — Brand & Application Briefs",
+      "scope": "Brand positioning, application categories and specification checklists for B2B buyers",
+      "version": "Individual review",
+      "publicationStatus": "request_only",
+      "fileUrl": null,
+      "reviewDate": "2026-11-04",
+      "availabilityNote": "Shared based on application category and territory."
+    },
+    {
+      "id": "doc-product-datasheet",
+      "category": "Technical documents",
+      "title": "Grade-Specific Technical Specification & Handling Notes",
+      "scope": "Product-specific dimensions, tolerances, handling guidance and application parameters",
+      "version": "Issued per grade",
+      "publicationStatus": "request_only",
+      "fileUrl": null,
+      "reviewDate": "2026-11-04",
+      "availabilityNote": "Issued following review of your specific product, grade and intended interior or packaging application."
+    },
+    {
+      "id": "doc-sustainability-direction",
+      "category": "Corporate & sustainability policies",
+      "title": "Corporate Governance & Sustainability Operating Principles",
+      "scope": "Material sourcing, resource efficiency, workplace safety and SDG 12, 9 and 15 alignment",
+      "version": "Published online & request",
+      "publicationStatus": "request_only",
+      "fileUrl": null,
+      "reviewDate": "2026-11-04",
+      "availabilityNote": "Published online on our Governance and Sustainability pages; formal policy copies can be requested for institutional onboarding."
+    }
+  ],
+  "articles": [
+    {
+      "id": "guide-before-quotation",
+      "title": "Before You Request a Panel Quotation",
+      "summary": "How defining application conditions, thickness tolerances, sheet dimensions, batch quantities and delivery schedules leads to faster, more accurate commercial quotations.",
+      "keyQuestions": [
+        "What furniture component, interior zone or packaging assembly will the panel serve?",
+        "What sheet dimensions, thicknesses and surface expectations apply?",
+        "Is the requirement a single project order or a recurring production schedule?",
+        "Where is the delivery destination and what unloading conditions apply?"
+      ],
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04"
+    },
+    {
+      "id": "guide-reading-datasheet",
+      "title": "Reading a Product Data Sheet",
+      "summary": "Why dimensions, construction parameters and performance figures should always be checked against the specific brand, grade, document version and test method scope.",
+      "keyQuestions": [
+        "Does the data sheet match the exact brand and grade under consideration?",
+        "Are tolerances stated for thickness, length, width and squareness?",
+        "Which test standard and conditioning environment apply to the listed values?",
+        "Is the document version current for the production schedule being planned?"
+      ],
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04"
+    },
+    {
+      "id": "guide-repeat-requirements",
+      "title": "Planning Repeat Panel Requirements",
+      "summary": "Practical considerations for OEMs, modular furniture makers and packaging manufacturers coordinating recurring batch supply and specification continuity.",
+      "keyQuestions": [
+        "What is the monthly or quarterly consumption pattern by thickness?",
+        "How much lead time is required between purchase order release and dispatch?",
+        "How are incoming quality checks aligned with the agreed specification sheet?",
+        "What packaging and palletisation format suits the factory floor?"
+      ],
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04"
+    },
+    {
+      "id": "guide-test-report-scope",
+      "title": "Understanding the Scope of a Test Report",
+      "summary": "How institutional buyers, project consultants and quality teams can verify that a laboratory or factory test report corresponds to the actual material grade and period.",
+      "keyQuestions": [
+        "Does the report identify the specific product grade and nominal thickness tested?",
+        "What sample scope and testing date are recorded on the document?",
+        "Are individual property results distinguished from general product category claims?",
+        "Does the project specification require additional application-specific verification?"
+      ],
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04"
+    }
+  ],
+  "sustainabilityUpdates": [
+    {
+      "id": "sust-material-sourcing",
+      "area": "Material sourcing",
+      "stage": "Current practice",
+      "statement": "We review raw-material documentation from suppliers and record material origins across incoming veneer and timber batches.",
+      "scopePeriod": "Current factory & sourcing practice",
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04"
+    },
+    {
+      "id": "sust-material-use-waste",
+      "area": "Material use & waste",
+      "stage": "Current practice",
+      "statement": "We align panel dimensions and grades with buyer applications before production and separate trim offcuts and process residues on the factory floor.",
+      "scopePeriod": "Current factory practice",
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04"
+    },
+    {
+      "id": "sust-energy-water",
+      "area": "Energy & water",
+      "stage": "Planned improvement",
+      "statement": "We are establishing structured monitoring of press energy and facility water use to identify practical efficiency improvements.",
+      "scopePeriod": "Operational improvement priority",
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04"
+    },
+    {
+      "id": "sust-people-safety",
+      "area": "People & workplace safety",
+      "stage": "Current practice",
+      "statement": "We maintain machine guarding, dust-handling procedures, protective equipment requirements and clear operator responsibilities on the factory floor.",
+      "scopePeriod": "Current factory practice",
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04"
+    },
+    {
+      "id": "sust-product-information",
+      "area": "Product information",
+      "stage": "Current practice",
+      "statement": "We tie dimensional, grade and moisture-resistance statements to the specific product and requirement scope rather than making generic environmental claims.",
+      "scopePeriod": "Current commercial practice",
+      "publicationStatus": "published",
+      "reviewDate": "2026-11-04"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "neom-panels-corporate-nextjs",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Next.js Corporate Website & B2B Specification Platform for NEOM Panels",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "test": "next build"
+  },
+  "dependencies": {
+    "lucide-react": "^0.454.0",
+    "mongodb": "^6.22.0",
+    "next": "14.2.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

@@ -1,0 +1,82 @@
+/* Architectural UI helper classes & legacy compatibility for /admin */
+
+.divider-gold {
+  width: 48px;
+  height: 2px;
+  background-color: var(--gold-500);
+  margin-block: 1.25rem;
+}
+
+.chip-filter {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  border: 1px solid var(--ivory-300);
+  background-color: var(--white);
+  color: var(--charcoal-700);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.chip-filter:hover {
+  border-color: var(--forest-900);
+  color: var(--forest-900);
+}
+
+.chip-filter.active {
+  background-color: var(--forest-900);
+  border-color: var(--forest-900);
+  color: var(--white);
+}
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  color: var(--charcoal-700);
+}
+
+.check-list-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 0.58rem;
+  border-radius: 50%;
+  background-color: var(--gold-500);
+  flex-shrink: 0;
+}
+
+.section-forest .check-list li,
+.section-forest-dark .check-list li {
+  color: rgba(250, 248, 244, 0.85);
+}
+
+.product-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 32, 22, 0.68);
+  backdrop-filter: blur(4px);
+  z-index: 150;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.product-modal-drawer {
+  width: min(680px, 100vw);
+  height: 100vh;
+  background: var(--ivory-50);
+  overflow-y: auto;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  box-shadow: -12px 0 48px rgba(8, 32, 22, 0.25);
+}

@@ -1,0 +1,27 @@
+# Dependencies
+node_modules
+node_modules.nosync
+
+# Next.js build output
+.next
+.next.nosync
+.next-prod.nosync
+out
+
+# Runtime enquiry & private attachment storage
+storage/
+
+# macOS & environment
+.DS_Store
+*.pem
+.env*.local
+.vercel
+.env*
+
+# Raw source design/document folders (website assets live in public/assets/)
+Assets/
+Team/
+Neom_Logo/
+Website/
+NEOM PANELS PitchDeck.pdf
+NEOM_Panels_Antigravity_Redesign_Prompt.md

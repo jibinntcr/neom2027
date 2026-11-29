@@ -1,0 +1,243 @@
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.neompanels.com'
+).replace(/\/$/, '');
+export const SITE_NAME = 'NEOM Panels';
+export const DEFAULT_OG_IMAGE = '/assets/hero-architectural-panels.jpg';
+
+export const CORE_SEO_KEYWORDS = [
+  'NEOM Panels',
+  'engineered wood panels',
+  'plywood products',
+  'commercial plywood',
+  'hardwood plywood',
+  'packing grade plywood',
+  'industrial packing plywood',
+  'engineered panel solutions',
+  'STARWOOD plywood',
+  'contract manufacturing plywood',
+  'furniture panel materials',
+  'interior panel materials',
+  'board and panel materials'
+];
+
+export const SITE_NAVIGATION_ITEMS = [
+  {
+    name: 'Home',
+    path: '/',
+    description:
+      'NEOM Panels — Engineered wood panels, research, product development, panel engineering, manufacturing expertise and commercial solutions.'
+  },
+  {
+    name: 'About NEOM Panels',
+    path: '/about',
+    description:
+      'Company overview, vision, mission, values, leadership & governance, and manufacturing capabilities.'
+  },
+  {
+    name: 'Products & Panel Solutions',
+    path: '/products',
+    description:
+      'Commercial plywood, hardwood panels, NEOM Packing Grade Plywood, STARWOOD tiers, engineered panel development and contract manufacturing.'
+  },
+  {
+    name: 'Industries & Applications',
+    path: '/industries',
+    description:
+      'Panel solutions across construction, furniture manufacturing, interiors, modular furniture, industrial packaging and project supply.'
+  },
+  {
+    name: 'Materials Intelligence',
+    path: '/materials-intelligence',
+    description:
+      'Research initiative and Knowledge Centre covering engineered wood, plywood fundamentals, material comparisons and manufacturing technology.'
+  },
+  {
+    name: 'Partnerships & Growth',
+    path: '/partnerships',
+    description:
+      'Growth roadmap, dealer and distributor partnerships, manufacturing partnerships, architect engagement and international outlook.'
+  },
+  {
+    name: 'Contact',
+    path: '/contact',
+    description:
+      'Connect with NEOM Panels for product, project, dealer, architect, manufacturing or supplier enquiries.'
+  }
+];
+
+export function stripBrandSuffix(rawTitle = '') {
+  return String(rawTitle)
+    .replace(/\s*[|—–-]\s*NEOM Panels\s*$/i, '')
+    .trim();
+}
+
+export function toAbsoluteAssetUrl(urlOrPath) {
+  if (!urlOrPath) return `${SITE_URL}${DEFAULT_OG_IMAGE}`;
+  if (urlOrPath.startsWith('http://') || urlOrPath.startsWith('https://')) {
+    return urlOrPath;
+  }
+  const normalizedPath = urlOrPath.startsWith('/') ? urlOrPath : `/${urlOrPath}`;
+  return `${SITE_URL}${normalizedPath}`;
+}
+
+export function buildPageMetadata({
+  title,
+  absoluteTitle,
+  description,
+  path = '/',
+  keywords = [],
+  ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt = 'NEOM Panels — Engineered Excellence, Designed for Spaces',
+  ogImages = [],
+  type = 'website'
+}) {
+  const canonicalUrl = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
+  const mergedKeywords = Array.from(new Set([...keywords, ...CORE_SEO_KEYWORDS]));
+  const primaryImageUrl = toAbsoluteAssetUrl(ogImage);
+  const cleanTitle = title ? stripBrandSuffix(title) : SITE_NAME;
+  const fullOgTitle = absoluteTitle
+    ? absoluteTitle
+    : cleanTitle === SITE_NAME
+      ? `${SITE_NAME} | Engineered Wood Panels & Panel Solutions`
+      : `${cleanTitle} | ${SITE_NAME}`;
+
+  const resolvedOgImages =
+    ogImages && ogImages.length > 0
+      ? ogImages.map((img) => ({
+          url: toAbsoluteAssetUrl(img.url),
+          width: img.width || 1200,
+          height: img.height || 630,
+          alt: img.alt || ogImageAlt
+        }))
+      : [
+          {
+            url: primaryImageUrl,
+            width: 1400,
+            height: 933,
+            alt: ogImageAlt
+          }
+        ];
+
+  return {
+    ...(absoluteTitle
+      ? { title: { absolute: absoluteTitle } }
+      : { title: cleanTitle }),
+    description,
+    keywords: mergedKeywords,
+    alternates: {
+      canonical: canonicalUrl
+    },
+    openGraph: {
+      title: fullOgTitle,
+      description,
+      url: canonicalUrl,
+      siteName: SITE_NAME,
+      locale: 'en_IN',
+      type,
+      images: resolvedOgImages
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: fullOgTitle,
+      description,
+      images: resolvedOgImages.map((img) => ({
+        url: img.url,
+        alt: img.alt || ogImageAlt
+      }))
+    }
+  };
+}
+
+export function getOrganizationJsonLd(contact = {}) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'NEOM Panels',
+        legalName: 'NEOM Panels Pvt. Ltd.',
+        url: SITE_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/assets/logo-horizontal.png`,
+          width: 970,
+          height: 316
+        },
+        image: [
+          `${SITE_URL}/assets/hero-architectural-panels.jpg`,
+          `${SITE_URL}/assets/starwoods-brand-showcase.jpg`,
+          `${SITE_URL}/assets/packing-plywood-showcase.jpg`
+        ],
+        slogan: 'Engineered Excellence, Designed for Spaces.',
+        description:
+          'NEOM Panels Pvt. Ltd. is an India-origin engineered wood panel company focused on material research, product development, panel engineering, manufacturing expertise, contract manufacturing and commercial solutions.',
+        areaServed: [{ '@type': 'Country', name: 'India' }],
+        address: {
+          '@type': 'PostalAddress',
+          addressCountry: 'IN'
+        },
+        brand: [
+          {
+            '@type': 'Brand',
+            name: 'STARWOOD',
+            description: 'The Plywood Specialist — SELECT, SIGNATURE and SUPREME tiers.',
+            url: `${SITE_URL}/products#starwood`
+          },
+          {
+            '@type': 'Brand',
+            name: 'NEOM Packing Grade Plywood',
+            description: 'Panel solutions for industrial packaging and transport applications.',
+            url: `${SITE_URL}/products#neom-packing-grade-plywood`
+          }
+        ],
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            contactType: 'sales',
+            areaServed: 'IN',
+            availableLanguage: ['English', 'Hindi', 'Malayalam'],
+            url: `${SITE_URL}/contact`,
+            email: contact.email || 'neompanels@gmail.com',
+            telephone: contact.phone || '+91 97454 50618'
+          }
+        ]
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: 'NEOM Panels',
+        publisher: {
+          '@id': `${SITE_URL}/#organization`
+        },
+        inLanguage: 'en-IN'
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${SITE_URL}/#sitenavigation`,
+        name: 'NEOM Panels Primary Site Navigation',
+        itemListElement: SITE_NAVIGATION_ITEMS.map((nav, index) => ({
+          '@type': 'SiteNavigationElement',
+          position: index + 1,
+          name: nav.name,
+          description: nav.description,
+          url: nav.path === '/' ? SITE_URL : `${SITE_URL}${nav.path}`
+        }))
+      }
+    ]
+  };
+}
+
+export function getBreadcrumbJsonLd(items = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.path === '/' ? SITE_URL : `${SITE_URL}${item.path}`
+    }))
+  };
+}
