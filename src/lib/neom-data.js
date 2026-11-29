@@ -5,7 +5,7 @@
 export const COMPANY_INFO = {
   brandName: 'NEOM PANELS',
   legalName: 'NEOM Panels Pvt. Ltd.',
-  tagline: 'ENGINEERED EXCELLENCE, DESIGNED FOR SPACES.',
+  tagline: 'Engineered for Excellence',
   heroHeadline: 'ENGINEERING THE NEXT GENERATION OF WOOD PANELS.',
   heroSubline: 'Research. Development. Product Engineering. Manufacturing.',
   philosophyHeadline: 'BEYOND PRODUCTS. BUILT AROUND PANEL EXPERTISE.',
@@ -775,7 +775,8 @@ export const FOOTER_COLUMNS = {
     { label: 'Materials Intelligence', href: '/materials-intelligence' },
     { label: 'Knowledge Centre', href: '/materials-intelligence#knowledge-centre' },
     { label: 'Manufacturing', href: '/about#manufacturing' },
-    { label: 'Partnerships & Growth', href: '/partnerships' }
+    { label: 'Partnerships & Growth', href: '/partnerships' },
+    { label: 'Design Previews', href: '/previews' }
   ],
   connect: [
     { label: 'Contact', href: '/contact' },

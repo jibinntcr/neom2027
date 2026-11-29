@@ -13,6 +13,8 @@ import { getAllPosts } from '@/lib/posts-store';
 import { buildPageMetadata } from '@/lib/seo';
 import EcosystemDiagram from '@/components/EcosystemDiagram';
 import NewsletterSection from '@/components/NewsletterSection';
+import EditorialHeroVisual from '@/components/EditorialHeroVisual';
+import MotionReveal from '@/components/MotionReveal';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,98 +33,105 @@ export default async function HomePage() {
   return (
     <main>
       {/* =====================================================================
-          SECTION 1: HERO
+          SECTION 1: INDUSTRIAL EDITORIAL SPLIT HERO (WARM WHITE · DEEP FOREST · CHARCOAL)
           ===================================================================== */}
-      <section className="hero-editorial">
-        <div className="hero-bg-media">
-          <img
-            src="/assets/neom-real/neom-facility-overview.jpg"
-            alt="NEOM Panels engineered wood panel manufacturing hall with organized plywood stacks"
-          />
-        </div>
-        <div className="hero-bg-scrim" />
-
-        <div className="container hero-content-grid">
+      <section className="split-hero">
+        <div className="container split-hero-grid">
           <div>
-            <p className="hero-subline">{COMPANY_INFO.heroSubline}</p>
-            <h1 className="display-xl" style={{ color: 'var(--white)', marginBottom: '1.5rem' }}>
+            <span className="eyebrow">{COMPANY_INFO.heroSubline}</span>
+            <h1 className="display-xl" style={{ marginBottom: '1.35rem' }}>
               {COMPANY_INFO.heroHeadline}
             </h1>
-            <p
-              className="lead"
-              style={{ color: 'rgba(250,248,244,0.88)', marginBottom: '1.1rem' }}
-            >
+            <p className="lead" style={{ marginBottom: '1rem' }}>
               NEOM Panels brings together engineered wood panel expertise, product development,
               manufacturing capabilities and market-oriented solutions across diverse panel
               applications and grades.
             </p>
-            <p
-              style={{
-                fontSize: '0.98rem',
-                color: 'rgba(250,248,244,0.74)',
-                maxWidth: '62ch',
-                marginBottom: '2.25rem'
-              }}
-            >
+            <p className="body-muted" style={{ maxWidth: '60ch', marginBottom: '2rem' }}>
               From commercial plywood and hardwood panels to packing grade products and specialized
               engineered panel solutions, our focus is on understanding materials, developing
               products and connecting manufacturing expertise with evolving market requirements.
             </p>
             <div className="btn-group">
-              <Link href="/products" className="btn btn-gold">
+              <Link href="/products" className="btn btn-primary">
                 Explore Our Panel Solutions
                 <ArrowRight size={16} />
               </Link>
-              <Link href="/about" className="btn btn-outline-light">
+              <Link href="/about" className="btn btn-outline">
                 Discover NEOM Panels
               </Link>
             </div>
           </div>
 
-          {/* Right editorial spec plaque */}
-          <div className="hero-panel-card">
-            <span
-              className="mono-label"
-              style={{ color: 'var(--gold-400)', display: 'block', marginBottom: '0.75rem' }}
-            >
-              NEOM PANELS PVT. LTD. · INDIA
+          <EditorialHeroVisual
+            src="/assets/neom-real/neom-facility-overview.jpg"
+            alt="NEOM Panels engineered wood panel manufacturing hall with organized plywood stacks"
+            caption="NEOM Panels · Manufacturing Hall & Organized Panel Inventory"
+            badge="NEOM PANELS PVT. LTD. · INDIA"
+          />
+        </div>
+      </section>
+
+      {/* =====================================================================
+          EARLY PRODUCT ENTRY POINT — DIRECT 1-CLICK ACCESS FROM HOMEPAGE
+          ===================================================================== */}
+      <section className="early-product-strip" aria-label="Direct Product Range Access">
+        <div className="container">
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+              marginBottom: '1rem'
+            }}
+          >
+            <span className="mono-label" style={{ color: 'var(--gold-600)' }}>
+              Direct Product Entry · Explore Panel Categories
             </span>
-            <p
-              className="font-serif"
+            <Link
+              href="/products#starwood"
               style={{
-                fontSize: '1.35rem',
-                lineHeight: 1.35,
-                color: 'var(--white)',
-                margin: '0 0 1.25rem'
+                fontSize: '0.84rem',
+                fontWeight: 600,
+                color: 'var(--forest-900)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.3rem'
               }}
             >
-              Engineered Excellence, Designed for Spaces.
-            </p>
-            <div
-              style={{
-                borderTop: '1px solid rgba(255,255,255,0.14)',
-                paddingTop: '1.15rem',
-                display: 'grid',
-                gap: '0.85rem'
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem' }}>
-                <span style={{ color: 'rgba(250,248,244,0.65)' }}>Core Focus</span>
-                <span style={{ color: 'var(--white)', fontWeight: 500 }}>Engineered Wood Panels</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem' }}>
-                <span style={{ color: 'rgba(250,248,244,0.65)' }}>Product Brands</span>
-                <span style={{ color: 'var(--white)', fontWeight: 500 }}>STARWOOD · Packing Grade</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem' }}>
-                <span style={{ color: 'rgba(250,248,244,0.65)' }}>Operating Model</span>
-                <span style={{ color: 'var(--white)', fontWeight: 500 }}>R&amp;D · Manufacturing · Supply</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem' }}>
-                <span style={{ color: 'rgba(250,248,244,0.65)' }}>Market Horizon</span>
-                <span style={{ color: 'var(--gold-400)', fontWeight: 500 }}>India &amp; Global Outlook</span>
-              </div>
-            </div>
+              STARWOOD Tiers (SELECT · SIGNATURE · SUPREME) <ArrowUpRight size={14} />
+            </Link>
+          </div>
+
+          <div className="early-product-grid">
+            {PRODUCT_CATALOG.map((item) => (
+              <Link key={item.id} href={`/products#${item.id}`} className="early-product-tile">
+                <div className="early-product-thumb">
+                  <img src={item.image} alt={item.imageAlt} />
+                </div>
+                <div style={{ minWidth: 0 }}>
+                  <div
+                    className="mono-label"
+                    style={{ fontSize: '0.62rem', color: 'var(--gold-600)', marginBottom: 2 }}
+                  >
+                    {item.status}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: '1.02rem',
+                      fontWeight: 600,
+                      color: 'var(--forest-950)',
+                      lineHeight: 1.25
+                    }}
+                  >
+                    {item.name}
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

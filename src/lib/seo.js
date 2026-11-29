@@ -169,7 +169,7 @@ export function getOrganizationJsonLd(contact = {}) {
           `${SITE_URL}/assets/starwoods-brand-showcase.jpg`,
           `${SITE_URL}/assets/packing-plywood-showcase.jpg`
         ],
-        slogan: 'Engineered Excellence, Designed for Spaces.',
+        slogan: 'Engineered for Excellence',
         description:
           'NEOM Panels Pvt. Ltd. is an India-origin engineered wood panel company focused on material research, product development, panel engineering, manufacturing expertise, contract manufacturing and commercial solutions.',
         areaServed: [{ '@type': 'Country', name: 'India' }],

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Phone, Mail, ArrowUpRight } from 'lucide-react';
 import { COMPANY_INFO, FOOTER_COLUMNS, SOCIAL_LINKS } from '@/lib/neom-data';
+import BrandLockup from '@/components/BrandLockup';
 
 export default function Footer() {
   return (
@@ -8,21 +9,9 @@ export default function Footer() {
       <div className="container">
         <div className="footer-top">
           <div style={{ maxWidth: 520 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1rem' }}>
-              <img
-                src={COMPANY_INFO.logo}
-                alt="NEOM Panels"
-                width={176}
-                height={44}
-                style={{ height: 42, width: 'auto', filter: 'brightness(0) invert(1)' }}
-              />
+            <div style={{ marginBottom: '1.15rem' }}>
+              <BrandLockup variant="dark" asLink={false} />
             </div>
-            <p
-              className="mono-label"
-              style={{ color: 'var(--gold-400)', margin: '0 0 0.65rem' }}
-            >
-              {COMPANY_INFO.tagline}
-            </p>
             <p style={{ margin: 0, fontSize: '0.92rem', color: 'rgba(250,248,244,0.74)' }}>
               An India-origin engineered wood panel company built around material research, product
               development, panel engineering, manufacturing expertise and long-term industry

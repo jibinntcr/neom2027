@@ -277,8 +277,8 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Real Manufacturing Visual Gallery */}
-          <div className="grid-3" style={{ marginBottom: '3rem' }}>
+          {/* Real Manufacturing to Dispatch Visual Gallery */}
+          <div className="grid-4" style={{ marginBottom: '3rem' }}>
             <figure style={{ margin: 0 }}>
               <div style={{ aspectRatio: '16 / 10', overflow: 'hidden', border: '1px solid rgba(199,168,111,0.3)' }}>
                 <img
@@ -287,8 +287,8 @@ export default function AboutPage() {
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </div>
-              <figcaption className="mono-label" style={{ color: 'rgba(250,248,244,0.72)', marginTop: '0.6rem', fontSize: '0.7rem' }}>
-                01 · Production Hall &amp; Panel Inventory
+              <figcaption className="mono-label" style={{ color: 'rgba(250,248,244,0.72)', marginTop: '0.6rem', fontSize: '0.68rem' }}>
+                01 · Production Hall &amp; Inventory
               </figcaption>
             </figure>
             <figure style={{ margin: 0 }}>
@@ -299,8 +299,8 @@ export default function AboutPage() {
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </div>
-              <figcaption className="mono-label" style={{ color: 'rgba(250,248,244,0.72)', marginTop: '0.6rem', fontSize: '0.7rem' }}>
-                02 · Hydraulic Hot-Pressing &amp; Layup Line
+              <figcaption className="mono-label" style={{ color: 'rgba(250,248,244,0.72)', marginTop: '0.6rem', fontSize: '0.68rem' }}>
+                02 · Hydraulic Hot-Pressing Line
               </figcaption>
             </figure>
             <figure style={{ margin: 0 }}>
@@ -311,8 +311,20 @@ export default function AboutPage() {
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </div>
-              <figcaption className="mono-label" style={{ color: 'rgba(250,248,244,0.72)', marginTop: '0.6rem', fontSize: '0.7rem' }}>
-                03 · Finished Panel Bundles &amp; Dispatch Readiness
+              <figcaption className="mono-label" style={{ color: 'rgba(250,248,244,0.72)', marginTop: '0.6rem', fontSize: '0.68rem' }}>
+                03 · Finished Panel Bundles
+              </figcaption>
+            </figure>
+            <figure style={{ margin: 0 }}>
+              <div style={{ aspectRatio: '16 / 10', overflow: 'hidden', border: '1px solid rgba(199,168,111,0.3)' }}>
+                <img
+                  src="/assets/neom-real/neom-dispatch-loading.jpg"
+                  alt="Illustrative warehouse staging and palletised panel loading onto transport truck"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+              <figcaption className="mono-label" style={{ color: 'rgba(250,248,244,0.72)', marginTop: '0.6rem', fontSize: '0.68rem' }}>
+                04 · Staging &amp; Dispatch Loading
               </figcaption>
             </figure>
           </div>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight, Phone } from 'lucide-react';
 import { COMPANY_INFO, MAIN_NAVIGATION } from '@/lib/neom-data';
+import BrandLockup from '@/components/BrandLockup';
 
 export default function Navbar() {
   const pathname = usePathname() || '/';
@@ -38,14 +39,7 @@ export default function Navbar() {
     <>
       <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
         <div className="container nav-inner">
-          <Link href="/" className="nav-brand" aria-label="NEOM Panels Home">
-            <img
-              src={COMPANY_INFO.logo}
-              alt="NEOM Panels"
-              width={176}
-              height={44}
-            />
-          </Link>
+          <BrandLockup variant="light" />
 
           <nav aria-label="Primary Navigation">
             <ul className="nav-links">

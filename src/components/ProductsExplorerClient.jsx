@@ -16,6 +16,29 @@ const CATEGORIES = [
 export default function ProductsExplorerClient() {
   const [activeCategory, setActiveCategory] = useState('All Solutions');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
+
+  const openProductDrawer = (product) => {
+    setActiveGalleryIdx(0);
+    setSelectedProduct(product);
+  };
+
+  const getProductGallery = (product) => {
+    if (!product) return [];
+    return [
+      { label: 'Primary View', src: product.image, alt: product.imageAlt },
+      {
+        label: 'Edge Profile & Layers',
+        src: '/assets/neom-real/neom-commercial-plywood-stack.jpg',
+        alt: 'Precision multi-ply veneer layers and edge profile'
+      },
+      {
+        label: 'Production & Pressing',
+        src: '/assets/neom-real/neom-hot-press-machinery.jpg',
+        alt: 'Hydraulic hot-pressing production line'
+      }
+    ];
+  };
 
   const visibleProducts =
     activeCategory === 'All Solutions'
@@ -123,7 +146,7 @@ export default function ProductsExplorerClient() {
               >
                 <button
                   type="button"
-                  onClick={() => setSelectedProduct(product)}
+                  onClick={() => openProductDrawer(product)}
                   className="btn btn-primary btn-sm"
                 >
                   <FileText size={14} />
@@ -210,6 +233,44 @@ export default function ProductsExplorerClient() {
                 Status: {selectedProduct.status}
               </span>
             </div>
+
+            {/* Interactive Multi-View Panel Gallery */}
+            {(() => {
+              const views = getProductGallery(selectedProduct);
+              const current = views[activeGalleryIdx] || views[0];
+              return (
+                <div style={{ marginBottom: '1.5rem' }}>
+                  <div
+                    style={{
+                      aspectRatio: '16 / 10',
+                      overflow: 'hidden',
+                      border: '1px solid var(--ivory-200)',
+                      backgroundColor: 'var(--white)',
+                      marginBottom: '0.6rem'
+                    }}
+                  >
+                    <img
+                      src={current.src}
+                      alt={current.alt}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
+                    {views.map((v, idx) => (
+                      <button
+                        key={v.label}
+                        type="button"
+                        onClick={() => setActiveGalleryIdx(idx)}
+                        className={`chip-filter${activeGalleryIdx === idx ? ' active' : ''}`}
+                        style={{ justifyContent: 'center', fontSize: '0.76rem', padding: '0.45rem 0.5rem' }}
+                      >
+                        {v.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
 
             <p className="body-muted" style={{ marginBottom: '1.5rem' }}>
               {selectedProduct.description}
