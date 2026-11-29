@@ -28,7 +28,7 @@ export const INITIAL_SEO_POSTS = [
     updatedAt: '2026-11-28T09:00:00Z',
     author: 'NEOM Materials Intelligence Desk',
     readingTime: '6 min read',
-    coverImage: '/assets/product-structural-plywood.jpg',
+    coverImage: '/assets/neom-real/neom-commercial-plywood-stack.jpg',
     coverImageAlt: 'Cross-section of multi-ply commercial plywood layers',
     summary:
       'A structured buyer and specifier guide to how commercial plywood grades are classified by bonding system, veneer selection, moisture exposure and intended interior application.',
@@ -185,8 +185,8 @@ export const INITIAL_SEO_POSTS = [
     updatedAt: '2026-11-28T09:00:00Z',
     author: 'NEOM Materials Intelligence Desk',
     readingTime: '6 min read',
-    coverImage: '/assets/starwoods-brand-showcase.jpg',
-    coverImageAlt: 'Layered wood veneer core construction detail',
+    coverImage: '/assets/neom-real/neom-hardwood-panels.jpg',
+    coverImageAlt: 'Layered hardwood veneer panel stacks in production hall',
     summary:
       'Why the hidden inner core—veneer alignment, alternating grain orientation, core gap control and species consistency—determines flatness, machining quality and long-term panel reliability.',
     keyTakeaways: [
@@ -231,8 +231,8 @@ export const INITIAL_SEO_POSTS = [
     updatedAt: '2026-11-28T09:00:00Z',
     author: 'NEOM Packaging Solutions Desk',
     readingTime: '5 min read',
-    coverImage: '/assets/packing-plywood-showcase.jpg',
-    coverImageAlt: 'Industrial packing grade plywood sheets and crating assembly',
+    coverImage: '/assets/neom-real/neom-packing-plywood-production.jpg',
+    coverImageAlt: 'Industrial packing grade plywood stacks beside hydraulic press',
     summary:
       'How industrial buyers select packing grade plywood for machinery crates, wooden boxes, skids and protective transit enclosures based on handling conditions and commercial needs.',
     keyTakeaways: [
@@ -273,8 +273,8 @@ export const INITIAL_SEO_POSTS = [
     updatedAt: '2026-11-28T09:00:00Z',
     author: 'NEOM Manufacturing & Engineering Desk',
     readingTime: '6 min read',
-    coverImage: '/assets/hero-neom-flagship.jpg',
-    coverImageAlt: 'Engineered wood panel pressing and inspection process overview',
+    coverImage: '/assets/neom-real/neom-hot-press-machinery.jpg',
+    coverImageAlt: 'Engineered wood panel hydraulic hot-pressing and production line',
     summary:
       'A step-by-step overview of how raw logs and veneers are conditioned, composed, bonded, hot-pressed, calibrated and inspected to create dependable engineered wood panels.',
     keyTakeaways: [

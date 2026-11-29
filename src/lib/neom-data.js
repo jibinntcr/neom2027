@@ -353,8 +353,8 @@ export const PRODUCT_CATALOG = [
     shortDesc: 'Panel solutions for industrial packaging and transport applications.',
     description:
       'NEOM Packing Grade Plywood is positioned for packaging-oriented applications where panel selection is driven by the intended packaging design, dimensional requirements, handling conditions and commercial needs.',
-    image: '/assets/packing-plywood-showcase.jpg',
-    imageAlt: 'NEOM Packing Grade Plywood sheets and industrial packaging crate',
+    image: '/assets/neom-real/neom-packing-plywood-production.jpg',
+    imageAlt: 'NEOM Packing Grade Plywood stacks and industrial hydraulic pressing line',
     brandLogo: '/assets/neom-packing-plywood-logo-horizontal.svg',
     specs: {
       construction: 'Multi-ply wood panel construction aligned to packaging requirements',
@@ -389,8 +389,8 @@ export const PRODUCT_CATALOG = [
     shortDesc: 'Panel solutions for furniture, interiors, joinery and general applications.',
     description:
       'Commercial plywood products engineered for furniture, cabinetry, interior fit-outs, joinery, construction-related applications and diverse commercial uses—matched to grade and exposure requirements.',
-    image: '/assets/product-structural-plywood.jpg',
-    imageAlt: 'Commercial plywood multi-ply panel stack showing precision layers',
+    image: '/assets/neom-real/neom-commercial-plywood-stack.jpg',
+    imageAlt: 'Commercial plywood multi-ply panel stack showing precision veneer layers',
     brandLogo: null,
     specs: {
       construction: 'Balanced multi-ply cross-laminated construction',
@@ -423,8 +423,8 @@ export const PRODUCT_CATALOG = [
     shortDesc: 'Material understanding meets application requirements.',
     description:
       'Hardwood panels are an important category within engineered wood panel materials. Product selection and development are guided by wood species, veneer characteristics, core composition, panel construction, surface characteristics and intended application.',
-    image: '/assets/starwoods-brand-showcase.jpg',
-    imageAlt: 'Hardwood engineered wood panels arranged in architectural studio',
+    image: '/assets/neom-real/neom-hardwood-panels.jpg',
+    imageAlt: 'Hardwood engineered wood panel stacks inside production hall',
     brandLogo: null,
     specs: {
       construction: 'Engineered multi-layer hardwood panel construction',
@@ -456,8 +456,8 @@ export const PRODUCT_CATALOG = [
     shortDesc: 'Developing panel solutions around specific application and commercial requirements.',
     description:
       'NEOM Panels’ engineered panel development capability focuses on understanding product requirements, material characteristics, construction options, manufacturing feasibility and application objectives.',
-    image: '/assets/hero-architectural-panels.jpg',
-    imageAlt: 'Engineered wood panel material samples and veneer development study',
+    image: '/assets/neom-real/neom-hot-press-machinery.jpg',
+    imageAlt: 'Hydraulic hot-pressing and engineered wood panel development line',
     brandLogo: null,
     specs: {
       construction: 'Custom-evaluated core composition, veneer layup and panel layers',
@@ -487,7 +487,7 @@ export const STARWOOD_TIERS = [
     tier: 'STARWOOD SELECT',
     subtitle: 'The Essential Selection',
     status: 'Available',
-    image: '/assets/product-structural-plywood.jpg',
+    image: '/assets/neom-real/neom-commercial-plywood-stack.jpg',
     imageAlt: 'STARWOOD SELECT engineered plywood panel construction',
     positioning:
       'A core product offering developed for practical furniture, cabinetry, interior and general joinery requirements.',
@@ -508,8 +508,8 @@ export const STARWOOD_TIERS = [
     tier: 'STARWOOD SIGNATURE',
     subtitle: 'Elevated Panel Construction',
     status: 'Available',
-    image: '/assets/starwoods-brand-showcase.jpg',
-    imageAlt: 'STARWOOD SIGNATURE elevated plywood panel construction',
+    image: '/assets/neom-real/neom-hardwood-panels.jpg',
+    imageAlt: 'STARWOOD SIGNATURE elevated hardwood plywood panel construction',
     positioning:
       'Positioned as a higher-tier plywood selection within the STARWOOD product family, subject to verified construction and specifications.',
     construction:

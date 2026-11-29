@@ -36,8 +36,8 @@ export default async function HomePage() {
       <section className="hero-editorial">
         <div className="hero-bg-media">
           <img
-            src="/assets/hero-architectural-panels.jpg"
-            alt="Precision engineered wood panels and natural veneer layers"
+            src="/assets/neom-real/neom-facility-overview.jpg"
+            alt="NEOM Panels engineered wood panel manufacturing hall with organized plywood stacks"
           />
         </div>
         <div className="hero-bg-scrim" />
@@ -169,8 +169,8 @@ export default async function HomePage() {
                 }}
               >
                 <img
-                  src="/assets/sustainability-materials-studio.jpg"
-                  alt="Natural engineered wood veneers and panel material study"
+                  src="/assets/neom-real/neom-production-stacks.jpg"
+                  alt="Organized multi-ply engineered wood panel bundles at NEOM Panels"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </div>
@@ -683,8 +683,8 @@ export default async function HomePage() {
             >
               <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', border: '1px solid var(--ivory-200)' }}>
                 <img
-                  src="/assets/arch-facade-hq.jpg"
-                  alt="Architectural headquarters representing disciplined corporate growth"
+                  src="/assets/neom-real/neom-hot-press-machinery.jpg"
+                  alt="Hydraulic hot-pressing and engineered wood panel production line"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </div>

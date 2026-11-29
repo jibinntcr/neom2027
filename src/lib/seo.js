@@ -2,7 +2,7 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://www.neompanels.com'
 ).replace(/\/$/, '');
 export const SITE_NAME = 'NEOM Panels';
-export const DEFAULT_OG_IMAGE = '/assets/hero-architectural-panels.jpg';
+export const DEFAULT_OG_IMAGE = '/assets/neom-real/neom-facility-overview.jpg';
 
 export const CORE_SEO_KEYWORDS = [
   'NEOM Panels',

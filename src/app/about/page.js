@@ -277,6 +277,46 @@ export default function AboutPage() {
             </div>
           </div>
 
+          {/* Real Manufacturing Visual Gallery */}
+          <div className="grid-3" style={{ marginBottom: '3rem' }}>
+            <figure style={{ margin: 0 }}>
+              <div style={{ aspectRatio: '16 / 10', overflow: 'hidden', border: '1px solid rgba(199,168,111,0.3)' }}>
+                <img
+                  src="/assets/neom-real/neom-facility-overview.jpg"
+                  alt="Manufacturing hall with organized engineered wood panel stacks"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+              <figcaption className="mono-label" style={{ color: 'rgba(250,248,244,0.72)', marginTop: '0.6rem', fontSize: '0.7rem' }}>
+                01 · Production Hall &amp; Panel Inventory
+              </figcaption>
+            </figure>
+            <figure style={{ margin: 0 }}>
+              <div style={{ aspectRatio: '16 / 10', overflow: 'hidden', border: '1px solid rgba(199,168,111,0.3)' }}>
+                <img
+                  src="/assets/neom-real/neom-hot-press-machinery.jpg"
+                  alt="Multi-daylight hydraulic hot-pressing line for engineered wood panels"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+              <figcaption className="mono-label" style={{ color: 'rgba(250,248,244,0.72)', marginTop: '0.6rem', fontSize: '0.7rem' }}>
+                02 · Hydraulic Hot-Pressing &amp; Layup Line
+              </figcaption>
+            </figure>
+            <figure style={{ margin: 0 }}>
+              <div style={{ aspectRatio: '16 / 10', overflow: 'hidden', border: '1px solid rgba(199,168,111,0.3)' }}>
+                <img
+                  src="/assets/neom-real/neom-production-stacks.jpg"
+                  alt="Finished multi-ply wood panel bundles prepared for inspection and dispatch"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+              <figcaption className="mono-label" style={{ color: 'rgba(250,248,244,0.72)', marginTop: '0.6rem', fontSize: '0.7rem' }}>
+                03 · Finished Panel Bundles &amp; Dispatch Readiness
+              </figcaption>
+            </figure>
+          </div>
+
           {/* 6-Stage Manufacturing Approach */}
           <span className="mono-label" style={{ color: 'var(--gold-400)', display: 'block', marginBottom: '1.15rem' }}>
             Six-Stage Manufacturing &amp; Supply Coordination Approach
