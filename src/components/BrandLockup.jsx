@@ -22,8 +22,8 @@ export default function BrandLockup({
     ? '/assets/neom-wordmark-dark.png'
     : '/assets/neom-wordmark-light.png';
 
-  const iconHeight = compact ? 42 : 46;
-  const wordmarkHeight = compact ? 32.5 : 35.5;
+  const iconHeight = compact ? 48 : 54;
+  const wordmarkHeight = compact ? 37 : 41.5;
   const wordmarkWidth = Math.round(wordmarkHeight * (689 / 245) * 10) / 10;
 
   const content = (
@@ -32,7 +32,7 @@ export default function BrandLockup({
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: compact ? '8px' : '9px',
+        gap: compact ? '9px' : '10px',
         lineHeight: 1,
         flexShrink: 0
       }}
@@ -73,7 +73,7 @@ export default function BrandLockup({
             alignItems: 'stretch',
             justifyContent: 'center',
             width: wordmarkWidth,
-            gap: compact ? '3.5px' : '4.5px'
+            gap: compact ? '4px' : '5px'
           }}
         >
           <img
@@ -95,9 +95,9 @@ export default function BrandLockup({
               alignItems: 'center',
               width: '100%',
               fontFamily: 'var(--neom-font-sans)',
-              fontSize: compact ? '5.4px' : '5.8px',
+              fontSize: compact ? '6.55px' : '7.35px',
               fontWeight: 700,
-              letterSpacing: '0.055em',
+              letterSpacing: '0.02em',
               textTransform: 'uppercase',
               color: isDark ? '#F5F2EB' : '#10372B',
               whiteSpace: 'nowrap',
