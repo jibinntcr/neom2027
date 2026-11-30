@@ -3972,3 +3972,216 @@ form.arch-card,
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   WARM COZY TACTILE MATERIALITY (ELIMINATING COLD AI-BOX TRAITS)
+   ========================================================================== */
+
+/* Whisper-subtle archival paper grain across the canvas */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Warm parchment & soft organic corners for visual stages, plates, and tables */
+.philosophy-plate,
+.gallery-plate-media,
+.ind-ux__stage,
+.mi-matcher__panel,
+.mi-guide-card,
+.mi-hero-visual,
+.leader-monograph__frame,
+.spec-table-wrap,
+.media-card,
+.doc-figure,
+.editorial-lead-card,
+.monograph-panel,
+.obsidian-plate {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ind-ux__stage,
+.mi-matcher__panel,
+.mi-guide-card,
+.philosophy-plate,
+.spec-table-wrap,
+.media-card,
+.editorial-lead-card,
+.monograph-panel--linen {
+  background-color: #FCFBF7;
+  border-color: rgba(74, 58, 40, 0.13);
+  box-shadow: 0 14px 36px -16px rgba(34, 25, 15, 0.12);
+}
+
+.mi-guide-card:hover,
+.media-card:hover {
+  box-shadow: 0 22px 44px -16px rgba(34, 25, 15, 0.18);
+  border-color: rgba(184, 146, 90, 0.45);
+}
+
+/* Cozy warm open cards for text/educational grids (no dull cold wireframe boxes) */
+.mi-anatomy-card,
+.mi-check-card {
+  background-color: #FCFBF7;
+  border: 1px solid rgba(74, 58, 40, 0.11);
+  border-top: 2px solid var(--neom-brass);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px -16px rgba(34, 25, 15, 0.1);
+  transition: transform 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
+}
+
+.mi-anatomy-card:hover,
+.mi-check-card:hover {
+  transform: translateY(-2px);
+  background-color: #FFFFFF;
+  box-shadow: 0 18px 36px -16px rgba(34, 25, 15, 0.16);
+}
+
+.section-ivory .arch-card,
+.section-stone .arch-card,
+form.arch-card {
+  background-color: #FCFBF7;
+  border-radius: 14px;
+  border: 1px solid rgba(74, 58, 40, 0.12);
+  border-top: 2px solid var(--neom-obsidian);
+  box-shadow: 0 12px 30px -16px rgba(34, 25, 15, 0.1);
+}
+
+/* Soft tactile rounded tabs & pills */
+.ind-ux__tab,
+.mi-matcher__tab,
+.ind-ux__product-pill,
+.leader-jump-pill,
+.leader-monograph__bg {
+  border-radius: 10px;
+}
+
+.ind-ux__tab:not(.is-active),
+.mi-matcher__tab:not(.is-active) {
+  background-color: #FCFBF7;
+  border-color: rgba(74, 58, 40, 0.16);
+}
+
+.ind-ux__tab:not(.is-active):hover,
+.mi-matcher__tab:not(.is-active):hover {
+  background-color: #F6F0E4;
+  border-color: var(--neom-brass);
+}
+
+/* ==========================================================================
+   COLLISION-FREE AUTO-POPUP NEOM ASSISTANT GREETING BUBBLE
+   ========================================================================== */
+
+.neom-float-chat-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.neom-assistant-nudge {
+  position: absolute;
+  right: calc(100% + 12px);
+  bottom: 0;
+  width: 268px;
+  background: #FCFBF7;
+  color: var(--neom-ink);
+  border: 1px solid rgba(184, 146, 90, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(10, 22, 18, 0.24);
+  overflow: hidden;
+  animation: nudgePopIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes nudgePopIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.neom-assistant-nudge__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(10, 22, 18, 0.06);
+  color: var(--neom-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.neom-assistant-nudge__close:hover {
+  background: var(--neom-obsidian);
+  color: #FFFFFF;
+}
+
+.neom-assistant-nudge__body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem 2.1rem 0.9rem 1rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.neom-assistant-nudge__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--neom-forest);
+}
+
+.neom-assistant-nudge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #25D366;
+  box-shadow: 0 0 8px rgba(37, 211, 102, 0.75);
+}
+
+.neom-assistant-nudge__text {
+  font-size: 0.84rem;
+  line-height: 1.42;
+  color: var(--neom-ink);
+  font-weight: 500;
+}
+
+.neom-assistant-nudge__cta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--neom-brass-text);
+  margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .neom-assistant-nudge {
+    width: 232px;
+    right: calc(100% + 10px);
+  }
+}
