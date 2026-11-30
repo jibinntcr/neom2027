@@ -74,12 +74,29 @@ export const LEADERSHIP_PROFILES = [
     ],
     schemaAffiliations: [
       { '@type': 'Organization', name: 'Infinio Technology Solutions' },
-      { '@type': 'Organization', name: 'Flexon Sports Foundation' }
+      { '@type': 'Organization', name: 'Flexon Sports Foundation' },
+      { '@type': 'Organization', name: 'ISTD Trichur Chapter', url: 'https://istdtrichur.in' }
     ],
-    schemaMemberOf: [],
+    schemaMemberOf: [
+      { '@type': 'Organization', name: 'Indian Society for Training & Development (ISTD) — Trichur Chapter', url: 'https://istdtrichur.in/committee' }
+    ],
+    sameAs: [
+      'https://www.linkedin.com/in/jibintcr/',
+      'https://istdtrichur.in/team/jibin-n'
+    ],
+    knowsAbout: [
+      'Engineered Wood Panels',
+      'Corporate Strategy & Brand Positioning',
+      'Plywood Industry & Panel Solutions',
+      'Digital Transformation & IT Systems',
+      'Strategic Partnerships & Business Growth'
+    ],
     keywords: [
       'Jibin N',
       'Jibin N Managing Director NEOM Panels',
+      'Jibin N NEOM Panels Pvt Ltd',
+      'Jibin N Infinio Technology Solutions',
+      'Jibin N ISTD Trichur',
       'NEOM Panels leadership'
     ]
   },

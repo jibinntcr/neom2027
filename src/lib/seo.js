@@ -241,3 +241,101 @@ export function getBreadcrumbJsonLd(items = []) {
     }))
   };
 }
+
+
+export function getExecutiveProfileJsonLd(leader) {
+  if (!leader) return null;
+  const profileUrl = `${SITE_URL}${leader.profileHref}`;
+  const personId = `${profileUrl}#person`;
+  const sameAs = Array.from(
+    new Set([leader.linkedin, ...(leader.sameAs || [])].filter(Boolean))
+  );
+  const knowsAbout =
+    leader.knowsAbout && leader.knowsAbout.length > 0
+      ? leader.knowsAbout
+      : leader.responsibilityList || [];
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${profileUrl}#profilepage`,
+        url: profileUrl,
+        name: `${leader.name} — ${leader.role} | NEOM Panels Pvt. Ltd.`,
+        description: leader.metaDescription || leader.overviewBio,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        mainEntity: { '@id': personId }
+      },
+      {
+        '@type': 'Person',
+        '@id': personId,
+        name: leader.name,
+        jobTitle: leader.role,
+        description: leader.overviewBio,
+        url: profileUrl,
+        image: {
+          '@type': 'ImageObject',
+          url: toAbsoluteAssetUrl(leader.photo),
+          caption: leader.photoAlt || `${leader.name}, ${leader.role} of NEOM Panels Pvt. Ltd.`
+        },
+        worksFor: {
+          '@type': 'Organization',
+          '@id': `${SITE_URL}/#organization`,
+          name: 'NEOM Panels Pvt. Ltd.',
+          url: SITE_URL
+        },
+        ...(leader.phone ? { telephone: leader.phone } : {}),
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+        ...(knowsAbout.length > 0 ? { knowsAbout } : {}),
+        ...(leader.schemaAffiliations?.length ? { affiliation: leader.schemaAffiliations } : {}),
+        ...(leader.schemaMemberOf?.length ? { memberOf: leader.schemaMemberOf } : {}),
+        nationality: { '@type': 'Country', name: 'India' }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Management & Leadership', item: `${SITE_URL}/leadership` },
+          { '@type': 'ListItem', position: 3, name: leader.name, item: profileUrl }
+        ]
+      }
+    ]
+  };
+}
+
+export function getLeadershipCollectionJsonLd(leaders = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE_URL}/leadership#collection`,
+        url: `${SITE_URL}/leadership`,
+        name: 'Management & Leadership Team | NEOM Panels Pvt. Ltd.',
+        description:
+          'Managing committee and executive leadership guiding NEOM Panels Pvt. Ltd. across corporate strategy, operations, finance and technology.',
+        about: { '@id': `${SITE_URL}/#organization` }
+      },
+      {
+        '@type': 'ItemList',
+        name: 'NEOM Panels Managing Committee & Executive Leadership',
+        itemListElement: leaders.map((leader, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: `${SITE_URL}${leader.profileHref}`,
+          item: {
+            '@type': 'Person',
+            '@id': `${SITE_URL}${leader.profileHref}#person`,
+            name: leader.name,
+            jobTitle: leader.role,
+            url: `${SITE_URL}${leader.profileHref}`,
+            image: toAbsoluteAssetUrl(leader.photo),
+            worksFor: { '@id': `${SITE_URL}/#organization` },
+            ...(leader.linkedin ? { sameAs: [leader.linkedin, ...(leader.sameAs || [])] } : {})
+          }
+        }))
+      }
+    ]
+  };
+}

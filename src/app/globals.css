@@ -5522,3 +5522,345 @@ form.arch-card {
     color: #173d2e;
   }
 }
+
+
+/* ============================================================================
+   MANAGING COMMITTEE DIRECTORY (/leadership) & EXECUTIVE PROFILE (/team/[slug])
+   ============================================================================ */
+.committee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.committee-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fcfbf7;
+  border: 1px solid rgba(23, 61, 46, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px -22px rgba(10, 22, 18, 0.22);
+  transition: transform 260ms var(--neom-ease-out), box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.committee-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(184, 146, 90, 0.55);
+  box-shadow: 0 22px 46px -22px rgba(10, 22, 18, 0.3);
+}
+
+.committee-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 4.5;
+  overflow: hidden;
+  background: #10261d;
+}
+
+.committee-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 600ms var(--neom-ease-out);
+}
+
+.committee-card:hover .committee-card__media img {
+  transform: scale(1.035);
+}
+
+.committee-card__badge {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(16, 40, 31, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 205, 164, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #f3efe6;
+}
+
+.committee-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.35rem 1.4rem 1.45rem;
+}
+
+.committee-card__name {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin: 0.35rem 0 0.25rem;
+  letter-spacing: -0.02em;
+}
+
+.committee-card__name a {
+  color: var(--neom-ink);
+  text-decoration: none;
+}
+
+.committee-card__name a:hover {
+  color: #173d2e;
+}
+
+.committee-card__focus {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #173d2e;
+  margin: 0 0 0.75rem;
+}
+
+.committee-card__bio {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--neom-muted);
+  margin: 0 0 1.35rem;
+}
+
+.committee-card__actions {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--neom-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.committee-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(23, 61, 46, 0.07);
+  border: 1px solid rgba(23, 61, 46, 0.16);
+  color: #173d2e;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.committee-icon-btn:hover {
+  background: #173d2e;
+  border-color: #173d2e;
+  color: #faf7f0;
+}
+
+/* Executive Detailed Profile (/team/[slug]) */
+.exec-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 310px) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.exec-hero-portrait {
+  aspect-ratio: 4 / 4.55;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(232, 205, 164, 0.5);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35);
+  background: #10261d;
+}
+
+.exec-hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.exec-role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(232, 205, 164, 0.14);
+  border: 1px solid rgba(232, 205, 164, 0.45);
+  color: #e8cda4;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.exec-designation {
+  font-size: 1rem;
+  color: rgba(243, 239, 230, 0.8);
+  margin: 0 0 0.55rem;
+}
+
+.exec-dossier-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.68fr);
+  gap: clamp(2rem, 4vw, 3.25rem);
+  align-items: start;
+}
+
+.exec-dossier-main {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.exec-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.exec-resp-card {
+  background: #fcfbf7;
+  border: 1px solid rgba(23, 61, 46, 0.1);
+  border-top: 2px solid var(--neom-brass);
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
+}
+
+.exec-affiliations-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.exec-affiliation-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1.2rem 1.3rem;
+  background: #fcfbf7;
+  border: 1px solid rgba(23, 61, 46, 0.1);
+  border-radius: 14px;
+}
+
+.exec-affiliation-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(23, 61, 46, 0.08);
+  color: #173d2e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exec-facts-card {
+  position: sticky;
+  top: 6rem;
+  background: #fcfbf7;
+  border: 1px solid rgba(23, 61, 46, 0.12);
+  border-top: 3px solid #173d2e;
+  border-radius: 16px;
+  padding: 1.55rem;
+  box-shadow: 0 14px 36px -22px rgba(10, 22, 18, 0.2);
+}
+
+.exec-facts-list {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.exec-facts-list > div {
+  display: grid;
+  gap: 0.12rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--neom-hairline);
+}
+
+.exec-facts-list > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.exec-facts-list dt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--neom-muted);
+}
+
+.exec-facts-list dd {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--neom-ink);
+}
+
+.exec-facts-list dd a {
+  color: #173d2e;
+  text-decoration: none;
+}
+
+.exec-expertise-chip {
+  display: inline-flex;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(23, 61, 46, 0.07);
+  color: #173d2e;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.exec-peer-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  background: #fcfbf7;
+  border: 1px solid rgba(23, 61, 46, 0.1);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.exec-peer-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(184, 146, 90, 0.55);
+  box-shadow: 0 14px 28px -18px rgba(10, 22, 18, 0.22);
+}
+
+.exec-peer-card__avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #10261d;
+}
+
+.exec-peer-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (max-width: 960px) {
+  .exec-hero-grid,
+  .exec-dossier-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exec-hero-portrait {
+    max-width: 280px;
+  }
+
+  .exec-facts-card {
+    position: static;
+  }
+}
