@@ -8,36 +8,55 @@ import { COMPANY_INFO } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
 import SiteSearchModal from '@/components/SiteSearchModal';
 
-const PRODUCT_QUICK_LINKS = [
-  { title: 'All Panel Solutions', sub: 'Complete engineered wood portfolio', href: '/products' },
-  { title: 'Commercial Plywood', sub: 'Furniture, cabinetry & interior joinery', href: '/products/commercial-plywood' },
-  { title: 'Hardwood Panels', sub: 'Dense hardwood core & selected veneers', href: '/products/hardwood-panels' },
-  { title: 'NEOM Packing Grade Plywood', sub: 'Industrial crates, boxes & skids', href: '/products/neom-packing-grade-plywood' },
-  { title: 'STARWOOD Collection', sub: 'SELECT · SIGNATURE · SUPREME', href: '/products#starwood' },
-  { title: 'Engineered Panel Development', sub: 'Custom & contract manufacturing', href: '/products#engineered-panel-development' }
-];
-
-const NAV_ITEMS = [
-  { label: 'About', href: '/about' },
-  { label: 'Leadership', href: '/leadership' },
-  { label: 'Industries', href: '/industries' },
-  { label: 'Intelligence', href: '/materials-intelligence' },
-  { label: 'Partnerships', href: '/partnerships' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact' }
-];
+const NAV_GROUPS = {
+  products: {
+    label: 'Products',
+    href: '/products',
+    matchPaths: ['/products', '/brands'],
+    items: [
+      { title: 'All Panel Solutions', sub: 'Complete engineered wood portfolio', href: '/products' },
+      { title: 'Commercial Plywood', sub: 'Furniture, cabinetry & interior joinery', href: '/products/commercial-plywood' },
+      { title: 'Hardwood Panels', sub: 'Dense hardwood core & selected veneers', href: '/products/hardwood-panels' },
+      { title: 'NEOM Packing Grade Plywood', sub: 'Industrial crates, boxes & skids', href: '/products/neom-packing-grade-plywood' },
+      { title: 'STARWOOD Collection', sub: 'SELECT · SIGNATURE · SUPREME', href: '/products#starwood' },
+      { title: 'Engineered Panel Development', sub: 'Custom & contract manufacturing', href: '/products#engineered-panel-development' }
+    ]
+  },
+  resources: {
+    label: 'Resources',
+    href: '/materials-intelligence',
+    matchPaths: ['/materials-intelligence', '/blog', '/resources'],
+    items: [
+      { title: 'Materials Intelligence', sub: 'Visual plywood guide, room matcher & quality checks', href: '/materials-intelligence' },
+      { title: 'Blog & Buyer Guides', sub: 'Plain-English homeowner & technical articles', href: '/blog' },
+      { title: 'Technical Datasheets', sub: 'Request product sheets & material swatches', href: '/resources' },
+      { title: 'Track Enquiry', sub: 'Check status of your enquiry or datasheet request', href: '/track-enquiry' }
+    ]
+  },
+  about: {
+    label: 'About',
+    href: '/about',
+    matchPaths: ['/about', '/leadership', '/team', '/partnerships', '/governance', '/responsibility'],
+    items: [
+      { title: 'About NEOM Panels', sub: 'Company overview, vision, mission & 7 values', href: '/about' },
+      { title: 'Management & Leadership', sub: 'Executive leadership team, roles & governance', href: '/leadership' },
+      { title: 'Manufacturing & Capabilities', sub: 'Pressing hall, quality process & 6 capabilities', href: '/about#manufacturing' },
+      { title: 'Partnerships & Growth', sub: 'Dealer onboarding, 5-phase roadmap & ecosystem', href: '/partnerships' }
+    ]
+  }
+};
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [productsOpen, setProductsOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null); // 'products' | 'resources' | 'about' | null
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const dropdownRef = useRef(null);
+  const navRef = useRef(null);
 
   useEffect(() => {
     setMobileOpen(false);
-    setProductsOpen(false);
+    setOpenMenu(null);
     setSearchOpen(false);
   }, [pathname]);
 
@@ -50,8 +69,8 @@ export default function Navbar() {
 
   useEffect(() => {
     const onClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setProductsOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setOpenMenu(null);
       }
     };
     const onKeyDown = (e) => {
@@ -60,7 +79,7 @@ export default function Navbar() {
         setSearchOpen((v) => !v);
       }
       if (e.key === 'Escape') {
-        setProductsOpen(false);
+        setOpenMenu(null);
         setMobileOpen(false);
         setSearchOpen(false);
       }
@@ -89,6 +108,9 @@ export default function Navbar() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
+  const isGroupActive = (groupKey) =>
+    NAV_GROUPS[groupKey].matchPaths.some((p) => isActive(p));
+
   const isLightTopRoute =
     pathname === '/privacy' ||
     pathname === '/terms' ||
@@ -96,6 +118,67 @@ export default function Navbar() {
     pathname.startsWith('/previews');
   const isSolid = scrolled || isLightTopRoute;
   const lockupVariant = mobileOpen || !isSolid ? 'dark' : 'light';
+
+  const renderDropdownItem = (groupKey) => {
+    const group = NAV_GROUPS[groupKey];
+    const isOpen = openMenu === groupKey;
+    const active = isGroupActive(groupKey);
+
+    return (
+      <li
+        key={groupKey}
+        className="nav-item-wrap"
+        style={{ position: 'relative' }}
+        onMouseEnter={() => setOpenMenu(groupKey)}
+        onMouseLeave={() => setOpenMenu(null)}
+      >
+        <div style={{ display: 'inline-flex', alignItems: 'center' }}>
+          <Link
+            href={group.href}
+            className={`intl-nav__link${active ? ' active' : ''}`}
+            aria-current={active ? 'page' : undefined}
+          >
+            {group.label}
+          </Link>
+          <button
+            type="button"
+            aria-label={`Toggle ${group.label} menu`}
+            aria-expanded={isOpen}
+            onClick={() => setOpenMenu(isOpen ? null : groupKey)}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              padding: '0.25rem 0.25rem 0.25rem 0',
+              marginLeft: '-0.35rem',
+              cursor: 'pointer',
+              color: 'inherit',
+              display: 'inline-flex',
+              alignItems: 'center',
+              opacity: 0.8
+            }}
+          >
+            <ChevronDown size={14} />
+          </button>
+        </div>
+
+        {isOpen && (
+          <div className="intl-dropdown" role="menu">
+            {group.items.map((sub) => (
+              <Link
+                key={sub.href + sub.title}
+                href={sub.href}
+                className="intl-dropdown-link"
+                onClick={() => setOpenMenu(null)}
+              >
+                <span className="intl-dropdown-title">{sub.title}</span>
+                <span className="intl-dropdown-sub">{sub.sub}</span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </li>
+    );
+  };
 
   return (
     <>
@@ -105,72 +188,32 @@ export default function Navbar() {
         <div className="container intl-header__inner">
           <BrandLockup variant={lockupVariant} compact />
 
-          <nav aria-label="Primary Navigation" className="primary-nav-wrap">
+          <nav ref={navRef} aria-label="Primary Navigation" className="primary-nav-wrap">
             <ul className="intl-nav">
-              <li
-                ref={dropdownRef}
-                className="nav-item-wrap"
-                style={{ position: 'relative' }}
-                onMouseEnter={() => setProductsOpen(true)}
-                onMouseLeave={() => setProductsOpen(false)}
-              >
-                <div style={{ display: 'inline-flex', alignItems: 'center' }}>
-                  <Link
-                    href="/products"
-                    className={`intl-nav__link${isActive('/products') ? ' active' : ''}`}
-                    aria-current={isActive('/products') ? 'page' : undefined}
-                  >
-                    Products
-                  </Link>
-                  <button
-                    type="button"
-                    aria-label="Toggle product categories menu"
-                    aria-expanded={productsOpen}
-                    onClick={() => setProductsOpen((v) => !v)}
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      padding: '0.25rem 0.25rem 0.25rem 0',
-                      marginLeft: '-0.35rem',
-                      cursor: 'pointer',
-                      color: 'inherit',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      opacity: 0.8
-                    }}
-                  >
-                    <ChevronDown size={14} />
-                  </button>
-                </div>
+              {renderDropdownItem('products')}
 
-                {productsOpen && (
-                  <div className="intl-dropdown" role="menu">
-                    {PRODUCT_QUICK_LINKS.map((sub) => (
-                      <Link
-                        key={sub.href}
-                        href={sub.href}
-                        className="intl-dropdown-link"
-                        onClick={() => setProductsOpen(false)}
-                      >
-                        <span className="intl-dropdown-title">{sub.title}</span>
-                        <span className="intl-dropdown-sub">{sub.sub}</span>
-                      </Link>
-                    ))}
-                  </div>
-                )}
+              <li className="nav-item-wrap">
+                <Link
+                  href="/industries"
+                  className={`intl-nav__link${isActive('/industries') ? ' active' : ''}`}
+                  aria-current={isActive('/industries') ? 'page' : undefined}
+                >
+                  Industries
+                </Link>
               </li>
 
-              {NAV_ITEMS.map((item) => (
-                <li key={item.href} className="nav-item-wrap">
-                  <Link
-                    href={item.href}
-                    className={`intl-nav__link${isActive(item.href) ? ' active' : ''}`}
-                    aria-current={isActive(item.href) ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              {renderDropdownItem('resources')}
+              {renderDropdownItem('about')}
+
+              <li className="nav-item-wrap">
+                <Link
+                  href="/contact"
+                  className={`intl-nav__link${isActive('/contact') ? ' active' : ''}`}
+                  aria-current={isActive('/contact') ? 'page' : undefined}
+                >
+                  Contact
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -207,7 +250,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Full-Screen Obsidian Architectural Mobile Drawer */}
+      {/* Full-Screen Categorized Mobile Drawer */}
       {mobileOpen && (
         <div className="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
           <button
@@ -222,7 +265,7 @@ export default function Navbar() {
             <span>Search products, guides, leadership...</span>
           </button>
 
-          <div className="mobile-drawer-group-label">Panel Portfolio</div>
+          <div className="mobile-drawer-group-label">Products &amp; Industries</div>
 
           <Link
             href="/products"
@@ -248,27 +291,50 @@ export default function Navbar() {
             </Link>
           </div>
 
-          <div className="mobile-drawer-group-label">Explore NEOM Panels</div>
+          <Link
+            href="/industries"
+            className={`mobile-drawer-link${isActive('/industries') ? ' active' : ''}`}
+            onClick={() => setMobileOpen(false)}
+          >
+            <span>Industries &amp; Applications</span>
+            <ArrowUpRight size={18} />
+          </Link>
 
-          {NAV_ITEMS.map((item) => (
+          <div className="mobile-drawer-group-label">Resources &amp; Guides</div>
+
+          {NAV_GROUPS.resources.items.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={`mobile-drawer-link${isActive(item.href) ? ' active' : ''}`}
               onClick={() => setMobileOpen(false)}
             >
-              <span>{item.label}</span>
+              <span>{item.title}</span>
+              <ArrowUpRight size={18} />
+            </Link>
+          ))}
+
+          <div className="mobile-drawer-group-label">About NEOM Panels</div>
+
+          {NAV_GROUPS.about.items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`mobile-drawer-link${isActive(item.href) ? ' active' : ''}`}
+              onClick={() => setMobileOpen(false)}
+            >
+              <span>{item.title}</span>
               <ArrowUpRight size={18} />
             </Link>
           ))}
 
           <Link
-            href="/track-enquiry"
-            className={`mobile-drawer-link${isActive('/track-enquiry') ? ' active' : ''}`}
+            href="/contact"
+            className={`mobile-drawer-link${isActive('/contact') ? ' active' : ''}`}
             onClick={() => setMobileOpen(false)}
           >
-            <span>Track Enquiry</span>
-            <Search size={17} />
+            <span>Contact Desk</span>
+            <ArrowUpRight size={18} />
           </Link>
 
           <div style={{ display: 'grid', gap: '0.75rem', marginTop: '2rem' }}>
