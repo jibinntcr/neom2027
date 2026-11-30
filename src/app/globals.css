@@ -2342,47 +2342,67 @@ h3 em {
 .hero3d__presets {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-  max-width: 520px;
+  gap: 0.45rem;
+  max-width: 508px;
+  padding: 0.45rem;
+  border-radius: 16px;
+  background: rgba(252, 251, 247, 0.035);
+  border: 1px solid rgba(243, 239, 230, 0.11);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .hero3d__preset-btn {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.72rem 0.95rem;
-  background: rgba(243, 239, 230, 0.04);
-  border: 1px solid rgba(243, 239, 230, 0.14);
-  color: rgba(243, 239, 230, 0.72);
+  padding: 0.76rem 0.95rem;
+  border-radius: 11px;
+  background: rgba(243, 239, 230, 0.025);
+  border: 1px solid transparent;
+  color: rgba(243, 239, 230, 0.74);
   text-align: left;
   cursor: pointer;
-  transition: all 240ms ease;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease;
 }
 
 .hero3d__preset-btn:hover {
-  background: rgba(243, 239, 230, 0.09);
-  border-color: rgba(232, 205, 164, 0.42);
+  background: rgba(243, 239, 230, 0.08);
+  border-color: rgba(232, 205, 164, 0.34);
   color: #FFFFFF;
 }
 
 .hero3d__preset-btn.is-active {
-  background: rgba(232, 205, 164, 0.14);
-  border-color: #E8CDA4;
+  background: linear-gradient(135deg, rgba(232, 205, 164, 0.18), rgba(184, 146, 90, 0.1));
+  border-color: rgba(232, 205, 164, 0.72);
   color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 18px rgba(0, 0, 0, 0.22);
 }
 
 .hero3d__preset-code {
-  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.65rem;
+  height: 1.45rem;
+  border-radius: 6px;
+  background: rgba(232, 205, 164, 0.12);
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: #E8CDA4;
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.hero3d__preset-btn.is-active .hero3d__preset-code {
+  background: #E8CDA4;
+  color: #0A1612;
 }
 
 .hero3d__preset-name {
   font-size: 0.82rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2395,18 +2415,19 @@ h3 em {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  min-height: 540px;
+  min-height: 550px;
   padding: 0.5rem 0;
 }
 
 .hero3d__glass-card {
-  background: rgba(12, 27, 22, 0.72);
+  background: rgba(12, 27, 22, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(243, 239, 230, 0.18);
-  padding: 0.9rem 1.15rem;
-  max-width: 310px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(243, 239, 230, 0.16);
+  border-radius: 14px;
+  padding: 0.92rem 1.18rem;
+  max-width: 316px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .hero3d__glass-card--top {
@@ -2572,9 +2593,17 @@ h3 em {
   width: 4px;
 }
 
-/* Stage Footer: Grade Chip + Explode/Press Control */
+/* Stage Footer: Unified Architectural Control Dock (Zero Overlap with 3D Panel) */
 .hero3d__stage-footer {
   width: 100%;
+  margin-top: 1.65rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.5rem;
+  border-radius: 16px;
+  background: rgba(12, 27, 22, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(243, 239, 230, 0.16);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2586,24 +2615,27 @@ h3 em {
 .hero3d__grade-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.45rem 0.9rem 0.45rem 0.45rem;
-  background: rgba(12, 27, 22, 0.76);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(243, 239, 230, 0.18);
-  transition: border-color 220ms ease;
+  gap: 0.8rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: background-color 220ms ease, border-color 220ms ease;
 }
 
 .hero3d__grade-chip:hover {
-  border-color: #E8CDA4;
+  background: rgba(243, 239, 230, 0.06);
+  border-color: rgba(232, 205, 164, 0.35);
 }
 
 .hero3d__grade-thumb {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
   object-fit: cover;
   display: block;
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .hero3d__grade-meta {
@@ -2624,7 +2656,7 @@ h3 em {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: #FFFFFF;
 }
@@ -2634,12 +2666,12 @@ h3 em {
   align-items: center;
   gap: 0.5rem;
   height: 44px;
-  padding: 0 1.2rem;
+  padding: 0 1.25rem;
   border-radius: 999px;
-  border: 1px solid rgba(232, 205, 164, 0.55);
-  background: rgba(232, 205, 164, 0.14);
+  border: 1px solid rgba(232, 205, 164, 0.5);
+  background: rgba(232, 205, 164, 0.12);
   color: #FFFFFF;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
