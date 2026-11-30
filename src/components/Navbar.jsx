@@ -59,6 +59,29 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  const openGroup = (groupKey) => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setOpenMenu(groupKey);
+  };
+
+  const scheduleClose = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setOpenMenu(null);
+      closeTimerRef.current = null;
+    }, 180);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -135,14 +158,15 @@ export default function Navbar() {
         key={groupKey}
         className="nav-item-wrap"
         style={{ position: 'relative' }}
-        onMouseEnter={() => setOpenMenu(groupKey)}
-        onMouseLeave={() => setOpenMenu(null)}
+        onMouseEnter={() => openGroup(groupKey)}
+        onMouseLeave={scheduleClose}
       >
         <div style={{ display: 'inline-flex', alignItems: 'center' }}>
           <Link
             href={group.href}
             className={`intl-nav__link${active ? ' active' : ''}`}
             aria-current={active ? 'page' : undefined}
+            onFocus={() => openGroup(groupKey)}
           >
             {group.label}
           </Link>
@@ -150,29 +174,48 @@ export default function Navbar() {
             type="button"
             aria-label={`Toggle ${group.label} menu`}
             aria-expanded={isOpen}
-            onClick={() => setOpenMenu(isOpen ? null : groupKey)}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (isOpen) {
+                setOpenMenu(null);
+              } else {
+                openGroup(groupKey);
+              }
+            }}
             style={{
               background: 'transparent',
               border: 'none',
-              padding: '0.25rem 0.25rem 0.25rem 0',
+              padding: '0.3rem 0.3rem 0.3rem 0',
               marginLeft: '-0.35rem',
               cursor: 'pointer',
               color: 'inherit',
               display: 'inline-flex',
               alignItems: 'center',
-              opacity: 0.8
+              opacity: 0.82
             }}
           >
-            <ChevronDown size={14} />
+            <ChevronDown
+              size={14}
+              style={{
+                transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                transition: 'transform 180ms ease'
+              }}
+            />
           </button>
         </div>
 
         {isOpen && (
-          <div className="intl-dropdown" role="menu">
+          <div
+            className="intl-dropdown"
+            role="menu"
+            onMouseEnter={() => openGroup(groupKey)}
+            onMouseLeave={scheduleClose}
+          >
             {group.items.map((sub) => (
               <Link
                 key={sub.href + sub.title}
                 href={sub.href}
+                role="menuitem"
                 className="intl-dropdown-link"
                 onClick={() => setOpenMenu(null)}
               >
