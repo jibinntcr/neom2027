@@ -2,28 +2,35 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle2,
+  Armchair,
+  LayoutGrid,
+  Compass,
+  Building2,
+  Package,
+  Landmark,
+  Briefcase
+} from 'lucide-react';
 
-const APPLICATION_GROUPS = [
-  {
-    groupLabel: 'Procurement & Industrial Transit',
-    ids: ['project-supply', 'industrial-packaging']
-  },
-  {
-    groupLabel: 'Furniture & Interior Fabrication',
-    ids: ['furniture-manufacturing', 'modular-furniture', 'interior-design']
-  },
-  {
-    groupLabel: 'Building & Institutional Fit-Outs',
-    ids: ['construction-building', 'commercial-institutional']
-  }
-];
+const SECTOR_ICONS = {
+  'furniture-manufacturing': Armchair,
+  'modular-furniture': LayoutGrid,
+  'interior-design': Compass,
+  'construction-building': Building2,
+  'industrial-packaging': Package,
+  'commercial-institutional': Landmark,
+  'project-supply': Briefcase
+};
 
 const SUITABLE_PRODUCTS_BY_INDUSTRY = {
   'project-supply': [
     { name: 'Commercial Plywood', href: '/products/commercial-plywood' },
     { name: 'STARWOOD Tiers', href: '/products#starwood' },
-    { name: 'NEOM Packing Grade Plywood', href: '/products/neom-packing-grade-plywood' }
+    { name: 'Packing Grade Plywood', href: '/products/neom-packing-grade-plywood' }
   ],
   'industrial-packaging': [
     { name: 'NEOM Packing Grade Plywood', href: '/products/neom-packing-grade-plywood' }
@@ -52,197 +59,110 @@ const SUITABLE_PRODUCTS_BY_INDUSTRY = {
 };
 
 export default function ApplicationIndexBrowser({ industries = [] }) {
-  const byId = Object.fromEntries(industries.map((ind) => [ind.id, ind]));
-  const [activeId, setActiveId] = useState('furniture-manufacturing');
-  const active = byId[activeId] || industries[0];
+  const [activeIdx, setActiveIdx] = useState(0);
 
-  if (!active) return null;
+  if (!industries.length) return null;
 
+  const active = industries[activeIdx] || industries[0];
   const relatedProducts = SUITABLE_PRODUCTS_BY_INDUSTRY[active.id] || [];
 
+  const goPrev = () => setActiveIdx((i) => (i - 1 + industries.length) % industries.length);
+  const goNext = () => setActiveIdx((i) => (i + 1) % industries.length);
+
   return (
-    <div className="application-browser">
-      {/* Left: Grouped Direct-Link Index (Procurement & Packaging prioritized at top) */}
-      <div>
-        {APPLICATION_GROUPS.map((group) => (
-          <div key={group.groupLabel} className="application-group-block">
-            <div
-              className="mono-label"
-              style={{
-                marginBottom: '0.5rem',
-                color: 'var(--neom-color-forest)',
-                fontWeight: 700
-              }}
+    <div className="ind-ux">
+      {/* 1-Click Visual Sector Selector Pills */}
+      <div className="ind-ux__tabs" role="tablist" aria-label="Browse seven industry sectors">
+        {industries.map((item, idx) => {
+          const Icon = SECTOR_ICONS[item.id] || Building2;
+          const isSelected = idx === activeIdx;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => setActiveIdx(idx)}
+              className={`ind-ux__tab${isSelected ? ' is-active' : ''}`}
             >
-              {group.groupLabel}
-            </div>
-
-            {group.ids.map((id) => {
-              const item = byId[id];
-              if (!item) return null;
-              const isSelected = active.id === item.id;
-              return (
-                <div
-                  key={item.id}
-                  className={`application-index-row${isSelected ? ' is-active' : ''}`}
-                  onMouseEnter={() => setActiveId(item.id)}
-                >
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <Link
-                      href={`/industries#${item.id}`}
-                      onFocus={() => setActiveId(item.id)}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'baseline',
-                        gap: '0.55rem',
-                        fontWeight: 600,
-                        fontSize: '1.02rem',
-                        color: 'var(--neom-color-ink)'
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontSize: '0.78rem',
-                          fontWeight: 700,
-                          color: 'var(--neom-color-text-secondary)',
-                          fontVariantNumeric: 'tabular-nums'
-                        }}
-                      >
-                        {item.index}
-                      </span>
-                      <span>{item.title}</span>
-                    </Link>
-                    <p
-                      style={{
-                        margin: '0.2rem 0 0',
-                        fontSize: '0.86rem',
-                        color: 'var(--neom-color-text-secondary)',
-                        lineHeight: 1.45
-                      }}
-                    >
-                      {item.shortDesc}
-                    </p>
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
-                    <button
-                      type="button"
-                      onClick={() => setActiveId(item.id)}
-                      aria-pressed={isSelected}
-                      aria-label={`Preview ${item.title}`}
-                      className="chip-filter"
-                      style={{ minHeight: 36, padding: '0.3rem 0.65rem', fontSize: '0.78rem' }}
-                    >
-                      {isSelected ? 'Viewing' : 'Preview'}
-                    </button>
-                    <Link
-                      href={`/industries#${item.id}`}
-                      aria-label={`Go to ${item.title} section on Industries page`}
-                      className="btn btn-outline btn-sm"
-                      style={{ minHeight: 36, padding: '0.3rem 0.65rem' }}
-                    >
-                      Open <ArrowUpRight size={14} />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ))}
+              <Icon size={15} className="ind-ux__tab-icon" aria-hidden="true" />
+              <span>{item.title}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Right: Live Application Preview Card */}
-      <aside
-        className="arch-card sticky-col"
-        style={{ padding: 0, overflow: 'hidden' }}
-        aria-live="polite"
-      >
-        <div
-          style={{
-            position: 'relative',
-            aspectRatio: '16 / 10',
-            backgroundColor: 'var(--neom-color-ivory-muted)',
-            borderBottom: '1px solid var(--neom-color-rule-graphite)'
-          }}
-        >
+      {/* Focused Split Showcase Card */}
+      <div className="ind-ux__stage" role="tabpanel" aria-live="polite">
+        <div className="ind-ux__media">
           <img
             key={active.image}
             src={active.image}
             alt={active.imageAlt}
-            width={800}
-            height={500}
+            width={960}
+            height={640}
             loading="lazy"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
-          <span
-            style={{
-              position: 'absolute',
-              left: 12,
-              bottom: 12,
-              backgroundColor: 'rgba(11, 33, 25, 0.88)',
-              color: 'var(--neom-color-paper)',
-              fontSize: '0.72rem',
-              fontWeight: 600,
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
-              padding: '0.25rem 0.55rem',
-              borderRadius: 2
-            }}
-          >
-            Application Example · {active.title}
-          </span>
+          <div className="ind-ux__media-top">
+            <span className="ind-ux__counter">
+              {String(activeIdx + 1).padStart(2, '0')} / {String(industries.length).padStart(2, '0')}
+            </span>
+          </div>
+          <div className="ind-ux__media-nav">
+            <button
+              type="button"
+              className="ind-ux__nav-btn"
+              onClick={goPrev}
+              aria-label="Previous industry sector"
+            >
+              <ChevronLeft size={17} />
+            </button>
+            <button
+              type="button"
+              className="ind-ux__nav-btn"
+              onClick={goNext}
+              aria-label="Next industry sector"
+            >
+              <ChevronRight size={17} />
+            </button>
+          </div>
         </div>
 
-        <div style={{ padding: '1.35rem 1.5rem 1.5rem' }}>
-          <div className="mono-label" style={{ color: 'var(--neom-color-forest)', marginBottom: 4 }}>
-            Sector {active.index} · Application Context
-          </div>
-          <h3 style={{ fontSize: '1.35rem', marginBottom: '0.5rem' }}>{active.title}</h3>
-          <p className="body-muted" style={{ margin: '0 0 1rem' }}>
-            {active.detail}
-          </p>
+        <div className="ind-ux__body">
+          <span className="mono-label" style={{ color: 'var(--neom-brass-text)', display: 'block', marginBottom: '0.4rem' }}>
+            Sector {active.index} · Industry Application
+          </span>
+          <h3 className="ind-ux__title">{active.title}</h3>
+          <p className="ind-ux__desc">{active.detail}</p>
 
-          <ul className="check-list" style={{ marginBottom: '1.15rem' }}>
+          <div className="ind-ux__subhead">Typical Panel Applications</div>
+          <ul className="ind-ux__uses">
             {active.applications.map((use) => (
-              <li key={use} style={{ fontSize: '0.88rem' }}>
-                <span className="check-list-dot" />
+              <li key={use}>
+                <CheckCircle2 size={15} aria-hidden="true" />
                 <span>{use}</span>
               </li>
             ))}
           </ul>
 
           {relatedProducts.length > 0 && (
-            <div
-              style={{
-                borderTop: '1px solid var(--neom-color-rule-subtle)',
-                paddingTop: '0.85rem',
-                marginBottom: '1.15rem'
-              }}
-            >
-              <span
-                className="mono-label"
-                style={{ display: 'block', marginBottom: '0.45rem', fontSize: '0.7rem' }}
-              >
-                Relevant Panel Lines
-              </span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+            <div className="ind-ux__products">
+              <div className="ind-ux__subhead" style={{ marginBottom: '0.55rem' }}>
+                Recommended NEOM Panel Lines
+              </div>
+              <div className="ind-ux__product-pills">
                 {relatedProducts.map((prod) => (
-                  <Link
-                    key={prod.href + prod.name}
-                    href={prod.href}
-                    className="mobile-subchip"
-                    style={{ minHeight: 32, fontSize: '0.8rem', background: 'var(--neom-color-paper)' }}
-                  >
-                    {prod.name} →
+                  <Link key={prod.href + prod.name} href={prod.href} className="ind-ux__product-pill">
+                    {prod.name} ↗
                   </Link>
                 ))}
               </div>
             </div>
           )}
 
-          <div className="btn-group">
+          <div className="btn-group" style={{ marginTop: '1.5rem' }}>
             <Link href={`/industries#${active.id}`} className="btn btn-primary btn-sm">
-              View {active.title}
+              Explore {active.title}
               <ArrowRight size={14} />
             </Link>
             <Link
@@ -253,7 +173,7 @@ export default function ApplicationIndexBrowser({ industries = [] }) {
             </Link>
           </div>
         </div>
-      </aside>
+      </div>
     </div>
   );
 }

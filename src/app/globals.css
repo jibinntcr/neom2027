@@ -3141,3 +3141,231 @@ h3 em {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   USER-FRIENDLY 1-CLICK INDUSTRIES & APPLICATIONS SHOWCASE
+   ========================================================================== */
+
+.ind-ux__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+
+.ind-ux__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  background: var(--neom-white);
+  border: 1px solid var(--neom-hairline-strong);
+  color: var(--neom-ink);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.ind-ux__tab:hover {
+  border-color: var(--neom-obsidian);
+  background: var(--neom-stone);
+}
+
+.ind-ux__tab.is-active {
+  background: var(--neom-obsidian);
+  border-color: var(--neom-obsidian);
+  color: var(--neom-linen);
+}
+
+.ind-ux__tab-icon {
+  color: var(--neom-brass-text);
+  flex-shrink: 0;
+}
+
+.ind-ux__tab.is-active .ind-ux__tab-icon {
+  color: #E8CDA4;
+}
+
+.ind-ux__stage {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  background: var(--neom-white);
+  border: 1px solid var(--neom-hairline);
+}
+
+.ind-ux__media {
+  position: relative;
+  min-height: 410px;
+  background: var(--neom-obsidian);
+  overflow: hidden;
+}
+
+.ind-ux__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ind-ux__media-top {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+}
+
+.ind-ux__counter {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  background: rgba(10, 22, 18, 0.84);
+  border: 1px solid rgba(232, 205, 164, 0.35);
+  color: #E8CDA4;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ind-ux__media-nav {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.ind-ux__nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 239, 230, 0.38);
+  background: rgba(10, 22, 18, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.ind-ux__nav-btn:hover {
+  background: var(--neom-linen);
+  border-color: var(--neom-linen);
+  color: var(--neom-obsidian);
+}
+
+.ind-ux__body {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ind-ux__title {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  margin: 0 0 0.65rem;
+  color: var(--neom-ink);
+}
+
+.ind-ux__desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.66;
+  color: var(--neom-muted);
+}
+
+.ind-ux__subhead {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neom-muted);
+  margin-bottom: 0.65rem;
+}
+
+.ind-ux__uses {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1rem;
+}
+
+.ind-ux__uses li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--neom-ink);
+}
+
+.ind-ux__uses svg {
+  color: var(--neom-forest);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.ind-ux__products {
+  padding-top: 1rem;
+  border-top: 1px solid var(--neom-hairline);
+}
+
+.ind-ux__product-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ind-ux__product-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.75rem;
+  background: var(--neom-linen);
+  border: 1px solid var(--neom-hairline-strong);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--neom-forest);
+  transition: all 180ms ease;
+}
+
+.ind-ux__product-pill:hover {
+  background: var(--neom-obsidian);
+  border-color: var(--neom-obsidian);
+  color: var(--neom-linen);
+}
+
+@media (max-width: 960px) {
+  .ind-ux__stage {
+    grid-template-columns: 1fr;
+  }
+
+  .ind-ux__media {
+    min-height: 250px;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 640px) {
+  .ind-ux__tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ind-ux__tab {
+    flex-shrink: 0;
+  }
+
+  .ind-ux__uses {
+    grid-template-columns: 1fr;
+  }
+}
