@@ -95,11 +95,11 @@ export default function BrandLockup({
               alignItems: 'center',
               width: '100%',
               fontFamily: 'var(--neom-font-sans)',
-              fontSize: compact ? '5.2px' : '5.65px',
-              fontWeight: 600,
+              fontSize: compact ? '5.4px' : '5.8px',
+              fontWeight: 700,
               letterSpacing: '0.055em',
               textTransform: 'uppercase',
-              color: isDark ? 'rgba(247, 245, 239, 0.88)' : '#10372B',
+              color: isDark ? '#F5F2EB' : '#10372B',
               whiteSpace: 'nowrap',
               lineHeight: 1
             }}

@@ -11,6 +11,7 @@ import {
 import { getAllPosts } from '@/lib/posts-store';
 import { buildPageMetadata } from '@/lib/seo';
 import ApplicationIndexBrowser from '@/components/ApplicationIndexBrowser';
+import HeroCinemaSlider from '@/components/HeroCinemaSlider';
 
 export const dynamic = 'force-dynamic';
 
@@ -55,51 +56,9 @@ export default async function HomePage() {
   return (
     <main>
       {/* =====================================================================
-          01. FULL-BLEED ARCHITECTURAL CINEMA HERO (100svh)
+          01. FULL-BLEED ARCHITECTURAL CINEMA HERO SLIDER (100svh)
           ===================================================================== */}
-      <section className="cinema-hero" aria-labelledby="home-hero-heading">
-        <div className="cinema-hero__media">
-          <img
-            src="/assets/neom-real/neom-facility-overview.jpg"
-            alt="NEOM Panels manufacturing hall with architectural rows of stacked engineered wood panels"
-            width={1376}
-            height={768}
-            fetchPriority="high"
-            className="cinema-hero__img"
-          />
-          <div className="cinema-hero__vignette" aria-hidden="true" />
-        </div>
-
-        <div className="cinema-hero__content">
-          <div className="container">
-            <span className="cinema-hero__eyebrow">
-              {COMPANY_INFO.heroSubline}
-            </span>
-
-            <h1 id="home-hero-heading" className="cinema-hero__title">
-              Engineering the <em>next generation</em> of wood panels.
-            </h1>
-
-            <div className="cinema-hero__bottom">
-              <p className="cinema-hero__lead">
-                NEOM Panels brings together engineered wood panel expertise, product development,
-                manufacturing capabilities and market-oriented solutions across furniture, interior
-                architecture and industrial packaging.
-              </p>
-
-              <div className="btn-group">
-                <Link href="/products" className="btn btn-light">
-                  Explore Panel Solutions
-                  <ArrowRight size={15} />
-                </Link>
-                <Link href="/contact?category=Project+Supply" className="btn btn-outline-light">
-                  Discuss a Project
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroCinemaSlider />
 
       {/* =====================================================================
           02. BRAND PHILOSOPHY MANIFESTO (WARM RAW LINEN)
