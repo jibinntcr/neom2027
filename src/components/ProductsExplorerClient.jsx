@@ -8,7 +8,7 @@ import SampleDatasheetModal from '@/components/SampleDatasheetModal';
 
 const CONSISTENT_CROPS = {
   'commercial-plywood': '/assets/neom-brand/face-edge-commercial.jpg',
-  'hardwood-panels': '/assets/neom-brand/face-edge-hardwood.jpg',
+  'hardwood-panels': '/assets/neom-real/neom-hardwood-panels.jpg',
   'neom-packing-grade-plywood': '/assets/neom-brand/face-edge-packing.jpg'
 };
 

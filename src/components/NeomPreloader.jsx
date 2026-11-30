@@ -1,16 +1,31 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 /**
- * International Architectural Brand Preloader
- * Assembles the 4 layered geometric planes of the NEOM 'N' emblem over Obsidian Forest (#0A1612),
- * advances a hairline progress bar (00 -> 100), and lifts upward like an architectural curtain.
+ * NEOM Panels Signature "N -> NEOM" Architectural Splash Preloader
+ * 1. "N" emblem enters dead-center over deep forest green (#0A1612).
+ * 2. "N" glides smoothly left as the full "NEOM" wordmark + brass tagline expands cleanly.
+ * 3. Lifts upward automatically (~1.35s) or immediately on first tap/click/key press.
  * Runs once per browser session and respects prefers-reduced-motion.
  */
 export default function NeomPreloader() {
-  const [phase, setPhase] = useState('checking'); // 'checking' | 'active' | 'lifting' | 'done'
-  const [percent, setPercent] = useState(0);
+  const [stage, setStage] = useState('checking'); // 'checking' | 'emblem' | 'expand' | 'lifting' | 'done'
+  const dismissedRef = useRef(false);
+
+  const triggerLift = useCallback(() => {
+    if (dismissedRef.current) return;
+    dismissedRef.current = true;
+    setStage('lifting');
+    try {
+      sessionStorage.setItem('neom_preloader_seen', '1');
+    } catch (_) {
+      // ignore
+    }
+    setTimeout(() => {
+      setStage('done');
+    }, 520);
+  }, []);
 
   useEffect(() => {
     try {
@@ -21,91 +36,77 @@ export default function NeomPreloader() {
       const alreadySeen = sessionStorage.getItem('neom_preloader_seen');
 
       if (reduced || alreadySeen) {
-        setPhase('done');
+        setStage('done');
         return;
       }
 
-      setPhase('active');
-      const start = performance.now();
-      const duration = 950;
-      let rafId = 0;
+      setStage('emblem');
 
-      const tick = (now) => {
-        const elapsed = Math.max(0, now - start);
-        const progress = Math.min(1, elapsed / duration);
-        // Smooth ease-out cubic counter
-        const eased = 1 - Math.pow(1 - progress, 3);
-        setPercent(Math.max(0, Math.min(100, Math.round(eased * 100))));
+      const expandTimer = setTimeout(() => {
+        if (!dismissedRef.current) setStage('expand');
+      }, 360);
 
-        if (progress < 1) {
-          rafId = requestAnimationFrame(tick);
-        } else {
-          setPhase('lifting');
-          sessionStorage.setItem('neom_preloader_seen', '1');
-          setTimeout(() => {
-            setPhase('done');
-          }, 600);
-        }
+      const liftTimer = setTimeout(() => {
+        triggerLift();
+      }, 1350);
+
+      const onInteract = () => triggerLift();
+      window.addEventListener('keydown', onInteract, { once: true });
+
+      return () => {
+        clearTimeout(expandTimer);
+        clearTimeout(liftTimer);
+        window.removeEventListener('keydown', onInteract);
       };
-
-      rafId = requestAnimationFrame(tick);
-      return () => cancelAnimationFrame(rafId);
     } catch (_) {
-      setPhase('done');
+      setStage('done');
     }
-  }, []);
+  }, [triggerLift]);
 
-  if (phase === 'done' || phase === 'checking') return null;
+  if (stage === 'done' || stage === 'checking') return null;
+
+  const isExpanded = stage === 'expand' || stage === 'lifting';
 
   return (
     <div
-      className={`neom-preloader${phase === 'lifting' ? ' is-lifting' : ''}`}
+      className={`neom-splash${isExpanded ? ' is-expanded' : ''}${stage === 'lifting' ? ' is-lifting' : ''}`}
       role="status"
       aria-live="polite"
       aria-label="Loading NEOM Panels"
+      onClick={triggerLift}
     >
-      <div className="neom-preloader__inner">
-        {/* Official NEOM Panels 'N' Emblem */}
-        <div className="neom-preloader__mark" aria-hidden="true">
-          <img
-            src="/assets/neom-icon-n.png"
-            alt=""
-            width={66}
-            height={82}
-            className="neom-preloader__layer neom-preloader__layer--1"
-          />
-        </div>
-
-        {/* Official Reverse Wordmark + Flush Tagline */}
-        <div className="neom-preloader__wordmark-wrap">
-          <img
-            src="/assets/neom-wordmark-dark.png"
-            alt="NEOM Panels"
-            width={184}
-            height={65}
-            className="neom-preloader__wordmark"
-          />
-          <span className="neom-preloader__tagline">
-            <span>Engineered</span>
-            <span>For</span>
-            <span>Excellence</span>
-          </span>
-        </div>
-
-        {/* Minimal Architectural Hairline Progress */}
-        <div className="neom-preloader__progress-wrap">
-          <div className="neom-preloader__track">
-            <div
-              className="neom-preloader__bar"
-              style={{ width: `${percent}%` }}
+      <div className="neom-splash__glow" aria-hidden="true" />
+      <div className="neom-splash__stage">
+        <div className="neom-splash__lockup">
+          <div className="neom-splash__n" aria-hidden="true">
+            <img
+              src="/assets/neom-icon-n.png"
+              alt=""
+              width={64}
+              height={80}
             />
           </div>
-          <div className="neom-preloader__meta">
-            <span>Engineered Wood &amp; Panel Materials · India</span>
-            <span style={{ fontVariantNumeric: 'tabular-nums' }}>
-              {String(percent).padStart(2, '0')}%
-            </span>
+
+          <div className="neom-splash__reveal">
+            <div className="neom-splash__wordmark-box">
+              <img
+                src="/assets/neom-wordmark-dark.png"
+                alt="NEOM Panels"
+                width={186}
+                height={66}
+                className="neom-splash__wordmark"
+              />
+              <span className="neom-splash__tagline">
+                <span>Engineered</span>
+                <span>For</span>
+                <span>Excellence</span>
+              </span>
+            </div>
           </div>
+        </div>
+
+        <div className="neom-splash__rule" aria-hidden="true">
+          <span className="neom-splash__rule-fill" />
         </div>
       </div>
     </div>

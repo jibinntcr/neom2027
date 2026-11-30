@@ -5153,3 +5153,243 @@ form.arch-card {
   align-items: center;
   min-height: 36px;
 }
+
+
+/* ============================================================================
+   1. SIGNATURE "N -> NEOM" ARCHITECTURAL SPLASH PRELOADER
+   ============================================================================ */
+.neom-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #132d22 0%, #0a1612 68%);
+  cursor: pointer;
+  transition: transform 520ms cubic-bezier(0.76, 0, 0.24, 1), opacity 420ms ease;
+}
+
+.neom-splash.is-lifting {
+  transform: translateY(-100%);
+  opacity: 0.96;
+  pointer-events: none;
+}
+
+.neom-splash__glow {
+  position: absolute;
+  width: min(460px, 82vw);
+  height: min(460px, 82vw);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(184, 146, 90, 0.14) 0%, rgba(10, 22, 18, 0) 70%);
+  pointer-events: none;
+}
+
+.neom-splash__stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 1.5rem;
+}
+
+.neom-splash__lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.neom-splash__n {
+  flex-shrink: 0;
+  width: 58px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: neomSplashNIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.neom-splash__n img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.neom-splash__reveal {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-left: 0;
+  transition:
+    max-width 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 460ms ease 120ms,
+    padding-left 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neom-splash.is-expanded .neom-splash__reveal {
+  max-width: 224px;
+  opacity: 1;
+  padding-left: 0.95rem;
+}
+
+.neom-splash__wordmark-box {
+  width: 186px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.neom-splash__wordmark {
+  width: 186px;
+  height: auto;
+  display: block;
+}
+
+.neom-splash__tagline {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e8cda4;
+}
+
+.neom-splash__rule {
+  width: 180px;
+  height: 1.5px;
+  background: rgba(243, 239, 230, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.neom-splash__rule-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #b8925a, #e8cda4);
+  transform-origin: left center;
+  transform: scaleX(0.18);
+  transition: transform 880ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neom-splash.is-expanded .neom-splash__rule-fill {
+  transform: scaleX(1);
+}
+
+@keyframes neomSplashNIn {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ============================================================================
+   2. MOBILE HERO HORIZONTAL CHIP RAIL (ZERO STACKING CLASH WITH FLOATING DOCK)
+   ============================================================================ */
+@media (max-width: 768px) {
+  .hero3d {
+    padding-bottom: 5.25rem;
+  }
+
+  .hero3d__layout > *,
+  .hero3d__copy,
+  .hero3d__stage-wrap {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero3d__presets {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.45rem;
+    padding: 0.38rem;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 999px;
+  }
+
+  .hero3d__presets::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero3d__preset-btn {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    padding: 0.54rem 0.88rem;
+    border-radius: 999px;
+    gap: 0.5rem;
+  }
+
+  .hero3d__preset-name {
+    font-size: 0.78rem;
+  }
+
+  .hero3d__stage-footer {
+    margin-top: 1.15rem;
+    padding: 0.55rem;
+  }
+}
+
+/* ============================================================================
+   3. PRODUCT CATALOGUE FILTER CHIPS & MOBILE DOCK SAFE CLEARANCE
+   ============================================================================ */
+.chip-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.48rem 1.08rem;
+  border-radius: 999px;
+  background: #fcfbf7;
+  border: 1px solid rgba(23, 61, 46, 0.16);
+  color: var(--neom-ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+
+.chip-filter:hover {
+  border-color: rgba(184, 146, 90, 0.65);
+  background: #f5f0e5;
+  color: #173d2e;
+}
+
+.chip-filter.active {
+  background: linear-gradient(180deg, #1f4f3c 0%, #173d2e 100%);
+  border-color: #1b4635;
+  color: #faf7f0;
+  box-shadow: 0 6px 16px -6px rgba(23, 61, 46, 0.42);
+}
+
+@media (max-width: 640px) {
+  .neom-float-dock {
+    right: 0.9rem;
+    bottom: 0.9rem;
+    gap: 0.5rem;
+  }
+
+  .neom-float-btn {
+    width: 46px;
+    height: 46px;
+  }
+
+  .site-footer {
+    padding-bottom: 5.5rem;
+  }
+}
