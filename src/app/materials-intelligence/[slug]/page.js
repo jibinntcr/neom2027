@@ -96,15 +96,15 @@ export default async function ArticleDetailPage({ params }) {
 
   return (
     <main>
-      {/* CALM PAPER ARTICLE HEADER — OPTIMISED FOR MOBILE & LONG-FORM READING */}
-      <section className="page-hero page-hero--paper">
+      {/* ARCHITECTURAL OBSIDIAN ARTICLE HEADER */}
+      <section className="page-hero">
         <div className="container-narrow">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
             <Link href="/materials-intelligence">Materials Intelligence</Link>
             <span>/</span>
-            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>{post.category}</span>
+            <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>{post.category}</span>
           </nav>
 
           <span className="eyebrow">{post.category}</span>
@@ -121,17 +121,17 @@ export default async function ArticleDetailPage({ params }) {
               flexWrap: 'wrap',
               gap: '1.15rem',
               fontSize: '0.86rem',
-              color: 'var(--neom-color-text-secondary)'
+              color: 'rgba(243, 239, 230, 0.72)'
             }}
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-              <User size={14} color="#10372B" /> {post.author}
+              <User size={14} color="#C9A875" /> {post.author}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-              <Calendar size={14} color="#10372B" /> {formatDate(post.publishedAt)}
+              <Calendar size={14} color="#C9A875" /> {formatDate(post.publishedAt)}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-              <Clock size={14} color="#10372B" /> {post.readingTime}
+              <Clock size={14} color="#C9A875" /> {post.readingTime}
             </span>
           </div>
         </div>

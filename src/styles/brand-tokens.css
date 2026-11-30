@@ -1,91 +1,63 @@
 /* ==========================================================================
-   NEOM PANELS PVT. LTD. — OFFICIAL BRAND GUIDE DESIGN TOKENS (V1.0)
-   Source of Truth: NEOM Panels Visual & Verbal Brand Identity Guide
+   NEOM PANELS PVT. LTD. — INTERNATIONAL ARCHITECTURAL WOOD DESIGN TOKENS (V2)
+   Inspired by contemporary Japanese & European timber architecture studios
+   (Kozowood · Anaiwood) — Obsidian Forest, Warm Linen & Sculptural Minimalism.
    ========================================================================== */
 
 :root {
-  /* ------------------------------------------------------------------------
-     1. Core Brand & Surface Palette (Tested to WCAG 2.1 AA / AAA)
-     ------------------------------------------------------------------------ */
-  --neom-color-forest: #10372B;          /* Primary action, links, active states (12.01:1 on Paper, 13.10:1 w/ White) */
-  --neom-color-forest-hover: #0B281F;    /* Hover state for primary Forest controls */
-  --neom-color-deep-green: #0B2119;      /* Structural dark bands, footer, catalogue spine (16.86:1 w/ White) */
-  --neom-color-paper: #F7F5EF;           /* Primary page ground (55-65% surface budget) */
-  --neom-color-white: #FFFFFF;           /* Elevated cards, data tables, form fields, technical sheets */
-  --neom-color-ivory-muted: #EFECE3;     /* Recessed bands, table headers, swatch trays */
-  --neom-color-ink: #202923;             /* Primary headings, body copy, tabular numerals (13.73:1 on Paper) */
-  --neom-color-text-secondary: #536158;  /* Captions, metadata, helper labels (5.98:1 AA on Paper) */
+  /* 1. Core Architectural Palette */
+  --neom-obsidian: #0A1612;          /* Deepest architectural forest-black (Hero overlay, Preloader, Dark Gallery, Footer) */
+  --neom-forest: #102F24;            /* Primary brand forest green (Buttons, Active states, Accent bands) */
+  --neom-forest-hover: #0B221A;      /* Deepened forest hover */
+  --neom-linen: #F3EFE6;             /* Warm raw-linen / architectural stone primary canvas */
+  --neom-stone: #E9E3D7;             /* Recessed warm stone surface */
+  --neom-white: #FFFFFF;             /* Pure gallery white for crisp elevation & forms */
+  --neom-ink: #141916;               /* Deep charcoal ink for primary headlines & body */
+  --neom-muted: #5A635E;             /* Calm slate-moss secondary copy & captions */
+  --neom-brass: #B8925A;             /* Champagne timber-brass architectural hairlines & active markers */
+  --neom-brass-text: #7A5A2B;        /* Accessible warm timber text on Linen/White */
+  --neom-brass-light: #D6B582;       /* Luminous champagne brass on Obsidian */
 
-  /* Restrained Brass Accent (<= 5% surface budget: rules, active underlines, focus rings ONLY) */
-  --neom-color-brass-accent: #A47B42;    /* 3.51:1 UI contrast on Paper, 4.41:1 on Deep Green */
-  --neom-color-brass-text-dark: #7A5929; /* 5.86:1 AA accessible warm text companion on Paper/White */
-  --neom-color-brass-text-light: #CFA66A;/* 7.48:1 AAA accessible warm text companion on Deep Green */
+  /* Hairlines & Semantic States */
+  --neom-hairline: rgba(20, 25, 22, 0.14);
+  --neom-hairline-strong: rgba(20, 25, 22, 0.28);
+  --neom-hairline-dark: rgba(243, 239, 230, 0.16);
+  --neom-tint-bg: #E5EFEA;
+  --neom-tint-border: #B3CCC0;
+  --neom-error: #9B2C2C;
+  --neom-error-bg: #FDF5F5;
 
-  /* Structural Rules, Input Boundaries & Semantic Status */
-  --neom-color-rule-graphite: #D4D2C8;   /* 1px structural section, card & table dividers */
-  --neom-color-rule-subtle: #E4E1D8;     /* Inner table row hairlines */
-  --neom-color-border-input: #8C968F;    /* >= 3:1 accessible form input boundary on Paper/White */
-  --neom-color-surface-tint: #E4EFEA;    /* Subtle Forest status/confirmation surface */
-  --neom-color-border-tint: #B5CFC3;     /* Border for Forest status/confirmation surface */
-  --neom-color-status-error: #9E2A2B;    /* Validation error text & border */
-  --neom-color-surface-error: #FDF6F6;   /* Validation error background */
+  /* 2. Architectural Typography */
+  --neom-font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --neom-font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --neom-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
 
-  /* ------------------------------------------------------------------------
-     2. Typography (Source Sans 3 Workhorse + Sentence-Case Spectral Editorial)
-     ------------------------------------------------------------------------ */
-  --neom-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --neom-font-editorial: 'Spectral', Georgia, 'Times New Roman', serif;
-  --neom-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Sculptural Scale */
+  --neom-text-hero: clamp(2.5rem, 5.2vw, 4.85rem);
+  --neom-text-display: clamp(2rem, 3.6vw, 3.35rem);
+  --neom-text-h2: clamp(1.65rem, 2.6vw, 2.45rem);
+  --neom-text-h3: clamp(1.25rem, 1.6vw, 1.55rem);
+  --neom-text-lead: clamp(1.05rem, 1.25vw, 1.22rem);
+  --neom-text-body: 1rem;
+  --neom-text-eyebrow: 0.72rem;
 
-  --neom-text-display: clamp(1.85rem, 3.1vw, 2.75rem); /* 29.6px -> 44px, line-height 1.12 */
-  --neom-text-h1: clamp(1.75rem, 2.8vw, 2.5rem);       /* 28px -> 40px, line-height 1.14 */
-  --neom-text-h2: clamp(1.45rem, 2.1vw, 2rem);         /* 23.2px -> 32px, line-height 1.18 */
-  --neom-text-h3: clamp(1.2rem, 1.5vw, 1.5rem);        /* 19.2px -> 24px, line-height 1.24 */
-  --neom-text-h4: 1.125rem;                            /* 18px, line-height 1.32 */
-  --neom-text-lead: clamp(1.02rem, 1.15vw, 1.125rem);  /* 16.3px -> 18px, line-height 1.58 */
-  --neom-text-body: 1rem;                              /* 16px, line-height 1.62 */
-  --neom-text-table: 0.875rem;                         /* 14px, tabular-nums */
-  --neom-text-ui: 0.9375rem;                           /* 15px, weight 600 */
-  --neom-text-caption: 0.8125rem;                      /* 13px, line-height 1.48 */
-  --neom-text-eyebrow: 0.75rem;                        /* 12px, uppercase, tracking 0.085em */
-
-  /* ------------------------------------------------------------------------
-     3. Grid, 8px Spatial Scale, Radii & Touch Targets
-     ------------------------------------------------------------------------ */
-  --neom-container-max: 1280px;
-  --neom-container-narrow: 860px;
-  --neom-gutter-desktop: 24px;
-  --neom-gutter-mobile: 16px;
-  --neom-page-pad: clamp(1.125rem, 3.5vw, 3rem);       /* 18px on 360px -> 48px on 1440px */
-
-  --neom-space-1: 4px;
-  --neom-space-2: 8px;
-  --neom-space-3: 12px;
-  --neom-space-4: 16px;
-  --neom-space-5: 20px;
-  --neom-space-6: 24px;
-  --neom-space-8: 32px;
-  --neom-space-10: 40px;
-  --neom-space-12: 48px;
-  --neom-space-16: 64px;
-  --neom-space-20: 80px;
-  --neom-space-24: 96px;
-
-  --neom-radius-xs: 3px;
+  /* 3. Gallery Spacing & Geometry */
+  --neom-container-max: 1380px;
+  --neom-container-narrow: 880px;
+  --neom-page-pad: clamp(1.25rem, 4.2vw, 4rem);
+  --neom-header-height: 82px;
+  --neom-anchor-offset: 100px;
+  --neom-radius-none: 0px;
+  --neom-radius-xs: 2px;
   --neom-radius-sm: 4px;
-  --neom-radius-md: 6px;
-  --neom-control-height: 44px;
-  --neom-header-height: 72px;
-  --neom-subbar-height: 36px;
-  --neom-anchor-offset: 96px;
+  --neom-control-height: 48px;
 
-  /* ------------------------------------------------------------------------
-     4. Purposeful Motion & Focus States
-     ------------------------------------------------------------------------ */
-  --neom-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
-  --neom-duration-fast: 180ms;
-  --neom-duration-panel: 220ms;
-  --neom-duration-media: 240ms;
-  --neom-focus-ring: 2px solid var(--neom-color-brass-accent);
-  --neom-focus-offset: 2px;
+  /* 4. Cinematic Architectural Motion */
+  --neom-ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --neom-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --neom-duration-fast: 220ms;
+  --neom-duration-med: 420ms;
+  --neom-duration-slow: 760ms;
+  --neom-focus-ring: 2px solid var(--neom-brass);
+  --neom-focus-offset: 3px;
 }

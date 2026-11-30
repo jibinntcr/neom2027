@@ -244,17 +244,17 @@ function TrackEnquiryInner() {
 export default function TrackEnquiryPage() {
   return (
     <main>
-      {/* Compact Header — Prioritises Reference Lookup Input */}
-      <section className="page-hero page-hero--paper" style={{ paddingBlock: '2rem 1.75rem' }}>
+      {/* Architectural Obsidian Header */}
+      <section className="page-hero">
         <div className="container-narrow">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
-            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>Track Enquiry</span>
+            <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>Track Enquiry</span>
           </nav>
           <span className="eyebrow">Enquiry &amp; Datasheet Tracking</span>
-          <h1 className="display-lg" style={{ marginBottom: '0.4rem' }}>
-            Track your enquiry or technical request.
+          <h1 className="display-xl" style={{ marginBottom: '0.5rem' }}>
+            Track your enquiry or <em>technical request.</em>
           </h1>
           <p className="body-muted" style={{ margin: 0 }}>
             Check the review status of any product, project supply, dealer or datasheet request.

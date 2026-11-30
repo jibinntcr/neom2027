@@ -5,7 +5,8 @@ import {
   COMPANY_VALUES,
   GOVERNANCE_PILLARS,
   MANUFACTURING_APPROACH_STEPS,
-  CORE_CAPABILITIES
+  CORE_CAPABILITIES,
+  PRODUCT_DEVELOPMENT_CONSIDERATIONS
 } from '@/lib/neom-data';
 import { buildPageMetadata } from '@/lib/seo';
 import LeadershipShowcaseClient from '@/components/LeadershipShowcaseClient';
@@ -30,30 +31,30 @@ export default function AboutPage() {
   return (
     <main>
       {/* HERO */}
-      <section className="page-hero page-hero--paper">
+      <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
-            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>About NEOM Panels</span>
+            <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>About NEOM Panels</span>
           </nav>
 
           <span className="eyebrow">About NEOM Panels Pvt. Ltd.</span>
           <h1 className="display-xl" style={{ marginBottom: '0.85rem', maxWidth: '24ch' }}>
-            An engineered materials company built around panel expertise.
+            An engineered materials company built around <em>panel expertise.</em>
           </h1>
-          <p className="lead" style={{ marginBottom: '1.5rem' }}>
+          <p className="lead" style={{ marginBottom: '1.75rem' }}>
             NEOM Panels is focused on the engineered wood panel industry through research, product
             development, engineering, manufacturing expertise and commercial solutions.
           </p>
           <div className="btn-group">
-            <a href="#leadership" className="btn btn-primary btn-sm">
+            <a href="#leadership" className="btn btn-light btn-sm">
               Leadership &amp; Governance
             </a>
-            <a href="#manufacturing" className="btn btn-outline btn-sm">
+            <a href="#manufacturing" className="btn btn-outline-light btn-sm">
               Manufacturing &amp; Capabilities
             </a>
-            <a href="#vision-mission" className="btn btn-outline btn-sm">
+            <a href="#vision-mission" className="btn btn-outline-light btn-sm">
               Vision, Mission &amp; Values
             </a>
           </div>
@@ -347,7 +348,40 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div style={{ marginTop: '2.25rem' }}>
+          <div style={{ marginTop: '3.25rem', paddingTop: '2.5rem', borderTop: '1px solid var(--neom-hairline-dark)' }}>
+            <span className="eyebrow">Product Development Framework</span>
+            <h3 className="display-md" style={{ color: 'var(--neom-linen)', marginBottom: '0.75rem' }}>
+              Ten engineering dimensions evaluated in every panel program.
+            </h3>
+            <p className="body-muted" style={{ marginBottom: '1.75rem' }}>
+              Before a panel grade is specified or produced, our team evaluates structural,
+              machining, moisture and commercial parameters together:
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+              {PRODUCT_DEVELOPMENT_CONSIDERATIONS.map((item, idx) => (
+                <span
+                  key={item}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.55rem 1rem',
+                    border: '1px solid var(--neom-hairline-dark)',
+                    backgroundColor: 'rgba(243, 239, 230, 0.04)',
+                    fontSize: '0.86rem',
+                    color: 'var(--neom-linen)'
+                  }}
+                >
+                  <span style={{ color: 'var(--neom-brass-light)', fontSize: '0.75rem', fontWeight: 600 }}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ marginTop: '2.5rem' }}>
             <Link href="/contact" className="btn btn-light">
               Connect with Our Team
               <ArrowRight size={15} />

@@ -24,13 +24,13 @@ const WHATSAPP_CHANNELS = [
 export default function ContactPage() {
   return (
     <main>
-      {/* COMPACT PAPER HEADER — PRIORITISES FORM IMMEDIATELY ABOVE THE FOLD */}
-      <section className="page-hero page-hero--paper" style={{ paddingBlock: '2rem 1.75rem' }}>
+      {/* ARCHITECTURAL OBSIDIAN HEADER */}
+      <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
-            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>Contact &amp; Enquiry</span>
+            <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>Contact &amp; Enquiry</span>
           </nav>
 
           <div
@@ -39,13 +39,13 @@ export default function ContactPage() {
               flexWrap: 'wrap',
               justifyContent: 'space-between',
               alignItems: 'flex-end',
-              gap: '1rem'
+              gap: '1.25rem'
             }}
           >
             <div>
               <span className="eyebrow">Commercial &amp; Specification Desk</span>
-              <h1 className="display-lg" style={{ marginBottom: '0.35rem' }}>
-                Discuss a panel specification, project BOQ or partnership.
+              <h1 className="display-xl" style={{ marginBottom: '0.5rem' }}>
+                Discuss a panel specification, <em>project BOQ</em> or partnership.
               </h1>
               <p className="body-muted" style={{ margin: 0 }}>
                 Select your enquiry type and product interest below, or contact our team directly on{' '}
@@ -56,7 +56,7 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <Link href="/track-enquiry" className="btn btn-outline btn-sm">
+            <Link href="/track-enquiry" className="btn btn-outline-light btn-sm">
               <Search size={14} />
               Track Existing Enquiry
             </Link>

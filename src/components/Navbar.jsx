@@ -8,21 +8,21 @@ import { COMPANY_INFO } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
 
 const PRODUCT_QUICK_LINKS = [
-  { title: 'All Panel Solutions', sub: 'Browse full material catalogue', href: '/products' },
+  { title: 'All Panel Solutions', sub: 'Complete engineered wood portfolio', href: '/products' },
   { title: 'Commercial Plywood', sub: 'Furniture, cabinetry & interior joinery', href: '/products/commercial-plywood' },
   { title: 'Hardwood Panels', sub: 'Dense hardwood core & selected veneers', href: '/products/hardwood-panels' },
   { title: 'NEOM Packing Grade Plywood', sub: 'Industrial crates, boxes & skids', href: '/products/neom-packing-grade-plywood' },
-  { title: 'STARWOOD Tiers', sub: 'SELECT · SIGNATURE · SUPREME', href: '/products#starwood' },
-  { title: 'Engineered Panel Development', sub: 'Custom & contract panel programs', href: '/products#engineered-panel-development' }
+  { title: 'STARWOOD Collection', sub: 'SELECT · SIGNATURE · SUPREME', href: '/products#starwood' },
+  { title: 'Engineered Panel Development', sub: 'Custom & contract manufacturing', href: '/products#engineered-panel-development' }
 ];
 
-const SECONDARY_DESTINATIONS = [
+const NAV_ITEMS = [
   { label: 'About', href: '/about' },
-  { label: 'Materials Intelligence', href: '/materials-intelligence' },
+  { label: 'Industries', href: '/industries' },
+  { label: 'Intelligence', href: '/materials-intelligence' },
   { label: 'Partnerships', href: '/partnerships' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact' },
-  { label: 'Track Enquiry', href: '/track-enquiry' }
+  { label: 'Contact', href: '/contact' }
 ];
 
 export default function Navbar() {
@@ -38,7 +38,8 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -63,59 +64,54 @@ export default function Navbar() {
     };
   }, []);
 
+  // Lock body scroll when full-screen mobile drawer is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
   const isActive = (href) => {
     if (href === '/') return pathname === '/';
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
+  // All primary public pages start with an Obsidian Forest dark architectural hero
+  // except legal/utility pages if any; keep header solid on scroll or when drawer is closed on light-top routes
+  const isLightTopRoute =
+    pathname === '/privacy' ||
+    pathname === '/terms' ||
+    pathname === '/site-map' ||
+    pathname.startsWith('/previews');
+  const isSolid = scrolled || isLightTopRoute;
+  const lockupVariant = mobileOpen || !isSolid ? 'dark' : 'light';
+
   return (
     <>
-      {/* Secondary Navigation Bar: Lower-frequency corporate & knowledge destinations */}
-      <div className="secondary-topbar">
-        <div className="container secondary-topbar-inner">
-          <span>NEOM Panels Pvt. Ltd. · Engineered Wood &amp; Panel Materials · India</span>
-          <nav aria-label="Secondary Navigation">
-            <ul className="secondary-nav-list">
-              {SECONDARY_DESTINATIONS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={`secondary-nav-link${isActive(item.href) ? ' active' : ''}`}
-                    aria-current={isActive(item.href) ? 'page' : undefined}
-                  >
-                    {item.label === 'Track Enquiry' && <Search size={12} aria-hidden="true" />}
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <a href={COMPANY_INFO.phoneHref} className="secondary-nav-link">
-                  <Phone size={12} aria-hidden="true" />
-                  {COMPANY_INFO.phoneDisplay}
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </div>
+      <header
+        className={`intl-header ${isSolid && !mobileOpen ? 'is-solid' : 'is-transparent'}`}
+      >
+        <div className="container intl-header__inner">
+          <BrandLockup variant={lockupVariant} compact />
 
-      {/* Primary Buyer-Priority Sticky Header */}
-      <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
-        <div className="container nav-inner">
-          <BrandLockup variant="light" compact />
-
-          <nav aria-label="Primary Buyer Navigation" className="primary-nav-wrap">
-            <ul className="nav-links">
+          <nav aria-label="Primary Navigation" className="primary-nav-wrap">
+            <ul className="intl-nav">
               <li
                 ref={dropdownRef}
                 className="nav-item-wrap"
+                style={{ position: 'relative' }}
                 onMouseEnter={() => setProductsOpen(true)}
                 onMouseLeave={() => setProductsOpen(false)}
               >
                 <div style={{ display: 'inline-flex', alignItems: 'center' }}>
                   <Link
                     href="/products"
-                    className={`nav-link nav-link--priority${isActive('/products') ? ' active' : ''}`}
+                    className={`intl-nav__link${isActive('/products') ? ' active' : ''}`}
                     aria-current={isActive('/products') ? 'page' : undefined}
                   >
                     Products
@@ -128,87 +124,67 @@ export default function Navbar() {
                     style={{
                       background: 'transparent',
                       border: 'none',
-                      padding: '0.4rem 0.35rem 0.4rem 0',
+                      padding: '0.25rem 0.25rem 0.25rem 0',
                       marginLeft: '-0.35rem',
                       cursor: 'pointer',
-                      color: 'var(--neom-color-ink)',
+                      color: 'inherit',
                       display: 'inline-flex',
-                      alignItems: 'center'
+                      alignItems: 'center',
+                      opacity: 0.8
                     }}
                   >
-                    <ChevronDown size={15} />
+                    <ChevronDown size={14} />
                   </button>
                 </div>
 
                 {productsOpen && (
-                  <div className="nav-dropdown" role="menu">
+                  <div className="intl-dropdown" role="menu">
                     {PRODUCT_QUICK_LINKS.map((sub) => (
                       <Link
                         key={sub.href}
                         href={sub.href}
-                        className="nav-dropdown-link"
+                        className="intl-dropdown-link"
                         onClick={() => setProductsOpen(false)}
                       >
-                        <span style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--neom-color-ink)' }}>
-                          {sub.title}
-                        </span>
-                        <span style={{ fontSize: '0.78rem', color: 'var(--neom-color-text-secondary)', marginTop: 2 }}>
-                          {sub.sub}
-                        </span>
+                        <span className="intl-dropdown-title">{sub.title}</span>
+                        <span className="intl-dropdown-sub">{sub.sub}</span>
                       </Link>
                     ))}
                   </div>
                 )}
               </li>
 
-              <li className="nav-item-wrap">
-                <Link
-                  href="/industries"
-                  className={`nav-link nav-link--priority${isActive('/industries') ? ' active' : ''}`}
-                  aria-current={isActive('/industries') ? 'page' : undefined}
-                >
-                  Industries
-                </Link>
-              </li>
-
-              <li className="nav-item-wrap">
-                <Link
-                  href="/industries#project-supply"
-                  className="nav-link"
-                >
-                  Project Supply
-                </Link>
-              </li>
-
-              <li className="nav-item-wrap">
-                <Link
-                  href="/materials-intelligence"
-                  className={`nav-link${isActive('/materials-intelligence') ? ' active' : ''}`}
-                  aria-current={isActive('/materials-intelligence') ? 'page' : undefined}
-                >
-                  Materials Intelligence
-                </Link>
-              </li>
-
-              <li className="nav-item-wrap">
-                <Link
-                  href="/about"
-                  className={`nav-link${isActive('/about') ? ' active' : ''}`}
-                  aria-current={isActive('/about') ? 'page' : undefined}
-                >
-                  About
-                </Link>
-              </li>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.href} className="nav-item-wrap">
+                  <Link
+                    href={item.href}
+                    className={`intl-nav__link${isActive(item.href) ? ' active' : ''}`}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
 
-          <div className="nav-actions">
+          <div className="intl-header__actions">
+            <Link
+              href="/track-enquiry"
+              className="intl-track-link"
+              title="Track Enquiry Status"
+              aria-label="Track Enquiry Status"
+            >
+              <Search size={14} aria-hidden="true" />
+              <span>Track</span>
+            </Link>
+
             <Link
               href="/contact?category=Project+Supply"
-              className="btn btn-primary btn-sm nav-cta-desktop"
+              className="intl-header__cta nav-cta-desktop"
             >
-              Project Enquiry
-              <ArrowUpRight size={15} />
+              Enquire
+              <ArrowUpRight size={14} />
             </Link>
 
             <button
@@ -224,22 +200,21 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Tap-Operated Mobile Drawer: Products & Industries directly in Level 1 */}
+      {/* Full-Screen Obsidian Architectural Mobile Drawer */}
       {mobileOpen && (
         <div className="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
-          <div className="mobile-drawer-group-label">Primary Destinations</div>
+          <div className="mobile-drawer-group-label">Panel Portfolio</div>
 
           <Link
             href="/products"
             className={`mobile-drawer-link${isActive('/products') ? ' active' : ''}`}
-            aria-current={isActive('/products') ? 'page' : undefined}
             onClick={() => setMobileOpen(false)}
           >
             <span>Products &amp; Panel Solutions</span>
-            <ArrowUpRight size={17} />
+            <ArrowUpRight size={18} />
           </Link>
 
-          <div className="mobile-subchips" aria-label="Direct product category shortcuts">
+          <div className="mobile-subchips" aria-label="Direct product shortcuts">
             <Link href="/products/commercial-plywood" className="mobile-subchip" onClick={() => setMobileOpen(false)}>
               Commercial Plywood
             </Link>
@@ -254,56 +229,42 @@ export default function Navbar() {
             </Link>
           </div>
 
-          <Link
-            href="/industries"
-            className={`mobile-drawer-link${isActive('/industries') ? ' active' : ''}`}
-            aria-current={isActive('/industries') ? 'page' : undefined}
-            onClick={() => setMobileOpen(false)}
-          >
-            <span>Industries &amp; Applications</span>
-            <ArrowUpRight size={17} />
-          </Link>
+          <div className="mobile-drawer-group-label">Explore NEOM Panels</div>
 
-          <Link
-            href="/industries#project-supply"
-            className="mobile-drawer-link"
-            onClick={() => setMobileOpen(false)}
-          >
-            <span>Project Supply &amp; Procurement</span>
-            <ArrowUpRight size={17} />
-          </Link>
-
-          <div style={{ margin: '1rem 0 0.5rem' }}>
-            <Link
-              href="/contact?category=Project+Supply"
-              className="btn btn-primary"
-              style={{ width: '100%' }}
-              onClick={() => setMobileOpen(false)}
-            >
-              Project Enquiry
-              <ArrowUpRight size={16} />
-            </Link>
-          </div>
-
-          <div className="mobile-drawer-group-label">Company, Knowledge &amp; Support</div>
-
-          {SECONDARY_DESTINATIONS.map((item) => (
+          {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={`mobile-drawer-link${isActive(item.href) ? ' active' : ''}`}
-              aria-current={isActive(item.href) ? 'page' : undefined}
               onClick={() => setMobileOpen(false)}
             >
               <span>{item.label}</span>
-              <ArrowUpRight size={16} />
+              <ArrowUpRight size={18} />
             </Link>
           ))}
 
-          <div style={{ marginTop: '1.25rem' }}>
-            <a href={COMPANY_INFO.phoneHref} className="btn btn-outline" style={{ width: '100%' }}>
+          <Link
+            href="/track-enquiry"
+            className={`mobile-drawer-link${isActive('/track-enquiry') ? ' active' : ''}`}
+            onClick={() => setMobileOpen(false)}
+          >
+            <span>Track Enquiry</span>
+            <Search size={17} />
+          </Link>
+
+          <div style={{ display: 'grid', gap: '0.75rem', marginTop: '2rem' }}>
+            <Link
+              href="/contact?category=Project+Supply"
+              className="btn btn-light"
+              style={{ width: '100%' }}
+              onClick={() => setMobileOpen(false)}
+            >
+              Start Project Enquiry
+              <ArrowUpRight size={15} />
+            </Link>
+            <a href={COMPANY_INFO.phoneHref} className="btn btn-outline-light" style={{ width: '100%' }}>
               <Phone size={15} />
-              Call {COMPANY_INFO.phoneDisplay}
+              {COMPANY_INFO.phoneDisplay}
             </a>
           </div>
         </div>

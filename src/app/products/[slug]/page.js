@@ -210,15 +210,15 @@ export default async function ProductDetailPage({ params }) {
 
   return (
     <main>
-      {/* Breadcrumb & Product Identity Header on Warm Paper */}
-      <section className="page-hero page-hero--paper">
+      {/* Breadcrumb & Product Identity Header on Obsidian Forest */}
+      <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
             <Link href="/products">Products &amp; Panel Solutions</Link>
             <span>/</span>
-            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>{product.name}</span>
+            <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>{product.name}</span>
           </nav>
 
           <div

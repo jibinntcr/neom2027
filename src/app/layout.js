@@ -3,6 +3,7 @@ import './architectural-ui.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import NeomAssistant from '@/components/NeomAssistant';
+import NeomPreloader from '@/components/NeomPreloader';
 import PublicLayoutChrome from '@/components/PublicLayoutChrome';
 import { getVerifiedContactDetails } from '@/lib/storage';
 import {
@@ -14,7 +15,7 @@ import {
 } from '@/lib/seo';
 
 export const viewport = {
-  themeColor: '#10372B',
+  themeColor: '#0A1612',
   width: 'device-width',
   initialScale: 1
 };
@@ -27,7 +28,7 @@ export const metadata = {
     template: '%s | NEOM Panels'
   },
   description:
-    'NEOM Panels Pvt. Ltd. is an India-origin engineered wood panel company built around material research, product development, panel engineering, manufacturing expertise, contract manufacturing and commercial solutions.',
+    'NEOM Panels Pvt. Ltd. is an India-origin engineered wood panel company built around material research, product development, panel engineering, manufacturing expertise, STARWOOD plywood and NEOM Packing Grade Plywood.',
   keywords: CORE_SEO_KEYWORDS,
   authors: [{ name: 'NEOM Panels Pvt. Ltd.', url: SITE_URL }],
   creator: 'NEOM Panels Pvt. Ltd.',
@@ -89,7 +90,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap"
         />
       </head>
       <body>
@@ -101,6 +102,7 @@ export default function RootLayout({ children }) {
           Skip to main content
         </a>
         <PublicLayoutChrome>
+          <NeomPreloader />
           <Navbar />
         </PublicLayoutChrome>
         <div id="main-content">{children}</div>

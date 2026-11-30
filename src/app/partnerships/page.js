@@ -4,6 +4,7 @@ import {
   GROWTH_ROADMAP_PHASES,
   MANUFACTURING_PARTNER_CATEGORIES,
   ARCHITECT_ENGAGEMENT_FEATURES,
+  ECOSYSTEM_STAKEHOLDERS,
   getWhatsAppHref
 } from '@/lib/neom-data';
 import { buildPageMetadata } from '@/lib/seo';
@@ -47,18 +48,18 @@ export default function PartnershipsPage() {
   return (
     <main>
       {/* HERO */}
-      <section className="page-hero page-hero--paper">
+      <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
-            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>
+            <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>
               Partnerships &amp; Growth
             </span>
           </nav>
           <span className="eyebrow">Partnerships &amp; Growth</span>
           <h1 className="display-xl" style={{ marginBottom: '0.85rem', maxWidth: '22ch' }}>
-            Growing through capability, built through partnerships.
+            Growing through capability, built through <em>partnerships.</em>
           </h1>
           <p className="lead" style={{ margin: 0 }}>
             NEOM Panels builds long-term relationships with trade dealers, raw-material suppliers,
@@ -316,6 +317,54 @@ export default function PartnershipsPage() {
                 </Link>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NEOM PANELS INDUSTRY ECOSYSTEM */}
+      <section id="ecosystem" className="section section-obsidian">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-header-copy">
+              <span className="eyebrow eyebrow-light">The NEOM Panels Ecosystem</span>
+              <h2 className="display-lg" style={{ color: 'var(--neom-linen)', marginBottom: '0.5rem' }}>
+                Connecting material science with the entire <em>panel value chain.</em>
+              </h2>
+              <p className="body-muted" style={{ margin: 0, color: 'rgba(243, 239, 230, 0.72)' }}>
+                NEOM Panels collaborates across eight core stakeholder groups—aligning timber
+                sourcing, pressing expertise, trade networks and end-use specification.
+              </p>
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+              gap: '1px',
+              backgroundColor: 'var(--neom-hairline-dark)',
+              border: '1px solid var(--neom-hairline-dark)'
+            }}
+          >
+            {ECOSYSTEM_STAKEHOLDERS.map((stakeholder, idx) => (
+              <div
+                key={stakeholder.id}
+                style={{
+                  padding: '1.5rem 1.35rem',
+                  backgroundColor: 'var(--neom-obsidian)'
+                }}
+              >
+                <span
+                  className="mono-label"
+                  style={{ color: 'var(--neom-brass-light)', display: 'block', marginBottom: '0.5rem' }}
+                >
+                  {String(idx + 1).padStart(2, '0')} · {stakeholder.group}
+                </span>
+                <div style={{ fontSize: '1.02rem', fontWeight: 400, color: 'var(--neom-linen)' }}>
+                  {stakeholder.label}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

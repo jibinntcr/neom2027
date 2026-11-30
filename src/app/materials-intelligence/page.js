@@ -34,12 +34,12 @@ export default async function MaterialsIntelligencePage() {
   return (
     <main>
       {/* HERO */}
-      <section className="page-hero page-hero--paper">
+      <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
-            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>
+            <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>
               Materials Intelligence
             </span>
           </nav>
@@ -48,7 +48,7 @@ export default async function MaterialsIntelligencePage() {
             <div>
               <span className="eyebrow">Technical Knowledge &amp; Specification Index</span>
               <h1 className="display-xl" style={{ marginBottom: '0.75rem' }}>
-                Understanding materials, core construction and panel behaviour.
+                Understanding materials, core construction and <em>panel behaviour.</em>
               </h1>
               <p className="lead" style={{ margin: 0 }}>
                 Materials Intelligence is NEOM Panels&apos; research-grounded library for
@@ -62,10 +62,10 @@ export default async function MaterialsIntelligencePage() {
             </div>
 
             <div className="btn-group">
-              <a href="#knowledge-centre" className="btn btn-primary btn-sm">
+              <a href="#knowledge-centre" className="btn btn-light btn-sm">
                 Browse Technical Briefs <ArrowRight size={14} />
               </a>
-              <Link href="/resources" className="btn btn-outline btn-sm">
+              <Link href="/resources" className="btn btn-outline-light btn-sm">
                 <FileText size={14} />
                 Request Datasheets
               </Link>

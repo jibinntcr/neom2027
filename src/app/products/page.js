@@ -21,12 +21,12 @@ export default function ProductsPage() {
   return (
     <main>
       {/* HERO */}
-      <section className="page-hero page-hero--paper">
+      <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
-            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>
+            <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>
               Products &amp; Panel Solutions
             </span>
           </nav>
@@ -35,7 +35,7 @@ export default function ProductsPage() {
             <div>
               <span className="eyebrow">Products &amp; Panel Solutions</span>
               <h1 className="display-xl" style={{ marginBottom: '0.85rem' }}>
-                Engineered panel solutions for diverse applications.
+                Engineered panel solutions for <em>diverse</em> applications.
               </h1>
               <p className="lead" style={{ margin: 0 }}>
                 Explore our portfolio of panel products, materials and product development
@@ -45,16 +45,16 @@ export default function ProductsPage() {
             </div>
 
             <div className="btn-group">
-              <a href="#starwood" className="btn btn-outline btn-sm">
+              <a href="#starwood" className="btn btn-outline-light btn-sm">
                 STARWOOD Tiers
               </a>
-              <a href="#neom-packing-grade-plywood" className="btn btn-outline btn-sm">
+              <a href="#neom-packing-grade-plywood" className="btn btn-outline-light btn-sm">
                 Packing Grade Plywood
               </a>
-              <a href="#contract-manufacturing" className="btn btn-outline btn-sm">
+              <a href="#contract-manufacturing" className="btn btn-outline-light btn-sm">
                 Contract Manufacturing
               </a>
-              <a href="#future-portfolio" className="btn btn-outline btn-sm">
+              <a href="#future-portfolio" className="btn btn-outline-light btn-sm">
                 Future Portfolio
               </a>
             </div>

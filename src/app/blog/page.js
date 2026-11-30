@@ -20,19 +20,19 @@ export default async function BlogPage() {
 
   return (
     <main>
-      <section className="page-hero page-hero--paper">
+      <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
-            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>Blog &amp; Updates</span>
+            <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>Blog &amp; Updates</span>
           </nav>
 
           <div className="grid-split" style={{ alignItems: 'end' }}>
             <div>
               <span className="eyebrow">Company News &amp; Buyer Perspectives</span>
               <h1 className="display-xl" style={{ marginBottom: '0.75rem' }}>
-                Panel insights, industry updates and practical buyer notes.
+                Panel insights, industry updates and <em>practical</em> buyer notes.
               </h1>
               <p className="lead" style={{ margin: 0 }}>
                 Editorial articles and updates managed through the NEOM Panels CMS. Looking for

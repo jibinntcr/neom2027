@@ -33,21 +33,21 @@ export default function IndustriesPage() {
   return (
     <main>
       {/* HERO + DIRECT 7-ANCHOR INDEX */}
-      <section className="page-hero page-hero--paper">
+      <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
-            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>
+            <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>
               Industries &amp; Applications
             </span>
           </nav>
 
           <span className="eyebrow">Industries &amp; Applications</span>
           <h1 className="display-xl" style={{ marginBottom: '0.85rem', maxWidth: '22ch' }}>
-            Materials for the industries that build, create and move.
+            Materials for the industries that <em>build, create</em> and move.
           </h1>
-          <p className="lead" style={{ marginBottom: '1.5rem' }}>
+          <p className="lead" style={{ marginBottom: '1.75rem' }}>
             Helping buyers, specifiers, manufacturers and project teams understand where NEOM
             Panels&apos; engineered wood materials and panel solutions fit best.
           </p>
@@ -56,7 +56,7 @@ export default function IndustriesPage() {
           <nav aria-label="Jump to industry section" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             {INDUSTRIES_LIST.map((ind) => (
               <a key={ind.id} href={`#${ind.id}`} className="chip-filter">
-                <span style={{ color: 'var(--neom-color-text-secondary)', marginRight: 6, fontSize: '0.78rem' }}>
+                <span style={{ color: 'var(--neom-brass-light)', marginRight: 6, fontSize: '0.76rem' }}>
                   {ind.index}
                 </span>
                 {ind.title}

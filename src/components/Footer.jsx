@@ -3,20 +3,20 @@ import { Phone, Mail, Search, ArrowUpRight } from 'lucide-react';
 import { COMPANY_INFO, SOCIAL_LINKS } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
 
-const TASK_FOOTER_GROUPS = [
+const FOOTER_COLUMNS = [
   {
-    title: 'Select a Material',
+    title: 'Panel Solutions',
     links: [
       { label: 'All Panel Solutions', href: '/products' },
       { label: 'Commercial Plywood', href: '/products/commercial-plywood' },
       { label: 'Hardwood Panels', href: '/products/hardwood-panels' },
       { label: 'NEOM Packing Grade Plywood', href: '/products/neom-packing-grade-plywood' },
-      { label: 'STARWOOD Tiers', href: '/products#starwood' },
+      { label: 'STARWOOD Collection', href: '/products#starwood' },
       { label: 'Engineered Panel Development', href: '/products#engineered-panel-development' }
     ]
   },
   {
-    title: 'Browse by Application',
+    title: 'Industries',
     links: [
       { label: 'Furniture Manufacturing', href: '/industries#furniture-manufacturing' },
       { label: 'Modular Furniture', href: '/industries#modular-furniture' },
@@ -24,29 +24,29 @@ const TASK_FOOTER_GROUPS = [
       { label: 'Construction & Building', href: '/industries#construction-building' },
       { label: 'Industrial Packaging', href: '/industries#industrial-packaging' },
       { label: 'Commercial & Institutional', href: '/industries#commercial-institutional' },
-      { label: 'Project Supply & Procurement', href: '/industries#project-supply' }
+      { label: 'Project Supply', href: '/industries#project-supply' }
     ]
   },
   {
-    title: 'Specify, Learn & Track',
-    links: [
-      { label: 'Project Supply Enquiry', href: '/contact?category=Project+Supply' },
-      { label: 'Track Enquiry Status', href: '/track-enquiry' },
-      { label: 'Materials Intelligence', href: '/materials-intelligence' },
-      { label: 'Technical Resources', href: '/resources' },
-      { label: 'Blog & Company Updates', href: '/blog' },
-      { label: 'Contact Desk', href: '/contact' }
-    ]
-  },
-  {
-    title: 'Company & Partnerships',
+    title: 'Company',
     links: [
       { label: 'About NEOM Panels', href: '/about' },
-      { label: 'Leadership & Governance', href: '/about#leadership' },
-      { label: 'Manufacturing Approach', href: '/about#manufacturing' },
+      { label: 'Leadership & Direction', href: '/about#leadership' },
+      { label: 'Manufacturing & Capabilities', href: '/about#manufacturing' },
+      { label: 'Partnerships & Roadmap', href: '/partnerships' },
       { label: 'Dealer & Distributor Enquiry', href: '/partnerships#dealer-enquiry' },
-      { label: 'Manufacturing Partnerships', href: '/partnerships#manufacturing-partnerships' },
       { label: 'Responsibility', href: '/responsibility' }
+    ]
+  },
+  {
+    title: 'Knowledge & Desk',
+    links: [
+      { label: 'Materials Intelligence', href: '/materials-intelligence' },
+      { label: 'Blog & Updates', href: '/blog' },
+      { label: 'Technical Resources', href: '/resources' },
+      { label: 'Project Enquiry', href: '/contact?category=Project+Supply' },
+      { label: 'Track Enquiry Status', href: '/track-enquiry' },
+      { label: 'Contact Desk', href: '/contact' }
     ]
   }
 ];
@@ -56,18 +56,25 @@ export default function Footer() {
     <footer className="site-footer" role="contentinfo">
       <div className="container">
         <div className="footer-top">
-          <div style={{ maxWidth: 520 }}>
-            <div style={{ marginBottom: '1rem' }}>
+          <div style={{ maxWidth: 500 }}>
+            <div style={{ marginBottom: '1.25rem' }}>
               <BrandLockup variant="dark" asLink={false} />
             </div>
-            <p style={{ margin: 0, fontSize: '0.92rem', color: 'rgba(247, 245, 239, 0.8)' }}>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '0.94rem',
+                lineHeight: 1.7,
+                color: 'rgba(243, 239, 230, 0.72)'
+              }}
+            >
               An India-origin engineered wood panel company built around material research, product
               development, panel engineering, manufacturing expertise and long-term industry
               partnerships.
             </p>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
             <Link href="/contact?category=Project+Supply" className="btn btn-light btn-sm">
               Project Enquiry
               <ArrowUpRight size={14} />
@@ -88,7 +95,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-grid">
-          {TASK_FOOTER_GROUPS.map((group) => (
+          {FOOTER_COLUMNS.map((group) => (
             <div key={group.title}>
               <h2 className="footer-col-title">{group.title}</h2>
               <ul className="footer-links">
@@ -104,30 +111,25 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <div>
-            &copy; {new Date().getFullYear()} NEOM Panels Pvt. Ltd. · India · All rights reserved.
+            &copy; {new Date().getFullYear()} NEOM Panels Pvt. Ltd. · India · Engineered for Excellence.
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.15rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center' }}>
             {SOCIAL_LINKS.slice(0, 3).map((soc) => (
               <a
                 key={soc.id}
                 href={soc.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: 'rgba(247, 245, 239, 0.72)' }}
               >
                 {soc.name}
               </a>
             ))}
-            <Link href="/privacy">Privacy Policy</Link>
-            <Link href="/terms">Terms of Use</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
             <Link href="/site-map">Sitemap</Link>
-            {/* Administrative & design reference links kept discreetly in legal strip */}
-            <Link href="/previews" style={{ opacity: 0.72 }}>
-              Template Archive
-            </Link>
-            <Link href="/admin" style={{ opacity: 0.72 }}>
-              Admin Sign-In
+            <Link href="/admin" style={{ opacity: 0.6 }}>
+              Admin
             </Link>
           </div>
         </div>
