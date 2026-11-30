@@ -11,6 +11,7 @@ import {
 import { getAllPosts } from '@/lib/posts-store';
 import { buildPageMetadata } from '@/lib/seo';
 import ApplicationIndexBrowser from '@/components/ApplicationIndexBrowser';
+import Hero3DShowcase from '@/components/Hero3DShowcase';
 import HeroCinemaSlider from '@/components/HeroCinemaSlider';
 import { WhatsAppIcon } from '@/components/BrandIcons';
 
@@ -57,9 +58,9 @@ export default async function HomePage() {
   return (
     <main>
       {/* =====================================================================
-          01. FULL-BLEED ARCHITECTURAL CINEMA HERO SLIDER (100svh)
+          01. INTERACTIVE 3D EXPLODED WOOD-PANEL HERO
           ===================================================================== */}
-      <HeroCinemaSlider />
+      <Hero3DShowcase />
 
       {/* =====================================================================
           02. BRAND PHILOSOPHY MANIFESTO (WARM RAW LINEN — BALANCED VISUAL)
@@ -149,6 +150,11 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          02B. REFINED 4-SLIDE FACILITY & MATERIAL CINEMA SHOWCASE
+          ===================================================================== */}
+      <HeroCinemaSlider compact />
 
       {/* =====================================================================
           03. CURATED MATERIAL PORTFOLIO GALLERY (WARM STONE)

@@ -69,7 +69,7 @@ const HERO_SLIDES = [
 
 const SLIDE_DURATION = 6500;
 
-export default function HeroCinemaSlider() {
+export default function HeroCinemaSlider({ compact = false }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef(null);
@@ -106,8 +106,8 @@ export default function HeroCinemaSlider() {
 
   return (
     <section
-      className="cinema-hero"
-      aria-labelledby="home-hero-heading"
+      className={`cinema-hero${compact ? ' cinema-hero--band' : ''}`}
+      aria-labelledby={compact ? 'facility-showcase-heading' : 'home-hero-heading'}
       aria-roledescription="carousel"
       aria-label="NEOM Panels Featured Showcase"
       onMouseEnter={() => setPaused(true)}
@@ -147,11 +147,19 @@ export default function HeroCinemaSlider() {
           <div className="cinema-hero__copy" key={current.id}>
             <span className="cinema-hero__eyebrow">{current.eyebrow}</span>
 
-            <h1 id="home-hero-heading" className="cinema-hero__title">
-              {current.titleLead}
-              <em>{current.titleAccent}</em>
-              {current.titleTail}
-            </h1>
+            {compact ? (
+              <h2 id="facility-showcase-heading" className="cinema-hero__title">
+                {current.titleLead}
+                <em>{current.titleAccent}</em>
+                {current.titleTail}
+              </h2>
+            ) : (
+              <h1 id="home-hero-heading" className="cinema-hero__title">
+                {current.titleLead}
+                <em>{current.titleAccent}</em>
+                {current.titleTail}
+              </h1>
+            )}
           </div>
 
           <div className="cinema-hero__bottom">
