@@ -404,45 +404,63 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="grid-split" style={{ alignItems: 'start', gap: '3rem' }}>
+          <div className="journal-editorial-grid">
             {leadGuide && (
-              <article className="editorial-lead-card">
-                <span className="mono-label" style={{ color: 'var(--neom-brass)', display: 'block', marginBottom: '0.75rem' }}>
-                  Featured Technical Guide · {leadGuide.readingTime}
-                </span>
-                <h3 className="display-md" style={{ marginBottom: '0.85rem' }}>
-                  <Link href={`/materials-intelligence/${leadGuide.slug}`}>
-                    {leadGuide.title}
-                  </Link>
-                </h3>
-                <p className="body-muted" style={{ marginBottom: '1.5rem' }}>
-                  {leadGuide.summary}
-                </p>
-                <div className="btn-group">
-                  <Link href={`/materials-intelligence/${leadGuide.slug}`} className="btn btn-primary btn-sm">
-                    Read Guide
-                  </Link>
-                  <Link href="/resources" className="text-link" style={{ marginLeft: '0.4rem' }}>
-                    Technical Resources
-                  </Link>
+              <article className="editorial-lead-card journal-lead-card">
+                <Link href={`/materials-intelligence/${leadGuide.slug}`} className="journal-lead-card__media">
+                  <img
+                    src="/assets/neom-edu/mi-plywood-anatomy.jpg"
+                    alt="Stepped cross-section of multi-ply engineered wood showing face veneer and alternating core plies"
+                    width={960}
+                    height={540}
+                    loading="lazy"
+                  />
+                  <span className="journal-lead-card__badge">
+                    Featured Technical Guide &middot; {leadGuide.readingTime}
+                  </span>
+                </Link>
+                <div className="journal-lead-card__body">
+                  <h3 className="display-md journal-lead-card__title">
+                    <Link href={`/materials-intelligence/${leadGuide.slug}`}>
+                      {leadGuide.title}
+                    </Link>
+                  </h3>
+                  <p className="body-muted journal-lead-card__summary">
+                    {leadGuide.summary}
+                  </p>
+                  <div className="btn-group journal-lead-card__actions">
+                    <Link href={`/materials-intelligence/${leadGuide.slug}`} className="btn btn-primary btn-sm">
+                      Read Guide
+                    </Link>
+                    <Link href="/resources" className="text-link">
+                      Technical Resources
+                    </Link>
+                  </div>
                 </div>
               </article>
             )}
 
-            <div className="editorial-list">
+            <div className="editorial-list journal-editorial-list">
               {recentPosts.map((post, i) => (
-                <article key={post.slug} className="editorial-list-item">
-                  <span className="mono-label" style={{ color: 'var(--neom-muted)' }}>
-                    0{i + 1} · {post.category}
-                  </span>
-                  <h4 style={{ fontSize: '1.15rem', fontWeight: 400, margin: '0.35rem 0 0.35rem' }}>
+                <article key={post.slug} className="editorial-list-item journal-editorial-item">
+                  <div className="journal-editorial-item__meta">
+                    <span className="mono-label" style={{ color: 'var(--neom-muted)' }}>
+                      0{i + 1} · {post.category}
+                    </span>
+                    <span className="mono-label" style={{ color: 'var(--neom-brass-text)' }}>
+                      {post.readingTime}
+                    </span>
+                  </div>
+                  <h4 className="journal-editorial-item__title">
                     <Link href={`/materials-intelligence/${post.slug}`}>
                       {post.title}
                     </Link>
                   </h4>
-                  <span className="mono-label" style={{ color: 'var(--neom-brass)' }}>
-                    {post.readingTime}
-                  </span>
+                  {post.summary && (
+                    <p className="journal-editorial-item__excerpt">
+                      {post.summary}
+                    </p>
+                  )}
                 </article>
               ))}
             </div>
