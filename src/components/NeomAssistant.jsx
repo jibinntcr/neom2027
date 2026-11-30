@@ -197,11 +197,11 @@ export default function NeomAssistant() {
         </button>
       </div>
 
-      {/* Accessible On-Demand Assistant Drawer (Anchored Bottom-Left) */}
+      {/* Accessible On-Demand Assistant Drawer (Anchored Bottom-Right) */}
       {open && (
         <div
           className="product-modal-backdrop"
-          style={{ alignItems: 'flex-end', justifyContent: 'flex-start', padding: '1rem 1rem 5.5rem 1.25rem' }}
+          style={{ alignItems: 'flex-end', justifyContent: 'flex-end', padding: '1rem 1.25rem 5.5rem 1rem' }}
           onClick={() => setOpen(false)}
         >
           <aside

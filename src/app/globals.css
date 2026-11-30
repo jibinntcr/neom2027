@@ -2084,22 +2084,23 @@ h3 em {
 
 
 /* ==========================================================================
-   LEFT-SIDE FLOATING QUICK-ACCESS DOCK (WHATSAPP + NEOM ASSISTANT)
+   RIGHT-SIDE FLOATING QUICK-ACCESS DOCK (WHATSAPP + NEOM ASSISTANT)
    ========================================================================== */
 
 .neom-float-dock {
   position: fixed;
-  left: 20px;
+  right: 20px;
   bottom: 22px;
   z-index: 95;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
   gap: 0.65rem;
 }
 
 .neom-float-btn {
   display: inline-flex;
+  flex-direction: row-reverse;
   align-items: center;
   height: 48px;
   border-radius: 999px;
@@ -2132,15 +2133,15 @@ h3 em {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  padding-right: 0;
-  transition: max-width 320ms var(--neom-ease-out), opacity 220ms ease, padding-right 260ms ease;
+  padding-left: 0;
+  transition: max-width 320ms var(--neom-ease-out), opacity 220ms ease, padding-left 260ms ease;
 }
 
 .neom-float-btn:hover .neom-float-btn__label,
 .neom-float-btn:focus-visible .neom-float-btn__label {
   max-width: 170px;
   opacity: 1;
-  padding-right: 1.05rem;
+  padding-left: 1.05rem;
 }
 
 .neom-float-btn--wa {
@@ -2168,7 +2169,7 @@ h3 em {
 
 @media (max-width: 640px) {
   .neom-float-dock {
-    left: 14px;
+    right: 14px;
     bottom: 16px;
     gap: 0.55rem;
   }
@@ -2185,7 +2186,7 @@ h3 em {
   .neom-float-btn:hover .neom-float-btn__label {
     max-width: 0;
     opacity: 0;
-    padding-right: 0;
+    padding-left: 0;
   }
 }
 
