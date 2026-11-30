@@ -5309,8 +5309,10 @@ form.arch-card {
   }
 
   .hero3d__presets {
-    display: flex;
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -5327,9 +5329,9 @@ form.arch-card {
   }
 
   .hero3d__preset-btn {
-    flex: 0 0 auto;
+    min-height: 44px;
     scroll-snap-align: start;
-    padding: 0.54rem 0.88rem;
+    padding: 0.54rem 0.92rem;
     border-radius: 999px;
     gap: 0.5rem;
   }
@@ -5391,5 +5393,132 @@ form.arch-card {
 
   .site-footer {
     padding-bottom: 5.5rem;
+  }
+}
+
+
+/* ============================================================================
+   4. MODERN CSS GRID MOBILE SYSTEM, STACKED SPEC TABLES & 44PX TOUCH TARGETS
+   ============================================================================ */
+
+/* Fluid auto-fit + minmax() product & resource card grids across tablet/desktop */
+@media (max-width: 1080px) {
+  .portfolio-grid,
+  .mi-guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: clamp(1.25rem, 3vw, 1.75rem);
+  }
+}
+
+/* Single-column 1fr mobile grids + consistent vertical rhythm (375px–640px) */
+@media (max-width: 640px) {
+  .section {
+    padding-block: clamp(3rem, 8vw, 4rem);
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    margin-bottom: 1.75rem;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .grid-split,
+  .monograph-split,
+  .journal-editorial-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.25rem !important;
+  }
+
+  /* Comfortable 44px+ mobile touch targets across buttons, pills & filter chips */
+  .btn,
+  .btn-sm,
+  .chip-filter,
+  .ind-ux__tab,
+  .mi-matcher__tab,
+  .gallery-plate-enquire,
+  .who-actions__primary,
+  .site-search-tab {
+    min-height: 44px;
+  }
+
+  /* Horizontal snap-scroll CSS Grid for catalogue & industry filter chip rows on small phones */
+  .ind-ux__tabs,
+  .mi-matcher__tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .ind-ux__tabs::-webkit-scrollbar,
+  .mi-matcher__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ind-ux__tab,
+  .mi-matcher__tab {
+    scroll-snap-align: start;
+  }
+
+  /* Responsive CSS Grid stacked Specification Parameters tables on mobile */
+  .spec-table-wrap {
+    overflow-x: visible;
+  }
+
+  .spec-table thead {
+    display: none;
+  }
+
+  .spec-table,
+  .spec-table tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .spec-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.22rem;
+    padding: 0.95rem 1.05rem;
+    border-bottom: 1px solid rgba(23, 61, 46, 0.1);
+    background-color: #fcfbf7;
+  }
+
+  .spec-table tbody tr:nth-child(even) {
+    background-color: #f7f3ea;
+  }
+
+  .spec-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .spec-table tbody td {
+    display: block;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .spec-table tbody td:first-child {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #173d2e;
   }
 }
