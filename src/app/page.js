@@ -31,8 +31,8 @@ const FACE_EDGE_PLATES = {
     alt: 'Commercial plywood sanded top face veneer and balanced multi-ply exposed edge'
   },
   'hardwood-panels': {
-    src: '/assets/neom-brand/face-edge-hardwood.jpg',
-    alt: 'Dense hardwood panel block beside multi-ply cross-laminated edge sample'
+    src: '/assets/neom-real/neom-hardwood-panels.jpg',
+    alt: 'Dense hardwood plywood panel stacks arranged inside the NEOM manufacturing facility'
   },
   'neom-packing-grade-plywood': {
     src: '/assets/neom-brand/face-edge-packing.jpg',
@@ -82,13 +82,13 @@ export default async function HomePage() {
         aria-labelledby="portfolio-heading"
       >
         <div className="container">
-          <div className="section-header">
+          <div className="section-header portfolio-header">
             <div className="section-header-copy">
               <span className="eyebrow">Material Portfolio</span>
-              <h2 id="portfolio-heading" className="display-lg" style={{ marginBottom: '0.6rem' }}>
+              <h2 id="portfolio-heading" className="display-lg" style={{ marginBottom: '0.65rem' }}>
                 Engineered panels for furniture, <em>interiors</em> &amp; packaging.
               </h2>
-              <p className="body-muted" style={{ margin: 0 }}>
+              <p className="body-muted" style={{ margin: 0, maxWidth: '58ch' }}>
                 Inspect each panel line by face veneer, multi-ply core construction and intended
                 commercial application.
               </p>
@@ -99,7 +99,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid-3" style={{ marginBottom: '4rem' }}>
+          <div className="grid-3 portfolio-grid" style={{ marginBottom: '4rem' }}>
             {corePanelProducts.map((product, idx) => {
               const plate = FACE_EDGE_PLATES[product.id] || {
                 src: product.image,
@@ -117,32 +117,33 @@ export default async function HomePage() {
                     />
                   </Link>
 
-                  <div className="gallery-plate-meta">
-                    <span className="mono-label">
-                      0{idx + 1} · {product.brand}
-                    </span>
-                    <span className="mono-label" style={{ color: 'var(--neom-forest)' }}>
-                      {product.status}
-                    </span>
-                  </div>
+                  <div className="gallery-plate-body">
+                    <div className="gallery-plate-meta">
+                      <span className="mono-label">
+                        0{idx + 1} · {product.brand}
+                      </span>
+                      <span className="gallery-plate-status">
+                        {product.status}
+                      </span>
+                    </div>
 
-                  <h3 className="gallery-plate-title">
-                    <Link href={`/products/${product.slug}`}>{product.name}</Link>
-                  </h3>
+                    <h3 className="gallery-plate-title">
+                      <Link href={`/products/${product.slug}`}>{product.name}</Link>
+                    </h3>
 
-                  <p className="gallery-plate-desc">{product.shortDesc}</p>
+                    <p className="gallery-plate-desc">{product.shortDesc}</p>
 
-                  <div className="gallery-plate-actions">
-                    <Link href={`/products/${product.slug}`} className="text-link">
-                      View Specifications <ArrowRight size={14} />
-                    </Link>
-                    <Link
-                      href={`/contact?${product.enquiryParams}`}
-                      className="mono-label"
-                      style={{ color: 'var(--neom-ink)' }}
-                    >
-                      Enquire ↗
-                    </Link>
+                    <div className="gallery-plate-actions">
+                      <Link href={`/products/${product.slug}`} className="text-link">
+                        View Specifications <ArrowRight size={14} />
+                      </Link>
+                      <Link
+                        href={`/contact?${product.enquiryParams}`}
+                        className="gallery-plate-enquire"
+                      >
+                        Enquire ↗
+                      </Link>
+                    </div>
                   </div>
                 </article>
               );

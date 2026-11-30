@@ -1072,30 +1072,62 @@ h1, h2, h3, h4 {
   max-width: 680px;
 }
 
-/* Gallery Material Plate (Sharp Architectural Framing — Zero Heavy Boxes) */
+/* Gallery Material Plate (Cohesive Warm Parchment Cards — Equal Height Baseline) */
+.portfolio-header .section-header-copy {
+  max-width: 720px;
+}
+
+.portfolio-grid {
+  align-items: stretch;
+}
+
 .gallery-plate {
   display: flex;
   flex-direction: column;
-  group: plate;
+  height: 100%;
+  background: #fcfbf7;
+  border: 1px solid rgba(10, 22, 18, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -22px rgba(10, 22, 18, 0.22);
+  transition: transform 280ms var(--neom-ease-out), box-shadow 280ms var(--neom-ease-out), border-color 280ms ease;
 }
 
+.gallery-plate:hover {
+  transform: translateY(-3px);
+  border-color: rgba(184, 146, 90, 0.45);
+  box-shadow: 0 20px 42px -24px rgba(10, 22, 18, 0.3);
+}
+
+.gallery-plate-media,
 .gallery-plate__img-wrap {
+  display: block;
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background-color: var(--neom-stone);
-  margin-bottom: 1.15rem;
+  background-color: var(--neom-forest);
+  border-radius: 0;
 }
 
+.gallery-plate-media img,
 .gallery-plate__img-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 640ms var(--neom-ease-out);
 }
 
+.gallery-plate:hover .gallery-plate-media img,
 .gallery-plate:hover .gallery-plate__img-wrap img {
   transform: scale(1.045);
+}
+
+.gallery-plate-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.3rem 1.4rem 1.35rem;
 }
 
 .arch-card {
@@ -1592,31 +1624,88 @@ h3 em {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.15rem;
-  margin-bottom: 0.5rem;
+  gap: 0.65rem;
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+}
+
+.gallery-plate-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(10, 22, 18, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neom-forest);
+  flex-shrink: 0;
+}
+
+.gallery-plate-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #1f8a5b;
 }
 
 .gallery-plate-title {
-  font-size: 1.45rem;
-  font-weight: 400;
+  font-size: 1.38rem;
+  font-weight: 500;
+  line-height: 1.24;
   letter-spacing: -0.02em;
-  margin-bottom: 0.45rem;
+  margin: 0 0 0.5rem;
+}
+
+.gallery-plate-title a {
+  color: var(--neom-ink);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.gallery-plate-title a:hover {
+  color: var(--neom-brass-text);
 }
 
 .gallery-plate-desc {
-  font-size: 0.92rem;
-  line-height: 1.62;
+  font-size: 0.91rem;
+  line-height: 1.6;
   color: var(--neom-muted);
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.4rem;
 }
 
 .gallery-plate-actions {
+  margin-top: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 0.95rem;
+  gap: 0.75rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--neom-hairline);
+}
+
+.gallery-plate-enquire {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neom-forest);
+  text-decoration: none;
+  padding: 0.32rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(10, 22, 18, 0.14);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.gallery-plate-enquire:hover {
+  background: var(--neom-forest);
+  border-color: var(--neom-forest);
+  color: #f3efe6;
 }
 
 /* STARWOOD & Engineered Panel Monograph Split */
@@ -4023,7 +4112,6 @@ body::after {
 
 /* Warm parchment & soft organic corners for visual stages, plates, and tables */
 .philosophy-plate,
-.gallery-plate-media,
 .ind-ux__stage,
 .mi-matcher__panel,
 .mi-guide-card,
