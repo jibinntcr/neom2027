@@ -386,14 +386,17 @@ textarea {
 }
 
 .intl-header.is-solid .intl-header__cta {
-  background: var(--neom-obsidian);
-  border: 1px solid var(--neom-obsidian);
-  color: var(--neom-white);
+  background: linear-gradient(180deg, #1f4f3c 0%, #173d2e 100%);
+  border: 1px solid #1b4635;
+  color: #faf7f0;
+  box-shadow: 0 6px 16px -6px rgba(23, 61, 46, 0.45);
 }
 
 .intl-header.is-solid .intl-header__cta:hover {
-  background: var(--neom-forest);
-  border-color: var(--neom-forest);
+  background: linear-gradient(180deg, #245b46 0%, #1b4736 100%);
+  border-color: rgba(184, 146, 90, 0.72);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .nav-dropdown {
@@ -876,64 +879,75 @@ h1, h2, h3, h4 {
   justify-content: center;
   gap: 0.55rem;
   min-height: var(--neom-control-height);
-  padding: 0.7rem 1.6rem;
-  font-size: 0.82rem;
+  padding: 0.74rem 1.7rem;
+  font-size: 0.81rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   border-radius: 999px;
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
-  transition: all var(--transition-fast);
+  text-decoration: none;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
 .btn-primary {
-  background-color: var(--neom-obsidian);
-  color: var(--neom-white);
-  border-color: var(--neom-obsidian);
+  background: linear-gradient(180deg, #1f4f3c 0%, #173d2e 100%);
+  color: #faf7f0;
+  border-color: #1b4635;
+  box-shadow: 0 8px 20px -8px rgba(23, 61, 46, 0.46);
 }
 
 .btn-primary:hover {
-  background-color: var(--neom-forest);
-  border-color: var(--neom-forest);
+  background: linear-gradient(180deg, #255d47 0%, #1c4a38 100%);
+  border-color: rgba(184, 146, 90, 0.75);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -10px rgba(23, 61, 46, 0.55);
+  transform: translateY(-1.5px);
 }
 
 .btn-outline {
-  background-color: transparent;
-  color: var(--neom-ink);
-  border-color: var(--neom-hairline-strong);
+  background-color: rgba(252, 251, 247, 0.78);
+  color: #173d2e;
+  border-color: rgba(23, 61, 46, 0.24);
 }
 
 .btn-outline:hover {
-  border-color: var(--neom-obsidian);
-  background-color: var(--neom-obsidian);
-  color: var(--neom-white);
+  border-color: #1b4635;
+  background: linear-gradient(180deg, #1f4f3c 0%, #173d2e 100%);
+  color: #faf7f0;
+  box-shadow: 0 8px 20px -8px rgba(23, 61, 46, 0.38);
+  transform: translateY(-1px);
 }
 
 .btn-light,
 .btn-gold {
-  background-color: var(--neom-linen);
-  color: var(--neom-obsidian);
-  border-color: var(--neom-linen);
+  background: linear-gradient(180deg, #faf7f0 0%, #f1ebdf 100%);
+  color: #163b2d;
+  border-color: rgba(232, 205, 164, 0.65);
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.28);
 }
 
 .btn-light:hover,
 .btn-gold:hover {
-  background-color: var(--neom-white);
-  border-color: var(--neom-white);
+  background: #ffffff;
+  border-color: #e8cda4;
+  color: #163b2d;
+  transform: translateY(-1.5px);
 }
 
 .btn-outline-light {
-  background-color: transparent;
-  color: var(--neom-white);
-  border-color: rgba(243, 239, 230, 0.4);
+  background-color: rgba(243, 239, 230, 0.07);
+  color: #f3efe6;
+  border-color: rgba(232, 205, 164, 0.45);
 }
 
 .btn-outline-light:hover {
-  background-color: var(--neom-linen);
-  border-color: var(--neom-linen);
-  color: var(--neom-obsidian);
+  background: #f3efe6;
+  border-color: #f3efe6;
+  color: #163b2d;
+  transform: translateY(-1px);
 }
 
 .btn-ghost {
@@ -4669,4 +4683,76 @@ form.arch-card {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+
+/* ============================================================================
+   NEOM SIGNATURE FOREST-GREEN & ROUNDED BUTTON HARMONY (NO HARSH BLACK / SQUARE)
+   ============================================================================ */
+.who-actions__primary {
+  background: linear-gradient(180deg, #1f4f3c 0%, #173d2e 100%);
+  border: 1px solid #1b4635;
+  color: #faf7f0;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px -8px rgba(23, 61, 46, 0.46);
+}
+
+.who-actions__primary:hover {
+  background: linear-gradient(180deg, #255d47 0%, #1c4a38 100%);
+  border-color: rgba(184, 146, 90, 0.75);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -10px rgba(23, 61, 46, 0.55);
+  transform: translateY(-1.5px);
+}
+
+.gallery-plate-enquire {
+  background: rgba(23, 61, 46, 0.06);
+  border: 1px solid rgba(23, 61, 46, 0.2);
+  color: #173d2e;
+  border-radius: 999px;
+  padding: 0.38rem 0.9rem;
+}
+
+.gallery-plate-enquire:hover {
+  background: linear-gradient(180deg, #1f4f3c 0%, #173d2e 100%);
+  border-color: #1b4635;
+  color: #faf7f0;
+}
+
+.ind-ux__tab.is-active,
+.mi-matcher__tab.is-active,
+.site-search-tab.is-active,
+.filter-btn.is-active {
+  background: linear-gradient(180deg, #1f4f3c 0%, #173d2e 100%) !important;
+  border-color: #1b4635 !important;
+  color: #faf7f0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 8px 20px -8px rgba(23, 61, 46, 0.42);
+}
+
+.ind-ux__tab,
+.mi-matcher__tab,
+.site-search-tab,
+.ind-ux__product-pill,
+.leader-linkedin-btn,
+.leader-jump-pill,
+.site-search-chip {
+  border-radius: 999px !important;
+}
+
+.ind-ux__product-pill:hover,
+.leader-linkedin-btn:hover {
+  background: linear-gradient(180deg, #1f4f3c 0%, #173d2e 100%) !important;
+  border-color: #1b4635 !important;
+  color: #faf7f0 !important;
+}
+
+.neom-float-btn--chat {
+  background: linear-gradient(180deg, #1f4f3c 0%, #173d2e 100%);
+  border-color: rgba(232, 205, 164, 0.55);
+}
+
+.neom-float-btn--chat:hover,
+.neom-float-btn--chat.is-open {
+  background: linear-gradient(180deg, #255d47 0%, #1c4a38 100%);
 }
