@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Phone, Mail, Search, ArrowUpRight } from 'lucide-react';
 import { COMPANY_INFO, SOCIAL_LINKS } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
+import { SocialBrandIcon } from '@/components/BrandIcons';
 
 const FOOTER_COLUMNS = [
   {
@@ -114,17 +115,22 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} NEOM Panels Pvt. Ltd. · India · Engineered for Excellence.
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center' }}>
-            {SOCIAL_LINKS.slice(0, 3).map((soc) => (
-              <a
-                key={soc.id}
-                href={soc.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {soc.name}
-              </a>
-            ))}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.1rem', alignItems: 'center' }}>
+            <div className="social-icon-row" aria-label="NEOM Panels social channels">
+              {SOCIAL_LINKS.map((soc) => (
+                <a
+                  key={soc.id}
+                  href={soc.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`social-icon-btn${soc.id === 'whatsapp' ? ' social-icon-btn--wa' : ''}`}
+                  aria-label={soc.name}
+                  title={soc.name}
+                >
+                  <SocialBrandIcon id={soc.id} size={16} />
+                </a>
+              ))}
+            </div>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
             <Link href="/site-map">Sitemap</Link>

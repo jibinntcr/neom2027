@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Phone, PhoneCall, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Phone, Search } from 'lucide-react';
 import {
   COMPANY_INFO,
   PRODUCT_CATALOG,
@@ -12,6 +12,7 @@ import { getAllPosts } from '@/lib/posts-store';
 import { buildPageMetadata } from '@/lib/seo';
 import ApplicationIndexBrowser from '@/components/ApplicationIndexBrowser';
 import HeroCinemaSlider from '@/components/HeroCinemaSlider';
+import { WhatsAppIcon } from '@/components/BrandIcons';
 
 export const dynamic = 'force-dynamic';
 
@@ -61,7 +62,7 @@ export default async function HomePage() {
       <HeroCinemaSlider />
 
       {/* =====================================================================
-          02. BRAND PHILOSOPHY MANIFESTO (WARM RAW LINEN)
+          02. BRAND PHILOSOPHY MANIFESTO (WARM RAW LINEN — BALANCED VISUAL)
           ===================================================================== */}
       <section
         id="philosophy"
@@ -69,21 +70,33 @@ export default async function HomePage() {
         aria-labelledby="philosophy-heading"
       >
         <div className="container">
-          <div className="grid-split" style={{ alignItems: 'start', gap: '3.5rem' }}>
+          <div className="grid-split" style={{ alignItems: 'center', gap: 'clamp(2rem, 4vw, 3.5rem)' }}>
             <div>
               <span className="eyebrow">Who We Are</span>
-              <h2 id="philosophy-heading" className="display-lg" style={{ marginBottom: 0 }}>
+              <h2 id="philosophy-heading" className="display-lg" style={{ marginBottom: '1.35rem' }}>
                 Beyond products. Built around <em>panel expertise.</em>
               </h2>
+              <figure className="philosophy-plate">
+                <img
+                  src="/assets/starwoods-brand-showcase.jpg"
+                  alt="Multi-ply wood panel edges and hardwood sample blocks with a brass Vernier calliper"
+                  width={1408}
+                  height={768}
+                  loading="lazy"
+                />
+                <figcaption>
+                  Material selection — face veneer, cross-laminated edge &amp; calliper verification.
+                </figcaption>
+              </figure>
             </div>
 
             <div>
-              <p className="lead" style={{ marginBottom: '1.25rem' }}>
+              <p className="lead" style={{ marginBottom: '1rem' }}>
                 NEOM Panels Pvt. Ltd. is an India-origin engineered wood panel company built around
                 material knowledge, disciplined manufacturing coordination and long-term industry
                 partnerships.
               </p>
-              <p className="body-muted" style={{ marginBottom: '2rem' }}>
+              <p className="body-muted" style={{ marginBottom: '1.5rem' }}>
                 From commercial plywood and hardwood panels to packing grade solutions and
                 specialized engineered panel development, our work connects material research and
                 production realities with the exacting demands of workshops, architects and
@@ -94,33 +107,33 @@ export default async function HomePage() {
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-                  gap: '1.25rem',
-                  paddingTop: '1.5rem',
-                  marginBottom: '2rem',
-                  borderTop: '1px solid var(--neom-rule)'
+                  gap: '1rem',
+                  paddingTop: '1.25rem',
+                  marginBottom: '1.65rem',
+                  borderTop: '1px solid var(--neom-hairline)'
                 }}
               >
                 <div>
-                  <span className="mono-label" style={{ display: 'block', marginBottom: '0.35rem', color: 'var(--neom-brass)' }}>
+                  <span className="mono-label" style={{ display: 'block', marginBottom: '0.3rem', color: 'var(--neom-brass-text)' }}>
                     01 · Research
                   </span>
-                  <span style={{ fontSize: '0.88rem', color: 'var(--neom-ink)', lineHeight: 1.5 }}>
+                  <span style={{ fontSize: '0.86rem', color: 'var(--neom-ink)', lineHeight: 1.5 }}>
                     Core composition, veneer science &amp; bonding systems.
                   </span>
                 </div>
                 <div>
-                  <span className="mono-label" style={{ display: 'block', marginBottom: '0.35rem', color: 'var(--neom-brass)' }}>
+                  <span className="mono-label" style={{ display: 'block', marginBottom: '0.3rem', color: 'var(--neom-brass-text)' }}>
                     02 · Engineering
                   </span>
-                  <span style={{ fontSize: '0.88rem', color: 'var(--neom-ink)', lineHeight: 1.5 }}>
+                  <span style={{ fontSize: '0.86rem', color: 'var(--neom-ink)', lineHeight: 1.5 }}>
                     Application-led panel architecture &amp; calibration.
                   </span>
                 </div>
                 <div>
-                  <span className="mono-label" style={{ display: 'block', marginBottom: '0.35rem', color: 'var(--neom-brass)' }}>
+                  <span className="mono-label" style={{ display: 'block', marginBottom: '0.3rem', color: 'var(--neom-brass-text)' }}>
                     03 · Supply
                   </span>
-                  <span style={{ fontSize: '0.88rem', color: 'var(--neom-ink)', lineHeight: 1.5 }}>
+                  <span style={{ fontSize: '0.86rem', color: 'var(--neom-ink)', lineHeight: 1.5 }}>
                     Own &amp; partner production with phased commercial delivery.
                   </span>
                 </div>
@@ -550,11 +563,11 @@ export default async function HomePage() {
                   href={getWhatsAppHref('Hello NEOM Panels, I would like to discuss a panel requirement.')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-link text-link--light"
-                  style={{ marginLeft: '0.75rem' }}
+                  className="social-icon-btn social-icon-btn--wa"
+                  aria-label="Message NEOM Panels on WhatsApp"
+                  title="WhatsApp NEOM Panels"
                 >
-                  <PhoneCall size={14} />
-                  WhatsApp Desk ↗
+                  <WhatsAppIcon size={18} />
                 </a>
               </div>
             </div>

@@ -12,6 +12,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { COMPANY_INFO, getWhatsAppHref } from '@/lib/neom-data';
+import { WhatsAppIcon } from '@/components/BrandIcons';
 
 const INITIAL_GREETING = {
   id: 'welcome',
@@ -201,10 +202,11 @@ export default function NeomAssistant() {
               href={getWhatsAppHref('general')}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary btn-sm"
+              className="social-icon-btn social-icon-btn--wa-solid"
+              aria-label={`Message NEOM Panels on WhatsApp (${COMPANY_INFO.phoneDisplay})`}
+              title={`WhatsApp ${COMPANY_INFO.phoneDisplay}`}
             >
-              <PhoneCall size={14} />
-              WhatsApp {COMPANY_INFO.phoneDisplay}
+              <WhatsAppIcon size={19} />
             </a>
           </div>
         </div>

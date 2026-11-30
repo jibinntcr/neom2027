@@ -626,12 +626,12 @@ textarea {
 }
 
 .section {
-  padding-block: clamp(4.25rem, 8vw, 7.25rem);
+  padding-block: clamp(2.75rem, 4.5vw, 4.25rem);
   position: relative;
 }
 
 .section-sm {
-  padding-block: clamp(2.75rem, 4.5vw, 4rem);
+  padding-block: clamp(2rem, 3.25vw, 3rem);
 }
 
 .section-spacing {
@@ -1999,4 +1999,85 @@ h3 em {
   .cinema-slider-arrows {
     justify-content: flex-end;
   }
+}
+
+
+/* ==========================================================================
+   TIGHTENED EDITORIAL RHYTHM & BRAND SYMBOL BUTTONS
+   ========================================================================== */
+
+.section-header {
+  margin-bottom: clamp(1.65rem, 2.8vw, 2.25rem);
+}
+
+.philosophy-plate {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--neom-hairline);
+  background-color: var(--neom-stone);
+}
+
+.philosophy-plate img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.philosophy-plate figcaption {
+  padding: 0.65rem 0.9rem;
+  font-size: 0.78rem;
+  color: var(--neom-muted);
+  border-top: 1px solid var(--neom-hairline);
+}
+
+.social-icon-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.social-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 239, 230, 0.28);
+  background: rgba(243, 239, 230, 0.05);
+  color: var(--neom-linen);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 200ms ease;
+}
+
+.social-icon-btn:hover {
+  background: var(--neom-linen);
+  border-color: var(--neom-linen);
+  color: var(--neom-obsidian);
+  transform: translateY(-1px);
+}
+
+.social-icon-btn--wa {
+  border-color: rgba(37, 211, 102, 0.55);
+  color: #4CE083;
+}
+
+.social-icon-btn--wa:hover {
+  background: #25D366;
+  border-color: #25D366;
+  color: #0A1612;
+}
+
+.social-icon-btn--wa-solid {
+  width: 40px;
+  height: 40px;
+  background: #1FA855;
+  border-color: #1FA855;
+  color: #FFFFFF;
+}
+
+.social-icon-btn--wa-solid:hover {
+  background: #188C46;
+  border-color: #188C46;
+  color: #FFFFFF;
 }
