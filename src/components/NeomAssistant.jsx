@@ -160,63 +160,48 @@ export default function NeomAssistant() {
 
   return (
     <>
-      {/* Reserved Structural Support Strip (Zero floating collision with forms, CTAs or footer links) */}
+      {/* Left-Side Floating Quick-Access Dock (WhatsApp Symbol + NEOM Chat Assistant) */}
       <div
+        className="neom-float-dock"
         role="region"
-        aria-label="Material assistance and direct WhatsApp desk"
-        style={{
-          backgroundColor: 'var(--neom-color-ivory-muted)',
-          borderTop: '1px solid var(--neom-color-rule-graphite)',
-          paddingBlock: '0.95rem'
-        }}
+        aria-label="Quick access WhatsApp and NEOM Assistant"
       >
-        <div
-          className="container"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '0.85rem'
-          }}
+        <a
+          href={getWhatsAppHref('general')}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="neom-float-btn neom-float-btn--wa"
+          aria-label={`Message NEOM Panels on WhatsApp (${COMPANY_INFO.phoneDisplay})`}
+          title={`WhatsApp ${COMPANY_INFO.phoneDisplay}`}
         >
-          <div style={{ fontSize: '0.92rem', color: 'var(--neom-color-ink)' }}>
-            <strong>Need quick help selecting a panel grade?</strong>{' '}
-            <span style={{ color: 'var(--neom-color-text-secondary)' }}>
-              Ask the NEOM Assistant or message our commercial desk directly.
-            </span>
-          </div>
+          <span className="neom-float-btn__icon">
+            <WhatsAppIcon size={22} />
+          </span>
+          <span className="neom-float-btn__label">{COMPANY_INFO.phoneDisplay}</span>
+        </a>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              onClick={() => setOpen((v) => !v)}
-              aria-expanded={open}
-            >
-              <MessageSquare size={15} />
-              {open ? 'Close NEOM Assistant' : 'Ask NEOM Assistant'}
-            </button>
-
-            <a
-              href={getWhatsAppHref('general')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-btn social-icon-btn--wa-solid"
-              aria-label={`Message NEOM Panels on WhatsApp (${COMPANY_INFO.phoneDisplay})`}
-              title={`WhatsApp ${COMPANY_INFO.phoneDisplay}`}
-            >
-              <WhatsAppIcon size={19} />
-            </a>
-          </div>
-        </div>
+        <button
+          type="button"
+          className={`neom-float-btn neom-float-btn--chat${open ? ' is-open' : ''}`}
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-label={open ? 'Close NEOM Assistant' : 'Open NEOM Assistant'}
+          title={open ? 'Close NEOM Assistant' : 'NEOM Material Assistant'}
+        >
+          <span className="neom-float-btn__icon">
+            {open ? <X size={20} /> : <MessageSquare size={20} />}
+          </span>
+          <span className="neom-float-btn__label">
+            {open ? 'Close Assistant' : 'NEOM Assistant'}
+          </span>
+        </button>
       </div>
 
-      {/* Accessible On-Demand Assistant Modal/Drawer */}
+      {/* Accessible On-Demand Assistant Drawer (Anchored Bottom-Left) */}
       {open && (
         <div
           className="product-modal-backdrop"
-          style={{ alignItems: 'flex-end', justifyContent: 'flex-end', padding: '1rem' }}
+          style={{ alignItems: 'flex-end', justifyContent: 'flex-start', padding: '1rem 1rem 5.5rem 1.25rem' }}
           onClick={() => setOpen(false)}
         >
           <aside

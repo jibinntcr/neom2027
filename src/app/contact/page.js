@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, PhoneCall, ArrowUpRight, Search } from 'lucide-react';
 import { COMPANY_INFO, getWhatsAppHref } from '@/lib/neom-data';
+import { WhatsAppIcon } from '@/components/BrandIcons';
 import { buildPageMetadata } from '@/lib/seo';
 import ContactFormClient from '@/components/ContactFormClient';
 
@@ -123,13 +124,13 @@ export default function ContactPage() {
 
               <div className="arch-card">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                  <PhoneCall size={16} color="#10372B" />
+                  <WhatsAppIcon size={17} />
                   <span className="mono-label" style={{ color: 'var(--neom-color-forest)' }}>
-                    WhatsApp Desks by Topic
+                    Direct Topic Channels
                   </span>
                 </div>
                 <p className="body-muted" style={{ fontSize: '0.86rem', margin: '0 0 0.85rem' }}>
-                  Open a pre-addressed WhatsApp message for quick questions:
+                  Open a pre-addressed message directly with our team:
                 </p>
                 <div style={{ display: 'grid', gap: '0.45rem' }}>
                   {WHATSAPP_CHANNELS.map((ch) => (

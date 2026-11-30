@@ -9,6 +9,7 @@ import {
 } from '@/lib/neom-data';
 import { getAllPosts } from '@/lib/posts-store';
 import { buildPageMetadata } from '@/lib/seo';
+import { WhatsAppIcon } from '@/components/BrandIcons';
 import ProductDetailGalleryClient from '@/components/ProductDetailGalleryClient';
 
 function resolveProductRecord(slug) {
@@ -313,10 +314,11 @@ export default async function ProductDetailPage({ params }) {
                     href={getWhatsAppHref(product.whatsappType || 'product')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-outline"
+                    className="social-icon-btn social-icon-btn--wa-solid"
+                    aria-label={`Message on WhatsApp about ${product.name}`}
+                    title="WhatsApp Desk"
                   >
-                    <PhoneCall size={15} />
-                    WhatsApp Desk
+                    <WhatsAppIcon size={19} />
                   </a>
                 </div>
               </div>

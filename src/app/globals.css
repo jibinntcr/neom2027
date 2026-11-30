@@ -2081,3 +2081,141 @@ h3 em {
   border-color: #188C46;
   color: #FFFFFF;
 }
+
+
+/* ==========================================================================
+   LEFT-SIDE FLOATING QUICK-ACCESS DOCK (WHATSAPP + NEOM ASSISTANT)
+   ========================================================================== */
+
+.neom-float-dock {
+  position: fixed;
+  left: 20px;
+  bottom: 22px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.neom-float-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(10, 22, 18, 0.28);
+  transition: transform 240ms var(--neom-ease-out), box-shadow 240ms ease, background-color 220ms ease;
+}
+
+.neom-float-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(10, 22, 18, 0.36);
+}
+
+.neom-float-btn__icon {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.neom-float-btn__label {
+  max-width: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding-right: 0;
+  transition: max-width 320ms var(--neom-ease-out), opacity 220ms ease, padding-right 260ms ease;
+}
+
+.neom-float-btn:hover .neom-float-btn__label,
+.neom-float-btn:focus-visible .neom-float-btn__label {
+  max-width: 170px;
+  opacity: 1;
+  padding-right: 1.05rem;
+}
+
+.neom-float-btn--wa {
+  background-color: #1FA855;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.neom-float-btn--wa:hover {
+  background-color: #189147;
+}
+
+.neom-float-btn--chat {
+  background-color: var(--neom-obsidian);
+  color: #E8CDA4;
+  border-color: rgba(232, 205, 164, 0.45);
+}
+
+.neom-float-btn--chat:hover,
+.neom-float-btn--chat.is-open {
+  background-color: var(--neom-forest);
+  color: #FFFFFF;
+  border-color: #E8CDA4;
+}
+
+@media (max-width: 640px) {
+  .neom-float-dock {
+    left: 14px;
+    bottom: 16px;
+    gap: 0.55rem;
+  }
+
+  .neom-float-btn {
+    height: 44px;
+  }
+
+  .neom-float-btn__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .neom-float-btn:hover .neom-float-btn__label {
+    max-width: 0;
+    opacity: 0;
+    padding-right: 0;
+  }
+}
+
+/* Unified Architectural Polish for Inner Page Cards & Forms */
+.arch-card {
+  background-color: var(--neom-white);
+  border: 1px solid var(--neom-hairline);
+  border-radius: 0;
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.arch-card:hover {
+  border-color: var(--neom-hairline-strong);
+}
+
+.arch-card-dark {
+  background-color: rgba(243, 239, 230, 0.04);
+  border: 1px solid var(--neom-hairline-dark);
+  border-radius: 0;
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+}
+
+.media-card {
+  border-radius: 0;
+  border: 1px solid var(--neom-hairline);
+  background-color: var(--neom-white);
+}
+
+.doc-figure {
+  border-radius: 0;
+  border: 1px solid var(--neom-hairline);
+}

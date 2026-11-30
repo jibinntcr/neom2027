@@ -9,6 +9,7 @@ import {
 } from '@/lib/neom-data';
 import { buildPageMetadata } from '@/lib/seo';
 import ProductsExplorerClient from '@/components/ProductsExplorerClient';
+import { WhatsAppIcon } from '@/components/BrandIcons';
 
 export const metadata = buildPageMetadata({
   absoluteTitle: 'Products & Panel Solutions | NEOM Panels',
@@ -253,10 +254,11 @@ export default function ProductsPage() {
                 href={getWhatsAppHref('manufacturing')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-outline"
+                className="social-icon-btn social-icon-btn--wa-solid"
+                aria-label="Message Manufacturing Desk on WhatsApp"
+                title="WhatsApp Manufacturing Desk"
               >
-                <PhoneCall size={15} />
-                WhatsApp Desk
+                <WhatsAppIcon size={19} />
               </a>
             </div>
           </div>
