@@ -3,7 +3,13 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Phone, ChevronDown, ArrowUpRight, Search } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Phone,
+  ChevronDown,
+  Search
+} from 'lucide-react';
 import { COMPANY_INFO } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
 import SiteSearchModal from '@/components/SiteSearchModal';
@@ -234,7 +240,7 @@ export default function Navbar() {
               className="intl-header__cta nav-cta-desktop"
             >
               Enquire
-              <ArrowUpRight size={14} />
+
             </Link>
 
             <button
@@ -273,7 +279,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen(false)}
           >
             <span>Products &amp; Panel Solutions</span>
-            <ArrowUpRight size={18} />
+
           </Link>
 
           <div className="mobile-subchips" aria-label="Direct product shortcuts">
@@ -297,7 +303,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen(false)}
           >
             <span>Industries &amp; Applications</span>
-            <ArrowUpRight size={18} />
+
           </Link>
 
           <div className="mobile-drawer-group-label">Resources &amp; Guides</div>
@@ -310,7 +316,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen(false)}
             >
               <span>{item.title}</span>
-              <ArrowUpRight size={18} />
+
             </Link>
           ))}
 
@@ -324,7 +330,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen(false)}
             >
               <span>{item.title}</span>
-              <ArrowUpRight size={18} />
+
             </Link>
           ))}
 
@@ -334,7 +340,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen(false)}
           >
             <span>Contact Desk</span>
-            <ArrowUpRight size={18} />
+
           </Link>
 
           <div style={{ display: 'grid', gap: '0.75rem', marginTop: '2rem' }}>
@@ -345,7 +351,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen(false)}
             >
               Start Project Enquiry
-              <ArrowUpRight size={15} />
+
             </Link>
             <a href={COMPANY_INFO.phoneHref} className="btn btn-outline-light" style={{ width: '100%' }}>
               <Phone size={15} />

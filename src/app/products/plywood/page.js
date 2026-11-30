@@ -40,7 +40,6 @@ export default function PlywoodFamilyPage() {
                   className="btn btn-gold"
                 >
                   <span>Enquire on Plywood</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   href="/enquiry?type=Sample+Request&family=Structural+%26+Specialty+Plywood"
@@ -103,7 +102,6 @@ export default function PlywoodFamilyPage() {
                   className="btn btn-primary btn-sm"
                 >
                   <span>Enquire on Premium Plywood</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </article>
@@ -131,7 +129,6 @@ export default function PlywoodFamilyPage() {
                   className="btn btn-primary btn-sm"
                 >
                   <span>Enquire on Marine Plywood</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </article>
@@ -159,7 +156,6 @@ export default function PlywoodFamilyPage() {
                   className="btn btn-primary btn-sm"
                 >
                   <span>Enquire on BWR / BWP</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </article>
@@ -181,13 +177,12 @@ export default function PlywoodFamilyPage() {
             <div className="spec-guidance-actions">
               <Link href="/brands/starwoods" className="btn btn-primary">
                 <span>Explore Starwoods</span>
-                <span aria-hidden="true">→</span>
               </Link>
               <Link href="/brands/neom-packing-plywood" className="btn btn-secondary">
                 <span>Explore NEOM Packing Plywood</span>
               </Link>
               <Link href="/products/engineered-boards" className="btn btn-secondary">
-                <span>Next: Engineered Boards →</span>
+                <span>Next: Engineered Boards</span>
               </Link>
             </div>
           </div>

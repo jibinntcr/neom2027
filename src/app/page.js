@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Phone, Search } from 'lucide-react';
+import { Phone, Search } from 'lucide-react';
 import {
   COMPANY_INFO,
   PRODUCT_CATALOG,
@@ -95,7 +95,7 @@ export default async function HomePage() {
             </div>
             <Link href="/products" className="text-link">
               View Full Catalogue
-              <ArrowRight size={15} />
+
             </Link>
           </div>
 
@@ -135,13 +135,13 @@ export default async function HomePage() {
 
                     <div className="gallery-plate-actions">
                       <Link href={`/products/${product.slug}`} className="text-link">
-                        View Specifications <ArrowRight size={14} />
+                        View Specifications
                       </Link>
                       <Link
                         href={`/contact?${product.enquiryParams}`}
                         className="gallery-plate-enquire"
                       >
-                        Enquire ↗
+                        Enquire
                       </Link>
                     </div>
                   </div>
@@ -204,7 +204,7 @@ export default async function HomePage() {
               <div className="btn-group" style={{ marginTop: '2rem' }}>
                 <Link href="/products#starwood" className="btn btn-light btn-sm">
                   Explore STARWOOD Tiers
-                  <ArrowRight size={14} />
+
                 </Link>
                 <Link href="/brands/starwoods" className="btn btn-outline-light btn-sm">
                   Brand Overview
@@ -241,10 +241,10 @@ export default async function HomePage() {
               <div className="btn-group">
                 <Link href="/products#engineered-panel-development" className="btn btn-primary btn-sm">
                   Development Scope
-                  <ArrowRight size={14} />
+
                 </Link>
                 <Link href="/partnerships" className="text-link" style={{ marginLeft: '0.35rem' }}>
-                  Partnerships &amp; Growth →
+                  Partnerships &amp; Growth
                 </Link>
               </div>
             </div>
@@ -274,7 +274,7 @@ export default async function HomePage() {
             </div>
             <Link href="/industries" className="text-link">
               All Seven Industries
-              <ArrowRight size={15} />
+
             </Link>
           </div>
 
@@ -306,7 +306,7 @@ export default async function HomePage() {
               </p>
               <Link href="/about#manufacturing" className="text-link text-link--light">
                 Explore Manufacturing &amp; Six Capabilities
-                <ArrowRight size={15} />
+
               </Link>
             </div>
           </div>
@@ -396,10 +396,10 @@ export default async function HomePage() {
             </div>
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
               <Link href="/materials-intelligence" className="text-link">
-                Materials Intelligence <ArrowRight size={14} />
+                Materials Intelligence
               </Link>
               <Link href="/blog" className="text-link">
-                Company Blog <ArrowRight size={14} />
+                Company Blog
               </Link>
             </div>
           </div>
@@ -420,10 +420,10 @@ export default async function HomePage() {
                 </p>
                 <div className="btn-group">
                   <Link href={`/materials-intelligence/${leadGuide.slug}`} className="btn btn-primary btn-sm">
-                    Read Guide <ArrowRight size={14} />
+                    Read Guide
                   </Link>
                   <Link href="/resources" className="text-link" style={{ marginLeft: '0.4rem' }}>
-                    Technical Resources →
+                    Technical Resources
                   </Link>
                 </div>
               </article>
@@ -441,7 +441,7 @@ export default async function HomePage() {
                     </Link>
                   </h4>
                   <span className="mono-label" style={{ color: 'var(--neom-brass)' }}>
-                    {post.readingTime} →
+                    {post.readingTime}
                   </span>
                 </article>
               ))}
@@ -471,7 +471,7 @@ export default async function HomePage() {
               <div className="btn-group">
                 <Link href="/contact?category=Project+Supply" className="btn btn-light">
                   Project Supply Enquiry
-                  <ArrowUpRight size={15} />
+
                 </Link>
                 <Link href="/track-enquiry" className="btn btn-outline-light">
                   <Search size={14} />

@@ -38,7 +38,6 @@ export default function ResourcesPage() {
           <div className="page-header-cta-row" style={{ marginTop: '1.75rem' }}>
             <Link href="/enquiry?type=Product+information" className="btn btn-gold">
               <span>Request Product Information</span>
-              <span aria-hidden="true">→</span>
             </Link>
             <Link href="/enquiry?type=Sample+Request" className="btn btn-outline-light">
               <span>Submit a Sample Request</span>

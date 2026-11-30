@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { getAllPosts } from '@/lib/posts-store';
 import { buildPageMetadata } from '@/lib/seo';
 import KnowledgeCentreClient from '@/components/KnowledgeCentreClient';
@@ -84,7 +83,7 @@ export default async function BlogPage() {
                   </p>
                   <div>
                     <Link href={`/blog/${leadPost.slug}`} className="btn btn-primary btn-sm">
-                      Read Article <ArrowRight size={14} />
+                      Read Article
                     </Link>
                   </div>
                 </div>

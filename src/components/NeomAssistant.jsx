@@ -7,7 +7,6 @@ import {
   X,
   Send,
   RotateCcw,
-  ArrowUpRight,
   PhoneCall,
   CheckCircle2
 } from 'lucide-react';
@@ -218,7 +217,7 @@ export default function NeomAssistant() {
                 <span className="neom-assistant-nudge__text">
                   Need help choosing the right plywood grade or thickness?
                 </span>
-                <span className="neom-assistant-nudge__cta">Ask a quick question →</span>
+                <span className="neom-assistant-nudge__cta">Ask a quick question</span>
               </button>
             </div>
           )}
@@ -411,7 +410,7 @@ export default function NeomAssistant() {
                           className="text-link"
                           style={{ marginTop: '0.55rem', fontSize: '0.84rem' }}
                         >
-                          {m.cta.label} <ArrowUpRight size={13} />
+                          {m.cta.label}
                         </Link>
                       )}
                       {Array.isArray(m.followUps) && m.followUps.length > 0 && (

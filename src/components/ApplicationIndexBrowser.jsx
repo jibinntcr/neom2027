@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowRight,
   ChevronLeft,
   ChevronRight,
   CheckCircle2,
@@ -153,7 +152,7 @@ export default function ApplicationIndexBrowser({ industries = [] }) {
               <div className="ind-ux__product-pills">
                 {relatedProducts.map((prod) => (
                   <Link key={prod.href + prod.name} href={prod.href} className="ind-ux__product-pill">
-                    {prod.name} ↗
+                    {prod.name}
                   </Link>
                 ))}
               </div>
@@ -163,7 +162,7 @@ export default function ApplicationIndexBrowser({ industries = [] }) {
           <div className="btn-group" style={{ marginTop: '1.5rem' }}>
             <Link href={`/industries#${active.id}`} className="btn btn-primary btn-sm">
               Explore {active.title}
-              <ArrowRight size={14} />
+
             </Link>
             <Link
               href={`/contact?category=Project+Supply&product=${encodeURIComponent(active.title)}`}

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 const DISCIPLINES = [
   {
@@ -102,7 +101,7 @@ export default function WhoWeAreEditorial() {
                 <span className="who-plate__caption-text">{active.caption}</span>
                 <Link href={active.deepLinkHref} className="who-plate__deep-link">
                   <span>{active.deepLinkLabel}</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
+
                 </Link>
               </figcaption>
             </div>
@@ -139,9 +138,6 @@ export default function WhoWeAreEditorial() {
                       <span className="who-ledger__title">{item.label}</span>
                       <span className="who-ledger__desc">{item.summary}</span>
                     </span>
-                    <span className="who-ledger__arrow" aria-hidden="true">
-                      <ArrowRight size={15} />
-                    </span>
                   </button>
                 );
               })}
@@ -150,11 +146,11 @@ export default function WhoWeAreEditorial() {
             <div className="who-actions">
               <Link href="/about" className="btn btn-dark who-actions__primary">
                 About NEOM Panels
-                <ArrowRight size={15} />
+
               </Link>
               <Link href="/leadership" className="who-actions__secondary">
                 Management &amp; Leadership
-                <ArrowUpRight size={15} />
+
               </Link>
             </div>
           </div>

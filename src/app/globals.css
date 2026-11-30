@@ -4511,7 +4511,7 @@ form.arch-card {
 .who-ledger__row {
   position: relative;
   display: grid;
-  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
   align-items: start;
   gap: 0.9rem;
   width: 100%;

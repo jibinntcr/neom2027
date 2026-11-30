@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, PhoneCall, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, PhoneCall, CheckCircle2 } from 'lucide-react';
 import {
   PRODUCT_CATALOG,
   STARWOOD_TIERS,
@@ -308,7 +308,7 @@ export default async function ProductDetailPage({ params }) {
                     className="btn btn-primary"
                   >
                     Enquire for {product.name}
-                    <ArrowRight size={15} />
+
                   </Link>
                   <a
                     href={getWhatsAppHref(product.whatsappType || 'product')}
@@ -396,7 +396,7 @@ export default async function ProductDetailPage({ params }) {
                     className="text-link"
                     style={{ fontSize: '1.05rem' }}
                   >
-                    {relatedGuide.title} ({relatedGuide.readingTime}) →
+                    {relatedGuide.title} ({relatedGuide.readingTime})
                   </Link>
                 </div>
               )}

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, PhoneCall } from 'lucide-react';
+import { PhoneCall } from 'lucide-react';
 import {
   STARWOOD_TIERS,
   FUTURE_PORTFOLIO_CATEGORIES,
@@ -218,7 +218,7 @@ export default function ProductsPage() {
 
                   <div className="btn-group" style={{ marginTop: 'auto' }}>
                     <Link href={`/products/${tier.id}`} className="btn btn-primary btn-sm">
-                      View Details <ArrowRight size={14} />
+                      View Details
                     </Link>
                     <Link href={tier.enquiryHref} className="btn btn-outline btn-sm">
                       Enquire
@@ -248,7 +248,7 @@ export default function ProductsPage() {
             <div className="btn-group">
               <Link href="/contact?category=Contract+Manufacturing" className="btn btn-primary">
                 Explore Contract Manufacturing
-                <ArrowRight size={15} />
+
               </Link>
               <a
                 href={getWhatsAppHref('manufacturing')}

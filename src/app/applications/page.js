@@ -32,7 +32,6 @@ export default function ApplicationsPage() {
           <div className="page-header-cta-row" style={{ marginTop: '1.75rem' }}>
             <Link href="/enquiry" className="btn btn-gold">
               <span>Business Enquiry</span>
-              <span aria-hidden="true">→</span>
             </Link>
             <Link href="/brands" className="btn btn-outline-light">
               <span>Explore Our Brands</span>
@@ -92,7 +91,6 @@ export default function ApplicationsPage() {
                       className="btn btn-primary"
                     >
                       <span>Discuss Furniture Requirements</span>
-                      <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>
@@ -129,7 +127,6 @@ export default function ApplicationsPage() {
                       className="btn btn-primary"
                     >
                       <span>Discuss Packaging Plywood</span>
-                      <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>
@@ -197,7 +194,6 @@ export default function ApplicationsPage() {
                       className="btn btn-primary"
                     >
                       <span>Discuss Project Supply</span>
-                      <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>
@@ -240,7 +236,6 @@ export default function ApplicationsPage() {
                       className="btn btn-primary"
                     >
                       <span>Start a Trade Conversation</span>
-                      <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>

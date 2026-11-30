@@ -1,6 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Calendar, Clock, User, FileText } from 'lucide-react';
+import {
+  ArrowLeft,
+  Calendar,
+  Clock,
+  User,
+  FileText
+} from 'lucide-react';
 import { getAllPosts, getPostBySlug } from '@/lib/posts-store';
 import { buildPageMetadata } from '@/lib/seo';
 import NewsletterSection from '@/components/NewsletterSection';
@@ -265,10 +271,10 @@ export default async function ArticleDetailPage({ params }) {
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                     <Link href={prod.href} className="text-link" style={{ fontSize: '0.88rem' }}>
-                      Inspect Product →
+                      Inspect Product
                     </Link>
                     <Link href={prod.enquiryHref} className="text-link" style={{ fontSize: '0.88rem' }}>
-                      Enquire Grade →
+                      Enquire Grade
                     </Link>
                   </div>
                 </div>
@@ -303,7 +309,7 @@ export default async function ArticleDetailPage({ params }) {
               All Materials Intelligence Briefs
             </Link>
             <Link href="/contact" className="btn btn-primary btn-sm">
-              Discuss Your Application <ArrowRight size={14} />
+              Discuss Your Application
             </Link>
           </div>
         </div>

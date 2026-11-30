@@ -1,0 +1,59 @@
+{
+  "brand": "NEOM Panels Pvt. Ltd.",
+  "tagline": "Engineered For Excellence",
+  "canonicalDomain": "https://www.neompanels.com",
+  "referenceDeployment": "https://neom2027.vercel.app",
+  "color": {
+    "core": {
+      "forest": { "value": "#10372B", "rgb": "16, 55, 43", "cmyk": "88, 42, 74, 48", "usage": "Primary brand surface, primary CTA buttons, table headers" },
+      "deepGreen": { "value": "#0B2119", "rgb": "11, 33, 25", "cmyk": "90, 52, 74, 68", "usage": "Hero dark canvas, footer, catalogue spine, reverse logo ground" },
+      "paper": { "value": "#F7F5EF", "rgb": "247, 245, 239", "cmyk": "3, 3, 6, 0", "usage": "Primary page ground, technical sheet surface" },
+      "paperElevated": { "value": "#EFECE3", "rgb": "239, 236, 227", "cmyk": "6, 6, 11, 0", "usage": "Secondary panel blocks, zebra table rows" },
+      "white": { "value": "#FFFFFF", "rgb": "255, 255, 255", "cmyk": "0, 0, 0, 0", "usage": "Form inputs, specification cards, master logo light lockup ground" },
+      "ink": { "value": "#202923", "rgb": "32, 41, 35", "cmyk": "78, 62, 70, 68", "usage": "Primary headings, body copy, technical data values" },
+      "secondaryText": { "value": "#536158", "rgb": "83, 97, 88", "cmyk": "66, 48, 58, 28", "usage": "Secondary descriptions, photo captions, field help text" },
+      "restrainedBrass": { "value": "#A47B42", "rgb": "164, 123, 66", "cmyk": "32, 49, 82, 12", "usage": "Restrained accent: calliper dimension ticks, active tab indicator, tier rules" }
+    },
+    "logoArtworkReconciliation": {
+      "iconLeftStemForest": "#134D1C",
+      "iconUpperPlyLeaf": "#8EC641",
+      "iconLowerPlyMidGreen": "#266A27",
+      "iconRightVeneerTimber": "#E8D3B3",
+      "wordmarkLightPrimary": "#0B411B",
+      "wordmarkDarkReverseAccent": "#A6D876",
+      "liveHeaderTagline": "#1B4228"
+    },
+    "accessibilityPairs": [
+      { "foreground": "#202923", "background": "#F7F5EF", "ratio": "13.4:1", "wcag": "AAA (Body & Headings)" },
+      { "foreground": "#536158", "background": "#F7F5EF", "ratio": "5.9:1", "wcag": "AA (Body & Captions)" },
+      { "foreground": "#10372B", "background": "#F7F5EF", "ratio": "11.6:1", "wcag": "AAA (Headings & Links)" },
+      { "foreground": "#FFFFFF", "background": "#10372B", "ratio": "12.6:1", "wcag": "AAA (Primary Buttons & Headers)" },
+      { "foreground": "#F7F5EF", "background": "#0B2119", "ratio": "14.8:1", "wcag": "AAA (Dark Hero & Footer)" },
+      { "foreground": "#A47B42", "background": "#0B2119", "ratio": "5.1:1", "wcag": "AA (Brass Accents on Deep Green)" },
+      { "foreground": "#202923", "background": "#FFFFFF", "ratio": "14.5:1", "wcag": "AAA (Data Tables & Forms)" }
+    ]
+  },
+  "typography": {
+    "primarySans": "Source Sans 3",
+    "editorialSerif": "Spectral",
+    "fallbackStack": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    "numericFeatureSettings": "'tnum' 1, 'lnum' 1"
+  },
+  "layout": {
+    "maxWidth": "1280px",
+    "desktopColumns": 12,
+    "desktopGutter": "24px",
+    "tabletColumns": 8,
+    "tabletGutter": "20px",
+    "mobileColumns": 4,
+    "mobileGutter": "16px",
+    "triPartComposition": {
+      "name": "Face · Edge · Application",
+      "ratios": {
+        "catalogue": "40% Face / 20% Exposed Edge / 40% Real Application",
+        "websiteDesktop": "5 cols Face / 2 cols Exposed Edge / 5 cols Real Application",
+        "mobile": "Stacked vertical or 65% Face + 35% Edge top split over 100% Application card"
+      }
+    }
+  }
+}

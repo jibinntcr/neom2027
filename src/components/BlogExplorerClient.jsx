@@ -188,9 +188,6 @@ export default function BlogExplorerClient({ initialPosts = [] }) {
         </span>
         <Link href="/enquiry" className="editorial-link" style={{ fontSize: '0.875rem' }}>
           <span>Request Technical Specification or Quotation</span>
-          <span className="link-arrow" aria-hidden="true">
-            →
-          </span>
         </Link>
       </div>
 
@@ -246,7 +243,7 @@ export default function BlogExplorerClient({ initialPosts = [] }) {
                 <div className="blog-featured-footer">
                   <span className="blog-author-tag">By {featuredPost.author}</span>
                   <Link href={`/blog/${featuredPost.slug}`} className="btn btn--primary">
-                    Read Full Article →
+                    Read Full Article
                   </Link>
                 </div>
               </div>
@@ -293,9 +290,6 @@ export default function BlogExplorerClient({ initialPosts = [] }) {
                       <span className="blog-read-time">{post.readingTime || '5 min read'}</span>
                       <Link href={`/blog/${post.slug}`} className="editorial-link">
                         <span>Read Article</span>
-                        <span className="link-arrow" aria-hidden="true">
-                          →
-                        </span>
                       </Link>
                     </div>
                   </div>

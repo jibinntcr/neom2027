@@ -150,7 +150,6 @@ export default function GovernancePage() {
                   {policy.href ? (
                     <Link href={policy.href} className="corp-text-link">
                       <span>{policy.linkLabel || 'Read Published Document'}</span>
-                      <span aria-hidden="true">→</span>
                     </Link>
                   ) : (
                     <DocumentRequestButton

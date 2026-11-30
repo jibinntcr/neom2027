@@ -1,5 +1,11 @@
 import Link from 'next/link';
-import { ArrowRight, FileText, Eye, Ruler, Droplets, Layers } from 'lucide-react';
+import {
+  FileText,
+  Eye,
+  Ruler,
+  Droplets,
+  Layers
+} from 'lucide-react';
 import { RESEARCH_CATEGORIES } from '@/lib/neom-data';
 import { getAllPosts } from '@/lib/posts-store';
 import { buildPageMetadata, getBreadcrumbJsonLd, SITE_URL } from '@/lib/seo';
@@ -212,7 +218,7 @@ export default async function MaterialsIntelligencePage() {
 
               <nav className="btn-group" aria-label="Jump to educational sections">
                 <a href="#plywood-anatomy" className="btn btn-light btn-sm">
-                  Plywood 101 <ArrowRight size={14} />
+                  Plywood 101
                 </a>
                 <a href="#panel-matcher" className="btn btn-outline-light btn-sm">
                   Choose by Room
@@ -432,7 +438,7 @@ export default async function MaterialsIntelligencePage() {
               </p>
               <Link href="/contact?category=Product+Enquiry" className="btn btn-primary btn-sm">
                 Ask Our Technical Desk
-                <ArrowRight size={14} />
+
               </Link>
             </div>
 

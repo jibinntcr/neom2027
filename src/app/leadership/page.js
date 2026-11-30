@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { LEADERSHIP_PROFILES } from '@/lib/leadership-data';
 import { GOVERNANCE_PILLARS } from '@/lib/neom-data';
 import { buildPageMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
@@ -150,7 +150,7 @@ export default function LeadershipPage() {
                     <div className="leader-monograph__actions">
                       <Link href={leader.profileHref} className="btn btn-primary btn-sm">
                         Full Executive Profile
-                        <ArrowRight size={14} />
+
                       </Link>
                       {leader.linkedin && (
                         <a
@@ -163,7 +163,7 @@ export default function LeadershipPage() {
                         >
                           <LinkedInIcon size={16} />
                           <span>LinkedIn</span>
-                          <ArrowUpRight size={13} />
+
                         </a>
                       )}
                     </div>
@@ -196,7 +196,7 @@ export default function LeadershipPage() {
             </div>
             <Link href="/about" className="btn btn-outline-light btn-sm">
               About NEOM Panels
-              <ArrowRight size={14} />
+
             </Link>
           </div>
 

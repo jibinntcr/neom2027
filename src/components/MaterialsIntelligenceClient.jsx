@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, AlertCircle, ChevronDown, BookOpen } from 'lucide-react';
+import { CheckCircle2, AlertCircle, ChevronDown, BookOpen } from 'lucide-react';
 
 const USE_CASE_GUIDES = [
   {
@@ -167,7 +167,7 @@ export function UseCaseVisualMatcher() {
           <div className="btn-group" style={{ marginTop: '1.5rem' }}>
             <Link href={current.primaryLink.href} className="btn btn-primary btn-sm">
               {current.primaryLink.label}
-              <ArrowRight size={14} />
+
             </Link>
             <Link href={current.secondaryLink.href} className="btn btn-outline btn-sm">
               {current.secondaryLink.label}
@@ -234,11 +234,11 @@ export function VisualGuideLibrary({ posts = [] }) {
                 <Link href={`/materials-intelligence/${post.slug}`} className="text-link">
                   <BookOpen size={14} aria-hidden="true" />
                   Read Guide
-                  <ArrowRight size={14} />
+
                 </Link>
                 {post.relatedProduct && (
                   <Link href={post.relatedProduct.href} className="mi-product-tag">
-                    {post.relatedProduct.label} ↗
+                    {post.relatedProduct.label}
                   </Link>
                 )}
               </div>

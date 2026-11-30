@@ -80,7 +80,6 @@ export default function BrandsPage() {
                   <div className="portfolio-actions">
                     <Link href={brand.href} className="btn btn-primary">
                       <span>{brand.actionLabel}</span>
-                      <span aria-hidden="true">→</span>
                     </Link>
                     <Link href={brand.enquiryHref} className="btn btn-secondary">
                       <span>{brand.enquiryLabel}</span>
@@ -129,7 +128,6 @@ export default function BrandsPage() {
                 <p className="corp-audience-card__summary">{cat.summary}</p>
                 <Link href={cat.href} className="corp-text-link">
                   <span>View {cat.name}</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </article>
             ))}

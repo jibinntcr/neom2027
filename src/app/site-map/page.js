@@ -75,7 +75,6 @@ export default function SiteMapPage() {
                 <p className="corp-audience-card__summary">{item.description}</p>
                 <Link href={item.path} className="corp-text-link">
                   <span>Open Page</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </article>
             ))}
@@ -94,7 +93,6 @@ export default function SiteMapPage() {
                 <p className="corp-audience-card__summary">{leader.focus}</p>
                 <Link href={leader.profileHref} className="corp-text-link">
                   <span>View Profile</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </article>
             ))}

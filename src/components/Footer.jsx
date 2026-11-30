@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Phone, Mail, Search, ArrowUpRight } from 'lucide-react';
+import { Phone, Mail, Search } from 'lucide-react';
 import { COMPANY_INFO, SOCIAL_LINKS } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
 import { SocialBrandIcon } from '@/components/BrandIcons';
@@ -78,7 +78,7 @@ export default function Footer() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
             <Link href="/contact?category=Project+Supply" className="btn btn-light btn-sm">
               Project Enquiry
-              <ArrowUpRight size={14} />
+
             </Link>
             <Link href="/track-enquiry" className="btn btn-outline-light btn-sm">
               <Search size={14} />

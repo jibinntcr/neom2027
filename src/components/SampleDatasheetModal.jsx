@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { X, CheckCircle2, FileText, ArrowRight } from 'lucide-react';
+import { X, CheckCircle2, FileText } from 'lucide-react';
 
 export default function SampleDatasheetModal({ productTitle = 'Panel Specification', onClose }) {
   const [form, setForm] = useState({
@@ -200,7 +200,7 @@ export default function SampleDatasheetModal({ productTitle = 'Panel Specificati
             >
               <FileText size={15} />
               {status === 'submitting' ? 'Submitting Request…' : 'Submit Request'}
-              <ArrowRight size={15} />
+
             </button>
           </form>
         )}

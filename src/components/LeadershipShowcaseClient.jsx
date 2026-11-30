@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, ChevronUp, ArrowUpRight, Linkedin } from 'lucide-react';
+import { ChevronDown, ChevronUp, Linkedin } from 'lucide-react';
 import { LEADERSHIP_PROFILES } from '@/lib/leadership-data';
 
 export default function LeadershipShowcaseClient() {
@@ -162,7 +162,7 @@ export default function LeadershipShowcaseClient() {
                       gap: '0.3rem'
                     }}
                   >
-                    Full Executive Profile <ArrowUpRight size={14} />
+                    Full Executive Profile
                   </Link>
                   {leader.linkedin && (
                     <a

@@ -1,6 +1,12 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, PhoneCall, ArrowUpRight, Search } from 'lucide-react';
+import {
+  Phone,
+  Mail,
+  MapPin,
+  PhoneCall,
+  Search
+} from 'lucide-react';
 import { COMPANY_INFO, getWhatsAppHref } from '@/lib/neom-data';
 import { WhatsAppIcon } from '@/components/BrandIcons';
 import { buildPageMetadata } from '@/lib/seo';
@@ -153,7 +159,7 @@ export default function ContactPage() {
                       }}
                     >
                       <span>{ch.label}</span>
-                      <ArrowUpRight size={14} color="#10372B" />
+
                     </a>
                   ))}
                 </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, PhoneCall } from 'lucide-react';
+import { CheckCircle2, PhoneCall } from 'lucide-react';
 import { getWhatsAppHref } from '@/lib/neom-data';
 import { PRODUCT_INTEREST_OPTIONS } from '@/lib/enquiry-config';
 
@@ -294,7 +294,7 @@ export default function DealerEnquiryFormClient() {
       <div className="btn-group">
         <button type="submit" disabled={status === 'submitting'} className="btn btn-primary">
           {status === 'submitting' ? 'Submitting…' : 'Become a Dealer/Distributor'}
-          <ArrowRight size={16} />
+
         </button>
         <a
           href={getWhatsAppHref('dealer')}

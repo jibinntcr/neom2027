@@ -601,7 +601,7 @@ export default function AdminPortalClient({
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                 <h2 className="heading-sm" style={{ margin: 0 }}>Recent User Enquiries</h2>
                 <button type="button" onClick={() => setTab('enquiries')} className="btn-ghost">
-                  Manage All →
+                  Manage All
                 </button>
               </div>
               <table className="spec-table">
@@ -873,7 +873,7 @@ export default function AdminPortalClient({
                           Edit Article
                         </button>
                         <Link href={`/blog/${p.slug}`} target="_blank" className="btn-ghost">
-                          View Live ↗
+                          View Live
                         </Link>
                         <button
                           type="button"

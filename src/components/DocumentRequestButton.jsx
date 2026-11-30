@@ -246,9 +246,6 @@ export default function DocumentRequestButton({
                   onClick={closeModal}
                 >
                   <span>Open Full Enquiry Form</span>
-                  <span className="link-arrow" aria-hidden="true">
-                    →
-                  </span>
                 </Link>
               </div>
             </form>

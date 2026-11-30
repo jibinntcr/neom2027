@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import {
   COMPANY_MISSION_POINTS,
   COMPANY_VALUES,
@@ -384,7 +383,7 @@ export default function AboutPage() {
           <div style={{ marginTop: '2.5rem' }}>
             <Link href="/contact" className="btn btn-light">
               Connect with Our Team
-              <ArrowRight size={15} />
+
             </Link>
           </div>
         </div>

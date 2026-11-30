@@ -158,7 +158,6 @@ export default function TeamPage() {
                   <div className="team-exec-card__footer">
                     <Link href={leader.profileHref} className="btn btn-secondary btn-sm">
                       <span>View Profile</span>
-                      <span aria-hidden="true">→</span>
                     </Link>
 
                     <div className="team-exec-card__contacts">

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Search, X, ArrowUpRight, Loader2 } from 'lucide-react';
+import { Search, X, Loader2 } from 'lucide-react';
 
 const SEARCH_TABS = ['All', 'Products', 'Industries', 'Guides & Blog', 'Leadership', 'Company', 'Pages'];
 
@@ -151,7 +151,7 @@ export default function SiteSearchModal({ open, onClose }) {
                   <span className="site-search-item__title">{item.title}</span>
                   <span className="site-search-item__sub">{item.subtitle}</span>
                 </div>
-                <ArrowUpRight size={16} className="site-search-item__arrow" aria-hidden="true" />
+
               </Link>
             ))
           )}

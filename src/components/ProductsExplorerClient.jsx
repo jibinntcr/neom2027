@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { PRODUCT_CATALOG } from '@/lib/neom-data';
 import SampleDatasheetModal from '@/components/SampleDatasheetModal';
 
@@ -176,7 +176,7 @@ export default function ProductsExplorerClient() {
                 <div className="btn-group" style={{ marginTop: 'auto' }}>
                   <Link href={`/products/${slug}`} className="btn btn-primary btn-sm">
                     Inspect Face, Edge &amp; Specs
-                    <ArrowRight size={14} />
+
                   </Link>
                   <button
                     type="button"
@@ -191,7 +191,7 @@ export default function ProductsExplorerClient() {
                     className="text-link"
                     style={{ marginLeft: '0.25rem', fontSize: '0.88rem' }}
                   >
-                    Enquire <ArrowUpRight size={13} />
+                    Enquire
                   </Link>
                 </div>
               </div>

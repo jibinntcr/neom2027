@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Layers, Minimize2, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Layers, Minimize2, Sparkles } from 'lucide-react';
 
 const PANEL_PRESETS = [
   {
@@ -198,7 +198,7 @@ export default function Hero3DShowcase() {
             <div className="btn-group" style={{ marginBottom: '2rem' }}>
               <Link href="/products" className="btn btn-light">
                 Explore Panel Solutions
-                <ArrowRight size={15} />
+
               </Link>
               <Link href="/contact?category=Project+Supply" className="btn btn-outline-light">
                 Discuss a Project
@@ -309,7 +309,7 @@ export default function Hero3DShowcase() {
                 <span className="hero3d__grade-meta">
                   <span className="hero3d__grade-kicker">{preset.badge}</span>
                   <span className="hero3d__grade-name">
-                    {preset.name} <ArrowUpRight size={13} />
+                    {preset.name}
                   </span>
                 </span>
               </Link>

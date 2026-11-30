@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 
 const HERO_SLIDES = [
   {
@@ -168,7 +168,7 @@ export default function HeroCinemaSlider({ compact = false }) {
             <div className="btn-group">
               <Link href={current.primaryCta.href} className="btn btn-light">
                 {current.primaryCta.label}
-                <ArrowRight size={15} />
+
               </Link>
               <Link href={current.secondaryCta.href} className="btn btn-outline-light">
                 {current.secondaryCta.label}

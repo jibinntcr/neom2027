@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, PhoneCall } from 'lucide-react';
+import { PhoneCall } from 'lucide-react';
 import { INDUSTRIES_LIST, COMPANY_INFO, getWhatsAppHref } from '@/lib/neom-data';
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -111,10 +111,10 @@ export default function IndustriesPage() {
                     className="btn btn-primary btn-sm"
                   >
                     Discuss {construction.title} Requirements
-                    <ArrowRight size={14} />
+
                   </Link>
                   <Link href="/products/commercial-plywood" className="text-link">
-                    Commercial Plywood Specs →
+                    Commercial Plywood Specs
                   </Link>
                 </div>
               </div>
@@ -142,7 +142,7 @@ export default function IndustriesPage() {
                 href={`/contact?category=Product+Enquiry&product=${encodeURIComponent(furniture.title)}`}
                 className="btn btn-primary btn-sm"
               >
-                Discuss Furniture Materials <ArrowRight size={14} />
+                Discuss Furniture Materials
               </Link>
             </div>
 
@@ -195,7 +195,7 @@ export default function IndustriesPage() {
                 </div>
                 <div style={{ paddingTop: '1rem', borderTop: '1px solid var(--neom-color-rule-subtle)' }}>
                   <Link href="/products/commercial-plywood" className="text-link">
-                    Inspect Commercial Plywood &amp; STARWOOD →
+                    Inspect Commercial Plywood &amp; STARWOOD
                   </Link>
                 </div>
               </div>
@@ -232,7 +232,7 @@ export default function IndustriesPage() {
                     Connect with Specification Desk
                   </Link>
                   <Link href="/products/hardwood-panels" className="text-link">
-                    Hardwood Panels &amp; SUPREME →
+                    Hardwood Panels &amp; SUPREME
                   </Link>
                 </div>
               </div>
@@ -292,7 +292,7 @@ export default function IndustriesPage() {
                   href={`/contact?category=Product+Enquiry&product=${encodeURIComponent(modular.title)}`}
                   className="btn btn-primary btn-sm"
                 >
-                  Discuss Modular Panel Supply <ArrowRight size={14} />
+                  Discuss Modular Panel Supply
                 </Link>
               </div>
             </article>
@@ -340,7 +340,7 @@ export default function IndustriesPage() {
                     href="/products/neom-packing-grade-plywood"
                     className="btn btn-primary btn-sm"
                   >
-                    Packing Grade Specifications <ArrowRight size={14} />
+                    Packing Grade Specifications
                   </Link>
                   <Link
                     href="/contact?category=Product+Enquiry&product=NEOM+Packing+Grade+Plywood"
@@ -416,7 +416,7 @@ export default function IndustriesPage() {
                   href="/contact?category=Institutional+Enquiry"
                   className="btn btn-outline btn-sm"
                 >
-                  Submit Institutional / Commercial Enquiry <ArrowRight size={14} />
+                  Submit Institutional / Commercial Enquiry
                 </Link>
               </div>
             </div>
@@ -448,7 +448,7 @@ export default function IndustriesPage() {
                 <div className="btn-group">
                   <Link href="/contact?category=Project+Supply" className="btn btn-light">
                     Discuss Project Supply
-                    <ArrowRight size={15} />
+
                   </Link>
                   <a
                     href={getWhatsAppHref('project')}

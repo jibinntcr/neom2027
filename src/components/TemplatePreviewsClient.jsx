@@ -7,7 +7,6 @@ import {
   Smartphone,
   Pause,
   Play,
-  ArrowRight,
   CheckCircle2,
   Menu,
   X,
@@ -531,7 +530,7 @@ export default function TemplatePreviewsClient() {
                       </p>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
                         <span style={{ padding: '0.65rem 1.15rem', background: '#103F2C', color: '#FFF', fontSize: '0.8rem', fontWeight: 600 }}>
-                          Explore Our Panel Solutions →
+                          Explore Our Panel Solutions
                         </span>
                         <span style={{ padding: '0.65rem 1.15rem', border: '1px solid #103F2C', color: '#103F2C', fontSize: '0.8rem', fontWeight: 600 }}>
                           Discover NEOM Panels
@@ -628,7 +627,7 @@ export default function TemplatePreviewsClient() {
                       </p>
                     </div>
                     <span style={{ padding: '0.6rem 1.1rem', background: '#234B3D', color: '#FFF', fontSize: '0.8rem', fontWeight: 600 }}>
-                      Request Specification Sheet →
+                      Request Specification Sheet
                     </span>
                   </div>
 
@@ -657,7 +656,7 @@ export default function TemplatePreviewsClient() {
                             {card.title}
                           </div>
                           <div style={{ fontSize: '0.78rem', color: '#234B3D', fontWeight: 600 }}>
-                            View Specs &amp; Enquire →
+                            View Specs &amp; Enquire
                           </div>
                         </div>
                       </div>
@@ -696,7 +695,7 @@ export default function TemplatePreviewsClient() {
                         </p>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
                           <span style={{ padding: '0.6rem 1.1rem', background: '#4E5D46', color: '#FFF', fontSize: '0.8rem', fontWeight: 600 }}>
-                            Explore Panel Solutions →
+                            Explore Panel Solutions
                           </span>
                           <span style={{ padding: '0.6rem 1.1rem', border: '1px solid rgba(255,255,255,0.3)', color: '#FFF', fontSize: '0.8rem' }}>
                             Enquire for Supply
@@ -878,7 +877,7 @@ export default function TemplatePreviewsClient() {
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
                     <span style={{ padding: '0.55rem 1rem', background: t.primary, color: '#FFF', fontSize: '0.78rem', fontWeight: 600 }}>
-                      Request Specification &amp; Quote →
+                      Request Specification &amp; Quote
                     </span>
                     <span style={{ padding: '0.55rem 1rem', border: `1px solid ${t.primary}`, color: t.primary, fontSize: '0.78rem', fontWeight: 600 }}>
                       <FileText size={12} style={{ display: 'inline', marginRight: 4 }} />
@@ -954,7 +953,7 @@ export default function TemplatePreviewsClient() {
         <div style={{ marginTop: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
           <Link href="/" className="btn btn-primary btn-sm">
             View Full Implemented Site (Industrial Editorial)
-            <ArrowRight size={15} />
+
           </Link>
           <Link href="/products" className="btn btn-outline btn-sm">
             Explore Products &amp; Interactive Gallery

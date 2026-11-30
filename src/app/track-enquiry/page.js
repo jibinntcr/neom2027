@@ -3,7 +3,13 @@
 import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Search, CheckCircle2, Clock, ArrowRight, FileCheck2, AlertCircle } from 'lucide-react';
+import {
+  Search,
+  CheckCircle2,
+  Clock,
+  FileCheck2,
+  AlertCircle
+} from 'lucide-react';
 
 const SAMPLE_REFS = [
   'NEOM-20261101-A84F21',
@@ -232,7 +238,7 @@ function TrackEnquiryInner() {
               <FileCheck2 size={14} /> Submit New Enquiry
             </Link>
             <Link href="/products" className="btn btn-primary btn-sm">
-              Explore Panel Solutions <ArrowRight size={14} />
+              Explore Panel Solutions
             </Link>
           </div>
         </div>

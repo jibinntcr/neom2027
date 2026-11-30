@@ -124,7 +124,6 @@ export default function StarwoodsBrandPage() {
                 <p className="corp-audience-card__summary">{cat.detail}</p>
                 <Link href={cat.href} className="corp-text-link">
                   <span>{cat.linkLabel}</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </article>
             ))}
@@ -167,11 +166,9 @@ export default function StarwoodsBrandPage() {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem' }}>
                 <Link href="/about" className="corp-text-link">
                   <span>About NEOM Panels</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
                 <Link href="/manufacturing" className="corp-text-link">
                   <span>Explore Manufacturing</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>

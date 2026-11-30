@@ -227,7 +227,6 @@ export default function FullScreenHeroSlider() {
           <div className="fs-hero__actions">
             <Link href={current.primaryCta.href} className="btn btn-gold btn-lg">
               <span>{current.primaryCta.label}</span>
-              <span aria-hidden="true">→</span>
             </Link>
             <Link href={current.secondaryCta.href} className="btn btn-outline-light btn-lg">
               <span>{current.secondaryCta.label}</span>

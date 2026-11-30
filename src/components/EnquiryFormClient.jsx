@@ -259,7 +259,6 @@ export default function EnquiryFormClient() {
           </button>
           <Link href="/brands" className="btn btn-primary">
             <span>Explore Our Brands</span>
-            <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

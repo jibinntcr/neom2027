@@ -34,7 +34,6 @@ export default function PartnersPage() {
           <div className="page-header-cta-row" style={{ marginTop: '1.75rem' }}>
             <Link href="/enquiry?type=Distribution+partnership" className="btn btn-gold">
               <span>Business Enquiry</span>
-              <span aria-hidden="true">→</span>
             </Link>
             <Link href="/brands" className="btn btn-outline-light">
               <span>Explore Our Brands</span>
@@ -64,7 +63,6 @@ export default function PartnersPage() {
                 <p className="corp-audience-card__summary">{group.summary}</p>
                 <Link href={group.href} className="corp-text-link">
                   <span>{group.actionLabel}</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </article>
             ))}

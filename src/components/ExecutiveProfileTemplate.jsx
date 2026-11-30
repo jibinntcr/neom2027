@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Linkedin, Phone } from 'lucide-react';
+import { ArrowLeft, Linkedin, Phone } from 'lucide-react';
 import { LEADERSHIP_PROFILES } from '@/lib/leadership-data';
 
 export function buildLeaderMetadata(leader) {
@@ -122,7 +122,7 @@ export default function ExecutiveProfileTemplate({ leader }) {
 
               <Link href="/contact" className="btn btn-primary btn-sm">
                 Connect with NEOM Panels
-                <ArrowRight size={15} />
+
               </Link>
             </div>
           </div>

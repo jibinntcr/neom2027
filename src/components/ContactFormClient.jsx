@@ -3,7 +3,13 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ArrowRight, CheckCircle2, Paperclip, PhoneCall, Search, AlertCircle } from 'lucide-react';
+import {
+  CheckCircle2,
+  Paperclip,
+  PhoneCall,
+  Search,
+  AlertCircle
+} from 'lucide-react';
 import {
   PRIMARY_ENQUIRY_TYPES,
   PRODUCT_INTEREST_OPTIONS,
@@ -504,7 +510,7 @@ export default function ContactFormClient() {
           className="btn btn-primary"
         >
           {status === 'submitting' ? 'Submitting Enquiry…' : 'Submit Requirement & Request Quote'}
-          <ArrowRight size={15} />
+
         </button>
       </div>
     </form>

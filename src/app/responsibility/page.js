@@ -163,7 +163,6 @@ export default function ResponsibilityPage() {
                   className="corp-text-link"
                 >
                   <span>Official UN Goal background</span>
-                  <span aria-hidden="true">↗</span>
                 </a>
               </article>
             ))}

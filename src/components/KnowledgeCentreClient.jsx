@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Search, ArrowRight } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { KNOWLEDGE_CATEGORIES } from '@/lib/neom-data';
 
 export default function KnowledgeCentreClient({
@@ -141,7 +141,7 @@ export default function KnowledgeCentreClient({
                     color: 'var(--forest-900)'
                   }}
                 >
-                  Read Article <ArrowRight size={14} />
+                  Read Article
                 </span>
               </div>
             </Link>

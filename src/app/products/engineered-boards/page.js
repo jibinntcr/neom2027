@@ -38,7 +38,6 @@ export default function EngineeredBoardsFamilyPage() {
               <div className="product-header-actions">
                 <Link href="/enquiry?brand=Starwoods&family=Engineered+Boards" className="btn btn-gold">
                   <span>Enquire on Engineered Boards</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   href="/enquiry?type=Sample+Request&family=Engineered+Boards"
@@ -103,7 +102,6 @@ export default function EngineeredBoardsFamilyPage() {
                   className="btn btn-primary btn-sm"
                 >
                   <span>Enquire on MDF</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </article>
@@ -132,7 +130,6 @@ export default function EngineeredBoardsFamilyPage() {
                   className="btn btn-primary btn-sm"
                 >
                   <span>Enquire on HDHMR</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </article>
@@ -160,7 +157,6 @@ export default function EngineeredBoardsFamilyPage() {
                   className="btn btn-primary btn-sm"
                 >
                   <span>Enquire on Pre-Laminated MDF</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </article>
@@ -181,13 +177,12 @@ export default function EngineeredBoardsFamilyPage() {
             <div className="spec-guidance-actions">
               <Link href="/enquiry?family=Engineered+Boards" className="btn btn-primary">
                 <span>Business Enquiry</span>
-                <span aria-hidden="true">→</span>
               </Link>
               <Link href="/brands/starwoods" className="btn btn-secondary">
                 <span>Explore Starwoods</span>
               </Link>
               <Link href="/products/plywood" className="btn btn-secondary">
-                <span>View Plywood Category →</span>
+                <span>View Plywood Category</span>
               </Link>
             </div>
           </div>

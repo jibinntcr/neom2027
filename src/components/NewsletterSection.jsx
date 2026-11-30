@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 const INTEREST_OPTIONS = [
   'Materials Intelligence & Research',
@@ -109,7 +109,7 @@ export default function NewsletterSection({ sourcePage = '/' }) {
                       className="btn btn-primary"
                     >
                       {status === 'submitting' ? 'Subscribing…' : 'Subscribe to Updates'}
-                      <ArrowRight size={15} />
+
                     </button>
                   </div>
                 </div>

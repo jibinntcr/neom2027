@@ -100,7 +100,6 @@ export default function EnquiryPage() {
                 </ul>
                 <Link href="/brands" className="corp-text-link">
                   <span>Explore Our Brands</span>
-                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
 

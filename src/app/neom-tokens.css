@@ -1,0 +1,75 @@
+/**
+ * NEOM Panels Pvt. Ltd. — Official Design System Tokens
+ * Version 1.0 · Visual & Verbal Brand Guide
+ * Canonical Reference: https://neom2027.vercel.app / www.neompanels.com
+ */
+
+:root {
+  /* 1. Core Brand & Surface Palette (Reconciled with Master Artwork) */
+  --neom-forest: #10372B;           /* Primary Brand Surface, Primary Buttons, Headers */
+  --neom-deep-green: #0B2119;       /* Hero Dark Surface, Footer, Dark Specification Header */
+  --neom-paper: #F7F5EF;            /* Primary Editorial Background, Spec Sheet Surface */
+  --neom-paper-elevated: #EFECE3;   /* Secondary Card / Table Header Surface */
+  --neom-white: #FFFFFF;            /* High-Clarity Data Table & Form Input Surface */
+  --neom-ink: #202923;              /* Primary Body & Heading Text */
+  --neom-secondary-text: #536158;   /* Technical Captions, Metadata, Secondary Copy */
+  --neom-brass: #A47B42;            /* Restrained Accent: Calliper Rules, Active Indicators, Tier Badges */
+  --neom-brass-subtle: #F3ECE0;     /* Brass Tint for Status Pills & Callout Borders */
+
+  /* 2. Master Logo Artwork Reference Tokens (Read-Only Reconciliation) */
+  --neom-logo-wordmark-green: #0B411B; /* Sampled from neom-wordmark-light.png N/O/M & top E bar */
+  --neom-logo-ply-mid-green: #5B8C32;  /* Sampled from neom-icon-n.png & bottom E bar / PANELS */
+  --neom-logo-ply-leaf: #8EC641;       /* Sampled from middle E bar & reverse wordmark (#A6D876) */
+  --neom-logo-veneer-ivory: #E8D3B3;   /* Sampled from right vertical timber veneer strip in N icon */
+  --neom-logo-tagline-green: #1B4228;  /* Approved live header tagline colour */
+
+  /* 3. Structural Borders, Dividers & Status */
+  --neom-rule-graphite: #D6D3C9;    /* Hairline 1px technical table & section dividers */
+  --neom-rule-strong: #B8B4A7;      /* Emphasised form & specification border */
+  --neom-status-available-bg: #E7F2EC;
+  --neom-status-available-fg: #10372B;
+  --neom-status-dev-bg: #F4EFE4;
+  --neom-status-dev-fg: #7A5828;
+  --neom-status-error: #9E2A2B;
+  --neom-focus-ring: #246A52;
+
+  /* 4. Typography Families & Fallbacks */
+  --neom-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --neom-font-serif: 'Spectral', Georgia, 'Times New Roman', serif;
+  --neom-font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* 5. Typographic Scale & Line Heights */
+  --neom-text-display: 2.75rem;     /* 44px / 1.12 — Editorial & Hero Titles (Spectral or Source Sans 3) */
+  --neom-text-h1: 2.25rem;          /* 36px / 1.16 — Page & Product Family Headings */
+  --neom-text-h2: 1.625rem;         /* 26px / 1.24 — Section Headings */
+  --neom-text-h3: 1.25rem;          /* 20px / 1.32 — Card & Subsystem Titles */
+  --neom-text-body-lg: 1.0625rem;   /* 17px / 1.60 — Lead Paragraphs */
+  --neom-text-body: 0.9375rem;      /* 15px / 1.58 — Standard Copy & Specification Notes */
+  --neom-text-table: 0.875rem;      /* 14px / 1.45 — Technical Data Tables (tabular-nums) */
+  --neom-text-caption: 0.75rem;     /* 12px / 1.40 — Documentary Photo Captions & Footnotes */
+  --neom-text-overline: 0.6875rem;  /* 11px / 1.35 — Section Indices (0.08em tracking) */
+
+  /* 6. Grid, Spacing & Radii */
+  --neom-container-max: 1280px;
+  --neom-grid-columns-desktop: 12;
+  --neom-grid-columns-tablet: 8;
+  --neom-grid-columns-mobile: 4;
+  --neom-grid-gutter-desktop: 24px;
+  --neom-grid-gutter-mobile: 16px;
+  --neom-space-1: 4px;
+  --neom-space-2: 8px;
+  --neom-space-3: 12px;
+  --neom-space-4: 16px;
+  --neom-space-6: 24px;
+  --neom-space-8: 32px;
+  --neom-space-12: 48px;
+  --neom-space-16: 64px;
+  --neom-space-24: 96px;
+  --neom-radius-sharp: 2px;         /* Architectural panel edge feel */
+  --neom-radius-card: 4px;          /* Standard technical card radius */
+
+  /* 7. Motion & Easing */
+  --neom-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --neom-duration-fast: 160ms;
+  --neom-duration-medium: 260ms;
+}

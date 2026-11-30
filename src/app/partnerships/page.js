@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, PhoneCall } from 'lucide-react';
+import { PhoneCall } from 'lucide-react';
 import {
   GROWTH_ROADMAP_PHASES,
   MANUFACTURING_PARTNER_CATEGORIES,
@@ -94,11 +94,11 @@ export default function PartnershipsPage() {
                 <div>
                   {route.href.startsWith('#') ? (
                     <a href={route.href} className="btn btn-primary btn-sm">
-                      {route.ctaLabel} <ArrowRight size={14} />
+                      {route.ctaLabel}
                     </a>
                   ) : (
                     <Link href={route.href} className="btn btn-primary btn-sm">
-                      {route.ctaLabel} <ArrowRight size={14} />
+                      {route.ctaLabel}
                     </Link>
                   )}
                 </div>
@@ -169,7 +169,7 @@ export default function PartnershipsPage() {
               <div className="btn-group">
                 <Link href="/contact?category=Manufacturing+Partnership" className="btn btn-light">
                   Manufacturing Partnership Enquiry
-                  <ArrowRight size={15} />
+
                 </Link>
                 <Link href="/contact?category=Supplier" className="btn btn-outline-light">
                   Supplier Introduction
@@ -227,7 +227,7 @@ export default function PartnershipsPage() {
                       >
                         0{idx + 1}
                       </span>
-                      {cat} →
+                      {cat}
                     </Link>
                   );
                 })}
@@ -287,7 +287,7 @@ export default function PartnershipsPage() {
               </div>
               <div>
                 <Link href="/contact?category=Project+Supply" className="btn btn-primary btn-sm">
-                  Discuss a Project Requirement <ArrowRight size={14} />
+                  Discuss a Project Requirement
                 </Link>
               </div>
             </div>
@@ -315,7 +315,7 @@ export default function PartnershipsPage() {
               </div>
               <div className="btn-group">
                 <Link href="/contact?category=Architect%2FDesigner" className="btn btn-outline btn-sm">
-                  Connect with Specification Desk <ArrowRight size={14} />
+                  Connect with Specification Desk
                 </Link>
               </div>
             </div>
