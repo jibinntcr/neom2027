@@ -1,35 +1,39 @@
-/* Architectural UI helper classes & legacy compatibility for /admin */
+/* Architectural UI helper classes aligned to NEOM Panels Brand Guide */
 
 .divider-gold {
-  width: 48px;
+  width: 40px;
   height: 2px;
-  background-color: var(--gold-500);
-  margin-block: 1.25rem;
+  background-color: var(--neom-color-brass-accent);
+  margin-block: 1rem;
 }
 
 .chip-filter {
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 1rem;
-  font-size: 0.84rem;
-  font-weight: 500;
-  border: 1px solid var(--ivory-300);
-  background-color: var(--white);
-  color: var(--charcoal-700);
-  border-radius: var(--radius-xs);
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--neom-color-rule-graphite);
+  background-color: var(--neom-color-white);
+  color: var(--neom-color-ink);
+  border-radius: var(--neom-radius-xs);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .chip-filter:hover {
-  border-color: var(--forest-900);
-  color: var(--forest-900);
+  border-color: var(--neom-color-forest);
+  color: var(--neom-color-forest);
 }
 
 .chip-filter.active {
-  background-color: var(--forest-900);
-  border-color: var(--forest-900);
-  color: var(--white);
+  background-color: var(--neom-color-forest);
+  border-color: var(--neom-color-forest);
+  color: var(--neom-color-white);
 }
 
 .check-list {
@@ -37,36 +41,35 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 .check-list li {
   display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
-  font-size: 0.94rem;
-  color: var(--charcoal-700);
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--neom-color-ink);
 }
 
 .check-list-dot {
   width: 6px;
   height: 6px;
-  margin-top: 0.58rem;
+  margin-top: 0.55rem;
   border-radius: 50%;
-  background-color: var(--gold-500);
+  background-color: var(--neom-color-brass-accent);
   flex-shrink: 0;
 }
 
 .section-forest .check-list li,
 .section-forest-dark .check-list li {
-  color: rgba(250, 248, 244, 0.85);
+  color: rgba(247, 245, 239, 0.88);
 }
 
 .product-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(8, 32, 22, 0.68);
-  backdrop-filter: blur(4px);
+  background: rgba(11, 33, 25, 0.68);
   z-index: 150;
   display: flex;
   justify-content: flex-end;
@@ -75,8 +78,9 @@
 .product-modal-drawer {
   width: min(680px, 100vw);
   height: 100vh;
-  background: var(--ivory-50);
+  background: var(--neom-color-paper);
   overflow-y: auto;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
-  box-shadow: -12px 0 48px rgba(8, 32, 22, 0.25);
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  border-left: 1px solid var(--neom-color-rule-graphite);
+  box-shadow: var(--shadow-panel);
 }

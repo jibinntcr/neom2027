@@ -63,10 +63,10 @@ export default function NewsletterSection({ sourcePage = '/' }) {
         <div className="grid-split" style={{ alignItems: 'center' }}>
           <div>
             <span className="eyebrow">Newsletter &amp; Industry Updates</span>
-            <h2 className="display-md" style={{ marginBottom: '1rem' }}>
-              STAY CONNECTED TO WHAT&apos;S NEXT.
+            <h2 className="display-lg" style={{ marginBottom: '0.75rem' }}>
+              Stay connected to material and product updates.
             </h2>
-            <p className="lead" style={{ margin: 0 }}>
+            <p className="body-muted" style={{ margin: 0 }}>
               Stay informed about engineered wood, panel materials, product developments,
               manufacturing insights, industry trends, research and business updates from NEOM
               Panels.

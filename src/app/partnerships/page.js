@@ -12,111 +12,134 @@ import DealerEnquiryFormClient from '@/components/DealerEnquiryFormClient';
 export const metadata = buildPageMetadata({
   absoluteTitle: 'Partnerships & Growth | NEOM Panels',
   description:
-    'Growing through capability, built through partnerships. Explore NEOM Panels’ 5-phase growth roadmap, dealer & distributor partnerships, manufacturing partnerships, architect engagement and global outlook.',
+    'Growing through capability, built through partnerships. Explore NEOM Panels’ dealer & distributor partnerships, supplier onboarding, manufacturing partnerships and 5-phase growth roadmap.',
   path: '/partnerships'
 });
+
+const PARTNER_ROUTES = [
+  {
+    role: '01 · Channel & Trade',
+    title: 'Dealers & Distributors',
+    summary:
+      'Discuss ongoing trade supply and regional representation across Commercial Plywood, STARWOOD tiers and NEOM Packing Grade Plywood.',
+    ctaLabel: 'Open Dealer Application',
+    href: '#dealer-enquiry'
+  },
+  {
+    role: '02 · Raw Materials & Inputs',
+    title: 'Suppliers & Raw Material Partners',
+    summary:
+      'Connect regarding timber veneers, core materials, resin systems, packaging consumables and documented supply partnerships.',
+    ctaLabel: 'Submit Supplier Introduction',
+    href: '/contact?category=Supplier'
+  },
+  {
+    role: '03 · Production & OEM',
+    title: 'Manufacturing & Contract Partners',
+    summary:
+      'Explore product-specific contract manufacturing, capacity alignment, private-label evaluation and technical collaboration.',
+    ctaLabel: 'Explore Manufacturing Alignment',
+    href: '#manufacturing-partnerships'
+  }
+];
 
 export default function PartnershipsPage() {
   return (
     <main>
       {/* HERO */}
-      <section className="page-hero">
-        <div className="container page-hero-inner">
+      <section className="page-hero page-hero--paper">
+        <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
-            <span>Partnerships &amp; Growth</span>
+            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>
+              Partnerships &amp; Growth
+            </span>
           </nav>
           <span className="eyebrow">Partnerships &amp; Growth</span>
-          <h1 className="display-xl" style={{ color: 'var(--white)', marginBottom: '1.25rem' }}>
-            GROWING THROUGH CAPABILITY. BUILT THROUGH PARTNERSHIPS.
+          <h1 className="display-xl" style={{ marginBottom: '0.85rem', maxWidth: '22ch' }}>
+            Growing through capability, built through partnerships.
           </h1>
-          <p className="lead" style={{ marginBottom: '2rem' }}>
-            NEOM Panels is developing a business ecosystem through product understanding,
-            manufacturing relationships, commercial partnerships, market development and long-term
-            growth initiatives.
+          <p className="lead" style={{ margin: 0 }}>
+            NEOM Panels builds long-term relationships with trade dealers, raw-material suppliers,
+            manufacturing partners, architects and project buyers.
           </p>
-          <div className="btn-group">
-            <a href="#dealer-enquiry" className="btn btn-gold btn-sm">
-              Become a Dealer/Distributor
-            </a>
-            <a href="#manufacturing-partnerships" className="btn btn-outline-light btn-sm">
-              Manufacturing Partnerships
-            </a>
-            <a href="#architect-engagement" className="btn btn-outline-light btn-sm">
-              Architects &amp; Designers
-            </a>
-          </div>
         </div>
       </section>
 
-      {/* 5-PHASE GROWTH ROADMAP */}
-      <section id="growth-roadmap" className="section section-white section-border-bottom">
+      {/* IMMEDIATE 3-WAY PARTNER ROUTING */}
+      <section className="section section-white section-border-bottom">
         <div className="container">
           <div className="section-header">
             <div className="section-header-copy">
-              <span className="eyebrow">Growth Roadmap</span>
-              <h2 className="display-lg" style={{ marginBottom: '0.75rem' }}>
-                FIVE DISCIPLINED PHASES OF DEVELOPMENT.
+              <span className="eyebrow">Choose Your Partnership Route</span>
+              <h2 className="display-lg" style={{ marginBottom: '0.4rem' }}>
+                Direct routes for dealers, suppliers and manufacturing partners.
               </h2>
-              <p className="lead" style={{ margin: 0 }}>
-                Our expansion is structured around operational readiness, product depth and
-                commercially realistic execution.
-              </p>
             </div>
           </div>
 
-          <div className="process-flow">
-            {GROWTH_ROADMAP_PHASES.map((p) => (
-              <div key={p.phase} className="process-step">
-                <span className="process-step-num">{p.phase}</span>
-                <h3 className="process-step-title" style={{ marginBottom: '0.5rem' }}>
-                  {p.title}
-                </h3>
-                <p className="process-step-desc" style={{ lineHeight: 1.6 }}>
-                  {p.description}
-                </p>
-              </div>
+          <div className="grid-3">
+            {PARTNER_ROUTES.map((route) => (
+              <article key={route.title} className="arch-card" style={{ justifyContent: 'space-between', gap: '1.25rem' }}>
+                <div>
+                  <span className="mono-label" style={{ color: 'var(--neom-color-forest)', display: 'block', marginBottom: 6 }}>
+                    {route.role}
+                  </span>
+                  <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>{route.title}</h3>
+                  <p className="body-muted" style={{ margin: 0 }}>{route.summary}</p>
+                </div>
+                <div>
+                  {route.href.startsWith('#') ? (
+                    <a href={route.href} className="btn btn-primary btn-sm">
+                      {route.ctaLabel} <ArrowRight size={14} />
+                    </a>
+                  ) : (
+                    <Link href={route.href} className="btn btn-primary btn-sm">
+                      {route.ctaLabel} <ArrowRight size={14} />
+                    </Link>
+                  )}
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* DEALER & DISTRIBUTOR PARTNERSHIPS + FORM */}
-      <section id="dealer-enquiry" className="section section-ivory">
+      <section id="dealer-enquiry" className="section section-ivory section-border-bottom">
         <div className="container">
           <div className="grid-split-wide">
             <div>
               <span className="eyebrow">Dealer &amp; Distributor Partnerships</span>
-              <h2 className="display-md" style={{ marginBottom: '1rem' }}>
-                BUILDING A DISTRIBUTION NETWORK.
+              <h2 className="display-lg" style={{ marginBottom: '0.85rem' }}>
+                Building a dependable regional distribution network.
               </h2>
-              <p className="lead" style={{ marginBottom: '1.25rem' }}>
-                NEOM Panels is interested in developing relationships with dealers and distributors
-                aligned with product availability, market requirements, customer needs and
-                sustainable business growth.
+              <p className="lead" style={{ marginBottom: '1rem' }}>
+                NEOM Panels develops relationships with dealers and distributors aligned with
+                product availability, honest grade communication and sustainable trade growth.
               </p>
-              <p className="body-muted" style={{ marginBottom: '1.75rem' }}>
+              <p className="body-muted" style={{ marginBottom: '1.5rem' }}>
                 Share your market profile, current business and product interest using the form.
-                Every application is reviewed directly by our commercial team.
+                Every application is reviewed directly by our commercial desk.
               </p>
 
-              <div className="arch-card" style={{ backgroundColor: 'var(--white)' }}>
-                <span className="mono-label" style={{ color: 'var(--gold-600)', marginBottom: '0.6rem' }}>
+              <div className="arch-card">
+                <span className="mono-label" style={{ color: 'var(--neom-color-forest)', marginBottom: '0.6rem' }}>
                   What We Look For
                 </span>
                 <ul className="check-list">
                   <li>
                     <span className="check-list-dot" />
-                    <span>Commitment to transparent product communication and customer service</span>
+                    <span>Commitment to transparent product communication and customer support</span>
                   </li>
                   <li>
                     <span className="check-list-dot" />
-                    <span>Established trade presence or focused regional market ambition</span>
+                    <span>Established trade counter presence or focused regional market coverage</span>
                   </li>
                   <li>
                     <span className="check-list-dot" />
-                    <span>Long-term commercial alignment across STARWOOD and Packing Grade Plywood</span>
+                    <span>Long-term alignment across STARWOOD and NEOM Packing Grade Plywood</span>
                   </li>
                 </ul>
               </div>
@@ -127,27 +150,27 @@ export default function PartnershipsPage() {
         </div>
       </section>
 
-      {/* MANUFACTURING & SUPPLY PARTNERSHIPS */}
+      {/* MANUFACTURING & SUPPLIER PARTNERSHIPS */}
       <section id="manufacturing-partnerships" className="section section-forest">
         <div className="container">
           <div className="grid-split" style={{ alignItems: 'center' }}>
             <div>
               <span className="eyebrow">Manufacturing &amp; Supply Partnerships</span>
-              <h2 className="display-md" style={{ color: 'var(--white)', marginBottom: '1rem' }}>
-                BUILDING RELATIONSHIPS WITH MANUFACTURERS.
+              <h2 className="display-lg" style={{ color: 'var(--neom-color-white)', marginBottom: '0.85rem' }}>
+                Collaborating with manufacturers and raw-material suppliers.
               </h2>
-              <p className="lead" style={{ marginBottom: '1.75rem' }}>
-                NEOM Panels seeks to explore suitable business relationships with manufacturers and
-                production partners aligned with product construction, manufacturing capability,
-                quality expectations, market requirements and commercial objectives.
+              <p className="lead" style={{ marginBottom: '1.5rem' }}>
+                NEOM Panels explores structured relationships with production facilities and raw
+                material suppliers aligned with panel construction, pressing capability, quality
+                expectations and commercial discipline.
               </p>
               <div className="btn-group">
-                <Link
-                  href="/contact?category=Manufacturing+Partnership"
-                  className="btn btn-gold"
-                >
-                  Discuss a Manufacturing Partnership
-                  <ArrowRight size={16} />
+                <Link href="/contact?category=Manufacturing+Partnership" className="btn btn-light">
+                  Manufacturing Partnership Enquiry
+                  <ArrowRight size={15} />
+                </Link>
+                <Link href="/contact?category=Supplier" className="btn btn-outline-light">
+                  Supplier Introduction
                 </Link>
                 <a
                   href={getWhatsAppHref('manufacturing')}
@@ -156,7 +179,7 @@ export default function PartnershipsPage() {
                   className="btn btn-outline-light"
                 >
                   <PhoneCall size={15} />
-                  WhatsApp Manufacturing Desk
+                  WhatsApp Desk
                 </a>
               </div>
             </div>
@@ -164,141 +187,133 @@ export default function PartnershipsPage() {
             <div className="arch-card-dark">
               <span
                 className="mono-label"
-                style={{ color: 'var(--gold-400)', display: 'block', marginBottom: '1rem' }}
+                style={{
+                  color: 'var(--neom-color-brass-text-light)',
+                  display: 'block',
+                  marginBottom: '0.85rem'
+                }}
               >
-                Partner Enquiry Categories
+                Select Partner Category to Pre-Fill Enquiry
               </span>
-              <div className="grid-2" style={{ gap: '0.85rem' }}>
-                {MANUFACTURING_PARTNER_CATEGORIES.map((cat, idx) => (
-                  <Link
-                    key={cat}
-                    href={`/contact?category=Manufacturing+Partnership&product=${encodeURIComponent(cat)}`}
-                    style={{
-                      padding: '1rem',
-                      border: '1px solid rgba(255,255,255,0.14)',
-                      borderRadius: '2px',
-                      backgroundColor: 'rgba(255,255,255,0.03)',
-                      color: 'var(--white)',
-                      fontSize: '0.9rem',
-                      fontWeight: 500
-                    }}
-                  >
-                    <span
-                      className="mono-label"
-                      style={{ color: 'var(--gold-400)', display: 'block', fontSize: '0.66rem', marginBottom: 4 }}
+              <div className="grid-2" style={{ gap: '0.75rem' }}>
+                {MANUFACTURING_PARTNER_CATEGORIES.map((cat, idx) => {
+                  const categoryParam = cat.toLowerCase().includes('supplier') || cat.toLowerCase().includes('raw')
+                    ? 'Supplier'
+                    : 'Manufacturing Partnership';
+                  return (
+                    <Link
+                      key={cat}
+                      href={`/contact?category=${encodeURIComponent(categoryParam)}&product=${encodeURIComponent(cat)}`}
+                      style={{
+                        padding: '0.85rem 1rem',
+                        border: '1px solid rgba(247,245,239,0.2)',
+                        borderRadius: 3,
+                        backgroundColor: 'rgba(255,255,255,0.04)',
+                        color: 'var(--neom-color-white)',
+                        fontSize: '0.9rem',
+                        fontWeight: 600
+                      }}
                     >
-                      0{idx + 1}
-                    </span>
-                    {cat}
-                  </Link>
-                ))}
+                      <span
+                        style={{
+                          color: 'var(--neom-color-brass-text-light)',
+                          display: 'block',
+                          fontSize: '0.72rem',
+                          marginBottom: 3
+                        }}
+                      >
+                        0{idx + 1}
+                      </span>
+                      {cat} →
+                    </Link>
+                  );
+                })}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5-PHASE GROWTH ROADMAP */}
+      <section id="growth-roadmap" className="section section-white section-border-bottom">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-header-copy">
+              <span className="eyebrow">Growth Roadmap</span>
+              <h2 className="display-lg" style={{ marginBottom: '0.5rem' }}>
+                Five disciplined phases of development.
+              </h2>
+              <p className="body-muted" style={{ margin: 0 }}>
+                Expansion paced by operational readiness, product depth and market validation across
+                India and prospective international markets.
+              </p>
+            </div>
+          </div>
+
+          <div className="process-flow">
+            {GROWTH_ROADMAP_PHASES.map((p) => (
+              <div key={p.phase} className="process-step">
+                <span className="process-step-num">{p.phase}</span>
+                <h3 className="process-step-title">{p.title}</h3>
+                <p className="process-step-desc" style={{ lineHeight: 1.55 }}>
+                  {p.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* PROJECT & ARCHITECT ENGAGEMENT */}
-      <section id="architect-engagement" className="section section-white section-border-bottom">
+      <section id="architect-engagement" className="section section-ivory">
         <div className="container">
-          <div className="grid-2" style={{ gap: '2.5rem' }}>
-            <div className="arch-card">
-              <span className="mono-label" style={{ color: 'var(--gold-600)', marginBottom: '0.6rem' }}>
-                Project &amp; Institutional Partnerships
-              </span>
-              <h2 className="font-serif" style={{ fontSize: '1.85rem', marginBottom: '0.85rem' }}>
-                Project Supply &amp; Commercial Procurement
-              </h2>
-              <p className="body-muted" style={{ marginBottom: '1.5rem' }}>
-                Designed for project customers, institutional buyers, procurement teams, builders,
-                contractors and furniture manufacturers seeking dependable material alignment and
-                accountable communication.
-              </p>
-              <div style={{ marginTop: 'auto' }}>
+          <div className="grid-2">
+            <div className="arch-card" style={{ justifyContent: 'space-between', gap: '1.25rem' }}>
+              <div>
+                <span className="mono-label" style={{ color: 'var(--neom-color-forest)', marginBottom: 6, display: 'block' }}>
+                  Project &amp; Institutional Procurement
+                </span>
+                <h2 style={{ fontSize: '1.45rem', marginBottom: '0.65rem' }}>
+                  Project supply &amp; scheduled procurement
+                </h2>
+                <p className="body-muted" style={{ margin: 0 }}>
+                  Designed for project customers, institutional buyers, procurement teams, builders,
+                  contractors and furniture manufacturers seeking dependable material alignment and
+                  phased delivery communication.
+                </p>
+              </div>
+              <div>
                 <Link href="/contact?category=Project+Supply" className="btn btn-primary btn-sm">
-                  Discuss a Project Requirement
-                  <ArrowRight size={15} />
+                  Discuss a Project Requirement <ArrowRight size={14} />
                 </Link>
               </div>
             </div>
 
-            <div className="arch-card">
-              <span className="mono-label" style={{ color: 'var(--gold-600)', marginBottom: '0.6rem' }}>
-                Architect &amp; Designer Engagement
-              </span>
-              <h2 className="font-serif" style={{ fontSize: '1.85rem', marginBottom: '0.85rem' }}>
-                MATERIAL KNOWLEDGE FOR DESIGN PROFESSIONALS.
-              </h2>
-              <p className="body-muted" style={{ marginBottom: '1.25rem' }}>
-                NEOM Panels aims to engage architects, interior designers, consultants and design
-                professionals through material knowledge, product information, application
-                understanding and project discussions.
-              </p>
-              <ul className="check-list" style={{ marginBottom: '1.5rem' }}>
-                {ARCHITECT_ENGAGEMENT_FEATURES.map((f) => (
-                  <li key={f} style={{ fontSize: '0.88rem' }}>
-                    <span className="check-list-dot" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <div style={{ marginTop: 'auto', display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
-                <Link href="/contact?category=Architect%2FDesigner" className="btn btn-primary btn-sm">
-                  Connect with Specification Desk
-                  <ArrowRight size={15} />
+            <div className="arch-card" style={{ justifyContent: 'space-between', gap: '1.25rem' }}>
+              <div>
+                <span className="mono-label" style={{ color: 'var(--neom-color-forest)', marginBottom: 6, display: 'block' }}>
+                  Architect &amp; Designer Desk
+                </span>
+                <h2 style={{ fontSize: '1.45rem', marginBottom: '0.65rem' }}>
+                  Material information for design professionals
+                </h2>
+                <p className="body-muted" style={{ marginBottom: '1rem' }}>
+                  Engaging architects, interior designers and consultants with honest construction
+                  details, swatch requests and specification support.
+                </p>
+                <ul className="check-list" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+                  {ARCHITECT_ENGAGEMENT_FEATURES.slice(0, 6).map((f) => (
+                    <li key={f} style={{ fontSize: '0.86rem' }}>
+                      <span className="check-list-dot" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="btn-group">
+                <Link href="/contact?category=Architect%2FDesigner" className="btn btn-outline btn-sm">
+                  Connect with Specification Desk <ArrowRight size={14} />
                 </Link>
-                <a
-                  href={getWhatsAppHref('architect')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-outline btn-sm"
-                >
-                  <PhoneCall size={14} /> WhatsApp
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* INTERNATIONAL GROWTH */}
-      <section className="section section-ivory">
-        <div className="container">
-          <div className="grid-split" style={{ alignItems: 'center' }}>
-            <div>
-              <span className="eyebrow">International Growth</span>
-              <h2 className="display-md" style={{ marginBottom: '1rem' }}>
-                INDIA ORIGIN. GLOBAL OUTLOOK.
-              </h2>
-              <p className="lead" style={{ marginBottom: '1.15rem' }}>
-                NEOM Panels aims to explore growth opportunities beyond India through product and
-                market understanding, manufacturing relationships, partner networks, export
-                readiness and commercial evaluation.
-              </p>
-              <p className="body-muted" style={{ marginBottom: '1.75rem' }}>
-                Potential markets include the GCC and other international markets, subject to
-                product fit, logistics, compliance, customer requirements and commercial viability.
-              </p>
-              <Link href="/contact?category=Strategic+Partnership" className="btn btn-outline">
-                Explore International Collaboration
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-
-            <div className="grid-2" style={{ gap: '1rem' }}>
-              <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', border: '1px solid var(--ivory-200)' }}>
-                <img
-                  src="/assets/gcc-dubai.jpg"
-                  alt="Dubai skyline representing prospective GCC expansion corridor"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              </div>
-              <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', border: '1px solid var(--ivory-200)' }}>
-                <img
-                  src="/assets/gcc-riyadh.jpg"
-                  alt="Riyadh architectural horizon representing prospective GCC markets"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
               </div>
             </div>
           </div>

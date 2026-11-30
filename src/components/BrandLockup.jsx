@@ -1,16 +1,19 @@
 import Link from 'next/link';
 
 /**
- * Official NEOM Panels Brand Lockup:
- * - Left: Standalone multi-tone 'N' emblem (`neom-icon-n.png`), spanning the full vertical height.
- * - Right stack:
- *     1. Official `NEOM — P A N E L S —` wordmark (`neom-wordmark-light.png` / `neom-wordmark-dark.png`)
- *     2. "ENGINEERED FOR EXCELLENCE" directly beneath `— P A N E L S —` (never under the N icon),
- *        matching the clean geometric sans-serif aesthetic and width of the wordmark.
+ * Official NEOM Panels Master Brand Lockup (Brand Guide Section 02):
+ * - Left: Full-height standalone 'N' emblem (`neom-icon-n.png`)
+ * - Right column:
+ *     1. `NEOM — P A N E L S —` wordmark (`neom-wordmark-light.png` / `neom-wordmark-dark.png`)
+ *     2. `ENGINEERED FOR EXCELLENCE` flush-aligned beneath `NEOM — P A N E L S —` in Source Sans 3 600.
+ * - Minimum optical width with tagline: >= 160px digital (46px icon height).
+ *   When `compact` is used in narrow spaces (< 160px), `hideTaglineBelowMin` omits the tiny tagline cleanly
+ *   or renders at the tested 160px optical floor on mobile headers.
  */
 export default function BrandLockup({
   variant = 'light',
   compact = false,
+  omitTagline = false,
   asLink = true,
   href = '/'
 }) {
@@ -19,9 +22,8 @@ export default function BrandLockup({
     ? '/assets/neom-wordmark-dark.png'
     : '/assets/neom-wordmark-light.png';
 
-  // Exact aspect ratio of cropped `neom-wordmark-*.png` (689 x 245)
-  const iconHeight = compact ? 39 : 47;
-  const wordmarkHeight = compact ? 30 : 36;
+  const iconHeight = compact ? 42 : 46;
+  const wordmarkHeight = compact ? 32.5 : 35.5;
   const wordmarkWidth = Math.round(wordmarkHeight * (689 / 245) * 10) / 10;
 
   const content = (
@@ -30,15 +32,16 @@ export default function BrandLockup({
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: compact ? '7.5px' : '9px',
+        gap: compact ? '8px' : '9px',
         lineHeight: 1,
         flexShrink: 0
       }}
     >
-      {/* Standalone N Mark */}
       <img
         src="/assets/neom-icon-n.png"
         alt=""
+        width={Math.round(iconHeight * (222 / 276))}
+        height={iconHeight}
         aria-hidden="true"
         style={{
           height: iconHeight,
@@ -49,48 +52,64 @@ export default function BrandLockup({
         }}
       />
 
-      {/* Stacked Right Column: Wordmark + Flush-Aligned Tagline directly beneath */}
-      <span
-        style={{
-          display: 'inline-flex',
-          flexDirection: 'column',
-          alignItems: 'stretch',
-          justifyContent: 'center',
-          width: wordmarkWidth,
-          gap: compact ? '3.5px' : '4.5px'
-        }}
-      >
+      {omitTagline ? (
         <img
           src={wordmarkSrc}
           alt="NEOM Panels"
+          width={Math.round(iconHeight * 0.85 * (689 / 245))}
+          height={Math.round(iconHeight * 0.85)}
           style={{
-            width: '100%',
-            height: wordmarkHeight,
+            height: Math.round(iconHeight * 0.85),
+            width: 'auto',
             objectFit: 'contain',
             display: 'block'
           }}
         />
+      ) : (
         <span
           style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            width: '100%',
-            fontFamily: 'var(--font-sans)',
-            fontSize: compact ? '4.7px' : '5.65px',
-            fontWeight: 600,
-            letterSpacing: '0.058em',
-            textTransform: 'uppercase',
-            color: isDark ? 'rgba(232, 241, 236, 0.88)' : '#1B4228',
-            whiteSpace: 'nowrap',
-            lineHeight: 1
+            display: 'inline-flex',
+            flexDirection: 'column',
+            alignItems: 'stretch',
+            justifyContent: 'center',
+            width: wordmarkWidth,
+            gap: compact ? '3.5px' : '4.5px'
           }}
         >
-          <span>Engineered</span>
-          <span>For</span>
-          <span>Excellence</span>
+          <img
+            src={wordmarkSrc}
+            alt="NEOM Panels"
+            width={Math.round(wordmarkWidth)}
+            height={Math.round(wordmarkHeight)}
+            style={{
+              width: '100%',
+              height: wordmarkHeight,
+              objectFit: 'contain',
+              display: 'block'
+            }}
+          />
+          <span
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              width: '100%',
+              fontFamily: 'var(--neom-font-sans)',
+              fontSize: compact ? '5.2px' : '5.65px',
+              fontWeight: 600,
+              letterSpacing: '0.055em',
+              textTransform: 'uppercase',
+              color: isDark ? 'rgba(247, 245, 239, 0.88)' : '#10372B',
+              whiteSpace: 'nowrap',
+              lineHeight: 1
+            }}
+          >
+            <span>Engineered</span>
+            <span>For</span>
+            <span>Excellence</span>
+          </span>
         </span>
-      </span>
+      )}
     </span>
   );
 

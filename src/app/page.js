@@ -1,19 +1,18 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Layers, ShieldCheck, Compass } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Phone, PhoneCall, Search, FileText } from 'lucide-react';
 import {
   COMPANY_INFO,
-  CORE_CAPABILITIES,
   PRODUCT_CATALOG,
-  PRODUCT_DEVELOPMENT_CONSIDERATIONS,
+  STARWOOD_TIERS,
   PRODUCT_PROCESS_STEPS,
   INDUSTRIES_LIST,
-  CONTRACT_MANUFACTURING_PILLARS
+  CORE_CAPABILITIES,
+  getWhatsAppHref
 } from '@/lib/neom-data';
 import { getAllPosts } from '@/lib/posts-store';
 import { buildPageMetadata } from '@/lib/seo';
-import EcosystemDiagram from '@/components/EcosystemDiagram';
+import ApplicationIndexBrowser from '@/components/ApplicationIndexBrowser';
 import NewsletterSection from '@/components/NewsletterSection';
-import EditorialHeroVisual from '@/components/EditorialHeroVisual';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,451 +23,488 @@ export const metadata = buildPageMetadata({
   path: '/'
 });
 
+const FACE_EDGE_CROPS = {
+  'commercial-plywood': {
+    src: '/assets/neom-brand/face-edge-commercial.jpg',
+    alt: 'Commercial plywood sanded top face veneer and balanced multi-ply exposed edge'
+  },
+  'hardwood-panels': {
+    src: '/assets/neom-brand/face-edge-hardwood.jpg',
+    alt: 'Dense hardwood panel block beside multi-ply cross-laminated edge sample'
+  },
+  'neom-packing-grade-plywood': {
+    src: '/assets/neom-brand/face-edge-packing.jpg',
+    alt: 'NEOM Packing Grade Plywood multi-ply sheets beside an assembled wooden packing crate'
+  }
+};
+
+const BUYER_SUPPLY_CHECKLIST = [
+  {
+    index: '01',
+    title: 'Product or intended application',
+    detail:
+      'State whether panels are for furniture carcasses, modular cabinetry, interior fit-outs, or industrial packing crates and skids.'
+  },
+  {
+    index: '02',
+    title: 'Quantity & nominal thickness',
+    detail:
+      'Share estimated sheet counts by nominal thickness (mm) and standard or project-specific sheet dimensions.'
+  },
+  {
+    index: '03',
+    title: 'Delivery destination',
+    detail:
+      'Include the workshop, warehouse or project site city so transport protection and routing can be aligned.'
+  },
+  {
+    index: '04',
+    title: 'Required schedule',
+    detail:
+      'Indicate whether you need a single dispatch, recurring batch replenishment, or phased project deliveries.'
+  }
+];
+
 export default async function HomePage() {
   const allPosts = await getAllPosts();
-  const featuredArticles = allPosts.filter((p) => p.featured).slice(0, 4);
-  const latestArticles = allPosts.slice(0, 3);
+  const primaryGuide =
+    allPosts.find((p) => p.slug === 'understanding-commercial-plywood-grades') ||
+    allPosts[0] ||
+    null;
+  const secondaryPosts = allPosts
+    .filter((p) => !primaryGuide || p.slug !== primaryGuide.slug)
+    .slice(0, 2);
+
+  const corePanelProducts = [
+    PRODUCT_CATALOG.find((p) => p.id === 'commercial-plywood'),
+    PRODUCT_CATALOG.find((p) => p.id === 'hardwood-panels'),
+    PRODUCT_CATALOG.find((p) => p.id === 'neom-packing-grade-plywood')
+  ].filter(Boolean);
+
+  const developmentService = PRODUCT_CATALOG.find(
+    (p) => p.id === 'engineered-panel-development'
+  );
 
   return (
     <main>
       {/* =====================================================================
-          SECTION 1: PRECISION ARCHITECTURAL BENTO HERO
+          SECTION 2: OPEN EDITORIAL HERO (WARM PAPER + 58% BOARD-EDGE PHOTO)
+          Note: Proposed client-review headline ("Engineered wood panels for
+          furniture, interiors and industrial packaging.") is tracked in handover;
+          approved corporate headline is rendered in sentence case until sign-off.
           ===================================================================== */}
-      <section className="bento-hero-section">
+      <section className="editorial-hero" aria-labelledby="home-hero-heading">
         <div className="container">
-          <div className="bento-hero-shell">
-            <div className="bento-hero-copy">
-              <div>
-                <span className="eyebrow">{COMPANY_INFO.heroSubline}</span>
-                <h1 className="display-xl" style={{ marginBottom: '1.25rem' }}>
-                  {COMPANY_INFO.heroHeadline}
-                </h1>
-                <p className="lead" style={{ marginBottom: '0.95rem' }}>
-                  NEOM Panels brings together engineered wood panel expertise, product development,
-                  manufacturing capabilities and market-oriented solutions across diverse panel
-                  applications and grades.
-                </p>
-                <p className="body-muted" style={{ marginBottom: '1.85rem' }}>
-                  From commercial plywood and hardwood panels to packing grade products and
-                  specialized engineered panel solutions, our focus is on understanding materials,
-                  developing products and connecting manufacturing expertise with evolving market
-                  requirements.
-                </p>
-                <div className="btn-group">
-                  <Link href="/products" className="btn btn-primary">
-                    Explore Our Panel Solutions
-                    <ArrowRight size={15} />
-                  </Link>
-                  <Link href="/about" className="btn btn-outline">
-                    Discover NEOM Panels
-                  </Link>
-                </div>
-              </div>
-
-              {/* Architectural Metrics Strip */}
-              <div className="bento-hero-metrics">
-                <div>
-                  <span className="mono-label" style={{ color: 'var(--gold-600)', display: 'block', marginBottom: 3 }}>
-                    Operating Pillars
-                  </span>
-                  <strong style={{ fontSize: '0.92rem', color: 'var(--forest-950)' }}>
-                    R&amp;D · Engineering · Supply
-                  </strong>
-                </div>
-                <div>
-                  <span className="mono-label" style={{ color: 'var(--gold-600)', display: 'block', marginBottom: 3 }}>
-                    Active Brands
-                  </span>
-                  <strong style={{ fontSize: '0.92rem', color: 'var(--forest-950)' }}>
-                    STARWOOD &amp; Packing Grade
-                  </strong>
-                </div>
-                <div>
-                  <span className="mono-label" style={{ color: 'var(--gold-600)', display: 'block', marginBottom: 3 }}>
-                    Market Focus
-                  </span>
-                  <strong style={{ fontSize: '0.92rem', color: 'var(--forest-950)' }}>
-                    India &amp; Global Outlook
-                  </strong>
-                </div>
+          <div className="editorial-hero-grid">
+            <div className="editorial-hero-copy">
+              <span className="eyebrow">{COMPANY_INFO.heroSubline}</span>
+              <h1 id="home-hero-heading" className="editorial-hero-title">
+                Engineering the next generation of wood panels.
+              </h1>
+              <p className="editorial-hero-intro">
+                From commercial plywood and hardwood panels to packing grade products and
+                specialized engineered panel solutions, our focus is on understanding materials,
+                developing products and connecting manufacturing expertise with evolving market
+                requirements.
+              </p>
+              <div className="btn-group">
+                <Link href="/products" className="btn btn-primary">
+                  Explore panels
+                  <ArrowRight size={16} />
+                </Link>
+                <Link href="/contact?category=Project+Supply" className="btn btn-outline">
+                  Discuss a project
+                </Link>
               </div>
             </div>
 
-            <EditorialHeroVisual />
+            <figure className="editorial-hero-figure">
+              <div className="editorial-hero-frame">
+                <picture>
+                  <source
+                    media="(max-width: 767px)"
+                    srcSet="/assets/neom-brand/hero-material-selection-mobile.jpg"
+                  />
+                  <img
+                    src="/assets/starwoods-brand-showcase.jpg"
+                    alt="Multi-ply wood panel edges and hardwood sample blocks on a specification table with a brass Vernier calliper for scale"
+                    width={1408}
+                    height={768}
+                    fetchPriority="high"
+                  />
+                </picture>
+              </div>
+              <figcaption className="caption-text">
+                Panel face finish, exposed multi-ply veneer layers and calliper scale reference for
+                material selection across furniture, interior joinery and packaging grades.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          DIRECT PRODUCT ENTRY STRIP (1-CLICK ACCESS)
+          SECTION 3: PRODUCT RANGE (DIRECTLY BELOW HERO — SCANNABLE, NO CAROUSEL)
           ===================================================================== */}
-      <section className="early-product-strip" aria-label="Direct Product Range Access">
-        <div className="container">
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '0.75rem',
-              marginBottom: '0.95rem'
-            }}
-          >
-            <span className="mono-label" style={{ color: 'var(--gold-600)' }}>
-              Direct Product Entry &middot; Materials, Construction &amp; Application
-            </span>
-            <Link
-              href="/products#starwood"
-              style={{
-                fontSize: '0.83rem',
-                fontWeight: 600,
-                color: 'var(--forest-900)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.3rem'
-              }}
-            >
-              STARWOOD Tiers (SELECT · SIGNATURE · SUPREME) <ArrowUpRight size={14} />
-            </Link>
-          </div>
-
-          <div className="early-product-grid">
-            {PRODUCT_CATALOG.map((item) => (
-              <Link key={item.id} href={`/products#${item.id}`} className="early-product-tile">
-                <div className="early-product-thumb">
-                  <img src={item.image} alt={item.imageAlt} />
-                </div>
-                <div style={{ minWidth: 0 }}>
-                  <div
-                    className="mono-label"
-                    style={{ fontSize: '0.6rem', color: 'var(--gold-600)', marginBottom: 2 }}
-                  >
-                    {item.status}
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-serif)',
-                      fontSize: '1rem',
-                      fontWeight: 600,
-                      color: 'var(--forest-950)',
-                      lineHeight: 1.25
-                    }}
-                  >
-                    {item.name}
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 2: CORPORATE INTRODUCTION (STICKY EDITORIAL SPLIT)
-          ===================================================================== */}
-      <section className="section section-white section-border-bottom">
-        <div className="container">
-          <div className="grid-split">
-            <div className="sticky-col">
-              <span className="eyebrow">Corporate Introduction</span>
-              <h2 className="display-lg" style={{ marginBottom: '1.25rem' }}>
-                BEYOND PRODUCTS. BUILT AROUND PANEL EXPERTISE.
-              </h2>
-              <p className="lead" style={{ marginBottom: '1.1rem' }}>
-                NEOM Panels is focused on the evolving engineered wood panel and materials
-                industry.
-              </p>
-              <p className="body-muted" style={{ marginBottom: '1rem' }}>
-                Our work spans material research, product development, panel engineering,
-                manufacturing, contract manufacturing and commercial supply. By understanding
-                product construction, market requirements and application needs, we aim to develop
-                relevant panel solutions and build reliable relationships across the value chain.
-              </p>
-              <p className="body-muted" style={{ marginBottom: '1.75rem' }}>
-                We believe the future of the panel industry will be shaped by product knowledge,
-                manufacturing capability, quality, responsible material development and the ability
-                to respond to changing market needs.
-              </p>
-              <Link href="/about" className="btn btn-primary">
-                About NEOM Panels
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-
-            <div style={{ display: 'grid', gap: '1.15rem' }}>
-              <div
-                style={{
-                  position: 'relative',
-                  aspectRatio: '16 / 10.5',
-                  overflow: 'hidden',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid var(--ivory-200)'
-                }}
-              >
-                <img
-                  src="/assets/neom-real/neom-production-stacks.jpg"
-                  alt="Organized multi-ply engineered wood panel bundles at NEOM Panels"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              </div>
-              <div className="grid-3" style={{ gap: '0.85rem' }}>
-                <div className="arch-card" style={{ padding: '1.1rem' }}>
-                  <Layers size={17} color="#85652E" style={{ marginBottom: 6 }} />
-                  <strong style={{ fontSize: '0.86rem', color: 'var(--forest-950)' }}>
-                    Material First
-                  </strong>
-                  <span style={{ fontSize: '0.76rem', color: 'var(--charcoal-600)', marginTop: 3 }}>
-                    Construction &amp; core clarity
-                  </span>
-                </div>
-                <div className="arch-card" style={{ padding: '1.1rem' }}>
-                  <ShieldCheck size={17} color="#85652E" style={{ marginBottom: 6 }} />
-                  <strong style={{ fontSize: '0.86rem', color: 'var(--forest-950)' }}>
-                    Verified Claims
-                  </strong>
-                  <span style={{ fontSize: '0.76rem', color: 'var(--charcoal-600)', marginTop: 3 }}>
-                    Honest grades &amp; clear status
-                  </span>
-                </div>
-                <div className="arch-card" style={{ padding: '1.1rem' }}>
-                  <Compass size={17} color="#85652E" style={{ marginBottom: 6 }} />
-                  <strong style={{ fontSize: '0.86rem', color: 'var(--forest-950)' }}>
-                    Long-Term Value
-                  </strong>
-                  <span style={{ fontSize: '0.76rem', color: 'var(--charcoal-600)', marginTop: 3 }}>
-                    Disciplined ecosystem growth
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 3: CORE EXPERTISE (STICKY LEFT + 6 ARCHITECTURAL CARDS)
-          ===================================================================== */}
-      <section className="section section-ivory">
-        <div className="container">
-          <div className="grid-split-wide">
-            <div className="sticky-col">
-              <span className="eyebrow">Core Expertise</span>
-              <h2 className="display-lg" style={{ marginBottom: '0.9rem' }}>
-                OUR AREAS OF EXPERTISE
-              </h2>
-              <p className="lead" style={{ marginBottom: '1.65rem' }}>
-                Six integrated disciplines connecting material intelligence with manufacturing
-                coordination and market-ready panel solutions.
-              </p>
-              <Link href="/about#manufacturing" className="btn btn-outline">
-                Explore Our Capabilities
-                <ArrowUpRight size={15} />
-              </Link>
-            </div>
-
-            <div className="grid-2" style={{ gap: '1.15rem' }}>
-              {CORE_CAPABILITIES.map((cap) => (
-                <article key={cap.index} className="arch-card">
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      paddingBottom: '0.7rem',
-                      marginBottom: '0.8rem',
-                      borderBottom: '1px solid var(--ivory-200)'
-                    }}
-                  >
-                    <span className="mono-label" style={{ color: 'var(--gold-600)' }}>
-                      {cap.index} / DISCIPLINE
-                    </span>
-                  </div>
-                  <h3 className="font-serif" style={{ fontSize: '1.35rem', marginBottom: '0.55rem' }}>
-                    {cap.title}
-                  </h3>
-                  <p style={{ fontSize: '0.91rem', fontWeight: 500, color: 'var(--charcoal-900)', margin: '0 0 0.55rem' }}>
-                    {cap.summary}
-                  </p>
-                  <p className="body-muted" style={{ margin: 0, fontSize: '0.85rem' }}>
-                    {cap.detail}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 4: PRODUCTS & PANEL SOLUTIONS
-          ===================================================================== */}
-      <section className="section section-white section-border-top section-border-bottom">
+      <section
+        id="product-range"
+        className="section section-white section-border-bottom"
+        aria-labelledby="product-range-heading"
+      >
         <div className="container">
           <div className="section-header">
             <div className="section-header-copy">
               <span className="eyebrow">Products &amp; Panel Solutions</span>
-              <h2 className="display-lg" style={{ marginBottom: '0.65rem' }}>
-                MATERIALS. CONSTRUCTION. APPLICATION.
+              <h2 id="product-range-heading" className="display-lg" style={{ marginBottom: '0.5rem' }}>
+                Select panels by construction, veneer finish and end-use.
               </h2>
-              <p className="lead" style={{ margin: 0 }}>
-                A structured portfolio spanning commercial plywood, hardwood panels, NEOM Packing
-                Grade Plywood, our STARWOOD plywood family, and tailored engineered panel
-                solutions.
+              <p className="body-muted" style={{ margin: 0 }}>
+                NEOM Panels brings together engineered wood panel expertise, product development and
+                market-oriented solutions across commercial, hardwood and industrial packaging
+                grades.
               </p>
             </div>
-            <Link href="/products" className="btn btn-primary">
-              Explore Panel Solutions
-              <ArrowRight size={15} />
+            <Link href="/products" className="text-link">
+              View complete material catalogue <ArrowRight size={15} />
             </Link>
           </div>
 
-          <div className="grid-2">
-            {PRODUCT_CATALOG.map((item) => (
-              <article key={item.id} className="media-card">
-                <div className="media-card-img">
-                  <img src={item.image} alt={item.imageAlt} />
+          {/* 3 Core Physical Panel Categories: Consistent 4:3 Face-and-Edge Crops */}
+          <div className="grid-3" style={{ marginBottom: '2rem' }}>
+            {corePanelProducts.map((product) => {
+              const media = FACE_EDGE_CROPS[product.id] || {
+                src: product.image,
+                alt: product.imageAlt
+              };
+              return (
+                <article key={product.id} className="media-card">
+                  <Link href={`/products/${product.slug}`} className="media-card-img">
+                    <img
+                      src={media.src}
+                      alt={media.alt}
+                      width={960}
+                      height={720}
+                    />
+                  </Link>
+                  <div className="media-card-body">
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                        marginBottom: '0.55rem'
+                      }}
+                    >
+                      <span className="mono-label">{product.brand}</span>
+                      <span className="status-badge status-available">{product.status}</span>
+                    </div>
+
+                    <h3 style={{ fontSize: '1.35rem', marginBottom: '0.4rem' }}>
+                      <Link href={`/products/${product.slug}`}>{product.name}</Link>
+                    </h3>
+
+                    <p className="body-muted" style={{ margin: '0 0 1.25rem', flex: 1 }}>
+                      {product.shortDesc} {product.specs.construction}.
+                    </p>
+
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: '0.75rem',
+                        paddingTop: '0.9rem',
+                        borderTop: '1px solid var(--neom-color-rule-subtle)'
+                      }}
+                    >
+                      <Link href={`/products/${product.slug}`} className="text-link">
+                        Inspect specifications <ArrowRight size={14} />
+                      </Link>
+                      <Link
+                        href={`/contact?${product.enquiryParams}`}
+                        className="btn btn-outline btn-sm"
+                      >
+                        Enquire
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Endorsed Brand Relationship: STARWOOD + Engineered Panel Development Service */}
+          <div className="grid-split" style={{ gap: '1.5rem', alignItems: 'stretch' }}>
+            {/* STARWOOD Endorsed Portfolio Card */}
+            <div
+              className="arch-card"
+              style={{
+                backgroundColor: 'var(--neom-color-paper)',
+                justifyContent: 'space-between'
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '1rem',
+                    paddingBottom: '1rem',
+                    marginBottom: '1rem',
+                    borderBottom: '1px solid var(--neom-color-rule-graphite)'
+                  }}
+                >
+                  <div>
+                    <span className="mono-label" style={{ color: 'var(--neom-color-forest)' }}>
+                      Active Brand of NEOM Panels Pvt. Ltd.
+                    </span>
+                    <h3 style={{ fontSize: '1.3rem', margin: '0.2rem 0 0' }}>
+                      STARWOOD — Tiered Plywood Selection
+                    </h3>
+                  </div>
+                  <div
+                    style={{
+                      background: 'var(--neom-color-white)',
+                      border: '1px solid var(--neom-color-rule-graphite)',
+                      padding: '0.45rem 0.85rem',
+                      borderRadius: 3
+                    }}
+                  >
+                    <img
+                      src={COMPANY_INFO.starwoodLogo}
+                      alt="STARWOOD brand logo"
+                      width={138}
+                      height={40}
+                      loading="lazy"
+                      style={{ height: 32, width: 'auto' }}
+                    />
+                  </div>
                 </div>
-                <div className="media-card-body">
+
+                <p className="body-muted" style={{ marginBottom: '1rem' }}>
+                  STARWOOD organizes plywood and engineered-board selections under NEOM Panels&apos;
+                  material guidance across three verified tiers:
+                </p>
+
+                <div style={{ display: 'grid', gap: '0.5rem', marginBottom: '1.25rem' }}>
+                  {STARWOOD_TIERS.map((t) => (
+                    <div
+                      key={t.id}
+                      style={{
+                        background: 'var(--neom-color-white)',
+                        border: '1px solid var(--neom-color-rule-graphite)',
+                        borderLeft: '3px solid var(--neom-color-forest)',
+                        padding: '0.6rem 0.85rem',
+                        borderRadius: 2,
+                        fontSize: '0.88rem'
+                      }}
+                    >
+                      <strong>{t.tier}</strong> — <span style={{ color: 'var(--neom-color-text-secondary)' }}>{t.subtitle}: {t.positioning}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="btn-group">
+                <Link href="/products#starwood" className="btn btn-primary btn-sm">
+                  Compare STARWOOD Tiers <ArrowRight size={14} />
+                </Link>
+                <Link href="/brands/starwoods" className="text-link">
+                  STARWOOD Brand Overview
+                </Link>
+              </div>
+            </div>
+
+            {/* Engineered Panel Development & Contract Manufacturing Service */}
+            {developmentService && (
+              <div
+                className="arch-card"
+                style={{
+                  backgroundColor: 'var(--neom-color-paper)',
+                  justifyContent: 'space-between'
+                }}
+              >
+                <div>
                   <div
                     style={{
                       display: 'flex',
-                      alignItems: 'center',
                       justifyContent: 'space-between',
+                      alignItems: 'center',
                       gap: '0.75rem',
-                      marginBottom: '0.65rem'
+                      paddingBottom: '1rem',
+                      marginBottom: '1rem',
+                      borderBottom: '1px solid var(--neom-color-rule-graphite)'
                     }}
                   >
-                    <span className="mono-label" style={{ color: 'var(--gold-600)' }}>
-                      {item.brand}
+                    <span className="mono-label" style={{ color: 'var(--neom-color-forest)' }}>
+                      Engineering &amp; Contract Service
                     </span>
-                    <span
-                      className={`status-badge ${
-                        item.status === 'Available' ? 'status-available' : 'status-development'
-                      }`}
-                    >
-                      {item.status}
-                    </span>
+                    <span className="status-badge status-development">Development Enquiry</span>
                   </div>
-                  <h3 className="font-serif" style={{ fontSize: '1.45rem', marginBottom: '0.5rem' }}>
-                    {item.name}
-                  </h3>
-                  <p className="body-muted" style={{ margin: '0 0 1.25rem', flex: 1 }}>
-                    {item.description}
-                  </p>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      paddingTop: '0.9rem',
-                      borderTop: '1px solid var(--ivory-200)'
-                    }}
-                  >
-                    <Link href={`/products#${item.id}`} className="btn-ghost">
-                      Specifications &amp; Samples
-                    </Link>
-                    <Link
-                      href={`/contact?${item.enquiryParams}`}
-                      className="btn btn-outline btn-sm"
-                    >
-                      Enquire <ArrowUpRight size={13} />
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
 
-          {/* STARWOOD Monograph Spotlight */}
-          <div
-            style={{
-              marginTop: '2rem',
-              backgroundColor: 'var(--forest-950)',
-              color: 'var(--white)',
-              padding: 'clamp(1.75rem, 3vw, 2.5rem)',
-              borderRadius: 'var(--radius-sm)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '1.5rem',
-              borderLeft: '4px solid var(--gold-500)'
-            }}
-          >
-            <div style={{ maxWidth: 680 }}>
-              <span className="mono-label" style={{ color: 'var(--gold-400)', display: 'block', marginBottom: 6 }}>
-                STARWOOD — THE PLYWOOD SPECIALIST
-              </span>
-              <h3 className="font-serif" style={{ fontSize: '1.65rem', color: 'var(--white)', marginBottom: 6 }}>
-                Crafted in layers. Built for purpose.
-              </h3>
-              <p style={{ margin: 0, color: 'rgba(249,248,245,0.8)', fontSize: '0.92rem' }}>
-                Structured across three distinct tiers — <strong>STARWOOD SELECT</strong>,{' '}
-                <strong>STARWOOD SIGNATURE</strong>, and <strong>STARWOOD SUPREME</strong> —
-                integrated directly within our Products &amp; Panel Solutions portfolio.
-              </p>
-            </div>
-            <Link href="/products#starwood" className="btn btn-gold">
-              Explore STARWOOD Tiers
-              <ArrowRight size={15} />
-            </Link>
+                  <h3 style={{ fontSize: '1.3rem', marginBottom: '0.5rem' }}>
+                    {developmentService.name} &amp; Contract Manufacturing
+                  </h3>
+                  <p className="body-muted" style={{ marginBottom: '1rem' }}>
+                    {developmentService.description} NEOM Panels also coordinates product-specific
+                    contract manufacturing and private-label evaluations where commercially viable.
+                  </p>
+
+                  <ul className="check-list" style={{ marginBottom: '1.25rem' }}>
+                    {developmentService.applications.slice(0, 4).map((item) => (
+                      <li key={item} style={{ fontSize: '0.88rem' }}>
+                        <span className="check-list-dot" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="btn-group">
+                  <Link
+                    href={`/contact?${developmentService.enquiryParams}`}
+                    className="btn btn-outline btn-sm"
+                  >
+                    Discuss Panel Development <ArrowUpRight size={14} />
+                  </Link>
+                  <Link href="/products#contract-manufacturing" className="text-link">
+                    Contract Manufacturing Scope
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 5: PRODUCT DEVELOPMENT & MANUFACTURING
+          SECTION 4: BROWSE BY APPLICATION (7 INDUSTRIES + KEYBOARD/TOUCH PREVIEW)
           ===================================================================== */}
-      <section className="section section-ivory">
+      <section
+        id="browse-by-application"
+        className="section section-ivory section-border-bottom"
+        aria-labelledby="browse-app-heading"
+      >
         <div className="container">
-          <div className="grid-split-wide" style={{ marginBottom: '2.5rem' }}>
-            <div>
-              <span className="eyebrow">Product Development &amp; Manufacturing</span>
-              <h2 className="display-lg" style={{ marginBottom: '0.9rem' }}>
-                FROM MATERIAL UNDERSTANDING TO PRODUCT SOLUTIONS.
+          <div className="section-header">
+            <div className="section-header-copy">
+              <span className="eyebrow">Industries &amp; Applications</span>
+              <h2 id="browse-app-heading" className="display-lg" style={{ marginBottom: '0.5rem' }}>
+                Browse panel solutions by application and buyer workflow.
               </h2>
-              <p className="lead" style={{ marginBottom: '1.6rem' }}>
-                Product development at NEOM Panels begins with understanding material
-                characteristics, construction requirements, application needs and commercial
-                feasibility.
+              <p className="body-muted" style={{ margin: 0 }}>
+                Select an industry to preview typical panel uses, or open any sector directly—from
+                Project Supply and Industrial Packaging to Furniture Manufacturing.
               </p>
-              <Link href="/about#manufacturing" className="btn btn-outline">
-                Discover Our Approach
-                <ArrowRight size={15} />
-              </Link>
             </div>
+            <Link href="/industries" className="text-link">
+              View all seven industries <ArrowRight size={15} />
+            </Link>
+          </div>
 
-            <div className="arch-card">
-              <span className="mono-label" style={{ color: 'var(--gold-600)', marginBottom: '0.9rem' }}>
-                10 Engineering &amp; Commercial Evaluation Dimensions
-              </span>
-              <div className="grid-2" style={{ gap: '0.6rem 1.4rem' }}>
-                {PRODUCT_DEVELOPMENT_CONSIDERATIONS.map((item, idx) => (
-                  <div
-                    key={item}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.65rem',
-                      paddingBlock: '0.45rem',
-                      borderBottom: '1px solid var(--ivory-200)',
-                      fontSize: '0.89rem'
-                    }}
-                  >
-                    <span className="mono-label" style={{ color: 'var(--gold-600)', fontSize: '0.68rem' }}>
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span style={{ fontWeight: 500, color: 'var(--forest-950)' }}>{item}</span>
-                  </div>
-                ))}
-              </div>
+          <ApplicationIndexBrowser industries={INDUSTRIES_LIST} />
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 5: INSIDE THE OPERATION (ESTABLISHING PHOTO + 2 PROCESS DETAILS)
+          ===================================================================== */}
+      <section
+        id="inside-the-operation"
+        className="section section-white section-border-bottom"
+        aria-labelledby="operation-heading"
+      >
+        <div className="container">
+          <div className="grid-split" style={{ marginBottom: '2.25rem', alignItems: 'end' }}>
+            <div>
+              <span className="eyebrow">Inside the Operation</span>
+              <h2 id="operation-heading" className="display-lg" style={{ marginBottom: '0.75rem' }}>
+                Beyond products—built around panel engineering and process coordination.
+              </h2>
+              <p className="lead" style={{ margin: 0 }}>
+                Our work spans material research, product development, panel engineering,
+                manufacturing, contract manufacturing and commercial supply.
+              </p>
+            </div>
+            <div>
+              <p className="body-muted" style={{ margin: '0 0 1rem' }}>
+                By understanding core composition, veneer characteristics, bonding systems and
+                application needs, we coordinate production across NEOM&apos;s manufacturing
+                foundation and vetted partner facilities with clear quality expectations.
+              </p>
+              <Link href="/about#manufacturing" className="text-link">
+                Read about our manufacturing &amp; six core capabilities <ArrowRight size={15} />
+              </Link>
             </div>
           </div>
 
-          <div className="process-flow" aria-label="NEOM Panels Product Development Process">
+          {/* Distinct Documentary Triptych: 1 Wide Establishing + 2 Close Process Details */}
+          <div className="operation-triptych" style={{ marginBottom: '2.25rem' }}>
+            <figure className="doc-figure">
+              <div style={{ flex: 1, minHeight: 320, background: 'var(--neom-color-ivory-muted)' }}>
+                <img
+                  src="/assets/neom-real/neom-facility-overview.jpg"
+                  alt="Wide interior view of NEOM Panels production hall showing organized panel bundles on level floor aisles"
+                  width={1376}
+                  height={768}
+                  loading="lazy"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+              <figcaption className="doc-figure-caption">
+                <strong>Production hall &amp; organized panel staging:</strong> Panel batches are
+                stacked flat on level floor skids inside a covered, daylight-lit hall so sheets stay
+                dry, square and flat between conditioning, inspection and dispatch.
+              </figcaption>
+            </figure>
+
+            <div className="operation-details-stack">
+              <figure className="doc-figure">
+                <div style={{ aspectRatio: '16 / 9', background: 'var(--neom-color-ivory-muted)' }}>
+                  <img
+                    src="/assets/neom-real/neom-hot-press-machinery.jpg"
+                    alt="Multi-daylight hydraulic hot-press line used to cure adhesive bonds across veneer layers"
+                    width={1376}
+                    height={768}
+                    loading="lazy"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                </div>
+                <figcaption className="doc-figure-caption">
+                  <strong>Multi-daylight hydraulic hot-pressing:</strong> Controlled platen heat and
+                  pressure cure the resin bond across cross-laminated veneers—determining internal
+                  bond integrity and sheet flatness.
+                </figcaption>
+              </figure>
+
+              <figure className="doc-figure">
+                <div style={{ aspectRatio: '16 / 9', background: 'var(--neom-color-ivory-muted)' }}>
+                  <img
+                    src="/assets/neom-real/neom-packing-plywood-production.jpg"
+                    alt="Pressed multi-ply plywood stacks staged beside green pressing equipment for cooling and dimensional trimming"
+                    width={1376}
+                    height={768}
+                    loading="lazy"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                </div>
+                <figcaption className="doc-figure-caption">
+                  <strong>Post-press conditioning &amp; batch review:</strong> Freshly pressed
+                  sheets rest on ventilated spacers before edge trimming and thickness verification
+                  for packaging and commercial orders.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          {/* 5 Verified Product & Manufacturing Coordination Stages */}
+          <div className="process-flow" aria-label="NEOM Panels five-stage engineering and production flow">
             {PRODUCT_PROCESS_STEPS.map((st) => (
               <div key={st.step} className="process-step">
-                <span className="process-step-num">STAGE {st.step}</span>
+                <span className="process-step-num">Stage {st.step}</span>
                 <h3 className="process-step-title">{st.label}</h3>
                 <p className="process-step-desc">{st.desc}</p>
               </div>
@@ -478,354 +514,357 @@ export default async function HomePage() {
       </section>
 
       {/* =====================================================================
-          SECTION 6: INDUSTRIES SERVED
+          SECTION 6: SUPPLY AND DISPATCH (BUYER PREPARATION & PROJECT QUALIFICATION)
           ===================================================================== */}
-      <section className="section section-white section-border-top">
+      <section
+        id="supply-and-dispatch"
+        className="section section-ivory section-border-bottom"
+        aria-labelledby="supply-heading"
+      >
         <div className="container">
-          <div className="section-header">
-            <div className="section-header-copy">
-              <span className="eyebrow">Industries Served</span>
-              <h2 className="display-lg" style={{ marginBottom: '0.65rem' }}>
-                PANEL SOLUTIONS ACROSS INDUSTRIES.
+          <div className="grid-split" style={{ alignItems: 'start' }}>
+            <div>
+              <span className="eyebrow">Supply &amp; Dispatch Readiness</span>
+              <h2 id="supply-heading" className="display-lg" style={{ marginBottom: '0.85rem' }}>
+                Planning quantities, batch availability and site or workshop delivery.
               </h2>
-              <p className="lead" style={{ margin: 0 }}>
-                Matching panel materials, grades and construction to real commercial, residential,
-                furniture and industrial packaging environments.
+              <p className="lead" style={{ marginBottom: '1rem' }}>
+                NEOM Panels works directly with procurement teams, furniture manufacturers, packing
+                businesses and trade dealers across India—while systematically evaluating
+                international corridors subject to compliance and logistics viability.
               </p>
-            </div>
-            <Link href="/industries" className="btn btn-outline">
-              Explore Industries
-              <ArrowUpRight size={15} />
-            </Link>
-          </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '1.25rem'
-            }}
-          >
-            {INDUSTRIES_LIST.map((ind) => (
-              <Link
-                key={ind.id}
-                href={`/industries#${ind.id}`}
-                className="media-card"
+              {/* Mandatory Approved Qualification */}
+              <div
+                style={{
+                  background: 'var(--neom-color-white)',
+                  border: '1px solid var(--neom-color-rule-graphite)',
+                  borderLeft: '3px solid var(--neom-color-brass-accent)',
+                  padding: '0.95rem 1.15rem',
+                  borderRadius: 3,
+                  marginBottom: '1.5rem',
+                  fontSize: '0.9rem',
+                  color: 'var(--neom-color-ink)'
+                }}
               >
-                <div className="media-card-img" style={{ aspectRatio: '16 / 9.5' }}>
-                  <img src={ind.image} alt={ind.imageAlt} />
-                </div>
-                <div className="media-card-body" style={{ padding: '1.3rem' }}>
-                  <span className="mono-label" style={{ color: 'var(--gold-600)', marginBottom: 5 }}>
-                    {ind.index} / SECTOR
-                  </span>
-                  <h3 className="font-serif" style={{ fontSize: '1.25rem', marginBottom: 6 }}>
-                    {ind.title}
-                  </h3>
-                  <p className="body-muted" style={{ margin: 0, fontSize: '0.86rem' }}>
-                    {ind.shortDesc}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 7: CONTRACT MANUFACTURING
-          ===================================================================== */}
-      <section className="section section-forest">
-        <div className="container">
-          <div className="section-header">
-            <div className="section-header-copy">
-              <span className="eyebrow">Contract Manufacturing</span>
-              <h2 className="display-lg" style={{ marginBottom: '0.75rem' }}>
-                MANUFACTURING PARTNERSHIPS BUILT AROUND PRODUCT REQUIREMENTS.
-              </h2>
-              <p className="lead" style={{ margin: 0 }}>
-                NEOM Panels works towards developing product-specific manufacturing arrangements
-                that align panel requirements, construction, specifications, production
-                capabilities and commercial objectives.
-              </p>
-            </div>
-            <Link href="/contact?category=Contract+Manufacturing" className="btn btn-gold">
-              Discuss a Manufacturing Partnership
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-
-          <div className="grid-3">
-            {CONTRACT_MANUFACTURING_PILLARS.map((pillar, idx) => (
-              <div key={pillar.title} className="arch-card-dark">
-                <span className="mono-label" style={{ color: 'var(--gold-400)', display: 'block', marginBottom: 8 }}>
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <h3 className="font-serif" style={{ fontSize: '1.28rem', color: 'var(--white)', marginBottom: 6 }}>
-                  {pillar.title}
-                </h3>
-                <p className="body-muted" style={{ margin: 0, fontSize: '0.88rem' }}>
-                  {pillar.description}
-                </p>
+                <strong>Availability &amp; Delivery Qualification:</strong> Product availability,
+                nominal thicknesses, sheet dimensions, batch lead times and delivery arrangements
+                are confirmed specifically for each enquiry against verified order volume and
+                destination.
               </div>
-            ))}
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem', marginBottom: '1.5rem' }}>
+                <figure className="doc-figure">
+                  <img
+                    src="/assets/neom-real/neom-production-stacks.jpg"
+                    alt="Square-trimmed panel bundles staged in warehouse stock aisles"
+                    width={960}
+                    height={600}
+                    loading="lazy"
+                    style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
+                  />
+                  <figcaption className="doc-figure-caption" style={{ fontSize: '0.8rem', padding: '0.65rem 0.8rem' }}>
+                    Trimmed panel bundles staged for batch allocation and order review.
+                  </figcaption>
+                </figure>
+
+                <figure className="doc-figure">
+                  <img
+                    src="/assets/neom-real/neom-dispatch-loading.jpg"
+                    alt="Internal warehouse loading bay and material handling aisle"
+                    width={960}
+                    height={600}
+                    loading="lazy"
+                    style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
+                  />
+                  <figcaption className="doc-figure-caption" style={{ fontSize: '0.8rem', padding: '0.65rem 0.8rem' }}>
+                    Material handling and dispatch bay staging prior to vehicle loading.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            {/* Right: What to Have Ready for a Fast Quotation */}
+            <div className="arch-card">
+              <span className="mono-label" style={{ color: 'var(--neom-color-forest)', marginBottom: '0.4rem' }}>
+                Project &amp; Trade Procurement Checklist
+              </span>
+              <h3 style={{ fontSize: '1.35rem', marginBottom: '0.5rem' }}>
+                Four details to have ready when you enquire
+              </h3>
+              <p className="body-muted" style={{ marginBottom: '1.25rem' }}>
+                Sharing these practical details helps our commercial and engineering team confirm
+                suitable grades and realistic dispatch schedules promptly:
+              </p>
+
+              <div style={{ display: 'grid', gap: '0.85rem', marginBottom: '1.5rem' }}>
+                {BUYER_SUPPLY_CHECKLIST.map((item) => (
+                  <div
+                    key={item.index}
+                    style={{
+                      paddingBottom: '0.85rem',
+                      borderBottom: '1px solid var(--neom-color-rule-subtle)'
+                    }}
+                  >
+                    <div style={{ fontWeight: 600, color: 'var(--neom-color-ink)', fontSize: '0.96rem' }}>
+                      <span style={{ color: 'var(--neom-color-forest)', marginRight: '0.45rem' }}>
+                        {item.index}.
+                      </span>
+                      {item.title}
+                    </div>
+                    <p style={{ margin: '0.25rem 0 0', fontSize: '0.88rem', color: 'var(--neom-color-text-secondary)' }}>
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="btn-group">
+                <Link href="/contact?category=Project+Supply" className="btn btn-primary">
+                  Start Project Supply Enquiry
+                  <ArrowRight size={15} />
+                </Link>
+                <Link href="/partnerships#dealer-enquiry" className="btn btn-outline">
+                  Dealer / Trade Supply
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 8: MATERIALS INTELLIGENCE
+          SECTION 7: KNOWLEDGE AND CREDIBILITY (EVIDENCE-TIED RESOURCES)
           ===================================================================== */}
-      <section className="section section-ivory">
+      <section
+        id="knowledge-and-credibility"
+        className="section section-white section-border-bottom"
+        aria-labelledby="knowledge-heading"
+      >
         <div className="container">
           <div className="section-header">
             <div className="section-header-copy">
-              <span className="eyebrow">Materials Intelligence</span>
-              <h2 className="display-lg" style={{ marginBottom: '0.65rem' }}>
-                UNDERSTANDING MATERIALS. ADVANCING PANEL KNOWLEDGE.
+              <span className="eyebrow">Materials Intelligence &amp; Verified Documentation</span>
+              <h2 id="knowledge-heading" className="display-lg" style={{ marginBottom: '0.5rem' }}>
+                Practical material guidance tied directly to panel selection.
               </h2>
-              <p className="lead" style={{ margin: 0 }}>
-                Materials Intelligence is NEOM Panels&apos; knowledge and research initiative
-                focused on engineered wood, plywood, board materials, panel construction,
-                manufacturing technologies, applications and industry developments.
+              <p className="body-muted" style={{ margin: 0 }}>
+                Rather than generic counters or unverified badges, NEOM Panels publishes technical
+                selection guides, structured governance responsibilities and product-attributed
+                specification sheets.
               </p>
             </div>
-            <Link href="/materials-intelligence" className="btn btn-primary">
-              Explore Materials Intelligence
-              <ArrowRight size={15} />
-            </Link>
+            <div className="btn-group">
+              <Link href="/materials-intelligence" className="text-link">
+                Materials Intelligence <ArrowRight size={14} />
+              </Link>
+              <Link href="/blog" className="text-link" style={{ marginLeft: '0.5rem' }}>
+                Company Blog <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid-2">
-            {featuredArticles.map((article) => (
-              <Link
-                key={article.slug}
-                href={`/materials-intelligence/${article.slug}`}
-                className="arch-card"
-                style={{ justifyContent: 'space-between', gap: '0.85rem' }}
-              >
+          <div className="grid-split" style={{ alignItems: 'stretch' }}>
+            {/* Featured Materials Intelligence Resource Linked Directly to Relevant Product */}
+            {primaryGuide && (
+              <article className="arch-card" style={{ justifyContent: 'space-between' }}>
                 <div>
                   <div
                     style={{
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      marginBottom: '0.7rem'
+                      gap: '0.5rem',
+                      marginBottom: '0.75rem'
                     }}
                   >
-                    <span className="mono-label" style={{ color: 'var(--gold-600)' }}>
-                      {article.category}
-                    </span>
-                    <span className="mono-label" style={{ color: 'var(--charcoal-400)' }}>
-                      {article.readingTime}
-                    </span>
+                    <span className="status-badge status-available">Featured Technical Guide</span>
+                    <span className="mono-label">{primaryGuide.readingTime}</span>
                   </div>
-                  <h3 className="font-serif" style={{ fontSize: '1.4rem', marginBottom: '0.5rem' }}>
-                    {article.title}
+
+                  <h3 style={{ fontSize: '1.45rem', marginBottom: '0.55rem' }}>
+                    <Link href={`/materials-intelligence/${primaryGuide.slug}`}>
+                      {primaryGuide.title}
+                    </Link>
                   </h3>
-                  <p className="body-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-                    {article.summary}
+
+                  <p className="body-muted" style={{ marginBottom: '1rem' }}>
+                    {primaryGuide.summary}
                   </p>
+
+                  {Array.isArray(primaryGuide.keyTakeaways) && (
+                    <ul className="check-list" style={{ marginBottom: '1.25rem' }}>
+                      {primaryGuide.keyTakeaways.slice(0, 3).map((pt) => (
+                        <li key={pt} style={{ fontSize: '0.88rem' }}>
+                          <span className="check-list-dot" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
-                <span
+
+                <div
                   style={{
-                    display: 'inline-flex',
+                    paddingTop: '1rem',
+                    borderTop: '1px solid var(--neom-color-rule-graphite)',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'space-between',
                     alignItems: 'center',
-                    gap: '0.35rem',
-                    fontSize: '0.84rem',
-                    fontWeight: 600,
-                    color: 'var(--forest-900)',
-                    marginTop: '0.4rem'
+                    gap: '0.75rem'
                   }}
                 >
-                  Read Research Brief <ArrowRight size={14} />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 9: OUR BUSINESS ECOSYSTEM
-          ===================================================================== */}
-      <section className="section section-white section-border-top">
-        <div className="container">
-          <div className="section-header">
-            <div className="section-header-copy">
-              <span className="eyebrow">Our Business Ecosystem</span>
-              <h2 className="display-lg" style={{ marginBottom: '0.65rem' }}>
-                CONNECTING THE PANEL INDUSTRY.
-              </h2>
-              <p className="lead" style={{ margin: 0 }}>
-                An interconnected ecosystem uniting manufacturers, trade channels, design
-                professionals, furniture makers and project buyers around specification clarity.
-              </p>
-            </div>
-            <Link href="/partnerships" className="btn btn-outline">
-              Explore Partnerships
-              <ArrowUpRight size={15} />
-            </Link>
-          </div>
-
-          <EcosystemDiagram />
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 10: GROWTH VISION
-          ===================================================================== */}
-      <section className="section section-ivory section-border-top">
-        <div className="container">
-          <div className="grid-split" style={{ alignItems: 'center' }}>
-            <div>
-              <span className="eyebrow">Growth Vision</span>
-              <h2 className="display-lg" style={{ marginBottom: '1.1rem' }}>
-                BUILDING WITH PURPOSE. GROWING WITH DISCIPLINE.
-              </h2>
-              <p className="lead" style={{ marginBottom: '1rem' }}>
-                Our growth approach is centred on developing a focused portfolio, strengthening
-                manufacturing and supply relationships, understanding market demand and building
-                capabilities over time.
-              </p>
-              <p className="body-muted" style={{ marginBottom: '1.75rem' }}>
-                We aim to expand through disciplined product development, commercial relationships,
-                manufacturing partnerships, market understanding and the exploration of
-                opportunities across India and international markets.
-              </p>
-              <Link href="/partnerships#growth-roadmap" className="btn btn-outline">
-                View 5-Phase Growth Roadmap
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.9rem' }}>
-              <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', borderRadius: 'var(--radius-xs)', border: '1px solid var(--ivory-200)' }}>
-                <img
-                  src="/assets/neom-real/neom-hot-press-machinery.jpg"
-                  alt="Hydraulic hot-pressing and engineered wood panel production line"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              </div>
-              <div style={{ aspectRatio: '4 / 3', overflow: 'hidden', borderRadius: 'var(--radius-xs)', border: '1px solid var(--ivory-200)' }}>
-                <img
-                  src="/assets/gcc-dubai.jpg"
-                  alt="International GCC market corridor horizon"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              </div>
-              <div className="arch-card" style={{ gridColumn: '1 / -1', padding: '1.25rem' }}>
-                <span className="mono-label" style={{ color: 'var(--gold-600)', marginBottom: 4 }}>
-                  INDIA ORIGIN · GLOBAL OUTLOOK
-                </span>
-                <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--charcoal-700)' }}>
-                  Building a strong domestic foundation across India first, while systematically
-                  evaluating GCC and international corridors subject to product fit, compliance and
-                  commercial viability.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 11: KNOWLEDGE CENTRE & BLOG
-          ===================================================================== */}
-      <section className="section section-white section-border-top">
-        <div className="container">
-          <div className="section-header">
-            <div className="section-header-copy">
-              <span className="eyebrow">Blog &amp; Knowledge Centre</span>
-              <h2 className="display-md" style={{ marginBottom: '0.45rem' }}>
-                LATEST PUBLISHED INSIGHTS
-              </h2>
-              <p className="body-muted" style={{ margin: 0 }}>
-                Research-backed guides, company news and technical articles managed via the NEOM
-                Panels CMS.
-              </p>
-            </div>
-            <div className="btn-group">
-              <Link href="/blog" className="btn btn-outline btn-sm">
-                View All Blog Posts
-              </Link>
-              <Link href="/materials-intelligence#knowledge-centre" className="btn btn-primary btn-sm">
-                Visit Knowledge Centre
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid-3">
-            {latestArticles.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="media-card"
-              >
-                <div className="media-card-img">
-                  <img src={post.coverImage} alt={post.coverImageAlt || post.title} />
-                </div>
-                <div className="media-card-body">
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      marginBottom: '0.55rem'
-                    }}
+                  <Link
+                    href={`/materials-intelligence/${primaryGuide.slug}`}
+                    className="btn btn-primary btn-sm"
                   >
-                    <span className="mono-label" style={{ color: 'var(--gold-600)', fontSize: '0.66rem' }}>
-                      {post.category}
-                    </span>
-                    <span className="mono-label" style={{ color: 'var(--charcoal-400)', fontSize: '0.66rem' }}>
-                      {post.readingTime}
-                    </span>
-                  </div>
-                  <h3 className="font-serif" style={{ fontSize: '1.25rem', marginBottom: '0.55rem' }}>
-                    {post.title}
-                  </h3>
-                  <p className="body-muted" style={{ margin: 0, fontSize: '0.85rem' }}>
-                    {post.summary}
-                  </p>
+                    Read Technical Guide <ArrowRight size={14} />
+                  </Link>
+                  <Link href="/products/commercial-plywood" className="text-link">
+                    Related product: Commercial Plywood →
+                  </Link>
                 </div>
-              </Link>
-            ))}
+              </article>
+            )}
+
+            {/* Right Stack: Technical Document Desk + Verified Corporate Structure + Recent Briefs */}
+            <div style={{ display: 'grid', gap: '1.25rem' }}>
+              <div className="arch-card" style={{ backgroundColor: 'var(--neom-color-paper)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+                  <FileText size={16} color="#10372B" />
+                  <span className="mono-label" style={{ color: 'var(--neom-color-forest)' }}>
+                    Specifications, Samples &amp; Governance
+                  </span>
+                </div>
+                <h3 style={{ fontSize: '1.2rem', marginBottom: '0.45rem' }}>
+                  Request product-specific datasheets and verify corporate details
+                </h3>
+                <p className="body-muted" style={{ marginBottom: '1rem', fontSize: '0.9rem' }}>
+                  Technical datasheets and physical swatch evaluations are issued per specific
+                  product grade (`Commercial Plywood`, `Hardwood Panels`, `STARWOOD` tiers and
+                  `NEOM Packing Grade Plywood`) so documentation always matches the supplied board.
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+                  <Link href="/resources" className="text-link">
+                    Request Datasheets &amp; Samples →
+                  </Link>
+                  <Link href="/about#leadership" className="text-link">
+                    Leadership &amp; Six Capabilities ({CORE_CAPABILITIES.length}) →
+                  </Link>
+                </div>
+              </div>
+
+              {secondaryPosts.length > 0 && (
+                <div className="arch-card">
+                  <span className="mono-label" style={{ marginBottom: '0.65rem' }}>
+                    Additional Published Guides &amp; Updates
+                  </span>
+                  <div style={{ display: 'grid', gap: '0.75rem' }}>
+                    {secondaryPosts.map((post) => (
+                      <div
+                        key={post.slug}
+                        style={{
+                          paddingBottom: '0.75rem',
+                          borderBottom: '1px solid var(--neom-color-rule-subtle)'
+                        }}
+                      >
+                        <Link
+                          href={`/materials-intelligence/${post.slug}`}
+                          style={{ fontWeight: 600, color: 'var(--neom-color-ink)', fontSize: '0.98rem' }}
+                        >
+                          {post.title}
+                        </Link>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--neom-color-text-secondary)', marginTop: 2 }}>
+                          {post.category} · {post.readingTime}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          SECTION 12: NEWSLETTER
-          ===================================================================== */}
+      {/* Subtle Newsletter Subscription Band (Preserves CMS Subscriber Workflow) */}
       <NewsletterSection sourcePage="/" />
 
       {/* =====================================================================
-          SECTION 13: FINAL CTA
+          SECTION 8: CLOSING PROJECT ENQUIRY & DIRECT ALTERNATIVES
           ===================================================================== */}
-      <section className="section section-forest-dark">
-        <div className="container" style={{ textAlign: 'center', maxWidth: 800 }}>
-          <span className="eyebrow" style={{ justifyContent: 'center' }}>
-            Connect with NEOM Panels
-          </span>
-          <h2 className="display-lg" style={{ color: 'var(--white)', marginBottom: '1rem' }}>
-            LET&apos;S BUILD THE NEXT OPPORTUNITY.
-          </h2>
-          <p
-            className="lead"
-            style={{ marginInline: 'auto', marginBottom: '2rem', color: 'rgba(249,248,245,0.82)' }}
+      <section
+        id="closing-enquiry"
+        className="section section-forest"
+        aria-labelledby="closing-enquiry-heading"
+      >
+        <div className="container">
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '2rem'
+            }}
           >
-            Whether you&apos;re exploring panel solutions, a project requirement, a manufacturing
-            partnership or a business opportunity, connect with NEOM Panels.
-          </p>
-          <div className="btn-group" style={{ justifyContent: 'center' }}>
-            <Link href="/contact" className="btn btn-gold">
-              Contact NEOM Panels
-              <ArrowRight size={15} />
-            </Link>
-            <Link href="/partnerships" className="btn btn-outline-light">
-              Explore Partnerships
-            </Link>
+            <div style={{ maxWidth: 640 }}>
+              <span className="eyebrow">Start a Material or Project Conversation</span>
+              <h2
+                id="closing-enquiry-heading"
+                className="display-lg"
+                style={{ color: 'var(--neom-color-white)', marginBottom: '0.75rem' }}
+              >
+                Discuss your panel specification, quantity schedule or supply requirement.
+              </h2>
+              <p className="lead" style={{ margin: 0 }}>
+                Share your application, nominal thickness and destination with our commercial desk,
+                or check the status of an existing enquiry reference.
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', minWidth: 260 }}>
+              <Link href="/contact?category=Project+Supply" className="btn btn-light">
+                Submit a Project Enquiry
+                <ArrowRight size={16} />
+              </Link>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                <a
+                  href={COMPANY_INFO.phoneHref}
+                  className="btn btn-outline-light btn-sm"
+                  style={{ flex: 1 }}
+                >
+                  <Phone size={14} />
+                  {COMPANY_INFO.phoneDisplay}
+                </a>
+                <a
+                  href={getWhatsAppHref('project')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline-light btn-sm"
+                  style={{ flex: 1 }}
+                >
+                  <PhoneCall size={14} />
+                  WhatsApp
+                </a>
+              </div>
+              <Link
+                href="/track-enquiry"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  fontSize: '0.86rem',
+                  color: 'rgba(247, 245, 239, 0.86)',
+                  textDecoration: 'underline',
+                  textUnderlineOffset: 3
+                }}
+              >
+                <Search size={14} />
+                Already submitted an enquiry? Track your reference ID
+              </Link>
+            </div>
           </div>
         </div>
       </section>

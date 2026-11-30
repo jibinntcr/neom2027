@@ -21,50 +21,59 @@ export default function ProductsPage() {
   return (
     <main>
       {/* HERO */}
-      <section className="page-hero">
-        <div className="container page-hero-inner">
+      <section className="page-hero page-hero--paper">
+        <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
-            <span>Products &amp; Panel Solutions</span>
+            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>
+              Products &amp; Panel Solutions
+            </span>
           </nav>
-          <span className="eyebrow">Products &amp; Panel Solutions</span>
-          <h1 className="display-xl" style={{ color: 'var(--white)', marginBottom: '1.25rem' }}>
-            ENGINEERED PANEL SOLUTIONS FOR DIVERSE APPLICATIONS.
-          </h1>
-          <p className="lead" style={{ marginBottom: '2rem' }}>
-            Explore our portfolio of panel products, materials and product development capabilities
-            across commercial, furniture, interior, packaging and industrial applications.
-          </p>
-          <div className="btn-group">
-            <a href="#starwood" className="btn btn-gold btn-sm">
-              STARWOOD Brand
-            </a>
-            <a href="#neom-packing-grade-plywood" className="btn btn-outline-light btn-sm">
-              Packing Grade Plywood
-            </a>
-            <a href="#contract-manufacturing" className="btn btn-outline-light btn-sm">
-              Contract Manufacturing
-            </a>
-            <a href="#future-portfolio" className="btn btn-outline-light btn-sm">
-              Future Portfolio
-            </a>
+
+          <div className="grid-split" style={{ alignItems: 'end', gap: '2rem' }}>
+            <div>
+              <span className="eyebrow">Products &amp; Panel Solutions</span>
+              <h1 className="display-xl" style={{ marginBottom: '0.85rem' }}>
+                Engineered panel solutions for diverse applications.
+              </h1>
+              <p className="lead" style={{ margin: 0 }}>
+                Explore our portfolio of panel products, materials and product development
+                capabilities across commercial, furniture, interior, packaging and industrial
+                applications.
+              </p>
+            </div>
+
+            <div className="btn-group">
+              <a href="#starwood" className="btn btn-outline btn-sm">
+                STARWOOD Tiers
+              </a>
+              <a href="#neom-packing-grade-plywood" className="btn btn-outline btn-sm">
+                Packing Grade Plywood
+              </a>
+              <a href="#contract-manufacturing" className="btn btn-outline btn-sm">
+                Contract Manufacturing
+              </a>
+              <a href="#future-portfolio" className="btn btn-outline btn-sm">
+                Future Portfolio
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CORE PORTFOLIO EXPLORER */}
-      <section className="section section-ivory">
+      {/* CORE BROWSABLE PORTFOLIO EXPLORER */}
+      <section className="section section-ivory section-border-bottom">
         <div className="container">
           <div className="section-header">
             <div className="section-header-copy">
-              <span className="eyebrow">Core Portfolio</span>
-              <h2 className="display-md" style={{ marginBottom: '0.6rem' }}>
-                COMMERCIAL, HARDWOOD, PACKAGING &amp; ENGINEERED PANELS
+              <span className="eyebrow">Material Catalogue</span>
+              <h2 className="display-lg" style={{ marginBottom: '0.5rem' }}>
+                Commercial, hardwood, packaging and engineered panel solutions.
               </h2>
               <p className="body-muted" style={{ margin: 0 }}>
-                Select any category below to inspect structured construction details, application
-                suitability and enquiry pathways.
+                Filter by category or open any product page to inspect surface finish, exposed edge
+                construction, specification parameters and datasheet requests.
               </p>
             </div>
           </div>
@@ -73,48 +82,59 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* STARWOOD BRAND SECTION (INTEGRATED PER SECTION 10) */}
-      <section id="starwood" className="section section-forest">
+      {/* STARWOOD ENDORSED BRAND SECTION */}
+      <section id="starwood" className="section section-white section-border-bottom">
         <div className="container">
-          <div className="grid-split" style={{ alignItems: 'center', marginBottom: '3.25rem' }}>
+          <div
+            className="grid-split"
+            style={{
+              alignItems: 'center',
+              marginBottom: '2.5rem',
+              paddingBottom: '2rem',
+              borderBottom: '1px solid var(--neom-color-rule-graphite)'
+            }}
+          >
             <div>
-              <span className="eyebrow">STARWOOD — The Plywood Specialist</span>
-              <h2 className="display-lg" style={{ color: 'var(--white)', marginBottom: '0.75rem' }}>
-                CRAFTED IN LAYERS. BUILT FOR PURPOSE.
+              <span className="eyebrow">Active Brand of NEOM Panels Pvt. Ltd.</span>
+              <h2 className="display-lg" style={{ marginBottom: '0.65rem' }}>
+                STARWOOD — Crafted in layers, built for purpose.
               </h2>
-              <p
-                className="mono-label"
-                style={{ color: 'var(--gold-400)', margin: '0 0 1.25rem' }}
-              >
-                EVERY LAYER MATTERS · NEOM PANELS → STARWOOD → SELECT / SIGNATURE / SUPREME
-              </p>
               <p className="lead" style={{ margin: 0 }}>
-                STARWOOD is a plywood-focused product brand within the NEOM Panels ecosystem—built
-                around disciplined layer construction, verified grades and clear tier positioning for
-                furniture, cabinetry and interior applications.
+                STARWOOD is an endorsed plywood and engineered-board brand within the NEOM Panels
+                ecosystem—organized across three clear tiers for furniture, cabinetry and
+                architectural interiors.
               </p>
             </div>
 
             <div
+              className="arch-card"
               style={{
-                background: 'rgba(255,255,255,0.96)',
-                padding: '2rem',
-                borderRadius: '2px',
-                display: 'flex',
-                flexDirection: 'column',
+                backgroundColor: 'var(--neom-color-paper)',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '0.85rem',
-                borderTop: '3px solid var(--gold-500)'
+                textAlign: 'center',
+                gap: '0.65rem'
               }}
             >
-              <img
-                src={COMPANY_INFO.starwoodLogo}
-                alt="STARWOOD brand logo"
-                style={{ maxHeight: 74, width: 'auto', objectFit: 'contain' }}
-              />
-              <span className="mono-label" style={{ color: 'var(--forest-900)' }}>
-                A PRODUCT BRAND OF NEOM PANELS PVT. LTD.
+              <div
+                style={{
+                  background: 'var(--neom-color-white)',
+                  border: '1px solid var(--neom-color-rule-graphite)',
+                  padding: '0.85rem 1.5rem',
+                  borderRadius: 4
+                }}
+              >
+                <img
+                  src={COMPANY_INFO.starwoodLogo}
+                  alt="STARWOOD brand logo"
+                  width={220}
+                  height={63}
+                  loading="lazy"
+                  style={{ maxHeight: 58, width: 'auto' }}
+                />
+              </div>
+              <span className="mono-label" style={{ color: 'var(--neom-color-forest)' }}>
+                NEOM Panels → STARWOOD → SELECT · SIGNATURE · SUPREME
               </span>
             </div>
           </div>
@@ -122,91 +142,85 @@ export default function ProductsPage() {
           {/* 3 Tiers: SELECT / SIGNATURE / SUPREME */}
           <div className="grid-3">
             {STARWOOD_TIERS.map((tier, idx) => (
-              <article
-                key={tier.id}
-                style={{
-                  backgroundColor: 'var(--white)',
-                  color: 'var(--charcoal-900)',
-                  border: '1px solid rgba(199,168,111,0.45)',
-                  borderTop: '3px solid var(--gold-500)',
-                  borderRadius: '2px',
-                  overflow: 'hidden',
-                  display: 'flex',
-                  flexDirection: 'column'
-                }}
-              >
-                <div style={{ aspectRatio: '16 / 10', overflow: 'hidden', background: 'var(--ivory-100)' }}>
+              <article key={tier.id} className="media-card">
+                <Link href={`/products/${tier.id}`} className="media-card-img">
                   <img
                     src={tier.image}
                     alt={tier.imageAlt}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    width={960}
+                    height={720}
+                    loading="lazy"
                   />
-                </div>
-                <div style={{ padding: '1.65rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                </Link>
+                <div className="media-card-body">
                   <div
                     style={{
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      marginBottom: '0.6rem'
+                      marginBottom: '0.5rem'
                     }}
                   >
-                    <span className="mono-label" style={{ color: 'var(--gold-600)' }}>
-                      TIER 0{idx + 1}
-                    </span>
+                    <span className="mono-label">Tier 0{idx + 1}</span>
                     <span className="status-badge status-available">{tier.status}</span>
                   </div>
 
-                  <h3 className="font-serif" style={{ fontSize: '1.5rem', color: 'var(--forest-950)', marginBottom: '0.25rem' }}>
-                    {tier.tier}
+                  <h3 style={{ fontSize: '1.35rem', marginBottom: '0.2rem' }}>
+                    <Link href={`/products/${tier.id}`}>{tier.tier}</Link>
                   </h3>
                   <p
                     style={{
-                      fontSize: '0.84rem',
+                      fontSize: '0.88rem',
                       fontWeight: 600,
-                      color: 'var(--gold-600)',
-                      margin: '0 0 0.85rem'
+                      color: 'var(--neom-color-forest)',
+                      margin: '0 0 0.75rem'
                     }}
                   >
                     {tier.subtitle}
                   </p>
-                  <p className="body-muted" style={{ fontSize: '0.9rem', margin: '0 0 1rem' }}>
+                  <p className="body-muted" style={{ margin: '0 0 1rem' }}>
                     {tier.positioning}
                   </p>
 
                   <div
                     style={{
-                      borderTop: '1px solid var(--ivory-200)',
+                      borderTop: '1px solid var(--neom-color-rule-subtle)',
                       paddingTop: '0.85rem',
                       marginBottom: '1rem',
+                      fontSize: '0.86rem',
                       display: 'grid',
-                      gap: '0.55rem',
-                      fontSize: '0.84rem'
+                      gap: '0.45rem'
                     }}
                   >
                     <div>
-                      <strong style={{ color: 'var(--forest-950)' }}>Construction: </strong>
-                      <span style={{ color: 'var(--charcoal-700)' }}>{tier.construction}</span>
+                      <strong>Construction: </strong>
+                      <span style={{ color: 'var(--neom-color-text-secondary)' }}>
+                        {tier.construction}
+                      </span>
                     </div>
                     <div>
-                      <strong style={{ color: 'var(--forest-950)' }}>Grade &amp; Specs: </strong>
-                      <span style={{ color: 'var(--charcoal-700)' }}>{tier.verifiedGrade}</span>
+                      <strong>Grade: </strong>
+                      <span style={{ color: 'var(--neom-color-text-secondary)' }}>
+                        {tier.verifiedGrade}
+                      </span>
                     </div>
                   </div>
 
-                  <ul className="check-list" style={{ marginBottom: '1.5rem' }}>
+                  <ul className="check-list" style={{ marginBottom: '1.35rem' }}>
                     {tier.applications.map((a) => (
-                      <li key={a} style={{ fontSize: '0.84rem' }}>
+                      <li key={a} style={{ fontSize: '0.86rem' }}>
                         <span className="check-list-dot" />
                         <span>{a}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div style={{ marginTop: 'auto', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                    <Link href={tier.enquiryHref} className="btn btn-primary btn-sm" style={{ flex: 1 }}>
-                      Enquire {tier.tier.replace('STARWOOD ', '')}
-                      <ArrowRight size={14} />
+                  <div className="btn-group" style={{ marginTop: 'auto' }}>
+                    <Link href={`/products/${tier.id}`} className="btn btn-primary btn-sm">
+                      View Details <ArrowRight size={14} />
+                    </Link>
+                    <Link href={tier.enquiryHref} className="btn btn-outline btn-sm">
+                      Enquire
                     </Link>
                   </div>
                 </div>
@@ -217,23 +231,23 @@ export default function ProductsPage() {
       </section>
 
       {/* CONTRACT MANUFACTURING */}
-      <section id="contract-manufacturing" className="section section-white section-border-bottom">
+      <section id="contract-manufacturing" className="section section-ivory section-border-bottom">
         <div className="container">
           <div className="section-header">
             <div className="section-header-copy">
               <span className="eyebrow">Contract Manufacturing</span>
-              <h2 className="display-md" style={{ marginBottom: '0.75rem' }}>
-                PRODUCT REQUIREMENTS. MANUFACTURING ALIGNMENT. COMMERCIAL OPPORTUNITY.
+              <h2 className="display-lg" style={{ marginBottom: '0.6rem' }}>
+                Product requirements, manufacturing alignment and commercial coordination.
               </h2>
               <p className="lead" style={{ margin: 0 }}>
-                NEOM Panels explores product-specific manufacturing arrangements to align panel
-                construction, specifications, market requirements and manufacturing capability.
+                NEOM Panels coordinates product-specific manufacturing arrangements to align panel
+                construction, specifications, market requirements and production capability.
               </p>
             </div>
             <div className="btn-group">
               <Link href="/contact?category=Contract+Manufacturing" className="btn btn-primary">
                 Explore Contract Manufacturing
-                <ArrowRight size={16} />
+                <ArrowRight size={15} />
               </Link>
               <a
                 href={getWhatsAppHref('manufacturing')}
@@ -250,12 +264,10 @@ export default function ProductsPage() {
           <div className="grid-3">
             {CONTRACT_MANUFACTURING_PILLARS.map((item, idx) => (
               <div key={item.title} className="arch-card">
-                <span className="mono-label" style={{ color: 'var(--gold-600)', marginBottom: '0.6rem' }}>
-                  0{idx + 1} / ARRANGEMENT
+                <span className="mono-label" style={{ color: 'var(--neom-color-forest)', marginBottom: '0.45rem' }}>
+                  0{idx + 1} · Arrangement
                 </span>
-                <h3 className="font-serif" style={{ fontSize: '1.35rem', marginBottom: '0.5rem' }}>
-                  {item.title}
-                </h3>
+                <h3 style={{ fontSize: '1.2rem', marginBottom: '0.45rem' }}>{item.title}</h3>
                 <p className="body-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
                   {item.description}
                 </p>
@@ -266,17 +278,17 @@ export default function ProductsPage() {
       </section>
 
       {/* FUTURE PORTFOLIO — EXPLICIT STATUS LABELS */}
-      <section id="future-portfolio" className="section section-ivory">
+      <section id="future-portfolio" className="section section-white">
         <div className="container">
           <div className="section-header">
             <div className="section-header-copy">
-              <span className="eyebrow">Developing &amp; Future Categories</span>
-              <h2 className="display-md" style={{ marginBottom: '0.75rem' }}>
-                FUTURE PORTFOLIO HORIZON
+              <span className="eyebrow">Developing &amp; Evaluated Categories</span>
+              <h2 className="display-lg" style={{ marginBottom: '0.6rem' }}>
+                Future portfolio horizon.
               </h2>
               <p className="lead" style={{ margin: 0 }}>
-                The categories below are under active research, evaluation or future roadmap
-                planning. They are not presented as confirmed stock items until verified supply or
+                The categories below are under active research, evaluation or roadmap planning.
+                They are not presented as confirmed stock items until verified supply or
                 manufacturing arrangements are established.
               </p>
             </div>
@@ -284,19 +296,17 @@ export default function ProductsPage() {
 
           <div className="grid-3">
             {FUTURE_PORTFOLIO_CATEGORIES.map((item) => (
-              <div key={item.name} className="arch-card" style={{ padding: '1.45rem' }}>
+              <div key={item.name} className="arch-card">
                 <div
                   style={{
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     gap: '0.5rem',
-                    marginBottom: '0.75rem'
+                    marginBottom: '0.6rem'
                   }}
                 >
-                  <h3 className="font-serif" style={{ fontSize: '1.3rem', margin: 0 }}>
-                    {item.name}
-                  </h3>
+                  <h3 style={{ fontSize: '1.15rem', margin: 0 }}>{item.name}</h3>
                   <span
                     className={`status-badge ${
                       item.status === 'Development'
@@ -309,7 +319,7 @@ export default function ProductsPage() {
                     {item.status}
                   </span>
                 </div>
-                <p className="body-muted" style={{ margin: 0, fontSize: '0.88rem' }}>
+                <p className="body-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
                   {item.note}
                 </p>
               </div>

@@ -8,9 +8,9 @@ import NewsletterSection from '@/components/NewsletterSection';
 export const dynamic = 'force-dynamic';
 
 export const metadata = buildPageMetadata({
-  absoluteTitle: 'Blog, Insights & Company News | NEOM Panels',
+  absoluteTitle: 'Blog, Insights & Company Updates | NEOM Panels',
   description:
-    'Read engineered wood articles, commercial plywood buyer guides, material comparisons and company updates from NEOM Panels Pvt. Ltd.',
+    'Read engineered wood perspectives, buyer checklists, application stories and company updates from NEOM Panels Pvt. Ltd.',
   path: '/blog'
 });
 
@@ -20,64 +20,76 @@ export default async function BlogPage() {
 
   return (
     <main>
-      <section className="page-hero">
-        <div className="container page-hero-inner">
+      <section className="page-hero page-hero--paper">
+        <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
-            <span>Blog &amp; Insights</span>
+            <span style={{ color: 'var(--neom-color-ink)', fontWeight: 600 }}>Blog &amp; Updates</span>
           </nav>
-          <span className="eyebrow">Editorial Blog &amp; Technical Guides</span>
-          <h1 className="display-xl" style={{ color: 'var(--white)', marginBottom: '1rem' }}>
-            PANEL INSIGHTS, RESEARCH &amp; COMPANY UPDATES.
-          </h1>
-          <p className="lead" style={{ margin: 0 }}>
-            Practical articles for architects, furniture manufacturers, trade dealers and project
-            procurement teams—published through the NEOM Panels CMS.
-          </p>
+
+          <div className="grid-split" style={{ alignItems: 'end' }}>
+            <div>
+              <span className="eyebrow">Company News &amp; Buyer Perspectives</span>
+              <h1 className="display-xl" style={{ marginBottom: '0.75rem' }}>
+                Panel insights, industry updates and practical buyer notes.
+              </h1>
+              <p className="lead" style={{ margin: 0 }}>
+                Editorial articles and updates managed through the NEOM Panels CMS. Looking for
+                structured technical reference tables? Visit{' '}
+                <Link href="/materials-intelligence" className="text-link">
+                  Materials Intelligence
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       {leadPost && (
         <section className="section section-white section-border-bottom">
           <div className="container">
-            <span className="eyebrow">Featured Article</span>
-            <Link
-              href={`/blog/${leadPost.slug}`}
-              className="arch-card"
-              style={{ padding: 0, overflow: 'hidden' }}
-            >
+            <span className="eyebrow">Lead Dispatch</span>
+            <article className="arch-card" style={{ padding: 0, overflow: 'hidden' }}>
               <div className="grid-2" style={{ gap: 0, alignItems: 'stretch' }}>
-                <div style={{ minHeight: 280, background: 'var(--ivory-100)' }}>
+                <Link
+                  href={`/blog/${leadPost.slug}`}
+                  style={{ minHeight: 280, background: 'var(--neom-color-ivory-muted)' }}
+                >
                   <img
                     src={leadPost.coverImage}
                     alt={leadPost.coverImageAlt || leadPost.title}
+                    width={960}
+                    height={600}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
-                </div>
+                </Link>
                 <div
                   style={{
-                    padding: 'clamp(1.75rem, 3.5vw, 3rem)',
+                    padding: 'clamp(1.5rem, 3vw, 2.5rem)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'center'
                   }}
                 >
-                  <span className="mono-label" style={{ color: 'var(--gold-600)', marginBottom: 8 }}>
-                    {leadPost.category} &middot; {leadPost.readingTime}
+                  <span className="mono-label" style={{ color: 'var(--neom-color-forest)', marginBottom: 6 }}>
+                    {leadPost.category} · {leadPost.readingTime}
                   </span>
-                  <h2 className="font-serif" style={{ fontSize: '1.85rem', marginBottom: '0.75rem' }}>
-                    {leadPost.title}
+                  <h2 style={{ fontSize: '1.65rem', marginBottom: '0.65rem' }}>
+                    <Link href={`/blog/${leadPost.slug}`}>{leadPost.title}</Link>
                   </h2>
-                  <p className="body-muted" style={{ marginBottom: '1.5rem' }}>
+                  <p className="body-muted" style={{ marginBottom: '1.35rem' }}>
                     {leadPost.summary}
                   </p>
-                  <span className="btn btn-primary btn-sm" style={{ alignSelf: 'flex-start' }}>
-                    Read Full Article <ArrowRight size={14} />
-                  </span>
+                  <div>
+                    <Link href={`/blog/${leadPost.slug}`} className="btn btn-primary btn-sm">
+                      Read Article <ArrowRight size={14} />
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </Link>
+            </article>
           </div>
         </section>
       )}

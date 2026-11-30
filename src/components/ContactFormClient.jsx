@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ArrowRight, CheckCircle2, Paperclip, PhoneCall } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Paperclip, PhoneCall, Search, AlertCircle } from 'lucide-react';
 import {
   PRIMARY_ENQUIRY_TYPES,
   PRODUCT_INTEREST_OPTIONS,
@@ -16,11 +17,13 @@ const CONDITIONAL_PRODUCT_CATEGORIES = new Set([
   'Project Supply',
   'Architect/Designer',
   'Contract Manufacturing',
-  'Institutional Enquiry'
+  'Institutional Enquiry',
+  'Manufacturing Partnership'
 ]);
 
 export default function ContactFormClient() {
   const searchParams = useSearchParams();
+  const statusRef = useRef(null);
 
   const [form, setForm] = useState({
     fullName: '',
@@ -40,8 +43,9 @@ export default function ContactFormClient() {
     company_website_hp: ''
   });
   const [file, setFile] = useState(null);
-  const [status, setStatus] = useState('idle');
+  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'error' | 'success'
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
   const [reference, setReference] = useState('');
 
   useEffect(() => {
@@ -55,14 +59,47 @@ export default function ContactFormClient() {
     }));
   }, [searchParams]);
 
-  const update = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
+  const update = (key, value) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    if (fieldErrors[key]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+    }
+  };
 
   const showProductField = CONDITIONAL_PRODUCT_CATEGORIES.has(form.category);
 
+  function validateClient() {
+    const errs = {};
+    if (!form.fullName.trim()) errs.fullName = 'Please enter your name.';
+    if (!form.email.trim() || !form.email.includes('@')) {
+      errs.email = 'Please enter a valid email address.';
+    }
+    if (!form.phone.trim() || form.phone.replace(/\D/g, '').length < 7) {
+      errs.phone = 'Please enter a valid contact phone number.';
+    }
+    if (!form.message.trim() || form.message.trim().length < 10) {
+      errs.message = 'Please include at least a brief note (10+ characters) on your requirement.';
+    }
+    return errs;
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
+    const errs = validateClient();
+    if (Object.keys(errs).length > 0) {
+      setFieldErrors(errs);
+      setStatus('error');
+      setError('Please review the highlighted fields below—your entered details have been kept.');
+      return;
+    }
+
     setStatus('submitting');
     setError('');
+    setFieldErrors({});
 
     try {
       const fd = new FormData();
@@ -87,12 +124,15 @@ export default function ContactFormClient() {
       fd.append('preferredContactMethod', 'Email');
       fd.append('marketingConsent', String(form.consent));
       fd.append('company_website_hp', form.company_website_hp);
+      if (searchParams?.get('test') === '1') {
+        fd.append('testMode', 'true');
+      }
 
       const composedDescription = [
         form.designation ? `Designation: ${form.designation}` : null,
         form.whatsappNumber ? `WhatsApp: ${form.whatsappNumber}` : null,
         form.productInterest ? `Product/Grade Interest: ${form.productInterest}` : null,
-        form.projectRequirement ? `Project/Business Requirement: ${form.projectRequirement}` : null,
+        form.projectRequirement ? `Quantity/Schedule: ${form.projectRequirement}` : null,
         `Message: ${form.message}`
       ]
         .filter(Boolean)
@@ -115,37 +155,79 @@ export default function ContactFormClient() {
         setError(
           (Array.isArray(data.errors) && data.errors.join(' ')) ||
             data.error ||
-            'Please verify your details and try again.'
+            'Please verify your details and try again. Your entered information is preserved.'
         );
         return;
       }
 
       setStatus('success');
       setReference(data.reference || '');
+      setTimeout(() => {
+        statusRef.current?.focus();
+      }, 50);
     } catch (_) {
       setStatus('error');
-      setError('Unable to submit your enquiry right now. Please try again or reach us on WhatsApp.');
+      setError('Unable to submit your enquiry right now. Your inputs remain saved—please try again or contact us on WhatsApp.');
     }
   }
 
   if (status === 'success') {
     return (
-      <div className="form-success-box">
+      <div
+        ref={statusRef}
+        tabIndex={-1}
+        role="status"
+        aria-live="polite"
+        className="form-success-box"
+      >
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.9rem' }}>
-          <CheckCircle2 size={26} color="#103F2C" style={{ flexShrink: 0, marginTop: 2 }} />
-          <div>
-            <h2 className="font-serif" style={{ fontSize: '1.65rem', marginBottom: '0.5rem' }}>
-              Thank you for contacting NEOM Panels.
+          <CheckCircle2 size={26} color="#10372B" style={{ flexShrink: 0, marginTop: 2 }} />
+          <div style={{ flex: 1 }}>
+            <span className="mono-label" style={{ color: 'var(--neom-color-forest)' }}>
+              Enquiry Confirmed · {form.category}
+            </span>
+            <h2 style={{ fontSize: '1.55rem', margin: '0.25rem 0 0.5rem' }}>
+              Thank you, {form.fullName}. Your requirement has been logged.
             </h2>
-            <p style={{ margin: '0 0 0.85rem', fontSize: '0.98rem', color: 'var(--charcoal-800)' }}>
-              Your enquiry has been received. Our team will review the details and connect with you
-              regarding your requirement.
+            <p style={{ margin: '0 0 1rem', fontSize: '0.96rem', color: 'var(--neom-color-ink)' }}>
+              Our commercial desk will review your details
+              {form.productInterest ? ` for ${form.productInterest}` : ''} and respond via email or
+              phone.
             </p>
+
             {reference && (
-              <p className="mono-label" style={{ color: 'var(--forest-900)', margin: '0 0 1.25rem' }}>
-                Enquiry Reference ID: {reference}
-              </p>
+              <div
+                style={{
+                  background: 'var(--neom-color-white)',
+                  border: '1px solid var(--neom-color-rule-graphite)',
+                  padding: '0.85rem 1rem',
+                  borderRadius: 3,
+                  marginBottom: '1.25rem',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.75rem'
+                }}
+              >
+                <div>
+                  <span className="mono-label" style={{ display: 'block', fontSize: '0.7rem' }}>
+                    Enquiry Reference ID
+                  </span>
+                  <strong style={{ fontSize: '1.08rem', fontVariantNumeric: 'tabular-nums' }}>
+                    {reference}
+                  </strong>
+                </div>
+                <Link
+                  href={`/track-enquiry?ref=${encodeURIComponent(reference)}`}
+                  className="btn btn-primary btn-sm"
+                >
+                  <Search size={14} />
+                  Track This Enquiry
+                </Link>
+              </div>
             )}
+
             <div className="btn-group">
               <button
                 type="button"
@@ -162,9 +244,9 @@ export default function ContactFormClient() {
                 href={getWhatsAppHref('general')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary btn-sm"
+                className="btn btn-outline btn-sm"
               >
-                <PhoneCall size={14} /> Continue on WhatsApp
+                <PhoneCall size={14} /> WhatsApp Desk
               </a>
             </div>
           </div>
@@ -174,7 +256,7 @@ export default function ContactFormClient() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="arch-card" style={{ display: 'grid', gap: '1.35rem' }}>
+    <form onSubmit={handleSubmit} noValidate className="arch-card" style={{ display: 'grid', gap: '1.25rem' }}>
       {/* Honeypot anti-spam */}
       <input
         type="text"
@@ -187,55 +269,45 @@ export default function ContactFormClient() {
         aria-hidden="true"
       />
 
-      <div>
-        <span className="mono-label" style={{ color: 'var(--gold-600)' }}>
-          Structured Business Enquiry
+      {/* Active Enquiry Context Summary Banner */}
+      <div
+        style={{
+          background: 'var(--neom-color-paper)',
+          border: '1px solid var(--neom-color-rule-graphite)',
+          borderLeft: '3px solid var(--neom-color-forest)',
+          padding: '0.85rem 1rem',
+          borderRadius: 3,
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '0.5rem'
+        }}
+      >
+        <div>
+          <span className="mono-label" style={{ color: 'var(--neom-color-forest)', display: 'block', fontSize: '0.7rem' }}>
+            Selected Enquiry Context
+          </span>
+          <strong style={{ fontSize: '0.98rem', color: 'var(--neom-color-ink)' }}>
+            {form.category}
+            {form.productInterest ? ` · ${form.productInterest}` : ' · General Panel Selection'}
+          </strong>
+        </div>
+        <span style={{ fontSize: '0.8rem', color: 'var(--neom-color-text-secondary)' }}>
+          Fields marked * are required
         </span>
-        <h2 className="font-serif" style={{ fontSize: '1.75rem', margin: '0.35rem 0 0' }}>
-          Tell Us About Your Requirement
-        </h2>
       </div>
+
+      {status === 'error' && error && (
+        <div role="alert" className="form-error-box" style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem' }}>
+          <AlertCircle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+          <span>{error}</span>
+        </div>
+      )}
 
       <div className="form-grid">
         <div className="form-field">
-          <label htmlFor="contact-fullName" className="form-label">Full Name *</label>
-          <input
-            id="contact-fullName"
-            type="text"
-            required
-            className="form-input"
-            value={form.fullName}
-            onChange={(e) => update('fullName', e.target.value)}
-            placeholder="Your full name"
-          />
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="contact-companyName" className="form-label">Company Name (Optional)</label>
-          <input
-            id="contact-companyName"
-            type="text"
-            className="form-input"
-            value={form.companyName}
-            onChange={(e) => update('companyName', e.target.value)}
-            placeholder="Company / studio / organisation"
-          />
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="contact-designation" className="form-label">Designation (Optional)</label>
-          <input
-            id="contact-designation"
-            type="text"
-            className="form-input"
-            value={form.designation}
-            onChange={(e) => update('designation', e.target.value)}
-            placeholder="e.g., Procurement Manager, Architect, Director"
-          />
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="contact-category" className="form-label">Enquiry Category *</label>
+          <label htmlFor="contact-category" className="form-label">Enquiry Type *</label>
           <select
             id="contact-category"
             required
@@ -249,17 +321,76 @@ export default function ContactFormClient() {
           </select>
         </div>
 
+        {showProductField && (
+          <div className="form-field">
+            <label htmlFor="contact-product" className="form-label">Product / Grade / Scope</label>
+            <input
+              id="contact-product"
+              type="text"
+              list="neom-product-interest-list"
+              className="form-input"
+              value={form.productInterest}
+              onChange={(e) => update('productInterest', e.target.value)}
+              placeholder="Select or type product / grade"
+            />
+            <datalist id="neom-product-interest-list">
+              {PRODUCT_INTEREST_OPTIONS.map((opt) => (
+                <option key={opt} value={opt} />
+              ))}
+            </datalist>
+          </div>
+        )}
+
+        <div className="form-field">
+          <label htmlFor="contact-fullName" className="form-label">Full Name *</label>
+          <input
+            id="contact-fullName"
+            type="text"
+            required
+            aria-invalid={Boolean(fieldErrors.fullName)}
+            className="form-input"
+            style={fieldErrors.fullName ? { borderColor: 'var(--neom-color-status-error)' } : undefined}
+            value={form.fullName}
+            onChange={(e) => update('fullName', e.target.value)}
+            placeholder="Your full name"
+          />
+          {fieldErrors.fullName && (
+            <span style={{ fontSize: '0.8rem', color: 'var(--neom-color-status-error)' }}>
+              {fieldErrors.fullName}
+            </span>
+          )}
+        </div>
+
+        <div className="form-field">
+          <label htmlFor="contact-companyName" className="form-label">Company / Studio / Workshop</label>
+          <input
+            id="contact-companyName"
+            type="text"
+            className="form-input"
+            value={form.companyName}
+            onChange={(e) => update('companyName', e.target.value)}
+            placeholder="Organisation name"
+          />
+        </div>
+
         <div className="form-field">
           <label htmlFor="contact-email" className="form-label">Email *</label>
           <input
             id="contact-email"
             type="email"
             required
+            aria-invalid={Boolean(fieldErrors.email)}
             className="form-input"
+            style={fieldErrors.email ? { borderColor: 'var(--neom-color-status-error)' } : undefined}
             value={form.email}
             onChange={(e) => update('email', e.target.value)}
             placeholder="name@company.com"
           />
+          {fieldErrors.email && (
+            <span style={{ fontSize: '0.8rem', color: 'var(--neom-color-status-error)' }}>
+              {fieldErrors.email}
+            </span>
+          )}
         </div>
 
         <div className="form-field">
@@ -268,189 +399,113 @@ export default function ContactFormClient() {
             id="contact-phone"
             type="tel"
             required
+            aria-invalid={Boolean(fieldErrors.phone)}
             className="form-input"
+            style={fieldErrors.phone ? { borderColor: 'var(--neom-color-status-error)' } : undefined}
             value={form.phone}
             onChange={(e) => update('phone', e.target.value)}
             placeholder="+91 XXXXX XXXXX"
           />
+          {fieldErrors.phone && (
+            <span style={{ fontSize: '0.8rem', color: 'var(--neom-color-status-error)' }}>
+              {fieldErrors.phone}
+            </span>
+          )}
         </div>
 
         <div className="form-field">
-          <label htmlFor="contact-whatsapp" className="form-label">WhatsApp Number (Optional)</label>
-          <input
-            id="contact-whatsapp"
-            type="tel"
-            className="form-input"
-            value={form.whatsappNumber}
-            onChange={(e) => update('whatsappNumber', e.target.value)}
-            placeholder="If different from phone"
-          />
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="contact-country" className="form-label">Country</label>
-          <input
-            id="contact-country"
-            type="text"
-            className="form-input"
-            value={form.country}
-            onChange={(e) => update('country', e.target.value)}
-            placeholder="India"
-          />
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="contact-state" className="form-label">State / Region</label>
-          <input
-            id="contact-state"
-            type="text"
-            className="form-input"
-            value={form.state}
-            onChange={(e) => update('state', e.target.value)}
-            placeholder="State or Emirate"
-          />
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="contact-city" className="form-label">City</label>
+          <label htmlFor="contact-city" className="form-label">Destination City &amp; State</label>
           <input
             id="contact-city"
             type="text"
             className="form-input"
             value={form.city}
             onChange={(e) => update('city', e.target.value)}
-            placeholder="City"
+            placeholder="e.g., Kochi, Kerala / Bengaluru"
           />
         </div>
 
-        {showProductField && (
-          <div className="form-field form-field-full">
-            <label htmlFor="contact-productInterest" className="form-label">
-              Product / Grade Interest
-            </label>
-            <select
-              id="contact-productInterest"
-              className="form-select"
-              value={
-                PRODUCT_INTEREST_OPTIONS.includes(form.productInterest)
-                  ? form.productInterest
-                  : ''
-              }
-              onChange={(e) => update('productInterest', e.target.value)}
-            >
-              <option value="">Select product or panel category (optional)</option>
-              {PRODUCT_INTEREST_OPTIONS.map((opt) => (
-                <option key={opt} value={opt}>{opt}</option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        <div className="form-field form-field-full">
-          <label htmlFor="contact-projectReq" className="form-label">
-            Project / Business Requirement Summary
-          </label>
+        <div className="form-field">
+          <label htmlFor="contact-schedule" className="form-label">Nominal Thickness, Quantity &amp; Schedule</label>
           <input
-            id="contact-projectReq"
+            id="contact-schedule"
             type="text"
             className="form-input"
             value={form.projectRequirement}
             onChange={(e) => update('projectRequirement', e.target.value)}
-            placeholder="e.g., Estimated sheet volume, thicknesses, timeline or market coverage"
+            placeholder="e.g., 18 mm · 240 sheets · Phased delivery"
           />
         </div>
 
         <div className="form-field form-field-full">
-          <label htmlFor="contact-message" className="form-label">Message *</label>
+          <label htmlFor="contact-message" className="form-label">Application &amp; Requirement Details *</label>
           <textarea
             id="contact-message"
             required
-            minLength={10}
+            aria-invalid={Boolean(fieldErrors.message)}
             className="form-textarea"
+            style={fieldErrors.message ? { borderColor: 'var(--neom-color-status-error)' } : undefined}
             value={form.message}
             onChange={(e) => update('message', e.target.value)}
-            placeholder="Share your panel requirement, application details, or partnership proposal."
+            placeholder="Describe intended application (furniture carcasses, modular joinery, packing crates, project BOQ), exposure conditions or questions…"
           />
+          {fieldErrors.message && (
+            <span style={{ fontSize: '0.8rem', color: 'var(--neom-color-status-error)' }}>
+              {fieldErrors.message}
+            </span>
+          )}
         </div>
 
         <div className="form-field form-field-full">
           <label htmlFor="contact-file" className="form-label">
-            Supporting Attachment (Optional — PDF, JPG, PNG up to 10MB)
+            Attach Specification Schedule or BOQ (Optional — PDF, DOCX, XLSX, JPG, PNG up to 5 MB)
           </label>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <label
-              htmlFor="contact-file"
-              className="btn btn-outline btn-sm"
-              style={{ cursor: 'pointer' }}
-            >
-              <Paperclip size={14} />
-              {file ? file.name : 'Attach BOQ / Specification Sheet'}
-            </label>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.75rem',
+              padding: '0.65rem 0.85rem',
+              background: 'var(--neom-color-paper)',
+              border: '1px dashed var(--neom-color-border-input)',
+              borderRadius: 3
+            }}
+          >
+            <Paperclip size={16} color="#536158" />
             <input
               id="contact-file"
               type="file"
-              accept=".pdf,.jpg,.jpeg,.png"
+              accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png"
               onChange={(e) => setFile(e.target.files?.[0] || null)}
-              style={{ display: 'none' }}
+              style={{ fontSize: '0.88rem', width: '100%' }}
             />
-            {file && (
-              <button
-                type="button"
-                onClick={() => setFile(null)}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--charcoal-600)',
-                  fontSize: '0.82rem',
-                  cursor: 'pointer',
-                  textDecoration: 'underline'
-                }}
-              >
-                Remove file
-              </button>
-            )}
           </div>
         </div>
       </div>
 
-      <label
+      <div
         style={{
           display: 'flex',
-          alignItems: 'flex-start',
-          gap: '0.55rem',
-          fontSize: '0.82rem',
-          color: 'var(--charcoal-600)'
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '1rem',
+          paddingTop: '0.5rem',
+          borderTop: '1px solid var(--neom-color-rule-subtle)'
         }}
       >
-        <input
-          type="checkbox"
-          required
-          checked={form.consent}
-          onChange={(e) => update('consent', e.target.checked)}
-          style={{ marginTop: 3 }}
-        />
-        <span>
-          I consent to NEOM Panels Pvt. Ltd. processing my enquiry details to respond to my
-          request, in accordance with the Privacy Policy.
-        </span>
-      </label>
+        <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--neom-color-text-secondary)' }}>
+          Product availability and delivery schedules are confirmed per verified requirement.
+        </p>
 
-      {status === 'error' && <div className="form-error-box">{error}</div>}
-
-      <div className="btn-group">
-        <button type="submit" disabled={status === 'submitting'} className="btn btn-primary">
-          {status === 'submitting' ? 'Submitting Enquiry…' : 'Submit Enquiry'}
-          <ArrowRight size={16} />
-        </button>
-        <a
-          href={getWhatsAppHref('general')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-outline"
+        <button
+          type="submit"
+          disabled={status === 'submitting'}
+          className="btn btn-primary"
         >
-          <PhoneCall size={15} />
-          WhatsApp Direct
-        </a>
+          {status === 'submitting' ? 'Submitting Enquiry…' : 'Submit Requirement & Request Quote'}
+          <ArrowRight size={15} />
+        </button>
       </div>
     </form>
   );
