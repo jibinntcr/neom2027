@@ -304,6 +304,153 @@ export const INITIAL_SEO_POSTS = [
       'plywood manufacturing process',
       'wood panel engineering India'
     ]
+  },
+  {
+    id: 'post-home-plywood-room-by-room-guide',
+    slug: 'how-to-choose-plywood-for-your-home-room-by-room-guide',
+    title: 'How to Choose the Right Plywood for Your Home: A Plain-English Room-by-Room Guide',
+    type: 'Homeowner Guide',
+    category: 'Buyer & Homeowner Guides',
+    brand: 'NEOM Panels',
+    featured: true,
+    status: 'published',
+    publishedAt: '2026-11-29T09:00:00Z',
+    updatedAt: '2026-11-30T09:00:00Z',
+    author: 'NEOM Materials Intelligence Desk',
+    readingTime: '5 min read',
+    coverImage: '/assets/neom-edu/mi-interior-application.jpg',
+    coverImageAlt: 'Sunlit modern home interior with custom wooden wardrobe and fluted wood wall panelling',
+    summary:
+      'Confused by plywood shop jargon? Here is a simple, room-by-room guide for homeowners explaining which panel grade and thickness works best for wardrobes, beds, kitchens and living rooms.',
+    keyTakeaways: [
+      'Dry rooms (bedrooms, study rooms, living rooms) perform reliably with Commercial (MR) plywood or STARWOOD SELECT.',
+      'Kitchens, utility spaces and humid areas benefit from denser Hardwood Panels or higher moisture-resistant bonding grades.',
+      'Most wardrobe carcasses and shutters use 18 mm–19 mm sheets, drawers use 12 mm, and back panels use 6 mm–8 mm.'
+    ],
+    comparisonTable: {
+      headers: ['Home Area', 'Recommended Panel Type', 'Common Thickness', 'Practical Tip'],
+      rows: [
+        ['Bedroom Wardrobes & Beds', 'Commercial Plywood (MR) / STARWOOD SELECT', '18 mm–19 mm carcass · 6 mm–8 mm back', 'Focus on sheet flatness so tall doors stay aligned'],
+        ['Living Room TV Unit & Shelving', 'Commercial Plywood / STARWOOD SIGNATURE', '18 mm shelves · 12 mm drawers', 'Check sanded face smoothness before laminate pressing'],
+        ['Modular Kitchen & Utility', 'Hardwood Panels / High Moisture-Resistant Grade', '18 mm–19 mm base & wall units', 'Seal all cut edges tightly around sinks and appliances'],
+        ['Shipping Crates & Storage Boxes', 'NEOM Packing Grade Plywood', '6 mm–12 mm depending on load', 'Strictly for packaging & transit—never for home furniture']
+      ]
+    },
+    sections: [
+      {
+        heading: '1. Start With One Simple Question: Is the Room Dry or Humid?',
+        body: 'You do not need to memorize dozens of factory codes to buy the right plywood. Simply look at how much water or steam the furniture will face every day. Dry bedrooms, living rooms and home offices only experience normal indoor humidity, whereas kitchen sink units and bathroom vanities face constant dampness.'
+      },
+      {
+        heading: '2. Understanding Thicknesses Without Guesswork',
+        body: 'In almost every Indian home interior, three thicknesses do 90% of the work: 18 mm or 19 mm for strong outer frames, shelves and wardrobe shutters; 12 mm for drawer boxes and lighter partitions; and 6 mm or 8 mm for wardrobe back panels and drawer bottoms.'
+      },
+      {
+        heading: '3. Why Choosing the Right Grade Saves Money Long Term',
+        body: 'Buying low-grade packing plywood for home furniture leads to sagging shelves, loose hinges and early replacement. Conversely, matching Commercial Plywood to dry rooms and denser Hardwood Panels to high-load or humid joinery gives you decades of dependable performance at a sensible budget.'
+      }
+    ],
+    seoTitle: 'How to Choose Plywood for Your Home (Room-by-Room Guide) | NEOM Panels',
+    seoDescription:
+      'A plain-English room-by-room plywood buying guide for Indian homeowners covering wardrobes, kitchens, thicknesses in mm and commercial vs hardwood panels.',
+    seoKeywords: [
+      'how to choose plywood for home India',
+      'best plywood for wardrobe and kitchen',
+      'plywood thickness guide mm',
+      'commercial plywood vs hardwood plywood'
+    ]
+  },
+  {
+    id: 'post-mr-vs-bwr-vs-bwp-explained',
+    slug: 'mr-vs-bwr-vs-bwp-plywood-explained-for-homeowners',
+    title: 'MR vs BWR vs BWP Plywood Explained: A Simple Water-Resistance Guide',
+    type: 'Homeowner Guide',
+    category: 'Buyer & Homeowner Guides',
+    brand: 'NEOM Panels',
+    featured: true,
+    status: 'published',
+    publishedAt: '2026-11-28T11:00:00Z',
+    updatedAt: '2026-11-30T09:00:00Z',
+    author: 'NEOM Materials Intelligence Desk',
+    readingTime: '4 min read',
+    coverImage: '/assets/neom-edu/mi-plywood-anatomy.jpg',
+    coverImageAlt: 'Stepped cross-section of multi-ply plywood showing alternating cross-laminated veneer layers',
+    summary:
+      'Every carpenter mentions MR, BWR and BWP—but what do those letters actually mean in everyday life? Learn how moisture-resistant bonding works in plain English.',
+    keyTakeaways: [
+      'MR (Moisture Resistant) is standard Commercial Plywood for dry indoor furniture—it handles room humidity, not standing water.',
+      'BWR (Boiling Water Resistant) uses stronger phenolic bonding for semi-humid interiors and steam-exposed areas.',
+      'BWP (Boiling Water Proof) offers the highest water resistance for wet kitchen sink cabinets and bathroom vanities.'
+    ],
+    sections: [
+      {
+        heading: '1. MR Grade (Moisture Resistant / Commercial Plywood)',
+        body: 'MR stands for Moisture Resistant—not waterproof. It is engineered to withstand normal indoor humidity inside bedrooms, living rooms and offices. It is the most popular and economical choice for wardrobes, bookshelves, study desks and bed frames.'
+      },
+      {
+        heading: '2. BWR Grade (Boiling Water Resistant)',
+        body: 'BWR plywood uses stronger synthetic phenolic resin cured under hydraulic hot-pressing. It resists steam, kitchen humidity and occasional splashes far better than MR grade, making it a strong choice for utility rooms and kitchen wall cabinets.'
+      },
+      {
+        heading: '3. BWP Grade (Boiling Water Proof / Marine-Class Bonding)',
+        body: 'BWP is built for areas that face regular water contact—such as under-sink kitchen base units and bathroom vanities. Regardless of grade, always remind your carpenter to seal exposed cut edges with laminate or edge-banding so moisture cannot seep into the core.'
+      }
+    ],
+    seoTitle: 'MR vs BWR vs BWP Plywood Difference Explained Simply | NEOM Panels',
+    seoDescription:
+      'Understand the plain-English difference between MR, BWR and BWP plywood grades in India so you pick the right moisture resistance for every room.',
+    seoKeywords: [
+      'MR vs BWR vs BWP plywood difference',
+      'is commercial plywood waterproof',
+      'best plywood for modular kitchen India',
+      'plywood moisture grades explained'
+    ]
+  },
+  {
+    id: 'post-five-visual-checks-quality-plywood',
+    slug: 'five-visual-checks-to-spot-quality-plywood-before-buying',
+    title: '5 Visual Checks Anyone Can Do to Spot Quality Plywood Before Buying',
+    type: 'Homeowner Guide',
+    category: 'Buyer & Homeowner Guides',
+    brand: 'NEOM Panels',
+    featured: false,
+    status: 'published',
+    publishedAt: '2026-11-27T10:00:00Z',
+    updatedAt: '2026-11-30T09:00:00Z',
+    author: 'NEOM Materials Intelligence Desk',
+    readingTime: '4 min read',
+    coverImage: '/assets/neom-edu/mi-edge-inspection.jpg',
+    coverImageAlt: 'Architect hands checking uniform plywood edge thickness with a brass Vernier calliper',
+    summary:
+      'You do not need technical lab equipment to judge a plywood sheet. Here are five 60-second visual checks any homeowner or buyer can perform right at the showroom.',
+    keyTakeaways: [
+      'Inspect all four cut edges for neat, continuous horizontal layers with minimal core gaps or overlapping plies.',
+      'Check thickness at both the corners and centre—calibrated panels keep uniform thickness for crisp modular cabinetry.',
+      'Confirm the sheet lies flat without bowing and has a smooth, splinter-free face veneer.'
+    ],
+    sections: [
+      {
+        heading: '1. Inspect the Exposed Cut Edge First',
+        body: 'The edge tells the true story of what sits inside a board. Look for tidy, evenly stacked veneer layers without wide hollow gaps or messy overlapping core strips. Tighter cores mean stronger screw holding and cleaner hinge alignment.'
+      },
+      {
+        heading: '2. Check Flatness and Corner-to-Centre Thickness',
+        body: 'Sight along the length of the sheet to ensure it is not bent or wavy. If you are building modular furniture with factory edge-banding, ask specifically for calibrated plywood so every sheet matches uniform nominal thickness.'
+      },
+      {
+        heading: '3. Feel the Weight, Surface Sanding and Confirm the Grade',
+        body: 'Quality hardwood and commercial sheets feel solid for their thickness and have a smoothly sanded top face free of rough patches. Finally, confirm the exact grade and intended application with your supplier before dispatch.'
+      }
+    ],
+    seoTitle: '5 Visual Checks to Spot Quality Plywood Before Buying | NEOM Panels',
+    seoDescription:
+      'Learn 5 practical 60-second visual checks to inspect plywood core gaps, calibrated thickness, flatness and veneer quality before buying.',
+    seoKeywords: [
+      'how to check plywood quality',
+      'plywood core gap check',
+      'calibrated plywood explained',
+      'plywood buying checklist India'
+    ]
   }
 ];
 
@@ -328,7 +475,13 @@ export function getLocalPosts() {
     const raw = fs.readFileSync(POSTS_JSON_PATH, 'utf8');
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
-      return parsed.map((p) => ({ ...p, type: normalizePostType(p.type) }));
+      const existingSlugs = new Set(parsed.map((p) => p.slug));
+      const missingSeeds = INITIAL_SEO_POSTS.filter((p) => !existingSlugs.has(p.slug));
+      const merged = missingSeeds.length > 0 ? [...parsed, ...missingSeeds] : parsed;
+      if (missingSeeds.length > 0) {
+        fs.writeFileSync(POSTS_JSON_PATH, JSON.stringify(merged, null, 2), 'utf8');
+      }
+      return merged.map((p) => ({ ...p, type: normalizePostType(p.type) }));
     }
   } catch (_) {
     // Fallback to initial seed

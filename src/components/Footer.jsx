@@ -32,7 +32,7 @@ const FOOTER_COLUMNS = [
     title: 'Company',
     links: [
       { label: 'About NEOM Panels', href: '/about' },
-      { label: 'Leadership & Direction', href: '/about#leadership' },
+      { label: 'Management & Leadership', href: '/leadership' },
       { label: 'Manufacturing & Capabilities', href: '/about#manufacturing' },
       { label: 'Partnerships & Roadmap', href: '/partnerships' },
       { label: 'Dealer & Distributor Enquiry', href: '/partnerships#dealer-enquiry' },

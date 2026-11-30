@@ -32,13 +32,8 @@ const nextConfig = {
         permanent: true
       },
       {
-        source: '/leadership',
-        destination: '/about#leadership',
-        permanent: true
-      },
-      {
         source: '/team',
-        destination: '/about#leadership',
+        destination: '/leadership',
         permanent: true
       },
       {

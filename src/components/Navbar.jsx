@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, Phone, ChevronDown, ArrowUpRight, Search } from 'lucide-react';
 import { COMPANY_INFO } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
+import SiteSearchModal from '@/components/SiteSearchModal';
 
 const PRODUCT_QUICK_LINKS = [
   { title: 'All Panel Solutions', sub: 'Complete engineered wood portfolio', href: '/products' },
@@ -18,6 +19,7 @@ const PRODUCT_QUICK_LINKS = [
 
 const NAV_ITEMS = [
   { label: 'About', href: '/about' },
+  { label: 'Leadership', href: '/leadership' },
   { label: 'Industries', href: '/industries' },
   { label: 'Intelligence', href: '/materials-intelligence' },
   { label: 'Partnerships', href: '/partnerships' },
@@ -29,12 +31,14 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
 
   useEffect(() => {
     setMobileOpen(false);
     setProductsOpen(false);
+    setSearchOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -50,39 +54,41 @@ export default function Navbar() {
         setProductsOpen(false);
       }
     };
-    const onEscape = (e) => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      }
       if (e.key === 'Escape') {
         setProductsOpen(false);
         setMobileOpen(false);
+        setSearchOpen(false);
       }
     };
     document.addEventListener('mousedown', onClickOutside);
-    document.addEventListener('keydown', onEscape);
+    document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('mousedown', onClickOutside);
-      document.removeEventListener('keydown', onEscape);
+      document.removeEventListener('keydown', onKeyDown);
     };
   }, []);
 
-  // Lock body scroll when full-screen mobile drawer is open
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = 'hidden';
-    } else {
+    } else if (!searchOpen) {
       document.body.style.overflow = '';
     }
     return () => {
-      document.body.style.overflow = '';
+      if (!searchOpen) document.body.style.overflow = '';
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, searchOpen]);
 
   const isActive = (href) => {
     if (href === '/') return pathname === '/';
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  // All primary public pages start with an Obsidian Forest dark architectural hero
-  // except legal/utility pages if any; keep header solid on scroll or when drawer is closed on light-top routes
   const isLightTopRoute =
     pathname === '/privacy' ||
     pathname === '/terms' ||
@@ -169,15 +175,16 @@ export default function Navbar() {
           </nav>
 
           <div className="intl-header__actions">
-            <Link
-              href="/track-enquiry"
-              className="intl-track-link"
-              title="Track Enquiry Status"
-              aria-label="Track Enquiry Status"
+            <button
+              type="button"
+              className="intl-search-trigger"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search website (Command K)"
+              title="Search NEOM Panels (⌘K)"
             >
-              <Search size={14} aria-hidden="true" />
-              <span>Track</span>
-            </Link>
+              <Search size={15} aria-hidden="true" />
+              <span className="intl-search-kbd">⌘K</span>
+            </button>
 
             <Link
               href="/contact?category=Project+Supply"
@@ -203,6 +210,18 @@ export default function Navbar() {
       {/* Full-Screen Obsidian Architectural Mobile Drawer */}
       {mobileOpen && (
         <div className="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
+          <button
+            type="button"
+            className="mobile-search-bar"
+            onClick={() => {
+              setMobileOpen(false);
+              setSearchOpen(true);
+            }}
+          >
+            <Search size={16} aria-hidden="true" />
+            <span>Search products, guides, leadership...</span>
+          </button>
+
           <div className="mobile-drawer-group-label">Panel Portfolio</div>
 
           <Link
@@ -269,6 +288,9 @@ export default function Navbar() {
           </div>
         </div>
       )}
+
+      {/* Global Site-Wide Instant Search Modal */}
+      <SiteSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }
