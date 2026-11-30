@@ -274,8 +274,9 @@ export default function Navbar() {
               aria-label="Search website (Command K)"
               title="Search NEOM Panels (⌘K)"
             >
-              <Search size={15} aria-hidden="true" />
-              <span className="intl-search-kbd">⌘K</span>
+              <Search size={15} className="intl-search-icon" aria-hidden="true" />
+              <span className="intl-search-placeholder">Search panels, guides…</span>
+              <kbd className="intl-search-kbd">⌘K</kbd>
             </button>
 
             <Link
