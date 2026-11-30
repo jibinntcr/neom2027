@@ -691,3 +691,109 @@ export function writeDocRequestsToDisk(records) {
   ensureStorageInitialized();
   fs.writeFileSync(DOC_REQUESTS_JSON_PATH, JSON.stringify(records, null, 2), { mode: 0o600 });
 }
+
+
+export const CHAT_LEADS_JSON_PATH = path.join(STORAGE_DIR, 'chat-leads.json');
+
+export function readChatLeadsFromDisk() {
+  ensureStorageInitialized();
+  try {
+    if (fs.existsSync(CHAT_LEADS_JSON_PATH)) {
+      const raw = fs.readFileSync(CHAT_LEADS_JSON_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (_) {
+    // ignore
+  }
+  return [];
+}
+
+export function writeChatLeadsToDisk(records) {
+  ensureStorageInitialized();
+  fs.writeFileSync(CHAT_LEADS_JSON_PATH, JSON.stringify(records, null, 2), { mode: 0o600 });
+}
+
+export async function listChatLeads() {
+  const disk = readChatLeadsFromDisk();
+  try {
+    const { getMongoDatabase } = await import('@/lib/mongodb');
+    const db = await getMongoDatabase();
+    if (db) {
+      const docs = await db
+        .collection('chat_leads')
+        .find({}, { projection: { _id: 0 } })
+        .sort({ createdAt: -1 })
+        .toArray();
+      if (docs.length > 0) return docs;
+    }
+  } catch (_) {
+    // fallback to disk
+  }
+  return disk;
+}
+
+export async function saveChatLead({ phone, message, history = [], source = 'NEOM Material Assistant' }) {
+  const now = new Date().toISOString();
+  const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+  const reference = `NEOM-CHAT-${Date.now().toString().slice(-4)}${suffix}`;
+
+  const record = {
+    reference,
+    phone: String(phone || '').trim(),
+    message: String(message || '').trim(),
+    history: Array.isArray(history) ? history.slice(-6) : [],
+    source,
+    status: 'new',
+    createdAt: now,
+    updatedAt: now
+  };
+
+  // Persist locally
+  const existing = readChatLeadsFromDisk();
+  existing.unshift(record);
+  writeChatLeadsToDisk(existing);
+
+  // Sync to MongoDB if connected
+  try {
+    const { getMongoDatabase } = await import('@/lib/mongodb');
+    const db = await getMongoDatabase();
+    if (db) {
+      await db.collection('chat_leads').insertOne({ ...record });
+    }
+  } catch (err) {
+    console.warn('[NEOM ChatLead] MongoDB write skipped, saved locally:', err.message);
+  }
+
+  return record;
+}
+
+export async function updateChatLeadStatus(reference, status) {
+  const allowed = ['new', 'contacted', 'converted', 'closed'];
+  const cleanStatus = allowed.includes(status) ? status : 'contacted';
+  const now = new Date().toISOString();
+
+  const existing = readChatLeadsFromDisk();
+  let updated = null;
+  const next = existing.map((item) => {
+    if (item.reference === reference) {
+      updated = { ...item, status: cleanStatus, updatedAt: now };
+      return updated;
+    }
+    return item;
+  });
+  if (updated) writeChatLeadsToDisk(next);
+
+  try {
+    const { getMongoDatabase } = await import('@/lib/mongodb');
+    const db = await getMongoDatabase();
+    if (db) {
+      await db
+        .collection('chat_leads')
+        .updateOne({ reference }, { $set: { status: cleanStatus, updatedAt: now } });
+    }
+  } catch (_) {
+    // ignore
+  }
+  return updated;
+}

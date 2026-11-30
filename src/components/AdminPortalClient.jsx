@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import {
   LayoutDashboard,
@@ -19,7 +19,16 @@ import {
   Trash2,
   CheckCircle2,
   Eye,
-  EyeOff
+  EyeOff,
+  PhoneCall,
+  Bold,
+  Italic,
+  Heading2,
+  Heading3,
+  List,
+  ListOrdered,
+  Quote,
+  Table2
 } from 'lucide-react';
 import { KNOWLEDGE_CATEGORIES } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
@@ -54,8 +63,88 @@ const EMPTY_POST = {
   keyTakeaways: '',
   content: '',
   seoTitle: '',
-  seoDescription: ''
+  seoDescription: '',
+  seoKeywords: ''
 };
+
+function renderFormattedPreview(text = '') {
+  const blocks = String(text || '')
+    .split(/\n{2,}/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  const inlineFormat = (str) =>
+    str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+  return blocks.map((block, idx) => {
+    if (block.startsWith('### ')) {
+      return (
+        <h4
+          key={idx}
+          style={{ fontSize: '1.05rem', fontWeight: 600, color: '#173d2e', margin: '1rem 0 0.4rem' }}
+          dangerouslySetInnerHTML={{ __html: inlineFormat(block.slice(4)) }}
+        />
+      );
+    }
+    if (block.startsWith('## ')) {
+      return (
+        <h3
+          key={idx}
+          style={{ fontSize: '1.25rem', fontWeight: 600, color: '#173d2e', margin: '1.25rem 0 0.5rem' }}
+          dangerouslySetInnerHTML={{ __html: inlineFormat(block.slice(3)) }}
+        />
+      );
+    }
+    if (block.startsWith('> ')) {
+      return (
+        <blockquote
+          key={idx}
+          style={{
+            margin: '0.9rem 0',
+            padding: '0.75rem 1rem',
+            borderLeft: '3px solid #b8925a',
+            background: '#f7f3ea',
+            borderRadius: '0 8px 8px 0',
+            fontStyle: 'italic',
+            color: '#2a322d'
+          }}
+          dangerouslySetInnerHTML={{ __html: inlineFormat(block.replace(/^>\s?/gm, '')) }}
+        />
+      );
+    }
+    const lines = block.split('\n');
+    if (lines.every((l) => /^[-*•]\s+/.test(l.trim()))) {
+      return (
+        <ul key={idx} style={{ paddingLeft: '1.25rem', margin: '0.5rem 0 0.9rem', display: 'grid', gap: '0.35rem' }}>
+          {lines.map((l, i) => (
+            <li key={i} dangerouslySetInnerHTML={{ __html: inlineFormat(l.trim().replace(/^[-*•]\s+/, '')) }} />
+          ))}
+        </ul>
+      );
+    }
+    if (lines.every((l) => /^\d+\.\s+/.test(l.trim()))) {
+      return (
+        <ol key={idx} style={{ paddingLeft: '1.25rem', margin: '0.5rem 0 0.9rem', display: 'grid', gap: '0.35rem' }}>
+          {lines.map((l, i) => (
+            <li key={i} dangerouslySetInnerHTML={{ __html: inlineFormat(l.trim().replace(/^\d+\.\s+/, '')) }} />
+          ))}
+        </ol>
+      );
+    }
+    return (
+      <p
+        key={idx}
+        style={{ margin: '0 0 0.85rem', lineHeight: 1.65, color: '#2a322d', fontSize: '0.92rem' }}
+        dangerouslySetInnerHTML={{ __html: inlineFormat(block) }}
+      />
+    );
+  });
+}
 
 export default function AdminPortalClient({
   initialEnquiries = [],
@@ -77,6 +166,7 @@ export default function AdminPortalClient({
   const [enquiries, setEnquiries] = useState(initialEnquiries);
   const [docRequests, setDocRequests] = useState(initialDocRequests);
   const [posts, setPosts] = useState(initialPosts);
+  const [chatLeads, setChatLeads] = useState([]);
   const [products, setProducts] = useState([]);
   const [subscribers, setSubscribers] = useState([]);
   const [mongoStatus, setMongoStatus] = useState(
@@ -93,6 +183,40 @@ export default function AdminPortalClient({
   const [editingPost, setEditingPost] = useState(false);
   const [postForm, setPostForm] = useState(EMPTY_POST);
   const [savingPost, setSavingPost] = useState(false);
+  const [editorMode, setEditorMode] = useState('split'); // 'write' | 'split' | 'preview'
+  const editorRef = useRef(null);
+
+  const insertFormat = (before, after = '', placeholder = 'text') => {
+    const el = editorRef.current;
+    const current = postForm.content || '';
+    if (!el) {
+      setPostForm((p) => ({ ...p, content: `${current}${before}${placeholder}${after}` }));
+      return;
+    }
+    const start = el.selectionStart ?? current.length;
+    const end = el.selectionEnd ?? current.length;
+    const selected = current.slice(start, end) || placeholder;
+    const next = current.slice(0, start) + before + selected + after + current.slice(end);
+    const words = next.trim().split(/\s+/).filter(Boolean).length;
+    const estMin = Math.max(2, Math.ceil(words / 180));
+    setPostForm((p) => ({ ...p, content: next, readingTime: `${estMin} min read` }));
+    setTimeout(() => {
+      el.focus();
+      el.setSelectionRange(start + before.length, start + before.length + selected.length);
+    }, 0);
+  };
+
+  async function updateChatLeadStatus(reference, status) {
+    const res = await fetch('/api/chat-leads', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reference, status })
+    });
+    if (res.ok) {
+      setChatLeads((prev) => prev.map((c) => (c.reference === reference ? { ...c, status } : c)));
+      notify(`Chat lead ${reference} marked ${status}`);
+    }
+  }
 
   // Mongo config
   const [mongoUri, setMongoUri] = useState('');
@@ -105,14 +229,19 @@ export default function AdminPortalClient({
 
   async function refreshAll() {
     try {
-      const [enqR, docR, postR, prodR, subR, ovR] = await Promise.all([
+      const [enqR, docR, postR, prodR, subR, ovR, chatR] = await Promise.all([
         fetch('/api/enquiries'),
         fetch('/api/document-requests'),
         fetch('/api/posts?includeDrafts=true'),
         fetch('/api/products'),
         fetch('/api/newsletter'),
-        fetch('/api/admin/overview')
+        fetch('/api/admin/overview'),
+        fetch('/api/chat-leads')
       ]);
+      if (chatR.ok) {
+        const d = await chatR.json();
+        if (Array.isArray(d.leads)) setChatLeads(d.leads);
+      }
       if (enqR.ok) {
         const d = await enqR.json();
         if (Array.isArray(d.enquiries)) setEnquiries(d.enquiries);
@@ -419,8 +548,9 @@ export default function AdminPortalClient({
   const NAV_ITEMS = [
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
     { id: 'enquiries', label: `User Enquiries (${enquiries.length})`, icon: Inbox },
+    { id: 'chat-leads', label: `Chat Phone Leads (${chatLeads.length})`, icon: PhoneCall },
     { id: 'docs', label: `Samples & Datasheets (${docRequests.length})`, icon: FileText },
-    { id: 'blog', label: `Blog & Research (${posts.length})`, icon: BookOpen },
+    { id: 'blog', label: `Blog & SEO Studio (${posts.length})`, icon: BookOpen },
     { id: 'products', label: 'Products & Status', icon: Layers },
     { id: 'subscribers', label: `Subscribers (${subscribers.length})`, icon: Users },
     { id: 'database', label: 'Database & Sync', icon: Database }
@@ -991,14 +1121,129 @@ export default function AdminPortalClient({
                   </div>
 
                   <div className="form-field form-field-full">
-                    <label className="form-label">Article Body (Separate sections with blank lines; start headings with ##)</label>
-                    <textarea
-                      required
-                      className="form-textarea"
-                      style={{ minHeight: 200 }}
-                      value={postForm.content}
-                      onChange={(e) => setPostForm((p) => ({ ...p, content: e.target.value }))}
+                    <label className="form-label">SEO Keywords (Comma-separated)</label>
+                    <input
+                      type="text"
+                      className="form-input"
+                      placeholder="commercial plywood Kerala, calibrated plywood India, STARWOOD tiers"
+                      value={postForm.seoKeywords || ''}
+                      onChange={(e) => setPostForm((p) => ({ ...p, seoKeywords: e.target.value }))}
                     />
+                  </div>
+
+                  <div className="form-field form-field-full">
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '0.5rem',
+                        marginBottom: '0.5rem'
+                      }}
+                    >
+                      <label className="form-label" style={{ margin: 0 }}>
+                        Rich Writing &amp; Formatting Editor *
+                      </label>
+                      <div style={{ display: 'inline-flex', gap: 4 }}>
+                        {['write', 'split', 'preview'].map((m) => (
+                          <button
+                            key={m}
+                            type="button"
+                            onClick={() => setEditorMode(m)}
+                            style={{
+                              padding: '0.3rem 0.7rem',
+                              borderRadius: 999,
+                              fontSize: '0.72rem',
+                              fontWeight: 600,
+                              textTransform: 'uppercase',
+                              border: '1px solid rgba(23,61,46,0.2)',
+                              background: editorMode === m ? '#173d2e' : '#fcfbf7',
+                              color: editorMode === m ? '#faf7f0' : '#173d2e',
+                              cursor: 'pointer'
+                            }}
+                          >
+                            {m}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Formatting Toolbar */}
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: 6,
+                        padding: '0.5rem 0.65rem',
+                        background: '#f3efe6',
+                        border: '1px solid rgba(23,61,46,0.16)',
+                        borderBottom: 'none',
+                        borderRadius: '10px 10px 0 0'
+                      }}
+                    >
+                      <button type="button" title="Section Heading (H2)" onClick={() => insertFormat('\n\n## ', '\n', 'Section Heading')} className="chip-filter" style={{ minHeight: 32, padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}><Heading2 size={14} /> H2</button>
+                      <button type="button" title="Subheading (H3)" onClick={() => insertFormat('\n\n### ', '\n', 'Subheading')} className="chip-filter" style={{ minHeight: 32, padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}><Heading3 size={14} /> H3</button>
+                      <button type="button" title="Bold" onClick={() => insertFormat('**', '**', 'bold text')} className="chip-filter" style={{ minHeight: 32, padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}><Bold size={14} /> Bold</button>
+                      <button type="button" title="Italic" onClick={() => insertFormat('*', '*', 'italic text')} className="chip-filter" style={{ minHeight: 32, padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}><Italic size={14} /> Italic</button>
+                      <button type="button" title="Bullet List" onClick={() => insertFormat('\n\n- ', '\n- Second point\n', 'First key point')} className="chip-filter" style={{ minHeight: 32, padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}><List size={14} /> List</button>
+                      <button type="button" title="Numbered List" onClick={() => insertFormat('\n\n1. ', '\n2. Step two\n', 'Step one')} className="chip-filter" style={{ minHeight: 32, padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}><ListOrdered size={14} /> Steps</button>
+                      <button type="button" title="Callout Quote" onClick={() => insertFormat('\n\n> ', '\n', 'Key specification insight for buyers...')} className="chip-filter" style={{ minHeight: 32, padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}><Quote size={14} /> Quote</button>
+                      <button type="button" title="Insert Spec Note" onClick={() => insertFormat('\n\n## Quick Comparison\n- **Application:** Interior cabinetry & wardrobes\n- **Recommended Thickness:** 16mm / 18mm calibrated\n', '', '')} className="chip-filter" style={{ minHeight: 32, padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}><Table2 size={14} /> Spec Block</button>
+                    </div>
+
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: editorMode === 'split' ? 'minmax(0, 1fr) minmax(0, 1fr)' : 'minmax(0, 1fr)',
+                        border: '1px solid rgba(23,61,46,0.16)',
+                        borderRadius: '0 0 10px 10px',
+                        overflow: 'hidden',
+                        background: '#ffffff'
+                      }}
+                    >
+                      {editorMode !== 'preview' && (
+                        <textarea
+                          ref={editorRef}
+                          required
+                          className="form-textarea"
+                          style={{
+                            minHeight: 280,
+                            border: 'none',
+                            borderRadius: 0,
+                            borderRight: editorMode === 'split' ? '1px solid rgba(23,61,46,0.12)' : 'none',
+                            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+                            fontSize: '0.86rem',
+                            lineHeight: 1.65
+                          }}
+                          value={postForm.content}
+                          onChange={(e) => setPostForm((p) => ({ ...p, content: e.target.value }))}
+                          placeholder="Use ## for headings, **bold**, *italic*, - bullets, or > callouts..."
+                        />
+                      )}
+                      {editorMode !== 'write' && (
+                        <div
+                          style={{
+                            padding: '1rem 1.25rem',
+                            minHeight: 280,
+                            maxHeight: 420,
+                            overflowY: 'auto',
+                            background: '#fcfbf7'
+                          }}
+                        >
+                          <div className="mono-label" style={{ color: 'var(--gold-600)', marginBottom: '0.65rem' }}>
+                            Live Formatted Preview
+                          </div>
+                          {postForm.content?.trim() ? (
+                            renderFormattedPreview(postForm.content)
+                          ) : (
+                            <p style={{ color: 'var(--charcoal-400)', fontSize: '0.86rem' }}>
+                              Start typing or click a toolbar button to preview formatted article content…
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -1018,6 +1263,80 @@ export default function AdminPortalClient({
                 </div>
               </form>
             )}
+          </div>
+        )}
+
+        {/* TAB 2B: CHAT PHONE LEADS */}
+        {tab === 'chat-leads' && (
+          <div className="arch-card" style={{ padding: 0, overflow: 'hidden' }}>
+            <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--ivory-200)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <div>
+                <h2 className="font-serif" style={{ fontSize: '1.35rem', margin: 0 }}>Chat Assistant Phone Leads</h2>
+                <span style={{ fontSize: '0.82rem', color: 'var(--charcoal-600)' }}>
+                  Automatically captured whenever a visitor enters their phone number inside NEOM Material Assistant.
+                </span>
+              </div>
+              <span className="status-badge status-available">{chatLeads.length} Captured</span>
+            </div>
+            <div className="spec-table-wrap" style={{ border: 'none', borderRadius: 0, boxShadow: 'none' }}>
+              <table className="spec-table">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Phone Number</th>
+                    <th>Visitor Message</th>
+                    <th>Captured At</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {chatLeads.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} style={{ textAlign: 'center', padding: '2rem', color: 'var(--charcoal-600)' }}>
+                        No chat phone leads captured yet. When a visitor types a phone number in NEOM Assistant, it appears here automatically.
+                      </td>
+                    </tr>
+                  ) : (
+                    chatLeads.map((lead) => {
+                      const digits = String(lead.phone || '').replace(/\D/g, '');
+                      return (
+                        <tr key={lead.reference}>
+                          <td><strong>{lead.reference}</strong></td>
+                          <td><a href={`tel:${lead.phone}`} style={{ fontWeight: 700, color: '#173d2e' }}>{lead.phone}</a></td>
+                          <td style={{ maxWidth: 320 }}>{lead.message}</td>
+                          <td>{lead.createdAt ? new Date(lead.createdAt).toLocaleString('en-IN') : '—'}</td>
+                          <td>
+                            <select
+                              className="form-select"
+                              style={{ minWidth: 120, padding: '0.35rem 0.5rem', fontSize: '0.8rem' }}
+                              value={lead.status || 'new'}
+                              onChange={(e) => updateChatLeadStatus(lead.reference, e.target.value)}
+                            >
+                              <option value="new">New</option>
+                              <option value="contacted">Contacted</option>
+                              <option value="converted">Converted</option>
+                              <option value="closed">Closed</option>
+                            </select>
+                          </td>
+                          <td>
+                            <a
+                              href={`https://wa.me/${digits.length === 10 ? `91${digits}` : digits}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn-primary btn-sm"
+                              style={{ minHeight: 32, padding: '0.3rem 0.75rem', fontSize: '0.72rem' }}
+                            >
+                              WhatsApp
+                            </a>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 

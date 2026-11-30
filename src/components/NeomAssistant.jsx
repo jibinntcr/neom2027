@@ -97,7 +97,10 @@ export default function NeomAssistant() {
       const res = await fetch('/api/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: clean })
+        body: JSON.stringify({
+          message: clean,
+          history: messages.slice(-6).map((m) => ({ role: m.role, text: String(m.text || '').slice(0, 220) }))
+        })
       });
       const data = await res.json();
       if (data.ok && data.reply) {

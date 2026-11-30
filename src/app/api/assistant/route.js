@@ -1,7 +1,20 @@
 import { NextResponse } from 'next/server';
 import { getWhatsAppHref } from '@/lib/neom-data';
+import { saveChatLead } from '@/lib/storage';
 
 export const dynamic = 'force-dynamic';
+
+function extractPhoneNumber(text = '') {
+  const matches = String(text || '').match(/(?:\+?\d[\d\s\-().]{8,16}\d)/g);
+  if (!matches) return null;
+  for (const raw of matches) {
+    const digits = raw.replace(/\D/g, '');
+    if (digits.length >= 10 && digits.length <= 15) {
+      return raw.trim();
+    }
+  }
+  return null;
+}
 
 function buildAssistantReply(inputText = '') {
   const q = String(inputText || '').toLowerCase().trim();
@@ -174,11 +187,37 @@ export async function POST(request) {
   try {
     const body = await request.json();
     const message = String(body.message || '').trim().slice(0, 600);
+    const history = Array.isArray(body.history) ? body.history : [];
     if (!message) {
       return NextResponse.json(
         { ok: false, error: 'Please enter a message.' },
         { status: 400 }
       );
+    }
+
+    const detectedPhone = extractPhoneNumber(message);
+    if (detectedPhone) {
+      const saved = await saveChatLead({
+        phone: detectedPhone,
+        message,
+        history,
+        source: 'NEOM Material Assistant Chat'
+      });
+
+      return NextResponse.json({
+        ok: true,
+        leadSaved: true,
+        reference: saved.reference,
+        reply: {
+          role: 'assistant',
+          category: 'Callback Confirmed',
+          reference: saved.reference,
+          text: `Thank you! We have safely recorded your phone number (${saved.phone}) under reference ${saved.reference}.\n\nOur NEOM Panels commercial & specification desk has received your request and will call or WhatsApp you shortly. You can also share your required thickness, quantity or delivery city right here, or reach us immediately on WhatsApp.`,
+          cta: { label: 'Track or Submit Full Enquiry', href: '/contact' },
+          whatsapp: { label: 'Chat Directly on WhatsApp', href: getWhatsAppHref('general') },
+          followUps: ['Explore Panel Products', 'STARWOOD Tiers', 'Packing Grade Plywood Enquiry']
+        }
+      });
     }
 
     const reply = buildAssistantReply(message);

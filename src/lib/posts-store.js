@@ -451,6 +451,466 @@ export const INITIAL_SEO_POSTS = [
       'calibrated plywood explained',
       'plywood buying checklist India'
     ]
+  },
+  {
+    id: 'post-starwood-select-signature-supreme-tier-guide',
+    slug: 'starwood-select-signature-supreme-tier-guide',
+    title: 'STARWOOD SELECT vs SIGNATURE vs SUPREME: Which Plywood Tier Fits Your Project?',
+    type: 'Buyer Guide',
+    category: 'Buyer & Homeowner Guides',
+    brand: 'STARWOOD',
+    featured: true,
+    status: 'published',
+    publishedAt: '2026-11-30T10:00:00Z',
+    updatedAt: '2026-11-30T10:00:00Z',
+    author: 'NEOM Panels Product Desk',
+    readingTime: '5 min read',
+    coverImage: '/assets/neom-real/neom-commercial-plywood-stack.jpg',
+    coverImageAlt: 'STARWOOD multi-ply plywood stacks engineered for structured interior selection',
+    summary:
+      'A clear tier-by-tier comparison of STARWOOD SELECT, SIGNATURE and SUPREME so homeowners, carpenters and interior architects can match each room to the right panel tier without overpaying.',
+    keyTakeaways: [
+      'STARWOOD SELECT is engineered for everyday utility furniture, dry wardrobes and cost-disciplined interior joinery.',
+      'STARWOOD SIGNATURE balances elevated core uniformity and smooth veneer faces for modular kitchens, bespoke cabinetry and commercial interiors.',
+      'STARWOOD SUPREME targets demanding architectural joinery where premium veneer selection, dimensional stability and verified construction matter most.'
+    ],
+    sections: [
+      {
+        heading: '1. Why Structured Tier Selection Beats Guesswork',
+        body: 'In traditional timber markets, buyers are often shown confusing local grade names with no clear explanation of why one sheet costs more than another. STARWOOD organizes plywood selection into three transparent tiers—SELECT, SIGNATURE and SUPREME—so every room and budget has a clear, purpose-built fit.'
+      },
+      {
+        heading: '2. Matching Each STARWOOD Tier to Real Rooms',
+        body: 'Use STARWOOD SELECT for guest-room storage, loft enclosures, study tables and dry interior partitions. Step up to STARWOOD SIGNATURE for primary wardrobes, modular cabinetry carcasses and commercial retail fixtures where cleaner machining and flatter surfaces save finishing time. Specify STARWOOD SUPREME for flagship residential kitchens, architectural wall panelling and signature furniture pieces.'
+      },
+      {
+        heading: '3. Confirming Verified Specifications Before Dispatch',
+        body: 'Before finalizing quantities, share your required nominal thickness (6mm, 12mm, 16mm or 18mm), moisture exposure and finishing plan with the NEOM Panels desk so the exact verified product sheet is aligned with your order.'
+      }
+    ],
+    seoTitle: 'STARWOOD SELECT vs SIGNATURE vs SUPREME Plywood Guide | NEOM Panels',
+    seoDescription:
+      'Compare STARWOOD SELECT, SIGNATURE and SUPREME plywood tiers by NEOM Panels to choose the right engineered wood panel for furniture and modular interiors.',
+    seoKeywords: [
+      'STARWOOD plywood tiers',
+      'STARWOOD SELECT SIGNATURE SUPREME',
+      'best plywood for modular interiors India',
+      'NEOM Panels STARWOOD'
+    ]
+  },
+  {
+    id: 'post-calibrated-plywood-for-modular-kitchens-and-cnc-factories',
+    slug: 'calibrated-plywood-for-modular-kitchens-and-cnc-factories',
+    title: 'Calibrated Plywood for Modular Kitchens & CNC Factories: Why Thickness Tolerance Matters',
+    type: 'Technical Guide',
+    category: 'Modular & CNC Joinery',
+    brand: 'NEOM Panels',
+    featured: true,
+    status: 'published',
+    publishedAt: '2026-11-29T10:00:00Z',
+    updatedAt: '2026-11-29T10:00:00Z',
+    author: 'NEOM Engineering Desk',
+    readingTime: '6 min read',
+    coverImage: '/assets/neom-real/neom-hot-press-machinery.jpg',
+    coverImageAlt: 'Multi-daylight hot press and calibration equipment in engineered plywood production',
+    summary:
+      'How uniform sheet calibration eliminates edge-banding misalignment, hinge wobble and laminate telegraphing in automated modular furniture factories and precision kitchens.',
+    keyTakeaways: [
+      'Even a 1mm thickness variation across a plywood sheet causes visible step-offs on PVC edge-banders and concealed soft-close hinges.',
+      'Calibrated multi-ply panels are sanded to uniform thickness across the entire 8x4 sheet for clean CNC grooving and laminate pressing.',
+      'Consistent panel calibration reduces workshop rework, adhesive waste and installation delays on site.'
+    ],
+    sections: [
+      {
+        heading: '1. What Calibration Actually Does to a Plywood Sheet',
+        body: 'Standard uncalibrated plywood can vary slightly in thickness from the centre to the edges due to natural veneer compression differences. Calibrated plywood passes through precision wide-belt sanding heads that bring every square inch of the sheet to a uniform nominal thickness.'
+      },
+      {
+        heading: '2. Why Modular Kitchen & OEM Factories Require It',
+        body: 'Modern modular factories rely on panel saws, automated edge-banders and multi-boring CNC machines calibrated to tight tolerances. When sheet thickness fluctuates, edge-band trimming knives gouge laminates, cam-lock dowels misalign and cabinet shutters hang unevenly.'
+      },
+      {
+        heading: '3. Pairing Calibration with Smooth Face Veneers',
+        body: 'Uniform thickness works hand in hand with smooth, knot-free face veneers. Together, they allow high-gloss acrylics, matte laminates and architectural veneers to bond evenly without waves or shadow lines under kitchen task lighting.'
+      }
+    ],
+    seoTitle: 'Calibrated Plywood for Modular Kitchens & CNC Factories | NEOM Panels',
+    seoDescription:
+      'Discover why calibrated plywood is essential for modular kitchens, edge-banding and CNC furniture factories in India. Technical guide by NEOM Panels.',
+    seoKeywords: [
+      'calibrated plywood India',
+      'modular kitchen plywood thickness',
+      'CNC furniture plywood supplier',
+      'NEOM Panels engineered wood'
+    ]
+  },
+  {
+    id: 'post-hardwood-panels-vs-commercial-plywood-load-and-longevity',
+    slug: 'hardwood-panels-vs-commercial-plywood-load-and-longevity',
+    title: 'Hardwood Panels vs Commercial Plywood: Choosing for Load, Screw-Holding & Longevity',
+    type: 'Materials Intelligence',
+    category: 'Plywood Fundamentals',
+    brand: 'NEOM Panels',
+    featured: false,
+    status: 'published',
+    publishedAt: '2026-11-28T10:00:00Z',
+    updatedAt: '2026-11-28T10:00:00Z',
+    author: 'NEOM Materials Intelligence Desk',
+    readingTime: '5 min read',
+    coverImage: '/assets/neom-real/neom-hardwood-panels.jpg',
+    coverImageAlt: 'Stacked dense hardwood plywood panels inside the NEOM manufacturing facility',
+    summary:
+      'Understand when dense hardwood core panels justify the upgrade over standard commercial plywood for heavy bookshelves, tall wardrobe shutters, office workstations and structural furniture.',
+    keyTakeaways: [
+      'Dense hardwood veneers deliver superior screw-holding strength for heavy hinges, drawer channels and repeated assembly.',
+      'Tall wardrobe doors and wide shelving spans resist sagging far better when built with dense hardwood-core multi-ply panels.',
+      'Smart project budgets often combine hardwood panels in high-load carcasses with commercial plywood in lighter secondary elements.'
+    ],
+    sections: [
+      {
+        heading: '1. Density and Screw-Holding in Everyday Use',
+        body: 'Every time a heavy wardrobe door swings open or a kitchen drawer slides shut, the mounting screws transfer shear stress directly into the plywood core. Denser hardwood plies grip screw threads more tightly, preventing hinge cups from loosening after a few years of use.'
+      },
+      {
+        heading: '2. Preventing Shelf Sag Across Wide Spans',
+        body: 'Long bookshelves, TV consoles and retail display counters experience continuous downward load. Dense cross-laminated hardwood panels offer higher bending stiffness, keeping horizontal spans flat and clean.'
+      },
+      {
+        heading: '3. Practical Hybrid Specification for Projects',
+        body: 'Architects and contractors do not always need to specify one single panel everywhere. Using NEOM Hardwood Panels for kitchen carcasses, tall shutters and load-bearing desks while specifying Commercial Plywood for dry wall panelling and light storage achieves optimal performance and budget discipline.'
+      }
+    ],
+    seoTitle: 'Hardwood Panels vs Commercial Plywood: Load & Longevity Guide | NEOM Panels',
+    seoDescription:
+      'Compare hardwood plywood panels and commercial plywood for screw-holding, bending stiffness and long-term furniture durability.',
+    seoKeywords: [
+      'hardwood plywood vs commercial plywood',
+      'best plywood for heavy wardrobes',
+      'high screw holding plywood India',
+      'NEOM Hardwood Panels'
+    ]
+  },
+  {
+    id: 'post-monsoon-and-coastal-humidity-plywood-guide-kerala-india',
+    slug: 'monsoon-and-coastal-humidity-plywood-guide-kerala-india',
+    title: 'Plywood in Coastal & Monsoon Climates: Preventing Warping, Swelling & Delamination',
+    type: 'Buyer Guide',
+    category: 'Buyer & Homeowner Guides',
+    brand: 'NEOM Panels',
+    featured: false,
+    status: 'published',
+    publishedAt: '2026-11-27T10:00:00Z',
+    updatedAt: '2026-11-27T10:00:00Z',
+    author: 'NEOM Materials Intelligence Desk',
+    readingTime: '6 min read',
+    coverImage: '/assets/neom-edu/mi-edge-inspection.jpg',
+    coverImageAlt: 'Close-up edge inspection of cross-laminated plywood layers for moisture readiness',
+    summary:
+      'Essential plywood selection, acclimatization and edge-sealing practices for high-humidity coastal regions like Kerala, Mumbai, Chennai and Goa during heavy monsoon seasons.',
+    keyTakeaways: [
+      'High ambient humidity in coastal India accelerates swelling along unsealed cut edges—even in moisture-resistant boards.',
+      'Balanced laminate or veneer backing on BOTH sides of a panel prevents seasonal bowing and cupping.',
+      'Allowing sheets to acclimatize flat on site for 24–48 hours before cutting reduces post-installation movement.'
+    ],
+    sections: [
+      {
+        heading: '1. Why Coastal Humidity Challenges Wood Panels',
+        body: 'Wood is naturally hygroscopic: it absorbs moisture during monsoon months and releases it during dry summers. In coastal states like Kerala, relative humidity regularly crosses 80%, testing adhesive bonds and veneer balance.'
+      },
+      {
+        heading: '2. The Golden Rule of Balanced Lamination & Edge Sealing',
+        body: 'Never laminate only the front face of a wardrobe shutter while leaving the inside raw. Moisture enters the unlaminated side faster, causing the door to bow. Always apply a balancing liner laminate on the reverse face and seal every exposed cut edge with PVC edge-banding or waterproof primer.'
+      },
+      {
+        heading: '3. Safe Storage Before Carpentry Begins',
+        body: 'Store delivered plywood stacks flat on dry wooden battens off the concrete floor, away from damp exterior walls and direct rain splash. Proper storage preserves factory calibration until the day of fabrication.'
+      }
+    ],
+    seoTitle: 'Plywood in Monsoon & Coastal Climates (Kerala & India Guide) | NEOM Panels',
+    seoDescription:
+      'Learn how to prevent plywood warping, swelling and delamination in high-humidity coastal and monsoon climates across Kerala and India.',
+    seoKeywords: [
+      'plywood for Kerala climate',
+      'moisture resistant plywood monsoon India',
+      'prevent plywood warping humidity',
+      'coastal interior plywood guide'
+    ]
+  },
+  {
+    id: 'post-export-packing-grade-plywood-crates-boxes-industrial-guide',
+    slug: 'export-packing-grade-plywood-crates-boxes-industrial-guide',
+    title: 'Industrial Export Crates & Heavy Machinery Packaging: Selecting NEOM Packing Grade Plywood',
+    type: 'Industrial Brief',
+    category: 'Industrial Packaging',
+    brand: 'NEOM Packing Grade Plywood',
+    featured: false,
+    status: 'published',
+    publishedAt: '2026-11-26T10:00:00Z',
+    updatedAt: '2026-11-26T10:00:00Z',
+    author: 'NEOM Packaging Solutions Desk',
+    readingTime: '5 min read',
+    coverImage: '/assets/neom-real/neom-packing-plywood-production.jpg',
+    coverImageAlt: 'NEOM Packing Grade Plywood production stacks prepared for industrial crate manufacturing',
+    summary:
+      'How logistics teams, machinery exporters and industrial crate makers choose cost-effective packing grade plywood for nail-holding, stacking strength and reliable transit protection.',
+    keyTakeaways: [
+      'Packing grade plywood delivers lightweight structural protection and fast nailing compared to heavy solid timber planks.',
+      'Unlike raw solid-wood crates, engineered plywood panels naturally resist splitting during pneumatic nailing and strapping.',
+      'Matching sheet thickness (6mm–18mm) to cargo weight and forklift handling avoids both transit damage and unnecessary freight cost.'
+    ],
+    sections: [
+      {
+        heading: '1. Why Exporters Prefer Plywood Over Solid Wood Planks',
+        body: 'Solid timber crating is heavy, prone to splitting along the grain when nailed, and often requires complex heat-treatment paperwork. Engineered packing grade plywood offers wide, uniform sheets that assemble rapidly into rigid boxes and protective enclosures.'
+      },
+      {
+        heading: '2. Matching Thickness to Cargo Load',
+        body: 'Light industrial components and protective inner dividers typically use 6mm to 9mm packing plywood. Medium machinery enclosures and stacked pallet collars favour 12mm, while heavy engineering equipment and export skids rely on 15mm to 18mm sheets reinforced with timber battens.'
+      },
+      {
+        heading: '3. Phased Commercial Dispatch for Industrial Buyers',
+        body: 'NEOM Packing Grade Plywood supports recurring industrial buyers with consistent batch coordination and phased commercial delivery aligned to factory dispatch schedules.'
+      }
+    ],
+    seoTitle: 'Industrial Export Crates & Packing Grade Plywood Guide | NEOM Panels',
+    seoDescription:
+      'Select the right NEOM Packing Grade Plywood for industrial crates, wooden boxes, machinery skids and export shipping enclosures in India.',
+    seoKeywords: [
+      'packing grade plywood India',
+      'export crate plywood manufacturer',
+      'industrial wooden box plywood',
+      'NEOM Packing Grade Plywood'
+    ]
+  },
+  {
+    id: 'post-contract-manufacturing-and-oem-wood-panel-sourcing-india',
+    slug: 'contract-manufacturing-and-oem-wood-panel-sourcing-india',
+    title: 'Contract Manufacturing & OEM Wood Panel Sourcing in India: A Procurement Playbook',
+    type: 'Industry Insight',
+    category: 'Manufacturing & Supply',
+    brand: 'NEOM Panels',
+    featured: false,
+    status: 'published',
+    publishedAt: '2026-11-25T10:00:00Z',
+    updatedAt: '2026-11-25T10:00:00Z',
+    author: 'NEOM Commercial & Operations Desk',
+    readingTime: '6 min read',
+    coverImage: '/assets/neom-real/neom-dispatch-loading.jpg',
+    coverImageAlt: 'NEOM Panels dispatch bay loading engineered wood panel batches for B2B partners',
+    summary:
+      'A practical B2B guide for furniture OEMs, regional distributors and private-label brands evaluating contract plywood manufacturing and structured supply partnerships in India.',
+    keyTakeaways: [
+      'Reliable OEM panel sourcing depends on documented core construction, press-cycle discipline and batch-to-batch repeatability.',
+      'Hybrid own-and-partner manufacturing coordination helps scale regional supply without compromising specification oversight.',
+      'Clear trial-batch verification before volume rollout protects brand reputation for private-label trade partners.'
+    ],
+    sections: [
+      {
+        heading: '1. Beyond Spot Purchasing: Why OEMs Need Specification Alignment',
+        body: 'Furniture manufacturers and regional distributors lose margin when panel quality drifts from one truckload to the next. Contract manufacturing aligns timber species, adhesive formulation, face veneer grade and calibration tolerances upfront before production begins.'
+      },
+      {
+        heading: '2. Evaluating a Manufacturing Partner',
+        body: 'Look beyond price-per-square-foot quotes. Assess whether the partner understands core layup engineering, verifies moisture conditioning prior to hot-pressing, and can coordinate phased dispatch across seasonal demand spikes.'
+      },
+      {
+        heading: '3. How NEOM Panels Structures B2B & Private-Label Discussions',
+        body: 'NEOM Panels works with vetted production foundations and partner facilities to evaluate custom panel specifications, trial batches and long-term commercial supply agreements tailored to each buyer’s market.'
+      }
+    ],
+    seoTitle: 'Contract Manufacturing & OEM Plywood Sourcing in India | NEOM Panels',
+    seoDescription:
+      'B2B procurement playbook for OEM furniture factories and private-label distributors evaluating contract wood panel manufacturing in India.',
+    seoKeywords: [
+      'contract plywood manufacturing India',
+      'OEM engineered wood panels',
+      'private label plywood supplier',
+      'B2B plywood procurement NEOM'
+    ]
+  },
+  {
+    id: 'post-veneer-face-quality-and-laminate-bonding-best-practices',
+    slug: 'veneer-face-quality-and-laminate-bonding-best-practices',
+    title: 'Face Veneer Smoothness & Laminate Pressing: How to Avoid Telegraphing and Bubbling',
+    type: 'Technical Guide',
+    category: 'Modular & CNC Joinery',
+    brand: 'NEOM Panels',
+    featured: false,
+    status: 'published',
+    publishedAt: '2026-11-24T10:00:00Z',
+    updatedAt: '2026-11-24T10:00:00Z',
+    author: 'NEOM Engineering Desk',
+    readingTime: '5 min read',
+    coverImage: '/assets/starwoods-brand-showcase.jpg',
+    coverImageAlt: 'Selected face veneers and multi-ply edges inspected with a brass calliper',
+    summary:
+      'Why smooth, tightly spliced face veneers and controlled panel moisture are critical before pressing high-gloss laminates, acrylic sheets or decorative natural veneers.',
+    keyTakeaways: [
+      'High-gloss laminates magnify every pinhole, rough grain patch or overlapped sub-veneer underneath—known as telegraphing.',
+      'Even adhesive spread, clean dust-free sanding and uniform pressing pressure prevent edge lifting and air bubbles.',
+      'Checking face veneer smoothness before cutting saves expensive decorative laminate sheets from being wasted.'
+    ],
+    sections: [
+      {
+        heading: '1. What Causes Laminate Telegraphing?',
+        body: 'Telegraphing happens when underlying veneer roughness, core overlaps or sunken patches show through a thin 0.8mm or 1mm decorative laminate after adhesive curing. Smoothly sanded, well-composed face veneers eliminate this defect.'
+      },
+      {
+        heading: '2. Surface Prep Before Adhesive Application',
+        body: 'Always wipe sanded plywood faces free of fine sawdust before rolling PVA or contact adhesive. Trapped dust pockets weaken bonding and create micro-bubbles that expand in warm rooms.'
+      },
+      {
+        heading: '3. Cold-Pressing vs Manual Clamping',
+        body: 'Whenever possible, press laminated shutters inside a hydraulic cold press for uniform edge-to-edge pressure. For site carpentry, use closely spaced cauls and weighted flat stacks during curing.'
+      }
+    ],
+    seoTitle: 'Face Veneer Quality & Laminate Bonding Best Practices | NEOM Panels',
+    seoDescription:
+      'Prevent laminate bubbling, edge lifting and telegraphing by choosing smooth face-veneer plywood and following disciplined pressing practices.',
+    seoKeywords: [
+      'laminate bonding plywood tips',
+      'prevent laminate bubbling plywood',
+      'smooth face veneer plywood India',
+      'high gloss laminate substrate'
+    ]
+  },
+  {
+    id: 'post-wardrobe-and-cabinet-carcass-plywood-thickness-guide',
+    slug: 'wardrobe-and-cabinet-carcass-plywood-thickness-guide',
+    title: '6mm, 12mm, 16mm or 18mm? The Complete Plywood Thickness Guide for Wardrobes & Cabinets',
+    type: 'Buyer Guide',
+    category: 'Buyer & Homeowner Guides',
+    brand: 'NEOM Panels',
+    featured: false,
+    status: 'published',
+    publishedAt: '2026-11-23T10:00:00Z',
+    updatedAt: '2026-11-23T10:00:00Z',
+    author: 'NEOM Materials Intelligence Desk',
+    readingTime: '5 min read',
+    coverImage: '/assets/neom-edu/mi-plywood-anatomy.jpg',
+    coverImageAlt: 'Stepped multi-ply cross-section illustrating plywood layer thickness',
+    summary:
+      'A plain-English thickness reference for homeowners and carpenters showing exactly where 6mm, 9mm, 12mm, 16mm and 18mm plywood belongs in modern home interiors.',
+    keyTakeaways: [
+      '18mm (or 19mm) plywood is the gold standard for wardrobe carcasses, kitchen boxes, bed platforms and heavy shutters.',
+      '12mm plywood works cleanly for drawer sides, shallow shelves, ceiling pelmets and lighter vanity partitions.',
+      '6mm to 8mm plywood is ideal for wardrobe back panels and drawer bottoms where lightweight rigidity is needed.'
+    ],
+    sections: [
+      {
+        heading: '1. Why Thickness Determines Structural Stiffness',
+        body: 'Bending stiffness increases dramatically with thickness. Stepping up from 12mm to 18mm plywood makes a shelf more than three times stiffer under the same load, preventing drooping wardrobe shelves and binding sliding doors.'
+      },
+      {
+        heading: '2. Room-by-Room Thickness Cheat Sheet',
+        body: 'Use 18mm for kitchen base and wall carcasses, full-height wardrobe sides, hinged shutters and dining/study tops. Use 12mm for internal drawer boxes, shoe-rack dividers and decorative wall battens. Use 6mm for cabinet backings grooved neatly into the carcass.'
+      },
+      {
+        heading: '3. Checking Nominal vs Actual Thickness',
+        body: 'Always confirm calibrated nominal thickness on your quotation sheet—especially when installing European concealed hinges or tandem drawer channels that rely on exact 16mm or 18mm side walls.'
+      }
+    ],
+    seoTitle: '6mm, 12mm, 16mm or 18mm Plywood Thickness Guide | NEOM Panels',
+    seoDescription:
+      'Plain-English plywood thickness guide for wardrobes, kitchen cabinets, drawer boxes and furniture. Know where to use 6mm, 12mm, 16mm and 18mm sheets.',
+    seoKeywords: [
+      'plywood thickness for wardrobe',
+      '16mm vs 18mm plywood kitchen',
+      'plywood thickness guide India',
+      'best plywood thickness furniture'
+    ]
+  },
+  {
+    id: 'post-sustainable-timber-and-responsible-engineered-wood-manufacturing',
+    slug: 'sustainable-timber-and-responsible-engineered-wood-manufacturing',
+    title: 'Responsible Timber Sourcing & Disciplined Pressing: Inside Modern Engineered Wood Production',
+    type: 'Research Brief',
+    category: 'Manufacturing & Supply',
+    brand: 'NEOM Panels',
+    featured: false,
+    status: 'published',
+    publishedAt: '2026-11-22T10:00:00Z',
+    updatedAt: '2026-11-22T10:00:00Z',
+    author: 'NEOM Materials Intelligence Desk',
+    readingTime: '5 min read',
+    coverImage: '/assets/neom-real/neom-facility-overview.jpg',
+    coverImageAlt: 'Organized engineered wood panel manufacturing hall with stacked timber sheets',
+    summary:
+      'How plantation-grown timber species, rotary veneer recovery and disciplined thermal pressing maximize material yield and extend the useful lifespan of interior wood products.',
+    keyTakeaways: [
+      'Rotary peeling converts plantation logs into thin veneers with far higher usable yield than traditional solid-wood sawing.',
+      'Well-engineered panels that last 15–20+ years in interiors reduce replacement waste and lifecycle environmental impact.',
+      'Disciplined moisture conditioning and resin control improve indoor usability while minimizing factory rejects.'
+    ],
+    sections: [
+      {
+        heading: '1. Higher Material Yield Through Veneer Engineering',
+        body: 'When a log is sawn into solid planks, significant volume is lost to sawdust and offcuts. Rotary-peeling plantation timber into thin veneers and cross-laminating them into multi-ply sheets extracts substantially more structural surface area per tree.'
+      },
+      {
+        heading: '2. Longevity Is True Sustainability',
+        body: 'The most sustainable panel is one that does not warp, swell or delaminate after two monsoons. Disciplined drying, core composition and pressing ensure furniture stays in service for decades rather than ending up in landfill.'
+      },
+      {
+        heading: '3. NEOM Panels’ Approach to Responsible Production',
+        body: 'NEOM Panels aligns raw-material evaluation, partner facility standards and transparent product communication so buyers make durable, long-term material choices.'
+      }
+    ],
+    seoTitle: 'Responsible Timber Sourcing & Engineered Wood Production | NEOM Panels',
+    seoDescription:
+      'Explore how plantation veneer recovery, disciplined pressing and long-life panel engineering support responsible wood manufacturing in India.',
+    seoKeywords: [
+      'sustainable plywood manufacturing India',
+      'plantation timber engineered wood',
+      'responsible wood panel sourcing',
+      'NEOM Panels sustainability'
+    ]
+  },
+  {
+    id: 'post-commercial-interior-boq-plywood-specification-checklist',
+    slug: 'commercial-interior-boq-plywood-specification-checklist',
+    title: 'Architect & Contractor BOQ Checklist: 8 Things to Specify Before Ordering Commercial Plywood',
+    type: 'Technical Guide',
+    category: 'Architects & Projects',
+    brand: 'NEOM Panels',
+    featured: false,
+    status: 'published',
+    publishedAt: '2026-11-21T10:00:00Z',
+    updatedAt: '2026-11-21T10:00:00Z',
+    author: 'NEOM Specification Desk',
+    readingTime: '6 min read',
+    coverImage: '/assets/neom-edu/mi-interior-application.jpg',
+    coverImageAlt: 'Warm architectural timber interior joinery specified for commercial spaces',
+    summary:
+      'A practical 8-point BOQ checklist for architects, PMC teams and interior contractors to prevent ambiguous quotes, mismatched deliveries and site delays on commercial fit-outs.',
+    keyTakeaways: [
+      'Writing only "18mm plywood" in a BOQ invites inconsistent quality quotes across competing contractors.',
+      'Specifying application zone, moisture exposure, calibration tolerance and delivery phasing produces clean apples-to-apples pricing.',
+      'Requesting a physical edge-and-face sample swatch before bulk dispatch aligns client, architect and contractor expectations.'
+    ],
+    sections: [
+      {
+        heading: '1. Define Zone Exposure Clearly (Dry vs Wet vs Semi-Humid)',
+        body: 'Separate dry workstation joinery and wall panelling from pantry counters, washroom vanities and utility zones right inside the Bill of Quantities so the appropriate bonding grade is quoted for each area.'
+      },
+      {
+        heading: '2. Specify Thickness, Sheet Format & Calibration Requirement',
+        body: 'State exact nominal thicknesses (e.g., 6mm, 12mm, 16mm, 18mm), standard 8x4 sheet format and whether precision calibration is required for CNC/modular factory fabrication.'
+      },
+      {
+        heading: '3. Align Swatch Approval & Phased Site Delivery',
+        body: 'Commercial sites rarely have space to store 500 sheets at once. Confirming a signed physical sample swatch and scheduling phased batch dispatches with NEOM Panels keeps site floors clear and installation timelines predictable.'
+      }
+    ],
+    seoTitle: 'Architect & Contractor BOQ Plywood Specification Checklist | NEOM Panels',
+    seoDescription:
+      '8-point BOQ checklist for architects and contractors specifying commercial plywood, hardwood panels and STARWOOD tiers for projects in India.',
+    seoKeywords: [
+      'commercial plywood BOQ specification',
+      'architect plywood checklist India',
+      'project supply plywood supplier',
+      'NEOM Panels project specification'
+    ]
   }
 ];
 
@@ -508,7 +968,19 @@ export async function getAllPosts({ includeDrafts = false } = {}) {
       } else if (count > 0) {
         const mongoPosts = await col.find({}, { projection: { _id: 0 } }).toArray();
         if (mongoPosts.length > 0) {
-          posts = mongoPosts.map((p) => ({ ...p, type: normalizePostType(p.type) }));
+          const existingSlugs = new Set(mongoPosts.map((p) => p.slug));
+          const missingSeeds = INITIAL_SEO_POSTS.filter((p) => !existingSlugs.has(p.slug)).map(
+            (p) => ({ ...p, type: normalizePostType(p.type) })
+          );
+          if (missingSeeds.length > 0) {
+            await col.insertMany(missingSeeds);
+            posts = [...mongoPosts, ...missingSeeds].map((p) => ({
+              ...p,
+              type: normalizePostType(p.type)
+            }));
+          } else {
+            posts = mongoPosts.map((p) => ({ ...p, type: normalizePostType(p.type) }));
+          }
           saveLocalPosts(posts);
         }
       }

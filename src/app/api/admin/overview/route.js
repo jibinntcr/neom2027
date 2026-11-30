@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import path from 'node:path';
-import { STORAGE_DIR, readEnquiriesFromDisk, readDocRequestsFromDisk } from '@/lib/storage';
+import {
+  STORAGE_DIR,
+  readEnquiriesFromDisk,
+  readDocRequestsFromDisk,
+  listChatLeads
+} from '@/lib/storage';
 import { getAllPosts } from '@/lib/posts-store';
 import {
   getMongoStatus,
@@ -26,9 +31,10 @@ function readSubscriberCount() {
 
 export async function GET() {
   try {
-    const [mongoStatus, posts] = await Promise.all([
+    const [mongoStatus, posts, chatLeads] = await Promise.all([
       getMongoStatus(),
-      getAllPosts({ includeDrafts: true })
+      getAllPosts({ includeDrafts: true }),
+      listChatLeads()
     ]);
     const enquiries = readEnquiriesFromDisk();
     const docRequests = readDocRequestsFromDisk();
@@ -53,6 +59,8 @@ export async function GET() {
         totalPosts: posts.length,
         publishedPosts: posts.filter((p) => (p.status || 'published') === 'published').length,
         draftPosts: posts.filter((p) => p.status === 'draft').length,
+        totalChatLeads: chatLeads.length,
+        newChatLeads: chatLeads.filter((c) => (c.status || 'new') === 'new').length,
         subscriberCount
       }
     });
@@ -78,12 +86,18 @@ export async function POST(request) {
     if (db) {
       const enquiries = readEnquiriesFromDisk();
       const docRequests = readDocRequestsFromDisk();
+      const chatLeads = await listChatLeads();
       const posts = await getAllPosts({ includeDrafts: true });
 
       for (const e of enquiries) {
         await db
           .collection('enquiries')
           .updateOne({ reference: e.reference }, { $set: e }, { upsert: true });
+      }
+      for (const c of chatLeads) {
+        await db
+          .collection('chat_leads')
+          .updateOne({ reference: c.reference }, { $set: c }, { upsert: true });
       }
       for (const d of docRequests) {
         await db

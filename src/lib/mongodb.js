@@ -8,6 +8,30 @@ const DB_CONFIG_PATH = path.join(STORAGE_DIR, 'db-config.json');
 let cachedClient = null;
 let cachedDb = null;
 let cachedUri = null;
+let indexesEnsuredForUri = null;
+
+export async function ensureMongoIndexes(db) {
+  if (!db) return;
+  try {
+    await Promise.allSettled([
+      db.collection('enquiries').createIndex({ reference: 1 }, { unique: true, sparse: true }),
+      db.collection('enquiries').createIndex({ createdAt: -1 }),
+      db.collection('enquiries').createIndex({ status: 1, category: 1 }),
+      db.collection('chat_leads').createIndex({ reference: 1 }, { unique: true, sparse: true }),
+      db.collection('chat_leads').createIndex({ phone: 1 }),
+      db.collection('chat_leads').createIndex({ createdAt: -1 }),
+      db.collection('document_requests').createIndex({ reference: 1 }, { unique: true, sparse: true }),
+      db.collection('document_requests').createIndex({ createdAt: -1 }),
+      db.collection('newsletter_subscribers').createIndex({ email: 1 }, { unique: true, sparse: true }),
+      db.collection('newsletter_subscribers').createIndex({ subscribedAt: -1 }),
+      db.collection('posts').createIndex({ slug: 1 }, { unique: true, sparse: true }),
+      db.collection('posts').createIndex({ status: 1, category: 1, publishedAt: -1 }),
+      db.collection('posts').createIndex({ title: 'text', summary: 'text', seoKeywords: 'text' })
+    ]);
+  } catch (err) {
+    console.warn('[NEOM MongoDB] Index initialization warning:', err.message);
+  }
+}
 
 export function getConfiguredMongoUri() {
   if (process.env.MONGODB_URI && process.env.MONGODB_URI.trim()) {
@@ -82,6 +106,10 @@ export async function getMongoDatabase() {
     cachedClient = client;
     cachedDb = db;
     cachedUri = uri;
+    if (indexesEnsuredForUri !== uri) {
+      indexesEnsuredForUri = uri;
+      await ensureMongoIndexes(db);
+    }
     return db;
   } catch (err) {
     console.warn('[NEOM MongoDB] Could not connect to MongoDB URI, using local durable storage fallback:', err.message);
