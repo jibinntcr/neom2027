@@ -168,7 +168,8 @@ export default async function HomePage() {
                 <div
                   style={{
                     background: '#FFFFFF',
-                    padding: '0.4rem 0.75rem',
+                    padding: '0.4rem 0.78rem',
+                    borderRadius: '8px',
                     display: 'inline-flex',
                     alignItems: 'center'
                   }}

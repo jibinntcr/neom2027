@@ -4920,3 +4920,60 @@ form.arch-card {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* ============================================================================
+   PRODUCTION QA POLISH — NON-INTRUSIVE CHAT BUBBLE, MONOGRAPH SYMMETRY & FOCUS
+   ============================================================================ */
+.neom-float-btn__icon {
+  position: relative;
+}
+
+.neom-float-btn__status {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #34d399;
+  border: 1.5px solid #173d2e;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.22);
+}
+
+.assistant-drawer {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 61, 46, 0.16);
+  box-shadow: 0 28px 64px -18px rgba(10, 22, 18, 0.42);
+}
+
+/* Equal-column, equal-baseline symmetry for STARWOOD & Contract Engineering monograph cards */
+.monograph-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.monograph-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.monograph-panel > .btn-group {
+  margin-top: auto !important;
+  padding-top: 1.5rem;
+}
+
+@media (max-width: 960px) {
+  .monograph-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Refined keyboard focus ring matching NEOM architectural brass */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--neom-brass);
+  outline-offset: 2px;
+}

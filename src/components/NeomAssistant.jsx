@@ -30,7 +30,6 @@ const INITIAL_GREETING = {
 
 export default function NeomAssistant() {
   const [open, setOpen] = useState(false);
-  const [showNudge, setShowNudge] = useState(false);
   const [mode, setMode] = useState('chat');
   const [messages, setMessages] = useState([INITIAL_GREETING]);
   const [input, setInput] = useState('');
@@ -76,7 +75,6 @@ export default function NeomAssistant() {
       if (e.key === 'Escape' && open) setOpen(false);
     };
     const onOpenEvent = () => {
-      setShowNudge(false);
       setOpen(true);
     };
     window.addEventListener('keydown', onKeyDown);
@@ -86,28 +84,6 @@ export default function NeomAssistant() {
       window.removeEventListener('open-neom-assistant', onOpenEvent);
     };
   }, [open]);
-
-  // Auto-popup friendly greeting bubble after 3.2s (once per session, never blocks WhatsApp)
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem('neom_assistant_nudge_dismissed') === '1') return;
-    } catch (_) {
-      // ignore
-    }
-    const timer = setTimeout(() => {
-      if (!open) setShowNudge(true);
-    }, 3200);
-    return () => clearTimeout(timer);
-  }, [open]);
-
-  const dismissNudge = () => {
-    setShowNudge(false);
-    try {
-      sessionStorage.setItem('neom_assistant_nudge_dismissed', '1');
-    } catch (_) {
-      // ignore
-    }
-  };
 
   async function sendPrompt(text) {
     const clean = String(text || '').trim();
@@ -185,62 +161,28 @@ export default function NeomAssistant() {
 
   return (
     <>
-      {/* Right-Side Floating Quick-Access Dock (Collision-Free Auto-Popup Assistant + WhatsApp) */}
+      {/* Right-Side Non-Intrusive Floating Quick-Access Dock (On-Demand Assistant + WhatsApp) */}
       <div
         className="neom-float-dock"
         role="region"
         aria-label="Quick access NEOM Assistant and WhatsApp"
       >
-        <div className="neom-float-chat-row">
-          {showNudge && !open && (
-            <div className="neom-assistant-nudge" role="status" aria-live="polite">
-              <button
-                type="button"
-                className="neom-assistant-nudge__close"
-                onClick={dismissNudge}
-                aria-label="Dismiss assistant greeting"
-              >
-                <X size={13} />
-              </button>
-              <button
-                type="button"
-                className="neom-assistant-nudge__body"
-                onClick={() => {
-                  dismissNudge();
-                  setOpen(true);
-                }}
-              >
-                <span className="neom-assistant-nudge__kicker">
-                  <span className="neom-assistant-nudge__dot" aria-hidden="true" />
-                  NEOM Material Assistant
-                </span>
-                <span className="neom-assistant-nudge__text">
-                  Need help choosing the right plywood grade or thickness?
-                </span>
-                <span className="neom-assistant-nudge__cta">Ask a quick question</span>
-              </button>
-            </div>
-          )}
-
-          <button
-            type="button"
-            className={`neom-float-btn neom-float-btn--chat${open ? ' is-open' : ''}`}
-            onClick={() => {
-              dismissNudge();
-              setOpen((v) => !v);
-            }}
-            aria-expanded={open}
-            aria-label={open ? 'Close NEOM Assistant' : 'Open NEOM Assistant'}
-            title={open ? 'Close NEOM Assistant' : 'NEOM Material Assistant'}
-          >
-            <span className="neom-float-btn__icon">
-              {open ? <X size={20} /> : <MessageSquare size={20} />}
-            </span>
-            <span className="neom-float-btn__label">
-              {open ? 'Close Assistant' : 'NEOM Assistant'}
-            </span>
-          </button>
-        </div>
+        <button
+          type="button"
+          className={`neom-float-btn neom-float-btn--chat${open ? ' is-open' : ''}`}
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-label={open ? 'Close NEOM Assistant' : 'Open NEOM Assistant'}
+          title={open ? 'Close NEOM Assistant' : 'NEOM Material Assistant'}
+        >
+          <span className="neom-float-btn__icon">
+            {open ? <X size={20} /> : <MessageSquare size={20} />}
+            {!open && <span className="neom-float-btn__status" aria-hidden="true" />}
+          </span>
+          <span className="neom-float-btn__label">
+            {open ? 'Close Assistant' : 'NEOM Assistant'}
+          </span>
+        </button>
 
         <a
           href={getWhatsAppHref('general')}
