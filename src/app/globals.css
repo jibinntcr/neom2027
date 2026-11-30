@@ -4995,3 +4995,161 @@ button:focus-visible {
   outline: 2px solid var(--neom-brass);
   outline-offset: 2px;
 }
+
+
+/* ============================================================================
+   SITE-WIDE POLISH — SPECIFICATION TABLES, CARD SYMMETRY & BUTTON PAIRS
+   ============================================================================ */
+
+/* 1. Architectural Specification Tables (.spec-table & .corp-spec-table) */
+.spec-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+  border: 1px solid rgba(23, 61, 46, 0.13);
+  background-color: #fcfbf7;
+  box-shadow: 0 14px 36px -22px rgba(10, 22, 18, 0.2);
+}
+
+.spec-table,
+.corp-spec-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.91rem;
+  line-height: 1.58;
+  text-align: left;
+  background-color: #fcfbf7;
+}
+
+.spec-table thead,
+.corp-spec-table thead {
+  background: linear-gradient(180deg, #1e4d3b 0%, #173d2e 100%);
+}
+
+.spec-table th,
+.corp-spec-table th,
+.spec-table thead th,
+.corp-spec-table thead th {
+  padding: 1.02rem 1.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  background: transparent;
+  color: #e8cda4;
+  border: none;
+  border-bottom: 2px solid rgba(184, 146, 90, 0.48);
+  white-space: nowrap;
+}
+
+.spec-table td,
+.corp-spec-table td {
+  padding: 1.02rem 1.35rem;
+  color: var(--neom-ink);
+  border-bottom: 1px solid rgba(23, 61, 46, 0.08);
+  vertical-align: top;
+  transition: background-color 180ms ease;
+}
+
+.spec-table tbody td:first-child,
+.corp-spec-table tbody td:first-child {
+  font-weight: 600;
+  color: #173d2e;
+  background-color: rgba(23, 61, 46, 0.024);
+  letter-spacing: -0.005em;
+}
+
+.spec-table tbody tr:nth-child(even) td,
+.corp-spec-table tbody tr:nth-child(even) td {
+  background-color: #f7f3ea;
+}
+
+.spec-table tbody tr:nth-child(even) td:first-child,
+.corp-spec-table tbody tr:nth-child(even) td:first-child {
+  background-color: rgba(23, 61, 46, 0.04);
+}
+
+.spec-table tbody tr:hover td,
+.corp-spec-table tbody tr:hover td {
+  background-color: rgba(184, 146, 90, 0.09);
+}
+
+.spec-table tbody tr:last-child td,
+.corp-spec-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 640px) {
+  .spec-table th,
+  .corp-spec-table th,
+  .spec-table thead th,
+  .corp-spec-table thead th,
+  .spec-table td,
+  .corp-spec-table td {
+    padding: 0.78rem 0.85rem;
+    font-size: 0.83rem;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .spec-table thead th,
+  .corp-spec-table thead th {
+    font-size: 0.67rem;
+  }
+}
+
+/* Prevent CSS Grid blowout on mobile/tablet when children contain tables or long strings */
+.grid-split > *,
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.monograph-split > * {
+  min-width: 0;
+}
+
+/* 2. Equal-Height Card Grids & Aligned Button + Text-Link Pairs */
+.grid-2,
+.grid-3,
+.grid-4 {
+  align-items: stretch;
+}
+
+.grid-2 > .arch-card,
+.grid-3 > .arch-card,
+.grid-4 > .arch-card,
+.media-card,
+.mi-guide-card,
+.mi-anatomy-card,
+.mi-check-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.arch-card > .btn-group:last-child,
+.media-card > .btn-group:last-child,
+.mi-guide-card__body > .btn-group:last-child {
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+.section-ivory .arch-card,
+.section-stone .arch-card,
+form.arch-card {
+  border-top: 2px solid #173d2e;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.btn-group .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
