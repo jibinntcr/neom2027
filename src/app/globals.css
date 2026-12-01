@@ -5925,3 +5925,233 @@ form.arch-card {
     position: static;
   }
 }
+
+
+/* ============================================================================
+   MOBILE PERFORMANCE & DENSITY OPTIMIZATION (320px / 375px / 414px — DESKTOP INTACT)
+   ============================================================================ */
+@media (max-width: 768px) {
+  /* 1. Cap Mobile Hero Height (~720px / <= 100vh) while preserving 3D impact */
+  .hero3d {
+    min-height: auto;
+    padding: 4.85rem 0 1.4rem;
+  }
+
+  .hero3d__layout {
+    gap: 0.9rem;
+  }
+
+  .hero3d__eyebrow {
+    margin-bottom: 0.6rem;
+    font-size: 0.64rem;
+  }
+
+  .hero3d__title {
+    font-size: clamp(1.65rem, 6.8vw, 2.05rem);
+    line-height: 1.08;
+    margin-bottom: 0.55rem;
+  }
+
+  .hero3d__lead {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero3d__copy .btn-group {
+    margin-bottom: 0.75rem !important;
+    gap: 0.5rem;
+  }
+
+  .hero3d__copy .btn {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.74rem;
+    min-height: 44px;
+  }
+
+  .hero3d__stage-wrap {
+    min-height: auto;
+    gap: 0.45rem;
+    padding: 0;
+  }
+
+  .hero3d__glass-card--top {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .hero3d__glass-title {
+    font-size: 0.84rem;
+    margin-bottom: 0;
+  }
+
+  .hero3d__glass-sub {
+    display: none;
+  }
+
+  .hero3d__scene {
+    height: 162px;
+  }
+
+  .hero3d__assembly {
+    width: 128px;
+    height: 128px;
+  }
+
+  .hero3d__stage-footer {
+    margin-top: 0.45rem;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.36rem 0.45rem;
+    gap: 0.45rem;
+    width: calc(100% - 56px);
+    align-self: flex-start;
+  }
+
+  .hero3d__grade-chip {
+    min-height: 44px;
+    padding: 0.15rem 0.25rem 0.15rem 0.15rem;
+    gap: 0.45rem;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .hero3d__grade-thumb {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .hero3d__grade-meta {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .hero3d__grade-kicker {
+    display: none;
+  }
+
+  .hero3d__grade-name {
+    font-size: 0.74rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+
+  .hero3d__mode-toggle {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 0.72rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  /* 2. Remove 1.04 scale transform on mobile cinema slides so they stay strictly within viewport */
+  .cinema-slide {
+    transform: none !important;
+  }
+
+  .cinema-hero--band {
+    min-height: 52svh;
+  }
+
+  .cinema-hero--band .cinema-hero__content {
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+  }
+
+  /* 3. Guarantee >= 44x44px touch targets on header, hero, and upper controls */
+  .intl-search-trigger {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .text-link,
+  .who-actions__secondary,
+  .cinema-slider-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 4. Reduce overall mobile page height & compact footer (2x2 link grid down to 320px) */
+  .section {
+    padding-block: 2.25rem;
+  }
+
+  .who-editorial {
+    padding-block: 2.35rem;
+  }
+
+  .who-masthead {
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.25rem;
+    gap: 0.85rem;
+  }
+
+  .who-plate__frame {
+    min-height: 205px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .gallery-plate-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .gallery-plate-body {
+    padding: 1rem 1.05rem;
+  }
+
+  .monograph-panel {
+    padding: 1.35rem;
+  }
+
+  .site-footer {
+    padding-top: 2.5rem;
+    padding-bottom: 4.75rem;
+  }
+
+  .footer-top {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.35rem 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .footer-col-title {
+    margin-bottom: 0.55rem;
+    font-size: 0.68rem;
+  }
+
+  .footer-links {
+    gap: 0.25rem;
+  }
+
+  .footer-links a {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 350px) {
+  /* Extra-narrow 320px safeguard */
+  .hero3d__grade-kicker {
+    display: none;
+  }
+
+  .hero3d__mode-toggle {
+    padding: 0 0.65rem;
+    font-size: 0.62rem;
+  }
+}

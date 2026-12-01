@@ -82,7 +82,8 @@ export default function WhoWeAreEditorial() {
                     alt={item.alt}
                     width={1408}
                     height={968}
-                    loading={item.index === '01' ? 'eager' : 'lazy'}
+                    loading="eager"
+                    decoding="async"
                     className={`who-plate__img${isCurrent ? ' is-active' : ''}`}
                     aria-hidden={!isCurrent}
                   />

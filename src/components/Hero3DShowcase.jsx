@@ -166,6 +166,8 @@ export default function Hero3DShowcase() {
         <img
           src="/assets/neom-real/neom-facility-overview.jpg"
           alt=""
+          fetchPriority="high"
+          decoding="async"
           className="hero3d__bg-img"
         />
         <div className="hero3d__bg-overlay" />
