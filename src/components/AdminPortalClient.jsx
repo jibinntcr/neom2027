@@ -463,7 +463,15 @@ export default function AdminPortalClient({
       >
         <div
           className="arch-card"
-          style={{ width: 'min(430px, 100%)', padding: '2.25rem', borderRadius: 8 }}
+          style={{
+            width: 'min(430px, 100%)',
+            padding: '2.25rem',
+            borderRadius: 12,
+            backgroundColor: '#FFFFFF',
+            color: '#0A1612',
+            border: '1px solid rgba(10, 22, 18, 0.12)',
+            boxShadow: '0 24px 60px -20px rgba(0, 0, 0, 0.55)'
+          }}
         >
           <div style={{ marginBottom: '1.5rem' }}>
             <div style={{ marginBottom: 8 }}>
@@ -502,11 +510,17 @@ export default function AdminPortalClient({
                 <button
                   type="button"
                   onClick={() => setShowPw((v) => !v)}
+                  aria-label={showPw ? 'Hide password' : 'Show password'}
                   style={{
                     position: 'absolute',
-                    right: 10,
+                    right: 4,
                     top: '50%',
                     transform: 'translateY(-50%)',
+                    width: 36,
+                    height: 36,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',

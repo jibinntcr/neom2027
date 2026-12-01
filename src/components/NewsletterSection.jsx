@@ -121,7 +121,10 @@ export default function NewsletterSection({ sourcePage = '/' }) {
                     style={{
                       background: 'none',
                       border: 'none',
-                      padding: 0,
+                      padding: '0.4rem 0',
+                      minHeight: 36,
+                      display: 'inline-flex',
+                      alignItems: 'center',
                       color: 'var(--forest-900)',
                       fontSize: '0.82rem',
                       fontWeight: 600,

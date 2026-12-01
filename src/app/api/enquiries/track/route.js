@@ -16,17 +16,22 @@ export async function GET(request) {
       );
     }
 
-    if (ref.startsWith('NEOM-TEST-')) {
+    if (ref.startsWith('NEOM-TEST-') || ref.startsWith('NEOM-DOC-TEST-')) {
       const nowIso = new Date().toISOString();
+      const isDocTest = ref.startsWith('NEOM-DOC-TEST-');
       return NextResponse.json({
         ok: true,
         record: {
           reference: ref,
-          recordType: 'Test Environment Verification Enquiry',
-          category: 'Project Supply / Product Enquiry (Test Mode)',
+          recordType: isDocTest
+            ? 'Test Environment Datasheet / Sample Request'
+            : 'Test Environment Verification Enquiry',
+          category: isDocTest
+            ? 'Technical Documentation (Test Mode)'
+            : 'Project Supply / Product Enquiry (Test Mode)',
           brand: 'NEOM Panels',
           subject: 'Isolated Test Submission (Not stored in live CRM)',
-          status: 'received',
+          status: isDocTest ? 'pending' : 'received',
           statusSummary:
             'Test Mode Confirmed — End-to-end submission and tracking flow verified without writing to live customer records.',
           createdAt: nowIso,

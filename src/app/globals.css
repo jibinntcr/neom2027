@@ -275,7 +275,7 @@ textarea {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 100;
+  z-index: 120;
   height: var(--neom-header-height);
   transition: background-color 320ms var(--neom-ease-out), border-color 320ms var(--neom-ease-out), color 220ms ease;
 }
@@ -476,6 +476,47 @@ textarea {
 
 .mobile-drawer-link.active {
   color: var(--neom-brass-light);
+}
+
+.mobile-drawer-group-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neom-brass-light);
+  margin-top: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.mobile-subchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.85rem 0 1rem;
+  border-bottom: 1px solid var(--neom-hairline-dark);
+}
+
+.mobile-subchip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 239, 230, 0.22);
+  background: rgba(243, 239, 230, 0.06);
+  color: rgba(243, 239, 230, 0.9);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.mobile-subchip:hover,
+.mobile-subchip:focus-visible {
+  background: rgba(184, 146, 90, 0.18);
+  border-color: var(--neom-brass-light);
+  color: var(--neom-white);
 }
 
 @media (max-width: 1100px) {
@@ -7351,7 +7392,7 @@ form.arch-card {
 
   .mobile-drawer {
     height: 100dvh;
-    padding-top: calc(1.25rem + env(safe-area-inset-top, 0px));
+    padding-top: calc(var(--neom-header-height) + 1rem + env(safe-area-inset-top, 0px));
     padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   }
 

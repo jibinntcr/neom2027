@@ -10,43 +10,22 @@ export default function Loading() {
         <div className="neom-loader-3d-ring" aria-hidden="true">
           <div className="neom-loader-n-stage">
             <img
-              src="/assets/neom-n-layer-1.png"
+              src="/assets/neom-icon-n.png"
               alt=""
               className="neom-loader-n-piece neom-loader-n-piece--1"
-              width="246"
-              height="308"
-            />
-            <img
-              src="/assets/neom-n-layer-2.png"
-              alt=""
-              className="neom-loader-n-piece neom-loader-n-piece--2"
-              width="246"
-              height="308"
-            />
-            <img
-              src="/assets/neom-n-layer-3.png"
-              alt=""
-              className="neom-loader-n-piece neom-loader-n-piece--3"
-              width="246"
-              height="308"
-            />
-            <img
-              src="/assets/neom-n-layer-4.png"
-              alt=""
-              className="neom-loader-n-piece neom-loader-n-piece--4"
-              width="246"
-              height="308"
+              width="64"
+              height="80"
             />
           </div>
         </div>
 
         <div className="neom-loader-wordmark" aria-hidden="true">
           <img
-            src="/assets/neom-wordmark-clean.png"
+            src="/assets/neom-wordmark-dark.png"
             alt=""
             className="neom-loader-wordmark-img"
-            width="692"
-            height="246"
+            width="186"
+            height="66"
           />
         </div>
 

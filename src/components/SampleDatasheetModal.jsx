@@ -29,8 +29,7 @@ export default function SampleDatasheetModal({ productTitle = 'Panel Specificati
           name: form.name,
           organisation: form.organisation,
           email: form.email,
-          applicationScope: form.applicationScope || `Request for ${productTitle}`,
-          testMode: true
+          applicationScope: form.applicationScope || `Request for ${productTitle}`
         })
       });
       const data = await res.json();
