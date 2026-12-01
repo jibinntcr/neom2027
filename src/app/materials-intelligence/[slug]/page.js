@@ -27,7 +27,6 @@ export async function generateMetadata({ params }) {
     description: post.seoDescription || post.summary,
     path: `/materials-intelligence/${params.slug}`,
     keywords: post.seoKeywords || [],
-    ogImage: post.coverImage,
     ogImageAlt: post.coverImageAlt || post.title,
     type: 'article'
   });

@@ -11,7 +11,6 @@ export function buildLeaderMetadata(leader) {
     description: leader.metaDescription || leader.overviewBio,
     path: leader.profileHref,
     keywords: leader.keywords || [],
-    ogImage: leader.photo,
     ogImageAlt: leader.photoAlt || `${leader.name}, ${leader.role} of NEOM Panels`,
     type: 'profile'
   });

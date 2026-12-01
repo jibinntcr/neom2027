@@ -7,8 +7,7 @@ export const metadata = buildPageMetadata({
   description:
     'Meet the leadership team at NEOM Panels: Managing Director Jibin N, Chief Executive Officer Muneer K H, Chief Financial Officer Muhamad Raneef T A and Chief Technology Officer Muhammed Jabir.',
   path: '/team',
-  ogImage: '/assets/team/jibin-n-neom-panels-managing-director.webp',
-  ogImageAlt: 'Jibin N, Managing Director of NEOM Panels',
+  ogImageAlt: 'NEOM Panels Leadership Team — Engineered Excellence, Designed for Spaces',
   keywords: [
     'NEOM Panels leadership',
     'NEOM Panels team',

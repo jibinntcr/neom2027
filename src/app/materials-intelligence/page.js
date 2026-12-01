@@ -23,8 +23,7 @@ export const metadata = buildPageMetadata({
   description:
     'Learn how plywood is engineered in plain English. Visual guide to commercial plywood vs hardwood panels, MR vs BWR vs BWP moisture grades, calibrated thickness, packing grade plywood and 60-second quality checks by NEOM Panels India.',
   path: '/materials-intelligence',
-  ogImage: '/assets/neom-edu/mi-plywood-anatomy.jpg',
-  ogImageAlt: 'Stepped cross-section of multi-ply engineered wood showing face veneer and cross-laminated inner core layers',
+  ogImageAlt: 'NEOM Panels Materials Intelligence — Engineered Wood & Plywood Buying Guide',
   keywords: [
     'plywood buying guide India',
     'commercial plywood vs hardwood plywood',
