@@ -19,7 +19,64 @@ const PANEL_PRESETS = [
     edgeColor: '#A87D4F',
     resinColor: 'rgba(222, 185, 126, 0.34)',
     glowColor: 'rgba(184, 146, 90, 0.24)',
-    specNote: 'Sanded face veneer with cross-laminated plies for clean CNC routing & screw holding.'
+    slabThickness: 11,
+    specNote: 'Sanded face veneer with balanced 6-ply cross-laminated core for clean cabinetry & joinery.',
+    layers: [
+      {
+        id: 'c-face',
+        num: 'L1',
+        title: 'Rotary-Sanded Commercial Face',
+        detail: 'Smooth furniture-ready veneer prepared for laminate pressing, veneer overlay or paint.',
+        type: 'face',
+        explodedZ: 118,
+        pressedZ: 24
+      },
+      {
+        id: 'c-resin',
+        num: 'L2',
+        title: 'Interior MR Adhesive Film',
+        detail: 'Uniform moisture-balanced resin matrix cured under controlled hot-press cycles.',
+        type: 'resin',
+        explodedZ: 74,
+        pressedZ: 15
+      },
+      {
+        id: 'c-core-a',
+        num: 'L3',
+        title: 'Longitudinal Furniture Core (0°)',
+        detail: 'Lightweight balanced timber core engineered for flat cabinet carcasses and shelving.',
+        type: 'core-light',
+        explodedZ: 30,
+        pressedZ: 6
+      },
+      {
+        id: 'c-core-b',
+        num: 'L4',
+        title: 'Cross-Laminated Core (90°)',
+        detail: 'Perpendicular veneer layup neutralizes seasonal warp and improves screw retention.',
+        type: 'core-dark',
+        explodedZ: -14,
+        pressedZ: -4
+      },
+      {
+        id: 'c-core-c',
+        num: 'L5',
+        title: 'Counter-Balance Core (0°)',
+        detail: 'Symmetrical density profile for clean circular-saw cuts and edge banding.',
+        type: 'core-light',
+        explodedZ: -58,
+        pressedZ: -13
+      },
+      {
+        id: 'c-back',
+        num: 'L6',
+        title: 'Stabilizing Back Veneer',
+        detail: 'Matched balancing veneer locks dimensional flatness across the full 8×4 ft sheet.',
+        type: 'back',
+        explodedZ: -100,
+        pressedZ: -22
+      }
+    ]
   },
   {
     id: 'hardwood',
@@ -27,15 +84,81 @@ const PANEL_PRESETS = [
     name: 'Hardwood Panels',
     slug: '/products/hardwood-panels',
     eyebrow: 'High-Density Hardwood · Structural Joinery',
-    badge: 'Dense Hardwood Architecture',
+    badge: '7-Ply Dense Hardwood Core',
     thumb: '/assets/neom-brand/face-edge-hardwood.jpg',
     topTexture: '/assets/neom-brand/face-edge-hardwood.jpg',
-    coreTint: '#9A633C',
-    deepCoreTint: '#6B4024',
-    edgeColor: '#7A4A2B',
-    resinColor: 'rgba(212, 155, 92, 0.36)',
-    glowColor: 'rgba(176, 114, 62, 0.28)',
-    specNote: 'Selected hardwood veneers engineered for superior load stability and refined machining.'
+    coreTint: '#8F5733',
+    deepCoreTint: '#5B331A',
+    edgeColor: '#6E3E22',
+    resinColor: 'rgba(218, 138, 72, 0.42)',
+    glowColor: 'rgba(176, 114, 62, 0.3)',
+    slabThickness: 13,
+    specNote: '7-ply high-density hardwood stack engineered for heavy load stability and superior screw holding.',
+    layers: [
+      {
+        id: 'h-face',
+        num: 'L1',
+        title: 'Selected Dense Hardwood Face',
+        detail: 'Tight-grained hardwood face veneer built for high-wear furniture and architectural joinery.',
+        type: 'face',
+        explodedZ: 126,
+        pressedZ: 28
+      },
+      {
+        id: 'h-resin',
+        num: 'L2',
+        title: 'High-Density Phenolic Bond Grid',
+        detail: 'Reinforced structural bonding matrix engineered for demanding humidity and load cycles.',
+        type: 'resin',
+        explodedZ: 88,
+        pressedZ: 19
+      },
+      {
+        id: 'h-core-1',
+        num: 'L3',
+        title: 'High-Density Hardwood Ply (0°)',
+        detail: 'Heavy hardwood core strips delivering superior static bending strength and rigidity.',
+        type: 'core-dark',
+        explodedZ: 48,
+        pressedZ: 10
+      },
+      {
+        id: 'h-core-2',
+        num: 'L4',
+        title: '90° Structural Cross-Core',
+        detail: 'Cross-bonded dense hardwood layer locking fasteners firmly in heavy-duty hinges.',
+        type: 'core-light',
+        explodedZ: 6,
+        pressedZ: 0
+      },
+      {
+        id: 'h-core-3',
+        num: 'L5',
+        title: 'Load-Bearing Center Core (0°)',
+        detail: 'High-compression hardwood center resisting deflection across wide wardrobe spans.',
+        type: 'core-dark',
+        explodedZ: -36,
+        pressedZ: -10
+      },
+      {
+        id: 'h-core-4',
+        num: 'L6',
+        title: '90° Counter-Tension Hardwood',
+        detail: 'Opposing grain tension prevents cupping or twisting under heavy cabinetry loads.',
+        type: 'core-light',
+        explodedZ: -76,
+        pressedZ: -19
+      },
+      {
+        id: 'h-back',
+        num: 'L7',
+        title: 'Hardwood Structural Backing',
+        detail: 'Full-density hardwood back veneer completing a rigid 7-layer structural block.',
+        type: 'back',
+        explodedZ: -116,
+        pressedZ: -28
+      }
+    ]
   },
   {
     id: 'starwood',
@@ -43,15 +166,81 @@ const PANEL_PRESETS = [
     name: 'STARWOOD Supreme',
     slug: '/products#starwood',
     eyebrow: 'Flagship Tier · Architectural Interiors',
-    badge: 'SELECT · SIGNATURE · SUPREME',
+    badge: 'Dual-Barrier Calibrated Core',
     thumb: '/assets/starwoods-brand-showcase.jpg',
     topTexture: '/assets/neom-real/neom-commercial-plywood-stack.jpg',
-    coreTint: '#B68A55',
-    deepCoreTint: '#6F512E',
-    edgeColor: '#8B683E',
-    resinColor: 'rgba(232, 205, 164, 0.42)',
-    glowColor: 'rgba(214, 174, 112, 0.32)',
-    specNote: 'Flagship architectural plywood tier engineered for demanding custom millwork and fit-outs.'
+    coreTint: '#B98E56',
+    deepCoreTint: '#73532B',
+    edgeColor: '#8E6A3D',
+    resinColor: 'rgba(236, 206, 146, 0.48)',
+    glowColor: 'rgba(214, 174, 112, 0.34)',
+    slabThickness: 12,
+    specNote: 'Precision-calibrated flagship plywood with dual golden thermal & moisture barriers for CNC millwork.',
+    layers: [
+      {
+        id: 's-face',
+        num: 'L1',
+        title: 'Calibrated Architectural Veneer',
+        detail: 'Precision-sanded flagship top face tuned for flawless matte laminates and luxury veneers.',
+        type: 'face',
+        explodedZ: 126,
+        pressedZ: 27
+      },
+      {
+        id: 's-barrier-top',
+        num: 'L2',
+        title: 'Upper Calibration & Moisture Shield',
+        detail: 'Golden thermal bonding barrier sealing the face against kitchen & interior humidity.',
+        type: 'resin-gold',
+        explodedZ: 88,
+        pressedZ: 18
+      },
+      {
+        id: 's-core-1',
+        num: 'L3',
+        title: 'Zero-Gap CNC Core (0°)',
+        detail: 'Tightly composed gap-free veneer core for razor-clean CNC grooves and edge banding.',
+        type: 'core-light',
+        explodedZ: 46,
+        pressedZ: 9
+      },
+      {
+        id: 's-core-2',
+        num: 'L4',
+        title: 'Cross-Tensioned Equilibrium Core (90°)',
+        detail: 'Precision-calibrated perpendicular center ply holding tight ±0.3 mm thickness tolerance.',
+        type: 'core-dark',
+        explodedZ: 4,
+        pressedZ: 0
+      },
+      {
+        id: 's-core-3',
+        num: 'L5',
+        title: 'Calibrated Mirror Core (0°)',
+        detail: 'Matched lower core density guaranteeing zero telegraphing through high-gloss finishes.',
+        type: 'core-light',
+        explodedZ: -38,
+        pressedZ: -9
+      },
+      {
+        id: 's-barrier-bot',
+        num: 'L6',
+        title: 'Lower Thermal Balance Shield',
+        detail: 'Symmetrical golden resin barrier equalizing moisture resistance across both faces.',
+        type: 'resin-gold',
+        explodedZ: -78,
+        pressedZ: -18
+      },
+      {
+        id: 's-back',
+        num: 'L7',
+        title: 'STARWOOD Precision Back Veneer',
+        detail: 'Calibrated architectural back veneer completing the flagship SUPREME construction.',
+        type: 'back',
+        explodedZ: -116,
+        pressedZ: -27
+      }
+    ]
   },
   {
     id: 'packing',
@@ -59,72 +248,63 @@ const PANEL_PRESETS = [
     name: 'Packing Grade',
     slug: '/products/neom-packing-grade-plywood',
     eyebrow: 'Industrial Transit · Crates & Export Skids',
-    badge: 'NEOM Packing Grade Plywood',
+    badge: '5-Ply Heavy-Impact Crate Core',
     thumb: '/assets/neom-brand/face-edge-packing.jpg',
     topTexture: '/assets/neom-brand/face-edge-packing.jpg',
-    coreTint: '#C2A37B',
-    deepCoreTint: '#8F7350',
+    coreTint: '#C5A67C',
+    deepCoreTint: '#8C6F4C',
     edgeColor: '#9E815C',
-    resinColor: 'rgba(196, 174, 136, 0.3)',
-    glowColor: 'rgba(146, 168, 134, 0.24)',
-    specNote: 'Reliable impact strength and nail-holding performance for heavy industrial packaging.'
-  }
-];
-
-const PLY_LAYERS = [
-  {
-    id: 'face',
-    num: 'L1',
-    title: 'Calibrated Face Veneer',
-    detail: 'Precision-sanded architectural top face ready for laminates, veneers or polish.',
-    type: 'face',
-    explodedZ: 120,
-    pressedZ: 24
-  },
-  {
-    id: 'resin',
-    num: 'L2',
-    title: 'Thermal Bonding Film',
-    detail: 'Controlled adhesive matrix cured under multi-daylight hydraulic hot-pressing.',
-    type: 'resin',
-    explodedZ: 78,
-    pressedZ: 15
-  },
-  {
-    id: 'core-a',
-    num: 'L3',
-    title: 'Longitudinal Core Ply (0°)',
-    detail: 'Selected timber core aligned along primary panel length for rigid span support.',
-    type: 'core-light',
-    explodedZ: 34,
-    pressedZ: 6
-  },
-  {
-    id: 'core-b',
-    num: 'L4',
-    title: 'Cross-Laminated Core (90°)',
-    detail: 'Perpendicular grain orientation neutralizes seasonal warp and internal stress.',
-    type: 'core-dark',
-    explodedZ: -12,
-    pressedZ: -4
-  },
-  {
-    id: 'core-c',
-    num: 'L5',
-    title: 'Counter-Balance Core (0°)',
-    detail: 'Symmetrical density profile engineered for clean edge cuts and fastener retention.',
-    type: 'core-light',
-    explodedZ: -56,
-    pressedZ: -13
-  },
-  {
-    id: 'back',
-    num: 'L6',
-    title: 'Stabilizing Back Veneer',
-    detail: 'Balanced bottom veneer completes dimensional equilibrium across the sheet.',
-    type: 'back',
-    explodedZ: -98,
-    pressedZ: -22
+    resinColor: 'rgba(176, 198, 162, 0.34)',
+    glowColor: 'rgba(146, 168, 134, 0.26)',
+    slabThickness: 15,
+    specNote: 'Extra-thick 5-ply heavy-impact construction engineered for industrial crates, nailing and export transit.',
+    layers: [
+      {
+        id: 'p-face',
+        num: 'L1',
+        title: 'Utility Crate & Stencil Face',
+        detail: 'Tough utility-grade top veneer designed for crate walls, stencilling and scuff resistance.',
+        type: 'face',
+        explodedZ: 112,
+        pressedZ: 24
+      },
+      {
+        id: 'p-resin',
+        num: 'L2',
+        title: 'Impact-Shock Bonding Line',
+        detail: 'Industrial adhesive layer absorbing vibration and forklift shock during transit.',
+        type: 'resin',
+        explodedZ: 60,
+        pressedZ: 13
+      },
+      {
+        id: 'p-core-1',
+        num: 'L3',
+        title: 'Heavy Nail-Retention Core (0°)',
+        detail: 'Extra-thick impact core engineered to hold pneumatic nails, staples and corner cleats.',
+        type: 'core-light',
+        explodedZ: 6,
+        pressedZ: 0
+      },
+      {
+        id: 'p-core-2',
+        num: 'L4',
+        title: 'Cross-Braced Skid Ply (90°)',
+        detail: 'Rugged perpendicular core preventing crate walls from splitting under stacked loads.',
+        type: 'core-dark',
+        explodedZ: -50,
+        pressedZ: -13
+      },
+      {
+        id: 'p-back',
+        num: 'L5',
+        title: 'Reinforced Transit Backing',
+        detail: 'Durable bottom veneer completing a rugged 5-layer industrial packaging sheet.',
+        type: 'back',
+        explodedZ: -104,
+        pressedZ: -25
+      }
+    ]
   }
 ];
 
@@ -136,12 +316,19 @@ export default function Hero3DShowcase() {
   const stageRef = useRef(null);
 
   const preset = PANEL_PRESETS[presetIdx];
-  const activeLayer = PLY_LAYERS[activeLayerIdx];
+  const layers = preset.layers;
+  const safeLayerIdx = activeLayerIdx < layers.length ? activeLayerIdx : 0;
+  const activeLayer = layers[safeLayerIdx];
+
+  const handleSelectPreset = (idx) => {
+    setPresetIdx(idx);
+    setActiveLayerIdx(0);
+  };
 
   const handlePointerMove = useCallback((e) => {
     if (!stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5..0.5
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
       rx: 58 - ny * 14,
@@ -200,7 +387,6 @@ export default function Hero3DShowcase() {
             <div className="btn-group" style={{ marginBottom: '2rem' }}>
               <Link href="/products" className="btn btn-light">
                 Explore Panel Solutions
-
               </Link>
               <Link href="/contact?category=Project+Supply" className="btn btn-outline-light">
                 Discuss a Project
@@ -217,7 +403,7 @@ export default function Hero3DShowcase() {
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
-                    onClick={() => setPresetIdx(idx)}
+                    onClick={() => handleSelectPreset(idx)}
                     className={`hero3d__preset-btn${isSelected ? ' is-active' : ''}`}
                   >
                     <span className="hero3d__preset-code">{item.code}</span>
@@ -234,7 +420,7 @@ export default function Hero3DShowcase() {
             <div className="hero3d__glass-card hero3d__glass-card--top" aria-live="polite">
               <div className="hero3d__glass-kicker">
                 <span className="hero3d__pulse-dot" />
-                <span>{activeLayer.num} · Live Ply Anatomy</span>
+                <span>{activeLayer.num} · {preset.name} ({layers.length}-Ply)</span>
               </div>
               <div className="hero3d__glass-title">{activeLayer.title}</div>
               <div className="hero3d__glass-sub">{activeLayer.detail}</div>
@@ -243,28 +429,32 @@ export default function Hero3DShowcase() {
             {/* 3D Isometric Perspective Scene */}
             <div className="hero3d__scene">
               <div
-                className={`hero3d__assembly${exploded ? ' is-exploded' : ' is-pressed'}`}
+                className={`hero3d__assembly hero3d__assembly--${preset.id}${exploded ? ' is-exploded' : ' is-pressed'}`}
                 style={{
-                  transform: `rotateX(${tilt.rx}deg) rotateZ(${tilt.rz}deg)`
+                  transform: `rotateX(${tilt.rx}deg) rotateZ(${tilt.rz}deg)`,
+                  '--slab-thick': `${preset.slabThickness}px`
                 }}
               >
                 {/* Ground Ambient Shadow */}
                 <div className="hero3d__floor-shadow" aria-hidden="true" />
 
-                {PLY_LAYERS.map((layer, idx) => {
+                {layers.map((layer, idx) => {
                   const z = exploded ? layer.explodedZ : layer.pressedZ;
-                  const isLayerActive = idx === activeLayerIdx;
+                  const isLayerActive = idx === safeLayerIdx;
                   const isFace = layer.type === 'face';
-                  const isResin = layer.type === 'resin';
+                  const isResin = layer.type === 'resin' || layer.type === 'resin-gold';
+                  const isGoldResin = layer.type === 'resin-gold';
                   const isDarkCore = layer.type === 'core-dark' || layer.type === 'back';
 
                   const topBg = isFace
                     ? `linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(10,22,18,0.12) 100%), url("${preset.topTexture}") center/cover`
-                    : isResin
-                      ? `linear-gradient(135deg, ${preset.resinColor}, rgba(232, 205, 164, 0.14))`
-                      : isDarkCore
-                        ? `repeating-linear-gradient(90deg, ${preset.deepCoreTint} 0px, ${preset.deepCoreTint} 14px, ${preset.coreTint} 15px, ${preset.deepCoreTint} 26px)`
-                        : `repeating-linear-gradient(0deg, ${preset.coreTint} 0px, ${preset.coreTint} 16px, ${preset.deepCoreTint} 17px, ${preset.coreTint} 30px)`;
+                    : isGoldResin
+                      ? `linear-gradient(135deg, rgba(242, 210, 138, 0.52), rgba(184, 146, 90, 0.22))`
+                      : isResin
+                        ? `linear-gradient(135deg, ${preset.resinColor}, rgba(232, 205, 164, 0.14))`
+                        : isDarkCore
+                          ? `repeating-linear-gradient(90deg, ${preset.deepCoreTint} 0px, ${preset.deepCoreTint} 14px, ${preset.coreTint} 15px, ${preset.deepCoreTint} 26px)`
+                          : `repeating-linear-gradient(0deg, ${preset.coreTint} 0px, ${preset.coreTint} 16px, ${preset.deepCoreTint} 17px, ${preset.coreTint} 30px)`;
 
                   return (
                     <button
@@ -277,8 +467,16 @@ export default function Hero3DShowcase() {
                       className={`hero3d__slab hero3d__slab--${layer.type}${isLayerActive ? ' is-highlighted' : ''}`}
                       style={{
                         transform: `translateZ(${z}px)`,
-                        '--slab-edge': isResin ? 'rgba(232, 205, 164, 0.55)' : preset.edgeColor,
-                        '--slab-edge-dark': isResin ? 'rgba(184, 146, 90, 0.45)' : preset.deepCoreTint
+                        '--slab-edge': isGoldResin
+                          ? 'rgba(236, 206, 146, 0.78)'
+                          : isResin
+                            ? 'rgba(232, 205, 164, 0.55)'
+                            : preset.edgeColor,
+                        '--slab-edge-dark': isGoldResin
+                          ? 'rgba(184, 146, 90, 0.6)'
+                          : isResin
+                            ? 'rgba(184, 146, 90, 0.45)'
+                            : preset.deepCoreTint
                       }}
                     >
                       <span className="hero3d__slab-top" style={{ background: topBg }}>
@@ -315,7 +513,11 @@ export default function Hero3DShowcase() {
                             />
                           </span>
                         )}
-                        {isResin && <span className="hero3d__resin-mesh" />}
+                        {isResin && (
+                          <span
+                            className={`hero3d__resin-mesh${isGoldResin ? ' hero3d__resin-mesh--gold' : ''}`}
+                          />
+                        )}
                       </span>
                       <span className="hero3d__slab-front" />
                       <span className="hero3d__slab-right" />
@@ -330,7 +532,7 @@ export default function Hero3DShowcase() {
               <button
                 type="button"
                 className="hero3d__grade-chip"
-                onClick={() => setPresetIdx((i) => (i + 1) % PANEL_PRESETS.length)}
+                onClick={() => handleSelectPreset((presetIdx + 1) % PANEL_PRESETS.length)}
                 aria-label={`Switch 3D panel grade (currently ${preset.name})`}
                 style={{ cursor: 'pointer', textAlign: 'left' }}
               >
