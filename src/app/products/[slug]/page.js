@@ -258,8 +258,7 @@ export function generateMetadata({ params }) {
     absoluteTitle: `${product.name} | Specifications & Applications | NEOM Panels`,
     description: product.description,
     path: `/products/${product.slug}`,
-    ogImage: product.image,
-    ogImageAlt: product.imageAlt
+    ogImageAlt: product.imageAlt || `${product.name} — NEOM Panels`
   });
 }
 

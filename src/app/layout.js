@@ -70,7 +70,7 @@ export const metadata = {
     title: 'NEOM Panels | Engineered Wood Panels & Panel Solutions',
     description:
       'Engineered for Excellence. Material research, product development, panel engineering, STARWOOD plywood, NEOM Packing Grade Plywood and contract manufacturing.',
-    url: SITE_URL,
+    url: OG_ASSET_ORIGIN,
     siteName: SITE_NAME,
     locale: 'en_IN',
     type: 'website',

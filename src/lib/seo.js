@@ -106,6 +106,7 @@ export function buildPageMetadata({
   type = 'website'
 }) {
   const canonicalUrl = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
+  const ogPageUrl = path === '/' ? OG_ASSET_ORIGIN : `${OG_ASSET_ORIGIN}${path}`;
   const mergedKeywords = Array.from(new Set([...keywords, ...CORE_SEO_KEYWORDS]));
   const primaryImageUrl = toAbsoluteAssetUrl(ogImage, OG_ASSET_ORIGIN);
   const cleanTitle = title ? stripBrandSuffix(title) : SITE_NAME;
@@ -156,7 +157,7 @@ export function buildPageMetadata({
     openGraph: {
       title: fullOgTitle,
       description,
-      url: canonicalUrl,
+      url: ogPageUrl,
       siteName: SITE_NAME,
       locale: 'en_IN',
       type,
