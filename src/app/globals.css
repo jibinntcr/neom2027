@@ -6992,3 +6992,218 @@ form.arch-card {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+
+/* ============================================================================
+   MODERN MOBILE-ONLY HERO REDESIGN & UX LAYER (<= 768px ONLY — DESKTOP INTACT)
+   Uses clamp(), svh/dvh, env(safe-area-inset-*), touch-action, @container,
+   logical properties, and proportional 3D stage framing to eliminate all hero
+   overlaps & glitches on 320px / 375px / 414px viewports.
+   ============================================================================ */
+@media (max-width: 768px) {
+  /* 1. Instant tap response & safe-area awareness */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role="tab"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(184, 146, 90, 0.18);
+  }
+
+  .intl-header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .mobile-drawer {
+    height: 100dvh;
+    padding-top: calc(1.25rem + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .container {
+    padding-inline: clamp(0.95rem, 4.2vw, 1.35rem);
+  }
+
+  .page-hero {
+    padding-top: calc(clamp(5.2rem, 15vw, 6rem) + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: clamp(1.65rem, 5vw, 2.25rem) !important;
+  }
+
+  /* 2. Glitch-Free, Luxury Framed Mobile Landing Hero */
+  .hero3d {
+    min-height: 100svh;
+    padding-top: calc(clamp(5.25rem, 15vw, 5.75rem) + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: calc(4.9rem + env(safe-area-inset-bottom, 0px)) !important;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .hero3d__layout {
+    gap: clamp(0.75rem, 2.6vw, 1rem) !important;
+  }
+
+  .hero3d__eyebrow {
+    font-size: clamp(0.58rem, 2.35vw, 0.68rem) !important;
+    padding-block: 0.34rem;
+    padding-inline: 0.72rem;
+    margin-bottom: clamp(0.65rem, 2.2vw, 0.85rem) !important;
+    letter-spacing: 0.08em;
+    max-width: 100%;
+    line-height: 1.3;
+  }
+
+  .hero3d__title {
+    font-size: clamp(1.75rem, 7.6vw, 2.35rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.025em;
+    margin-bottom: clamp(0.55rem, 2vw, 0.75rem) !important;
+  }
+
+  .hero3d__lead {
+    font-size: clamp(0.84rem, 3.4vw, 0.94rem) !important;
+    line-height: 1.52 !important;
+    margin-bottom: clamp(0.9rem, 3vw, 1.15rem) !important;
+    color: rgba(243, 239, 230, 0.84);
+  }
+
+  .hero3d__copy .btn-group {
+    margin-bottom: clamp(0.85rem, 2.8vw, 1.1rem) !important;
+    gap: clamp(0.45rem, 1.8vw, 0.6rem) !important;
+  }
+
+  .hero3d__presets {
+    margin-bottom: 0 !important;
+    background: rgba(10, 22, 18, 0.54) !important;
+    border: 1px solid rgba(232, 205, 164, 0.16) !important;
+    padding: 0.38rem !important;
+    gap: 0.38rem !important;
+    border-radius: 16px !important;
+  }
+
+  .hero3d__preset-code {
+    width: 24px;
+    height: 24px;
+    font-size: 0.66rem;
+    flex-shrink: 0;
+  }
+
+  /* 3. Dedicated Frosted Glass 3D Showcase Frame — Proportional 3D Scale, ZERO Overlap! */
+  .hero3d__stage-wrap {
+    margin-top: 0.15rem !important;
+    padding: 0.65rem 0.7rem 0.7rem !important;
+    border-radius: 20px;
+    background: linear-gradient(
+      180deg,
+      rgba(18, 42, 33, 0.56) 0%,
+      rgba(10, 22, 18, 0.84) 100%
+    );
+    border: 1px solid rgba(232, 205, 164, 0.2);
+    box-shadow:
+      0 22px 48px -18px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    gap: 0.35rem !important;
+    container-type: inline-size;
+    container-name: hero-stage;
+  }
+
+  /* Scale the entire 3D perspective scene proportionally in X, Y, AND Z so all 6 plies float 100% unclipped */
+  .hero3d__scene {
+    height: 204px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.55);
+    transform-origin: center center;
+    margin-block: 6px 0;
+    pointer-events: auto;
+  }
+
+  .hero3d__assembly {
+    width: 210px !important;
+    height: 210px !important;
+  }
+
+  .hero3d__stage-footer {
+    width: 100% !important;
+    margin-top: 0 !important;
+    padding: 0.38rem 0.42rem !important;
+    border-radius: 14px !important;
+    background: rgba(8, 18, 14, 0.78) !important;
+    border: 1px solid rgba(232, 205, 164, 0.2) !important;
+    gap: 0.5rem !important;
+  }
+
+  .hero3d__grade-chip {
+    min-height: 44px;
+    gap: 0.5rem;
+  }
+
+  .hero3d__grade-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .hero3d__grade-name {
+    font-size: clamp(0.74rem, 3.1vw, 0.84rem) !important;
+    font-weight: 600;
+  }
+
+  .hero3d__mode-toggle {
+    min-height: 44px;
+    height: 44px;
+    padding-inline: 0.75rem !important;
+    font-size: 0.64rem !important;
+    letter-spacing: 0.04em !important;
+    border-radius: 999px !important;
+  }
+
+  /* Container query for extra-narrow hero stage (< 310px, e.g., 320px viewport) */
+  @container hero-stage (max-width: 310px) {
+    .hero3d__scene {
+      height: 184px !important;
+      transform: scale(0.49);
+      margin-block: 4px 0;
+    }
+
+    .hero3d__stage-footer {
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .hero3d__mode-toggle {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* 4. Floating dock safe-area positioning */
+  .neom-float-dock {
+    right: calc(0.75rem + env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .site-footer {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* 5. Component-level container query for portfolio cards */
+  .gallery-plate {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 320px) {
+    .gallery-plate-body {
+      padding: 0.8rem 0.85rem !important;
+    }
+
+    .gallery-plate-title {
+      font-size: 1.08rem !important;
+    }
+  }
+}
