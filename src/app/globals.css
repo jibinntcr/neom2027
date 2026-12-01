@@ -2682,14 +2682,78 @@ h3 em {
   bottom: 14px;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.26rem 0.55rem;
-  background: rgba(10, 22, 18, 0.78);
-  border: 1px solid rgba(232, 205, 164, 0.5);
-  color: #F3EFE6;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  gap: 0.48rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(16, 44, 34, 0.88) 0%, rgba(10, 26, 20, 0.82) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 205, 164, 0.58);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  animation: neomStampPulse 3.8s ease-in-out infinite;
+}
+
+.hero3d__slab-logo-icon {
+  height: 22px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+}
+
+.hero3d__slab-logo-wordmark {
+  height: 17px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+}
+
+.hero3d__slab-stamp-sheen {
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(232, 205, 164, 0.34) 48%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(232, 205, 164, 0.25) 54%,
+    transparent 66%
+  );
+  transform: translateX(-100%);
+  animation: neomLogoSheen 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes neomLogoSheen {
+  0%, 58% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes neomStampPulse {
+  0%, 100% {
+    border-color: rgba(232, 205, 164, 0.52);
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.32),
+      0 0 0 0 rgba(232, 205, 164, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  50% {
+    border-color: rgba(232, 205, 164, 0.9);
+    box-shadow:
+      0 10px 24px rgba(0, 0, 0, 0.38),
+      0 0 16px 2px rgba(232, 205, 164, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
 }
 
 /* True 3D Extruded Slab Walls (11px Solid Edge Thickness) */

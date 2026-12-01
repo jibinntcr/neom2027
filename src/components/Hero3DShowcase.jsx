@@ -283,9 +283,19 @@ export default function Hero3DShowcase() {
                     >
                       <span className="hero3d__slab-top" style={{ background: topBg }}>
                         {isFace && (
-                          <span className="hero3d__slab-stamp">
-                            <span>NEOM</span>
-                            <span>{preset.code}</span>
+                          <span className="hero3d__slab-stamp" aria-label={`NEOM Panels ${preset.name}`}>
+                            <img
+                              src="/assets/neom-icon-n.png"
+                              alt=""
+                              aria-hidden="true"
+                              className="hero3d__slab-logo-icon"
+                            />
+                            <img
+                              src="/assets/neom-wordmark-dark.png"
+                              alt="NEOM Panels"
+                              className="hero3d__slab-logo-wordmark"
+                            />
+                            <span className="hero3d__slab-stamp-sheen" aria-hidden="true" />
                           </span>
                         )}
                         {isResin && <span className="hero3d__resin-mesh" />}
