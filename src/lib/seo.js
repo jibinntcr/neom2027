@@ -4,15 +4,9 @@ export const SITE_URL =
   RAW_SITE_URL && !RAW_SITE_URL.includes('vercel.app')
     ? RAW_SITE_URL
     : 'https://www.neompanels.com';
-// Social preview crawlers (WhatsApp, LinkedIn, X) must be able to fetch og:image right now.
-// Uses Vercel's live production host (currently neom2027.vercel.app, and automatically www.neompanels.com once connected).
-const LIVE_ASSET_HOST = (process.env.VERCEL_PROJECT_PRODUCTION_URL || '').trim();
-export const OG_ASSET_ORIGIN =
-  RAW_SITE_URL && !RAW_SITE_URL.includes('vercel.app')
-    ? RAW_SITE_URL
-    : LIVE_ASSET_HOST
-      ? `https://${LIVE_ASSET_HOST.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
-      : SITE_URL;
+// Keep all canonical, Open Graph, Twitter, sitemap, robots & structured data locked to the official production domain.
+// Once www.neompanels.com is live, /assets/og-neom-3d.jpg (1200x630, 64KB JPEG) serves WhatsApp/social previews directly.
+export const OG_ASSET_ORIGIN = SITE_URL;
 export const SITE_NAME = 'NEOM Panels';
 export const DEFAULT_OG_IMAGE = '/assets/og-neom-3d.jpg';
 export const DEFAULT_OG_WIDTH = 1200;
