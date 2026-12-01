@@ -8042,6 +8042,7 @@ form.arch-card {
 .ind-stage-v2 {
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  height: 485px;
   background: #ffffff;
   border: 1px solid rgba(23, 61, 46, 0.12);
   border-radius: 20px;
@@ -8051,15 +8052,19 @@ form.arch-card {
 
 .ind-stage-v2__media {
   position: relative;
-  min-height: 455px;
+  height: 100%;
+  min-height: 485px;
   background: #0a1612;
   overflow: hidden;
 }
 
 .ind-stage-v2__media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -8150,11 +8155,13 @@ form.arch-card {
 
   .ind-stage-v2 {
     grid-template-columns: minmax(0, 1fr);
+    height: auto;
   }
 
   .ind-stage-v2__media {
-    min-height: 260px;
-    aspect-ratio: 16 / 10;
+    height: 300px;
+    min-height: 300px;
+    aspect-ratio: auto;
   }
 }
 
@@ -8210,8 +8217,9 @@ form.arch-card {
   }
 
   .ind-stage-v2__media {
-    min-height: 200px;
-    aspect-ratio: 16 / 9;
+    height: 220px;
+    min-height: 220px;
+    aspect-ratio: auto;
   }
 
   .ind-stage-v2__body {
