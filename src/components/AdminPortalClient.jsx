@@ -548,7 +548,7 @@ export default function AdminPortalClient({
   const NAV_ITEMS = [
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
     { id: 'enquiries', label: `User Enquiries (${enquiries.length})`, icon: Inbox },
-    { id: 'chat-leads', label: `Chat Phone Leads (${chatLeads.length})`, icon: PhoneCall },
+    { id: 'chat-leads', label: `Chatbot Leads (${chatLeads.length})`, icon: PhoneCall },
     { id: 'docs', label: `Samples & Datasheets (${docRequests.length})`, icon: FileText },
     { id: 'blog', label: `Blog & SEO Studio (${posts.length})`, icon: BookOpen },
     { id: 'products', label: 'Products & Status', icon: Layers },
@@ -556,22 +556,17 @@ export default function AdminPortalClient({
     { id: 'database', label: 'Database & Sync', icon: Database }
   ];
 
+  function downloadExcel(type = 'all') {
+    window.location.href = `/api/admin/export?type=${encodeURIComponent(type)}`;
+    notify('Excel (.xlsx) download started.');
+  }
+
   return (
-    <div style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: '250px minmax(0, 1fr)', backgroundColor: '#F4F5F3' }}>
+    <div className="admin-shell">
       {/* Left Admin Sidebar */}
-      <aside
-        style={{
-          backgroundColor: '#071E15',
-          color: '#FFFFFF',
-          padding: '1.5rem 1rem',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          borderRight: '1px solid rgba(255,255,255,0.1)'
-        }}
-      >
-        <div>
-          <div style={{ padding: '0 0.5rem 1.4rem', borderBottom: '1px solid rgba(255,255,255,0.1)', marginBottom: '1.2rem' }}>
+      <aside className="admin-sidebar">
+        <div className="admin-sidebar__top">
+          <div className="admin-sidebar__brand">
             <div style={{ marginBottom: 6 }}>
               <BrandLockup variant="dark" compact asLink={false} />
             </div>
@@ -580,7 +575,7 @@ export default function AdminPortalClient({
             </span>
           </div>
 
-          <nav style={{ display: 'grid', gap: '0.3rem' }}>
+          <nav className="admin-sidebar__nav">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = tab === item.id;
@@ -589,20 +584,7 @@ export default function AdminPortalClient({
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id)}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.65rem',
-                    padding: '0.68rem 0.8rem',
-                    borderRadius: 6,
-                    border: 'none',
-                    background: active ? '#165038' : 'transparent',
-                    color: active ? '#FFFFFF' : 'rgba(255,255,255,0.74)',
-                    fontWeight: active ? 600 : 500,
-                    fontSize: '0.84rem',
-                    textAlign: 'left',
-                    cursor: 'pointer'
-                  }}
+                  className={`admin-nav-btn${active ? ' is-active' : ''}`}
                 >
                   <Icon size={16} color={active ? '#CAA96E' : 'currentColor'} />
                   <span>{item.label}</span>
@@ -612,19 +594,8 @@ export default function AdminPortalClient({
           </nav>
         </div>
 
-        <div style={{ display: 'grid', gap: '0.5rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          <Link
-            href="/"
-            target="_blank"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.55rem 0.8rem',
-              fontSize: '0.82rem',
-              color: 'rgba(255,255,255,0.8)'
-            }}
-          >
+        <div className="admin-sidebar__footer">
+          <Link href="/" target="_blank" className="admin-sidebar__link">
             <ExternalLink size={14} /> View Live Website
           </Link>
           <button
@@ -633,18 +604,7 @@ export default function AdminPortalClient({
               setAuthed(false);
               sessionStorage.removeItem(ADMIN_SESSION_KEY);
             }}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.55rem 0.8rem',
-              background: 'rgba(255,255,255,0.06)',
-              border: 'none',
-              borderRadius: 6,
-              color: '#FCA5A5',
-              fontSize: '0.82rem',
-              cursor: 'pointer'
-            }}
+            className="admin-sidebar__signout"
           >
             <LogOut size={14} /> Sign Out
           </button>
@@ -652,115 +612,137 @@ export default function AdminPortalClient({
       </aside>
 
       {/* Right Workspace */}
-      <main style={{ padding: '1.75rem 2.25rem', overflowY: 'auto' }}>
+      <main className="admin-main">
         {/* Top Workspace Header */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-            marginBottom: '1.75rem'
-          }}
-        >
-          <div>
-            <h1 className="font-serif" style={{ fontSize: '1.75rem', margin: 0 }}>
+        <div className="admin-topbar">
+          <div className="admin-topbar__title-wrap">
+            <h1 className="font-serif admin-topbar__title">
               {NAV_ITEMS.find((i) => i.id === tab)?.label.replace(/\s*\(.*\)/, '')}
             </h1>
-            <span style={{ fontSize: '0.82rem', color: 'var(--charcoal-600)' }}>
-              Storage Mode: <strong>{mongoStatus?.connected ? 'MongoDB Atlas Connected' : 'Hybrid Durable Storage Active'}</strong>
+            <span className="admin-topbar__sub">
+              Storage Mode:{' '}
+              <strong style={{ color: mongoStatus?.connected ? '#165038' : '#9a5a14' }}>
+                {mongoStatus?.connected ? 'MongoDB Atlas Connected (Live Cloud)' : 'Local Fallback (Connect MongoDB for Permanent Cloud Save)'}
+              </strong>
             </span>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center' }}>
+          <div className="admin-topbar__actions">
             {toast && (
               <span className="status-badge status-available" style={{ padding: '0.4rem 0.8rem' }}>
                 <CheckCircle2 size={13} /> {toast}
               </span>
             )}
+            <button type="button" onClick={() => downloadExcel('all')} className="btn btn-primary btn-sm">
+              <Download size={14} /> Download All Excel
+            </button>
             <button type="button" onClick={refreshAll} className="btn btn-outline btn-sm">
               <RefreshCw size={14} /> Refresh
             </button>
           </div>
         </div>
 
+        {!mongoStatus?.connected && (
+          <div className="admin-db-alert">
+            <div>
+              <strong>MongoDB Atlas Not Connected Yet:</strong> On Vercel hosting, add your{' '}
+              <code>MONGODB_URI</code> in <strong>Vercel → Project Settings → Environment Variables</strong>{' '}
+              (or configure in Database &amp; Sync) so all user enquiries and chatbot conversations persist permanently.
+            </div>
+            <button
+              type="button"
+              onClick={() => setTab('database')}
+              className="btn btn-outline btn-sm"
+              style={{ flexShrink: 0 }}
+            >
+              Configure MongoDB
+            </button>
+          </div>
+        )}
+
         {/* TAB 1: OVERVIEW */}
         {tab === 'overview' && (
-          <div style={{ display: 'grid', gap: '1.5rem' }}>
-            <div className="grid-4">
-              <div className="arch-card" style={{ padding: '1.35rem' }}>
+          <div className="admin-stack">
+            <div className="admin-kpi-grid">
+              <div className="arch-card admin-kpi-card">
                 <span className="mono-label" style={{ color: 'var(--gold-600)' }}>Total Enquiries</span>
-                <div className="font-serif" style={{ fontSize: '2.2rem', margin: '0.4rem 0' }}>
-                  {enquiries.length}
-                </div>
-                <span style={{ fontSize: '0.8rem', color: 'var(--charcoal-600)' }}>
+                <div className="font-serif admin-kpi-val">{enquiries.length}</div>
+                <span className="admin-kpi-meta">
                   {enquiries.filter((e) => (e.status || 'received') === 'received').length} awaiting review
                 </span>
               </div>
-              <div className="arch-card" style={{ padding: '1.35rem' }}>
+              <div className="arch-card admin-kpi-card">
+                <span className="mono-label" style={{ color: 'var(--gold-600)' }}>Chatbot Leads &amp; Chats</span>
+                <div className="font-serif admin-kpi-val">{chatLeads.length}</div>
+                <span className="admin-kpi-meta">
+                  {chatLeads.filter((c) => (c.status || 'new') === 'new').length} new conversations
+                </span>
+              </div>
+              <div className="arch-card admin-kpi-card">
                 <span className="mono-label" style={{ color: 'var(--gold-600)' }}>Sample &amp; Datasheet</span>
-                <div className="font-serif" style={{ fontSize: '2.2rem', margin: '0.4rem 0' }}>
-                  {docRequests.length}
-                </div>
-                <span style={{ fontSize: '0.8rem', color: 'var(--charcoal-600)' }}>
+                <div className="font-serif admin-kpi-val">{docRequests.length}</div>
+                <span className="admin-kpi-meta">
                   {docRequests.filter((d) => (d.status || 'pending') === 'pending').length} pending dispatch
                 </span>
               </div>
-              <div className="arch-card" style={{ padding: '1.35rem' }}>
-                <span className="mono-label" style={{ color: 'var(--gold-600)' }}>Blog &amp; Research</span>
-                <div className="font-serif" style={{ fontSize: '2.2rem', margin: '0.4rem 0' }}>
-                  {posts.length}
-                </div>
-                <span style={{ fontSize: '0.8rem', color: 'var(--charcoal-600)' }}>
-                  {posts.filter((p) => (p.status || 'published') === 'published').length} published live
-                </span>
-              </div>
-              <div className="arch-card" style={{ padding: '1.35rem' }}>
-                <span className="mono-label" style={{ color: 'var(--gold-600)' }}>Subscribers</span>
-                <div className="font-serif" style={{ fontSize: '2.2rem', margin: '0.4rem 0' }}>
-                  {subscribers.length}
-                </div>
-                <span style={{ fontSize: '0.8rem', color: 'var(--charcoal-600)' }}>
-                  Consent-verified emails
+              <div className="arch-card admin-kpi-card">
+                <span className="mono-label" style={{ color: 'var(--gold-600)' }}>Subscribers &amp; Blog</span>
+                <div className="font-serif admin-kpi-val">{subscribers.length}</div>
+                <span className="admin-kpi-meta">
+                  {posts.filter((p) => (p.status || 'published') === 'published').length} live blog articles
                 </span>
               </div>
             </div>
 
-            <div className="arch-card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+            <div className="arch-card admin-panel-card">
+              <div className="admin-panel-card__head">
                 <h2 className="heading-sm" style={{ margin: 0 }}>Recent User Enquiries</h2>
-                <button type="button" onClick={() => setTab('enquiries')} className="btn-ghost">
-                  Manage All
-                </button>
+                <div className="admin-panel-card__actions">
+                  <button type="button" onClick={() => downloadExcel('enquiries')} className="btn btn-outline btn-sm">
+                    <Download size={14} /> Excel
+                  </button>
+                  <button type="button" onClick={() => setTab('enquiries')} className="btn-ghost">
+                    Manage All
+                  </button>
+                </div>
               </div>
-              <table className="spec-table">
-                <thead>
-                  <tr>
-                    <th>Ref ID</th>
-                    <th>Contact</th>
-                    <th>Category / Brand</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {enquiries.slice(0, 5).map((e) => (
-                    <tr key={e.reference}>
-                      <td style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>{e.reference}</td>
-                      <td>
-                        <strong>{e.contact?.name}</strong>
-                        <div style={{ fontSize: '0.78rem', color: 'var(--charcoal-600)' }}>
-                          {e.contact?.organisation || e.contact?.email}
-                        </div>
-                      </td>
-                      <td>{e.requirement?.category} · {e.requirement?.brand}</td>
-                      <td>
-                        <span className="status-badge status-available">{e.status || 'received'}</span>
-                      </td>
+              <div className="admin-table-wrap">
+                <table className="spec-table admin-table">
+                  <thead>
+                    <tr>
+                      <th>Ref ID</th>
+                      <th>Contact</th>
+                      <th>Category / Brand</th>
+                      <th>Status</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {enquiries.length === 0 ? (
+                      <tr>
+                        <td colSpan={4} className="admin-empty-cell">
+                          No user enquiries submitted yet. Real customer submissions from the website will appear here automatically.
+                        </td>
+                      </tr>
+                    ) : (
+                      enquiries.slice(0, 5).map((e) => (
+                        <tr key={e.reference}>
+                          <td style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>{e.reference}</td>
+                          <td>
+                            <strong>{e.contact?.name}</strong>
+                            <div style={{ fontSize: '0.78rem', color: 'var(--charcoal-600)' }}>
+                              {e.contact?.organisation || e.contact?.email}
+                            </div>
+                          </td>
+                          <td>{e.requirement?.category} · {e.requirement?.brand}</td>
+                          <td>
+                            <span className="status-badge status-available">{e.status || 'received'}</span>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         )}
@@ -794,8 +776,11 @@ export default function AdminPortalClient({
                     style={{ paddingLeft: '2rem', paddingBlock: '0.5rem', width: 220 }}
                   />
                 </div>
+                <button type="button" onClick={() => downloadExcel('enquiries')} className="btn btn-primary btn-sm">
+                  <Download size={14} /> Download Excel
+                </button>
                 <button type="button" onClick={exportEnquiriesCsv} className="btn btn-outline btn-sm">
-                  <Download size={14} /> Export CSV
+                  <Download size={14} /> CSV
                 </button>
               </div>
             </div>
@@ -813,7 +798,14 @@ export default function AdminPortalClient({
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredEnquiries.map((e) => (
+                    {filteredEnquiries.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} className="admin-empty-cell">
+                          No matching user enquiries found.
+                        </td>
+                      </tr>
+                    ) : (
+                      filteredEnquiries.map((e) => (
                       <tr key={e.reference} style={{ background: selectedEnq?.reference === e.reference ? 'var(--ivory-50)' : undefined }}>
                         <td style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem' }}>{e.reference}</td>
                         <td>
@@ -840,7 +832,8 @@ export default function AdminPortalClient({
                           </button>
                         </td>
                       </tr>
-                    ))}
+                      ))
+                    )}
                   </tbody>
                 </table>
               </div>
@@ -921,44 +914,65 @@ export default function AdminPortalClient({
 
         {/* TAB 3: SAMPLE & DATASHEET REQUESTS */}
         {tab === 'docs' && (
-          <div className="arch-card" style={{ padding: 0, overflow: 'hidden' }}>
-            <table className="spec-table" style={{ border: 'none' }}>
-              <thead>
-                <tr>
-                  <th>Reference</th>
-                  <th>Requester</th>
-                  <th>Requested Document / Sample</th>
-                  <th>Application Scope</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {docRequests.map((d) => (
-                  <tr key={d.reference}>
-                    <td style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>{d.reference}</td>
-                    <td>
-                      <strong>{d.contact?.name}</strong>
-                      <div style={{ fontSize: '0.76rem', color: 'var(--charcoal-600)' }}>
-                        {d.contact?.organisation} · {d.contact?.email}
-                      </div>
-                    </td>
-                    <td>{d.documentTitle}</td>
-                    <td style={{ fontSize: '0.82rem' }}>{d.applicationScope}</td>
-                    <td>
-                      <select
-                        className="form-select"
-                        style={{ padding: '0.35rem 0.6rem', fontSize: '0.8rem' }}
-                        value={d.status || 'pending'}
-                        onChange={(ev) => updateDocStatus(d.reference, ev.target.value)}
-                      >
-                        <option value="pending">Pending</option>
-                        <option value="sent">Sent / Dispatched</option>
-                      </select>
-                    </td>
+          <div className="arch-card admin-panel-card">
+            <div className="admin-panel-card__head">
+              <div>
+                <h2 className="font-serif" style={{ fontSize: '1.35rem', margin: 0 }}>Samples &amp; Technical Datasheet Requests</h2>
+                <span style={{ fontSize: '0.82rem', color: 'var(--charcoal-600)' }}>
+                  All sample box and specification sheet requests submitted by visitors.
+                </span>
+              </div>
+              <button type="button" onClick={() => downloadExcel('doc-requests')} className="btn btn-primary btn-sm">
+                <Download size={14} /> Download Excel
+              </button>
+            </div>
+            <div className="admin-table-wrap">
+              <table className="spec-table admin-table">
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Requester</th>
+                    <th>Requested Document / Sample</th>
+                    <th>Application Scope</th>
+                    <th>Status</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {docRequests.length === 0 ? (
+                    <tr>
+                      <td colSpan={5} className="admin-empty-cell">
+                        No sample or datasheet requests submitted yet.
+                      </td>
+                    </tr>
+                  ) : (
+                    docRequests.map((d) => (
+                      <tr key={d.reference}>
+                        <td style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>{d.reference}</td>
+                        <td>
+                          <strong>{d.contact?.name}</strong>
+                          <div style={{ fontSize: '0.76rem', color: 'var(--charcoal-600)' }}>
+                            {d.contact?.organisation} · {d.contact?.email}
+                          </div>
+                        </td>
+                        <td>{d.documentTitle}</td>
+                        <td style={{ fontSize: '0.82rem' }}>{d.applicationScope}</td>
+                        <td>
+                          <select
+                            className="form-select"
+                            style={{ padding: '0.35rem 0.6rem', fontSize: '0.8rem' }}
+                            value={d.status || 'pending'}
+                            onChange={(ev) => updateDocStatus(d.reference, ev.target.value)}
+                          >
+                            <option value="pending">Pending</option>
+                            <option value="sent">Sent / Dispatched</option>
+                          </select>
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 
@@ -1269,14 +1283,19 @@ export default function AdminPortalClient({
         {/* TAB 2B: CHAT PHONE LEADS */}
         {tab === 'chat-leads' && (
           <div className="arch-card" style={{ padding: 0, overflow: 'hidden' }}>
-            <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--ivory-200)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <div className="admin-panel-card__head">
               <div>
-                <h2 className="font-serif" style={{ fontSize: '1.35rem', margin: 0 }}>Chat Assistant Phone Leads</h2>
+                <h2 className="font-serif" style={{ fontSize: '1.35rem', margin: 0 }}>Chatbot Leads &amp; Conversations</h2>
                 <span style={{ fontSize: '0.82rem', color: 'var(--charcoal-600)' }}>
-                  Automatically captured whenever a visitor enters their phone number inside NEOM Material Assistant.
+                  Automatically captures every visitor chat question and phone callback number from NEOM Material Assistant.
                 </span>
               </div>
-              <span className="status-badge status-available">{chatLeads.length} Captured</span>
+              <div className="admin-panel-card__actions">
+                <span className="status-badge status-available">{chatLeads.length} Captured</span>
+                <button type="button" onClick={() => downloadExcel('chat-leads')} className="btn btn-primary btn-sm">
+                  <Download size={14} /> Download Excel
+                </button>
+              </div>
             </div>
             <div className="spec-table-wrap" style={{ border: 'none', borderRadius: 0, boxShadow: 'none' }}>
               <table className="spec-table">
@@ -1303,7 +1322,13 @@ export default function AdminPortalClient({
                       return (
                         <tr key={lead.reference}>
                           <td><strong>{lead.reference}</strong></td>
-                          <td><a href={`tel:${lead.phone}`} style={{ fontWeight: 700, color: '#173d2e' }}>{lead.phone}</a></td>
+                          <td>
+                            {lead.phone ? (
+                              <a href={`tel:${lead.phone}`} style={{ fontWeight: 700, color: '#173d2e' }}>{lead.phone}</a>
+                            ) : (
+                              <span style={{ fontSize: '0.76rem', color: 'var(--charcoal-600)' }}>Chat Query</span>
+                            )}
+                          </td>
                           <td style={{ maxWidth: 320 }}>{lead.message}</td>
                           <td>{lead.createdAt ? new Date(lead.createdAt).toLocaleString('en-IN') : '—'}</td>
                           <td>
@@ -1320,15 +1345,19 @@ export default function AdminPortalClient({
                             </select>
                           </td>
                           <td>
-                            <a
-                              href={`https://wa.me/${digits.length === 10 ? `91${digits}` : digits}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="btn btn-primary btn-sm"
-                              style={{ minHeight: 32, padding: '0.3rem 0.75rem', fontSize: '0.72rem' }}
-                            >
-                              WhatsApp
-                            </a>
+                            {digits.length >= 10 ? (
+                              <a
+                                href={`https://wa.me/${digits.length === 10 ? `91${digits}` : digits}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn btn-primary btn-sm"
+                                style={{ minHeight: 32, padding: '0.3rem 0.75rem', fontSize: '0.72rem' }}
+                              >
+                                WhatsApp
+                              </a>
+                            ) : (
+                              <span style={{ fontSize: '0.76rem', color: 'var(--charcoal-400)' }}>—</span>
+                            )}
                           </td>
                         </tr>
                       );
@@ -1372,8 +1401,20 @@ export default function AdminPortalClient({
 
         {/* TAB 6: NEWSLETTER SUBSCRIBERS */}
         {tab === 'subscribers' && (
-          <div className="arch-card" style={{ padding: 0, overflow: 'hidden' }}>
-            <table className="spec-table" style={{ border: 'none' }}>
+          <div className="arch-card admin-panel-card">
+            <div className="admin-panel-card__head">
+              <div>
+                <h2 className="font-serif" style={{ fontSize: '1.35rem', margin: 0 }}>Newsletter Subscribers</h2>
+                <span style={{ fontSize: '0.82rem', color: 'var(--charcoal-600)' }}>
+                  Consent-verified emails submitted via the website.
+                </span>
+              </div>
+              <button type="button" onClick={() => downloadExcel('subscribers')} className="btn btn-primary btn-sm">
+                <Download size={14} /> Download Excel
+              </button>
+            </div>
+            <div className="admin-table-wrap">
+              <table className="spec-table admin-table">
               <thead>
                 <tr>
                   <th>Subscriber Email</th>
@@ -1401,6 +1442,7 @@ export default function AdminPortalClient({
                 )}
               </tbody>
             </table>
+            </div>
           </div>
         )}
 

@@ -1,5 +1,5 @@
 import AdminPortalClient from '@/components/AdminPortalClient';
-import { readEnquiriesFromDisk, readDocRequestsFromDisk } from '@/lib/storage';
+import { listEnquiries, listDocRequests } from '@/lib/storage';
 import { getAllPosts } from '@/lib/posts-store';
 import { getMongoStatus } from '@/lib/mongodb';
 import { buildPageMetadata } from '@/lib/seo';
@@ -14,9 +14,9 @@ export const metadata = buildPageMetadata({
 });
 
 export default async function AdminPortalPage() {
-  const enquiries = readEnquiriesFromDisk();
-  const docRequests = readDocRequestsFromDisk();
-  const [posts, mongoStatus] = await Promise.all([
+  const [enquiries, docRequests, posts, mongoStatus] = await Promise.all([
+    listEnquiries(),
+    listDocRequests(),
     getAllPosts({ includeDrafts: true }),
     getMongoStatus()
   ]);

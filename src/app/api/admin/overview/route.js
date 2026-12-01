@@ -1,11 +1,9 @@
 import { NextResponse } from 'next/server';
-import fs from 'node:fs';
-import path from 'node:path';
 import {
-  STORAGE_DIR,
-  readEnquiriesFromDisk,
-  readDocRequestsFromDisk,
-  listChatLeads
+  listEnquiries,
+  listDocRequests,
+  listChatLeads,
+  listNewsletterSubscribers
 } from '@/lib/storage';
 import { getAllPosts } from '@/lib/posts-store';
 import {
@@ -16,29 +14,17 @@ import {
 
 export const dynamic = 'force-dynamic';
 
-function readSubscriberCount() {
-  try {
-    const p = path.join(STORAGE_DIR, 'newsletter-subscribers.json');
-    if (fs.existsSync(p)) {
-      const arr = JSON.parse(fs.readFileSync(p, 'utf8'));
-      if (Array.isArray(arr)) return arr.length;
-    }
-  } catch (_) {
-    // ignore
-  }
-  return 0;
-}
-
 export async function GET() {
   try {
-    const [mongoStatus, posts, chatLeads] = await Promise.all([
+    const [mongoStatus, posts, enquiries, docRequests, chatLeads, subscribers] = await Promise.all([
       getMongoStatus(),
       getAllPosts({ includeDrafts: true }),
-      listChatLeads()
+      listEnquiries(),
+      listDocRequests(),
+      listChatLeads(),
+      listNewsletterSubscribers()
     ]);
-    const enquiries = readEnquiriesFromDisk();
-    const docRequests = readDocRequestsFromDisk();
-    const subscriberCount = readSubscriberCount();
+    const subscriberCount = subscribers.length;
 
     return NextResponse.json({
       ok: true,
@@ -84,10 +70,12 @@ export async function POST(request) {
 
     const db = await getMongoDatabase();
     if (db) {
-      const enquiries = readEnquiriesFromDisk();
-      const docRequests = readDocRequestsFromDisk();
-      const chatLeads = await listChatLeads();
-      const posts = await getAllPosts({ includeDrafts: true });
+      const [enquiries, docRequests, chatLeads, posts] = await Promise.all([
+        listEnquiries(),
+        listDocRequests(),
+        listChatLeads(),
+        getAllPosts({ includeDrafts: true })
+      ]);
 
       for (const e of enquiries) {
         await db

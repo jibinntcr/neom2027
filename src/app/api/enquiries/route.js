@@ -11,6 +11,7 @@ import {
   verifyAttachmentFile,
   readEnquiriesFromDisk,
   writeEnquiriesToDisk,
+  listEnquiries,
   MAX_FILES,
   PRIVATE_ATTACHMENTS_DIR,
   ENQUIRIES_JSON_PATH,
@@ -33,26 +34,7 @@ const ALLOWED_CATEGORIES = new Set(ENQUIRY_CATEGORIES);
 export async function GET(request) {
   try {
     ensureStorageInitialized();
-    let enquiries = readEnquiriesFromDisk();
-
-    try {
-      const db = await getMongoDatabase();
-      if (db) {
-        const col = db.collection('enquiries');
-        const count = await col.countDocuments();
-        if (count === 0 && enquiries.length > 0) {
-          await col.insertMany(enquiries.map((e) => ({ ...e })));
-        } else if (count > 0) {
-          const mongoRecords = await col.find({}, { projection: { _id: 0 } }).toArray();
-          if (mongoRecords.length > 0) {
-            enquiries = mongoRecords;
-            writeEnquiriesToDisk(enquiries);
-          }
-        }
-      }
-    } catch (_) {
-      // Fallback to local durable records
-    }
+    const enquiries = await listEnquiries();
 
     const { searchParams } = new URL(request.url);
     const brandFilter = (searchParams.get('brand') || '').trim();
@@ -475,33 +457,37 @@ export async function PATCH(request) {
       );
     }
 
+    const now = new Date().toISOString();
+    const patchFields = {
+      ...(body.status ? { status: String(body.status).trim() } : {}),
+      ...(body.adminNotes !== undefined ? { adminNotes: String(body.adminNotes).trim() } : {}),
+      updatedAt: now
+    };
+
+    let updated = null;
+    try {
+      const db = await getMongoDatabase();
+      if (db) {
+        await db.collection('enquiries').updateOne({ reference }, { $set: patchFields });
+        updated = await db.collection('enquiries').findOne({ reference }, { projection: { _id: 0 } });
+      }
+    } catch (_) {
+      // Ignore
+    }
+
     const enquiries = readEnquiriesFromDisk();
     const idx = enquiries.findIndex((e) => e.reference === reference);
-    if (idx < 0) {
+    if (idx >= 0) {
+      enquiries[idx] = { ...enquiries[idx], ...patchFields };
+      writeEnquiriesToDisk(enquiries);
+      if (!updated) updated = enquiries[idx];
+    }
+
+    if (!updated) {
       return NextResponse.json(
         { ok: false, errors: ['Enquiry record not found.'] },
         { status: 404 }
       );
-    }
-
-    const updated = {
-      ...enquiries[idx],
-      ...(body.status ? { status: String(body.status).trim() } : {}),
-      ...(body.adminNotes !== undefined ? { adminNotes: String(body.adminNotes).trim() } : {}),
-      updatedAt: new Date().toISOString()
-    };
-    enquiries[idx] = updated;
-    writeEnquiriesToDisk(enquiries);
-
-    try {
-      const db = await getMongoDatabase();
-      if (db) {
-        await db
-          .collection('enquiries')
-          .updateOne({ reference }, { $set: updated }, { upsert: true });
-      }
-    } catch (_) {
-      // Ignore
     }
 
     return NextResponse.json({ ok: true, enquiry: updated });

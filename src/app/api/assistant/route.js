@@ -221,6 +221,18 @@ export async function POST(request) {
     }
 
     const reply = buildAssistantReply(message);
+    try {
+      await saveChatLead({
+        phone: '',
+        message,
+        history,
+        type: 'chat-query',
+        replyCategory: reply.category || 'NEOM Assistant',
+        source: 'NEOM Material Assistant Chat'
+      });
+    } catch (_) {
+      // Never block assistant reply if storage fails
+    }
     return NextResponse.json({ ok: true, reply });
   } catch (_) {
     return NextResponse.json(

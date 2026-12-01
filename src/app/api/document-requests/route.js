@@ -6,6 +6,7 @@ import {
   isValidEmail,
   readDocRequestsFromDisk,
   writeDocRequestsToDisk,
+  listDocRequests,
   DOC_REQUESTS_JSON_PATH,
   NOTIFICATIONS_LOG_PATH
 } from '@/lib/storage';
@@ -16,26 +17,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(request) {
   try {
     ensureStorageInitialized();
-    let requests = readDocRequestsFromDisk();
-
-    try {
-      const db = await getMongoDatabase();
-      if (db) {
-        const col = db.collection('document_requests');
-        const count = await col.countDocuments();
-        if (count === 0 && requests.length > 0) {
-          await col.insertMany(requests.map((r) => ({ ...r })));
-        } else if (count > 0) {
-          const mongoRecords = await col.find({}, { projection: { _id: 0 } }).toArray();
-          if (mongoRecords.length > 0) {
-            requests = mongoRecords;
-            writeDocRequestsToDisk(requests);
-          }
-        }
-      }
-    } catch (_) {
-      // Fallback to local records
-    }
+    const requests = await listDocRequests();
 
     const { searchParams } = new URL(request.url);
     const categoryFilter = (searchParams.get('category') || '').trim();

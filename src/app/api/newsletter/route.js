@@ -5,7 +5,8 @@ import {
   STORAGE_DIR,
   ensureStorageInitialized,
   generateReferenceId,
-  isValidEmail
+  isValidEmail,
+  listNewsletterSubscribers
 } from '@/lib/storage';
 import { getMongoDatabase } from '@/lib/mongodb';
 
@@ -33,22 +34,7 @@ function writeSubscribers(list) {
 
 export async function GET() {
   try {
-    let subscribers = readSubscribers();
-    try {
-      const db = await getMongoDatabase();
-      if (db) {
-        const docs = await db
-          .collection('newsletter_subscribers')
-          .find({}, { projection: { _id: 0 } })
-          .sort({ subscribedAt: -1 })
-          .toArray();
-        if (docs.length > 0) {
-          subscribers = docs;
-        }
-      }
-    } catch (_) {
-      // use local
-    }
+    const subscribers = await listNewsletterSubscribers();
     return NextResponse.json({ ok: true, total: subscribers.length, subscribers });
   } catch (_) {
     return NextResponse.json(

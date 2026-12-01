@@ -651,18 +651,17 @@ export const INITIAL_SEED_DOC_REQUESTS = [
 export function readEnquiriesFromDisk() {
   ensureStorageInitialized();
   try {
-    const raw = fs.readFileSync(ENQUIRIES_JSON_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      return parsed;
+    if (fs.existsSync(ENQUIRIES_JSON_PATH)) {
+      const raw = fs.readFileSync(ENQUIRIES_JSON_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed;
+      }
     }
   } catch (_) {
     // Fallback
   }
-  fs.writeFileSync(ENQUIRIES_JSON_PATH, JSON.stringify(INITIAL_SEED_ENQUIRIES, null, 2), {
-    mode: 0o600
-  });
-  return INITIAL_SEED_ENQUIRIES;
+  return [];
 }
 
 export function writeEnquiriesToDisk(records) {
@@ -673,23 +672,96 @@ export function writeEnquiriesToDisk(records) {
 export function readDocRequestsFromDisk() {
   ensureStorageInitialized();
   try {
-    const raw = fs.readFileSync(DOC_REQUESTS_JSON_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      return parsed;
+    if (fs.existsSync(DOC_REQUESTS_JSON_PATH)) {
+      const raw = fs.readFileSync(DOC_REQUESTS_JSON_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed;
+      }
     }
   } catch (_) {
     // Fallback
   }
-  fs.writeFileSync(DOC_REQUESTS_JSON_PATH, JSON.stringify(INITIAL_SEED_DOC_REQUESTS, null, 2), {
-    mode: 0o600
-  });
-  return INITIAL_SEED_DOC_REQUESTS;
+  return [];
 }
 
 export function writeDocRequestsToDisk(records) {
   ensureStorageInitialized();
   fs.writeFileSync(DOC_REQUESTS_JSON_PATH, JSON.stringify(records, null, 2), { mode: 0o600 });
+}
+
+export const NEWSLETTER_JSON_PATH = path.join(STORAGE_DIR, 'newsletter-subscribers.json');
+
+export function readSubscribersFromDisk() {
+  ensureStorageInitialized();
+  try {
+    if (fs.existsSync(NEWSLETTER_JSON_PATH)) {
+      const raw = fs.readFileSync(NEWSLETTER_JSON_PATH, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (_) {
+    // ignore
+  }
+  return [];
+}
+
+export async function listEnquiries() {
+  try {
+    const { getMongoDatabase } = await import('@/lib/mongodb');
+    const db = await getMongoDatabase();
+    if (db) {
+      const docs = await db
+        .collection('enquiries')
+        .find({}, { projection: { _id: 0 } })
+        .sort({ createdAt: -1 })
+        .toArray();
+      return docs;
+    }
+  } catch (_) {
+    // fallback to disk
+  }
+  return readEnquiriesFromDisk().sort(
+    (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+  );
+}
+
+export async function listDocRequests() {
+  try {
+    const { getMongoDatabase } = await import('@/lib/mongodb');
+    const db = await getMongoDatabase();
+    if (db) {
+      const docs = await db
+        .collection('document_requests')
+        .find({}, { projection: { _id: 0 } })
+        .sort({ createdAt: -1 })
+        .toArray();
+      return docs;
+    }
+  } catch (_) {
+    // fallback to disk
+  }
+  return readDocRequestsFromDisk().sort(
+    (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+  );
+}
+
+export async function listNewsletterSubscribers() {
+  try {
+    const { getMongoDatabase } = await import('@/lib/mongodb');
+    const db = await getMongoDatabase();
+    if (db) {
+      const docs = await db
+        .collection('newsletter_subscribers')
+        .find({}, { projection: { _id: 0 } })
+        .sort({ subscribedAt: -1 })
+        .toArray();
+      return docs;
+    }
+  } catch (_) {
+    // fallback to disk
+  }
+  return readSubscribersFromDisk();
 }
 
 
@@ -715,7 +787,6 @@ export function writeChatLeadsToDisk(records) {
 }
 
 export async function listChatLeads() {
-  const disk = readChatLeadsFromDisk();
   try {
     const { getMongoDatabase } = await import('@/lib/mongodb');
     const db = await getMongoDatabase();
@@ -725,23 +796,34 @@ export async function listChatLeads() {
         .find({}, { projection: { _id: 0 } })
         .sort({ createdAt: -1 })
         .toArray();
-      if (docs.length > 0) return docs;
+      return docs;
     }
   } catch (_) {
     // fallback to disk
   }
-  return disk;
+  return readChatLeadsFromDisk().sort(
+    (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+  );
 }
 
-export async function saveChatLead({ phone, message, history = [], source = 'NEOM Material Assistant' }) {
+export async function saveChatLead({
+  phone = '',
+  message = '',
+  history = [],
+  source = 'NEOM Material Assistant',
+  type = 'callback-lead',
+  replyCategory = ''
+}) {
   const now = new Date().toISOString();
   const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
   const reference = `NEOM-CHAT-${Date.now().toString().slice(-4)}${suffix}`;
 
   const record = {
     reference,
+    type,
     phone: String(phone || '').trim(),
     message: String(message || '').trim(),
+    replyCategory: String(replyCategory || '').trim(),
     history: Array.isArray(history) ? history.slice(-6) : [],
     source,
     status: 'new',
@@ -750,9 +832,13 @@ export async function saveChatLead({ phone, message, history = [], source = 'NEO
   };
 
   // Persist locally
-  const existing = readChatLeadsFromDisk();
-  existing.unshift(record);
-  writeChatLeadsToDisk(existing);
+  try {
+    const existing = readChatLeadsFromDisk();
+    existing.unshift(record);
+    writeChatLeadsToDisk(existing);
+  } catch (_) {
+    // ignore disk errors on read-only environments
+  }
 
   // Sync to MongoDB if connected
   try {
