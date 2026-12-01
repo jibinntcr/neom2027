@@ -3003,10 +3003,20 @@ h3 em {
   right: 0;
   bottom: 0;
   height: var(--slab-thick, 11px);
-  background: linear-gradient(90deg, var(--slab-edge-dark), var(--slab-edge));
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 240, 214, 0.14) 0px,
+      rgba(255, 240, 214, 0.14) 1px,
+      rgba(22, 12, 4, 0.22) 1px,
+      rgba(22, 12, 4, 0.22) 2.5px,
+      transparent 2.5px,
+      transparent 4px
+    ),
+    linear-gradient(90deg, var(--slab-edge-dark), var(--slab-edge));
   transform-origin: bottom;
   transform: rotateX(-90deg);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.42);
 }
 
 .hero3d__slab-right {
@@ -3015,10 +3025,20 @@ h3 em {
   bottom: 0;
   right: 0;
   width: var(--slab-thick, 11px);
-  background: linear-gradient(180deg, var(--slab-edge), var(--slab-edge-dark));
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 240, 214, 0.1) 0px,
+      rgba(255, 240, 214, 0.1) 1px,
+      rgba(18, 10, 3, 0.26) 1px,
+      rgba(18, 10, 3, 0.26) 2.5px,
+      transparent 2.5px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, var(--slab-edge), var(--slab-edge-dark));
   transform-origin: right;
   transform: rotateY(90deg);
-  border-right: 1px solid rgba(0, 0, 0, 0.35);
+  border-right: 1px solid rgba(0, 0, 0, 0.42);
 }
 
 .hero3d__slab--resin .hero3d__slab-front,

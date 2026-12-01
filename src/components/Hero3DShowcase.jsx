@@ -13,7 +13,9 @@ const PANEL_PRESETS = [
     eyebrow: 'Balanced Multi-Ply · Furniture & Cabinetry',
     badge: 'Calibrated Interior Core',
     thumb: '/assets/neom-brand/face-edge-commercial.jpg',
-    topTexture: '/assets/neom-brand/detail-face-commercial.jpg',
+    topTexture: '/assets/wood-textures/commercial-0.jpg',
+    coreTexture0: '/assets/wood-textures/commercial-0.jpg',
+    coreTexture90: '/assets/wood-textures/commercial-90.jpg',
     coreTint: '#C79B68',
     deepCoreTint: '#9C7044',
     edgeColor: '#A87D4F',
@@ -86,7 +88,9 @@ const PANEL_PRESETS = [
     eyebrow: 'High-Density Hardwood · Structural Joinery',
     badge: '7-Ply Dense Hardwood Core',
     thumb: '/assets/neom-brand/face-edge-hardwood.jpg',
-    topTexture: '/assets/neom-brand/face-edge-hardwood.jpg',
+    topTexture: '/assets/wood-textures/hardwood-0.jpg',
+    coreTexture0: '/assets/wood-textures/hardwood-0.jpg',
+    coreTexture90: '/assets/wood-textures/hardwood-90.jpg',
     coreTint: '#8F5733',
     deepCoreTint: '#5B331A',
     edgeColor: '#6E3E22',
@@ -168,7 +172,9 @@ const PANEL_PRESETS = [
     eyebrow: 'Flagship Tier · Architectural Interiors',
     badge: 'Dual-Barrier Calibrated Core',
     thumb: '/assets/starwoods-brand-showcase.jpg',
-    topTexture: '/assets/neom-real/neom-commercial-plywood-stack.jpg',
+    topTexture: '/assets/wood-textures/starwood-0.jpg',
+    coreTexture0: '/assets/wood-textures/starwood-0.jpg',
+    coreTexture90: '/assets/wood-textures/starwood-90.jpg',
     coreTint: '#B98E56',
     deepCoreTint: '#73532B',
     edgeColor: '#8E6A3D',
@@ -250,7 +256,9 @@ const PANEL_PRESETS = [
     eyebrow: 'Industrial Transit · Crates & Export Skids',
     badge: '5-Ply Heavy-Impact Crate Core',
     thumb: '/assets/neom-brand/face-edge-packing.jpg',
-    topTexture: '/assets/neom-brand/face-edge-packing.jpg',
+    topTexture: '/assets/wood-textures/packing-0.jpg',
+    coreTexture0: '/assets/wood-textures/packing-0.jpg',
+    coreTexture90: '/assets/wood-textures/packing-90.jpg',
     coreTint: '#C5A67C',
     deepCoreTint: '#8C6F4C',
     edgeColor: '#9E815C',
@@ -447,14 +455,14 @@ export default function Hero3DShowcase() {
                   const isDarkCore = layer.type === 'core-dark' || layer.type === 'back';
 
                   const topBg = isFace
-                    ? `linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(10,22,18,0.12) 100%), url("${preset.topTexture}") center/cover`
+                    ? `linear-gradient(135deg, rgba(255,250,240,0.12) 0%, rgba(10,22,18,0.08) 100%), url("${preset.topTexture}") center/cover`
                     : isGoldResin
                       ? `linear-gradient(135deg, rgba(242, 210, 138, 0.52), rgba(184, 146, 90, 0.22))`
                       : isResin
                         ? `linear-gradient(135deg, ${preset.resinColor}, rgba(232, 205, 164, 0.14))`
                         : isDarkCore
-                          ? `repeating-linear-gradient(90deg, ${preset.deepCoreTint} 0px, ${preset.deepCoreTint} 14px, ${preset.coreTint} 15px, ${preset.deepCoreTint} 26px)`
-                          : `repeating-linear-gradient(0deg, ${preset.coreTint} 0px, ${preset.coreTint} 16px, ${preset.deepCoreTint} 17px, ${preset.coreTint} 30px)`;
+                          ? `linear-gradient(135deg, rgba(20,12,4,0.12) 0%, rgba(16,9,3,0.26) 100%), url("${preset.coreTexture90}") center/cover`
+                          : `linear-gradient(135deg, rgba(255,244,224,0.06) 0%, rgba(28,16,6,0.16) 100%), url("${preset.coreTexture0}") center/cover`;
 
                   return (
                     <button
