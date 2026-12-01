@@ -10,7 +10,13 @@ export default function manifest() {
     theme_color: '#103F2C',
     icons: [
       {
-        src: '/assets/neom-icon-3d.png',
+        src: '/icon-192.png',
+        sizes: '192x192',
+        type: 'image/png',
+        purpose: 'any maskable'
+      },
+      {
+        src: '/icon-512.png',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'any maskable'

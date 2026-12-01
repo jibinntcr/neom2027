@@ -1,8 +1,13 @@
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.neompanels.com'
-).replace(/\/$/, '');
+const RAW_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || '').trim().replace(/\/$/, '');
+// Always keep canonical SEO signals locked to the official production domain, never a vercel.app preview URL.
+export const SITE_URL =
+  RAW_SITE_URL && !RAW_SITE_URL.includes('vercel.app')
+    ? RAW_SITE_URL
+    : 'https://www.neompanels.com';
 export const SITE_NAME = 'NEOM Panels';
-export const DEFAULT_OG_IMAGE = '/assets/neom-real/neom-facility-overview.jpg';
+export const DEFAULT_OG_IMAGE = '/assets/og-neom-panels.jpg';
+export const DEFAULT_OG_WIDTH = 1200;
+export const DEFAULT_OG_HEIGHT = 630;
 
 export const CORE_SEO_KEYWORDS = [
   'NEOM Panels',
@@ -101,19 +106,31 @@ export function buildPageMetadata({
       ? `${SITE_NAME} | Engineered Wood Panels & Panel Solutions`
       : `${cleanTitle} | ${SITE_NAME}`;
 
+  const inferMimeType = (url) =>
+    /\.png(\?|$)/i.test(url)
+      ? 'image/png'
+      : /\.webp(\?|$)/i.test(url)
+        ? 'image/webp'
+        : 'image/jpeg';
+
   const resolvedOgImages =
     ogImages && ogImages.length > 0
-      ? ogImages.map((img) => ({
-          url: toAbsoluteAssetUrl(img.url),
-          width: img.width || 1200,
-          height: img.height || 630,
-          alt: img.alt || ogImageAlt
-        }))
+      ? ogImages.map((img) => {
+          const absUrl = toAbsoluteAssetUrl(img.url);
+          return {
+            url: absUrl,
+            width: img.width || DEFAULT_OG_WIDTH,
+            height: img.height || DEFAULT_OG_HEIGHT,
+            type: img.type || inferMimeType(absUrl),
+            alt: img.alt || ogImageAlt
+          };
+        })
       : [
           {
             url: primaryImageUrl,
-            width: 1400,
-            height: 933,
+            width: DEFAULT_OG_WIDTH,
+            height: DEFAULT_OG_HEIGHT,
+            type: inferMimeType(primaryImageUrl),
             alt: ogImageAlt
           }
         ];

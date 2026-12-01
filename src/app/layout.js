@@ -10,7 +10,10 @@ import {
   SITE_URL,
   SITE_NAME,
   DEFAULT_OG_IMAGE,
+  DEFAULT_OG_WIDTH,
+  DEFAULT_OG_HEIGHT,
   CORE_SEO_KEYWORDS,
+  toAbsoluteAssetUrl,
   getOrganizationJsonLd
 } from '@/lib/seo';
 
@@ -40,7 +43,16 @@ export const metadata = {
     telephone: false
   },
   alternates: {
-    canonical: '/'
+    canonical: SITE_URL
+  },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }]
   },
   robots: {
     index: true,
@@ -63,10 +75,11 @@ export const metadata = {
     type: 'website',
     images: [
       {
-        url: DEFAULT_OG_IMAGE,
-        width: 1400,
-        height: 933,
-        alt: 'NEOM Panels — Engineered for Excellence'
+        url: toAbsoluteAssetUrl(DEFAULT_OG_IMAGE),
+        width: DEFAULT_OG_WIDTH,
+        height: DEFAULT_OG_HEIGHT,
+        type: 'image/jpeg',
+        alt: 'NEOM Panels — Engineered Wood Panels & Manufacturing Facility'
       }
     ]
   },
@@ -75,7 +88,12 @@ export const metadata = {
     title: 'NEOM Panels | Engineered Wood Panels & Panel Solutions',
     description:
       'Engineered for Excellence. India-origin engineered wood panel company.',
-    images: [DEFAULT_OG_IMAGE]
+    images: [
+      {
+        url: toAbsoluteAssetUrl(DEFAULT_OG_IMAGE),
+        alt: 'NEOM Panels — Engineered Wood Panels & Manufacturing Facility'
+      }
+    ]
   }
 };
 

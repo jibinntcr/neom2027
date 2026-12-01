@@ -6,7 +6,7 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/']
+        disallow: ['/api/', '/_next/', '/admin']
       },
       {
         userAgent: [
@@ -22,7 +22,7 @@ export default function robots() {
           'ClaudeBot'
         ],
         allow: '/',
-        disallow: ['/api/']
+        disallow: ['/api/', '/admin']
       }
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
