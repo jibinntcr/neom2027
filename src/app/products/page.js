@@ -130,7 +130,7 @@ export default function ProductsPage() {
                   alt="STARWOOD brand logo"
                   width={220}
                   height={63}
-                  loading="lazy"
+                  decoding="async"
                   style={{ maxHeight: 58, width: 'auto' }}
                 />
               </div>
@@ -150,7 +150,7 @@ export default function ProductsPage() {
                     alt={tier.imageAlt}
                     width={960}
                     height={720}
-                    loading="lazy"
+                    decoding="async"
                   />
                 </Link>
                 <div className="media-card-body">

@@ -18,7 +18,7 @@ export default function BrandMarkPlaque({ brand, size = 'md', className = '' }) 
           width={brand.logoWidth || 72}
           height={brand.logoHeight || 72}
           className="brand-lockup__icon"
-          loading="lazy"
+          decoding="async"
         />
         <span className="brand-lockup__text" aria-label={brand.name}>
           <span className="brand-lockup__primary">{brand.lockupPrimary || 'NEOM'}</span>
@@ -36,7 +36,7 @@ export default function BrandMarkPlaque({ brand, size = 'md', className = '' }) 
         width={brand.logoWidth || 420}
         height={brand.logoHeight || 120}
         className="brand-logo-plaque__img"
-        loading="lazy"
+        decoding="async"
       />
     </div>
   );

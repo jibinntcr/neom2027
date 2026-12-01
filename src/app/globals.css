@@ -6308,3 +6308,309 @@ form.arch-card {
     box-shadow: none !important;
   }
 }
+
+
+/* ============================================================================
+   MOBILE ZERO-OVERFLOW, >= 44px TOUCH TARGETS & VERTICAL DENSITY (<= 768px ONLY)
+   Desktop (> 768px) remains 100% unchanged.
+   ============================================================================ */
+@media (max-width: 768px) {
+  main,
+  main > section,
+  .site-footer {
+    overflow-x: clip;
+  }
+
+  /* Prevent CSS Grid & Flexbox min-content blowout on 320px / 375px / 414px */
+  .contact-priority-grid,
+  .grid-split,
+  .grid-split-wide,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .contact-priority-grid > *,
+  .grid-split > *,
+  .grid-split-wide > *,
+  .grid-2 > *,
+  .grid-3 > *,
+  .grid-4 > *,
+  .form-grid > *,
+  .arch-card,
+  .arch-card-dark,
+  .doc-figure,
+  .media-card,
+  .leader-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea,
+  input[type="file"] {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* Allow long button labels (e.g. Contact submit & Industries CTAs) to wrap cleanly inside viewport */
+  .btn-group {
+    max-width: 100%;
+    gap: 0.65rem;
+  }
+
+  .btn {
+    white-space: normal !important;
+    text-align: center;
+    max-width: 100%;
+    min-height: 44px;
+    height: auto;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+  }
+
+  /* Guarantee >= 44x44px touch targets across all visible mobile links & controls */
+  .who-plate__deep-link {
+    min-height: 44px !important;
+    min-width: 44px;
+    display: inline-flex !important;
+    align-items: center;
+    padding: 0.45rem 0.9rem !important;
+  }
+
+  .cinema-slider-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .ind-ux__tab,
+  .mi-matcher__tab,
+  .chip-filter {
+    min-height: 44px !important;
+    min-width: 44px;
+  }
+
+  .text-link {
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center;
+  }
+
+  .breadcrumb-bar {
+    gap: 0.25rem;
+  }
+
+  .breadcrumb-bar a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .gallery-plate-title a,
+  .media-card-body h3 a,
+  .leader-body button,
+  .leader-body a,
+  .contact-priority-grid aside a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .ind-ux__nav-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+
+  .ind-ux__product-pill {
+    min-height: 44px !important;
+    padding: 0.45rem 0.85rem !important;
+  }
+
+  .whatsapp-icon-btn,
+  .wa-icon-btn,
+  a[aria-label*="WhatsApp"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .newsletter-toggle-btn,
+  button[aria-expanded] {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Clean breathing room above 3D stack so wood layers never touch 03/04 grade pills */
+  .hero3d {
+    padding: 4.55rem 0 1.2rem !important;
+  }
+
+  .hero3d__layout {
+    gap: 0.7rem !important;
+  }
+
+  .hero3d__stage-wrap {
+    margin-top: 3.15rem !important;
+  }
+
+  .hero3d__scene {
+    height: 162px !important;
+  }
+
+  .hero3d__assembly {
+    width: 124px !important;
+    height: 124px !important;
+  }
+
+  .hero3d__copy .btn {
+    white-space: nowrap !important;
+    padding: 0.5rem 0.55rem !important;
+    font-size: 0.68rem !important;
+  }
+
+  /* Tighten inner page heroes & global section vertical rhythm on phones */
+  .page-hero {
+    padding: 5.15rem 0 1.85rem !important;
+  }
+
+  .section {
+    padding-block: 1.85rem !important;
+  }
+
+  .section-sm {
+    padding-block: 1.5rem !important;
+  }
+
+  .section-header {
+    margin-bottom: 1.15rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .grid-split,
+  .grid-split-wide,
+  .grid-2,
+  .grid-3,
+  .gallery-grid,
+  .monograph-split {
+    gap: 1.1rem !important;
+  }
+
+  /* Compact Home #philosophy, #cinema-hero, #portfolio, #industries, #craft */
+  .who-editorial {
+    padding-block: 1.85rem !important;
+  }
+
+  .who-masthead {
+    padding-bottom: 0.9rem !important;
+    margin-bottom: 1rem !important;
+    gap: 0.65rem !important;
+  }
+
+  .who-plate__frame {
+    min-height: 185px !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .cinema-hero--band {
+    min-height: 36svh !important;
+  }
+
+  .cinema-hero--band .cinema-hero__content {
+    padding-top: 1.75rem !important;
+    padding-bottom: 1.35rem !important;
+  }
+
+  .gallery-plate {
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .gallery-plate-media {
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .gallery-plate-body {
+    padding: 0.85rem 1rem !important;
+    gap: 0.35rem !important;
+  }
+
+  .gallery-plate-title {
+    font-size: 1.18rem !important;
+    margin-bottom: 0.15rem !important;
+  }
+
+  .gallery-plate-desc {
+    font-size: 0.84rem !important;
+    line-height: 1.48 !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .ind-ux__media {
+    min-height: 185px !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .ind-ux__body {
+    padding: 1.1rem !important;
+  }
+
+  .ind-ux__desc {
+    margin-bottom: 0.75rem !important;
+    font-size: 0.88rem !important;
+  }
+
+  .ind-ux__uses {
+    gap: 0.4rem !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .monograph-panel {
+    padding: 1.05rem !important;
+  }
+
+  .doc-figure-caption {
+    padding: 0.6rem 0.75rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  .arch-card,
+  form.arch-card,
+  .section-ivory .arch-card {
+    padding: 1.1rem !important;
+  }
+
+  /* Compact footer while keeping links cleanly tappable */
+  .site-footer {
+    padding-top: 2rem !important;
+    padding-bottom: 4.5rem !important;
+  }
+
+  .footer-top {
+    margin-bottom: 1.05rem !important;
+    padding-bottom: 0.9rem !important;
+  }
+
+  .footer-grid {
+    gap: 1rem 0.85rem !important;
+    margin-bottom: 1.15rem !important;
+  }
+
+  .footer-links {
+    gap: 0.1rem !important;
+  }
+
+  .footer-links a {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.81rem !important;
+  }
+}

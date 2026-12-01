@@ -100,7 +100,7 @@ export default function ApplicationIndexBrowser({ industries = [] }) {
             alt={active.imageAlt}
             width={960}
             height={640}
-            loading="lazy"
+            decoding="async"
           />
           <div className="ind-ux__media-top">
             <span className="ind-ux__counter">

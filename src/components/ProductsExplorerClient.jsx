@@ -87,7 +87,7 @@ export default function ProductsExplorerClient() {
                   alt={product.imageAlt}
                   width={960}
                   height={720}
-                  loading="lazy"
+                  decoding="async"
                 />
               </Link>
 

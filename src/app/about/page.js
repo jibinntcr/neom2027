@@ -308,7 +308,7 @@ export default function AboutPage() {
                   alt="Multi-daylight hydraulic hot-pressing line"
                   width={640}
                   height={420}
-                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
                 />
                 <figcaption className="doc-figure-caption" style={{ fontSize: '0.8rem' }}>
@@ -321,7 +321,7 @@ export default function AboutPage() {
                   alt="Calibrated panel stacks staged for inspection"
                   width={640}
                   height={420}
-                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
                 />
                 <figcaption className="doc-figure-caption" style={{ fontSize: '0.8rem' }}>

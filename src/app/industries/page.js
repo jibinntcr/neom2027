@@ -154,7 +154,7 @@ export default function IndustriesPage() {
                   alt={furniture.imageAlt}
                   width={800}
                   height={600}
-                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }}
                 />
                 <figcaption className="doc-figure-caption">
@@ -169,7 +169,7 @@ export default function IndustriesPage() {
                   alt="Multi-ply veneer core edge for screw holding and clean machining"
                   width={800}
                   height={600}
-                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }}
                 />
                 <figcaption className="doc-figure-caption">
@@ -243,7 +243,7 @@ export default function IndustriesPage() {
                   alt={interior.imageAlt}
                   width={960}
                   height={600}
-                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
                 />
                 <figcaption className="doc-figure-caption">
@@ -264,7 +264,7 @@ export default function IndustriesPage() {
                   alt={modular.imageAlt}
                   width={960}
                   height={600}
-                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
                 />
                 <figcaption className="doc-figure-caption">
@@ -315,7 +315,7 @@ export default function IndustriesPage() {
                     alt="NEOM Packing Plywood brand mark"
                     width={210}
                     height={61}
-                    loading="lazy"
+                    decoding="async"
                     style={{ height: 46, width: 'auto' }}
                   />
                 </div>
@@ -358,7 +358,7 @@ export default function IndustriesPage() {
                     alt="Stacked packaging-grade plywood sheets beside an assembled wooden crate"
                     width={960}
                     height={600}
-                    loading="lazy"
+                    decoding="async"
                     style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
                   />
                   <figcaption className="doc-figure-caption">
@@ -386,7 +386,7 @@ export default function IndustriesPage() {
                   alt={commercial.imageAlt}
                   width={960}
                   height={600}
-                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
                 />
                 <figcaption className="doc-figure-caption">
@@ -492,7 +492,7 @@ export default function IndustriesPage() {
                   alt="Organized multi-ply wood panel bundles staged in NEOM warehouse aisles"
                   width={960}
                   height={560}
-                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' }}
                 />
                 <figcaption className="doc-figure-caption">
@@ -507,7 +507,7 @@ export default function IndustriesPage() {
                   alt="Dispatch loading aisle and material handling bay"
                   width={960}
                   height={560}
-                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' }}
                 />
                 <figcaption className="doc-figure-caption">

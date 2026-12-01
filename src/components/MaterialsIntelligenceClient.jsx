@@ -124,7 +124,7 @@ export function UseCaseVisualMatcher() {
             alt={current.imageAlt}
             width={960}
             height={640}
-            loading="lazy"
+            decoding="async"
           />
           <span className="mi-matcher__badge">{current.tag}</span>
         </div>
@@ -212,7 +212,7 @@ export function VisualGuideLibrary({ posts = [] }) {
                 alt={post.coverImageAlt || post.title}
                 width={800}
                 height={500}
-                loading="lazy"
+                decoding="async"
               />
             </Link>
 
