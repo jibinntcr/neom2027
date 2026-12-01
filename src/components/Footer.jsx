@@ -53,32 +53,26 @@ const FOOTER_COLUMNS = [
 ];
 
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="site-footer" role="contentinfo">
       <div className="container">
         <div className="footer-top">
-          <div style={{ maxWidth: 500 }}>
-            <div style={{ marginBottom: '1.25rem' }}>
+          <div style={{ maxWidth: 480 }}>
+            <div style={{ marginBottom: '0.9rem' }}>
               <BrandLockup variant="dark" asLink={false} />
             </div>
-            <p
-              style={{
-                margin: 0,
-                fontSize: '0.94rem',
-                lineHeight: 1.7,
-                color: 'rgba(243, 239, 230, 0.72)'
-              }}
-            >
+            <p className="footer-brand-desc">
               An India-origin engineered wood panel company built around material research, product
               development, panel engineering, manufacturing expertise and long-term industry
               partnerships.
             </p>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
+          <div className="footer-top-actions">
             <Link href="/contact?category=Project+Supply" className="btn btn-light btn-sm">
               Project Enquiry
-
             </Link>
             <Link href="/track-enquiry" className="btn btn-outline-light btn-sm">
               <Search size={14} />
@@ -110,33 +104,55 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="footer-bottom">
-          <div>
-            &copy; {new Date().getFullYear()} NEOM Panels Pvt. Ltd. · India · Engineered for Excellence.
+        <div className="footer-utility-bar">
+          <div className="social-icon-row" aria-label="NEOM Panels social channels">
+            {SOCIAL_LINKS.map((soc) => (
+              <a
+                key={soc.id}
+                href={soc.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`social-icon-btn${soc.id === 'whatsapp' ? ' social-icon-btn--wa' : ''}`}
+                aria-label={soc.name}
+                title={soc.name}
+              >
+                <SocialBrandIcon id={soc.id} size={16} />
+              </a>
+            ))}
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.1rem', alignItems: 'center' }}>
-            <div className="social-icon-row" aria-label="NEOM Panels social channels">
-              {SOCIAL_LINKS.map((soc) => (
-                <a
-                  key={soc.id}
-                  href={soc.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`social-icon-btn${soc.id === 'whatsapp' ? ' social-icon-btn--wa' : ''}`}
-                  aria-label={soc.name}
-                  title={soc.name}
-                >
-                  <SocialBrandIcon id={soc.id} size={16} />
-                </a>
-              ))}
-            </div>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
+          <div className="footer-credit">
+            <span>Designed &amp; Developed by </span>
+            <a
+              href="https://infinoai.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-credit__link"
+            >
+              Infinio Technology Solutions
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Monumental Lower-Footer Brand Signature (Fade-to-Obsidian) */}
+      <div className="footer-monument">
+        <div className="footer-monument__wordmark" aria-hidden="true">
+          NEOM PANELS
+        </div>
+
+        <div className="container footer-monument__bar">
+          <div className="footer-monument__links">
+            <span className="footer-monument__entity">NEOM Panels Pvt. Ltd.</span>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms of Use</Link>
             <Link href="/site-map">Sitemap</Link>
-            <Link href="/admin" style={{ opacity: 0.6 }}>
+            <Link href="/admin" style={{ opacity: 0.65 }}>
               Admin
             </Link>
+          </div>
+          <div className="footer-monument__copy">
+            &copy; {year} NEOM Panels · Engineered for Excellence
           </div>
         </div>
       </div>
