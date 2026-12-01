@@ -1,6 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, PhoneCall, CheckCircle2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Layers,
+  ShieldCheck,
+  Ruler,
+  Wrench,
+  BookOpen,
+  PhoneCall
+} from 'lucide-react';
 import {
   PRODUCT_CATALOG,
   STARWOOD_TIERS,
@@ -158,6 +167,77 @@ function buildMaterialTriadFrames(product) {
   ];
 }
 
+function buildEngineeringHighlights(product) {
+  return [
+    {
+      num: '01',
+      icon: 'layers',
+      title: 'Cross-Laminated Core',
+      detail: product.specs.coreComposition
+    },
+    {
+      num: '02',
+      icon: 'shield',
+      title: 'Prepared Surface Veneer',
+      detail: product.specs.faceBack
+    },
+    {
+      num: '03',
+      icon: 'ruler',
+      title: 'Calibrated Dimensions',
+      detail: product.specs.thickness
+    },
+    {
+      num: '04',
+      icon: 'wrench',
+      title: 'Verified Bonding Scope',
+      detail: product.specs.bonding
+    }
+  ];
+}
+
+function buildApplicationVisuals(product) {
+  if (product.id === 'neom-packing-grade-plywood') {
+    return [
+      {
+        src: '/assets/packing-plywood-crates.jpg',
+        alt: 'Industrial wooden packing crates constructed with NEOM Packing Grade Plywood',
+        label: 'Transit & Export Crates',
+        caption: 'Braced industrial crates, machinery cases and protective transit enclosures.'
+      },
+      {
+        src: '/assets/neom-real/neom-dispatch-loading.jpg',
+        alt: 'NEOM warehouse loading bay and phased batch dispatch',
+        label: 'Volume Batch Supply',
+        caption: 'Scheduled bundle staging for factories, exporters and logistics fabricators.'
+      }
+    ];
+  }
+
+  return [
+    {
+      src: '/assets/industry-furniture-oem.jpg',
+      alt: 'Furniture carcasses and CNC-machined cabinetry components',
+      label: 'Furniture & Cabinetry Workshops',
+      caption: 'Clean edge machining, reliable screw holding and flat pressing for laminates or veneers.'
+    },
+    {
+      src: '/assets/industry-modular-interiors.jpg',
+      alt: 'Finished modular interiors, wardrobes and architectural panelling',
+      label: 'Interior Fit-Outs & Millwork',
+      caption: 'Consistent sheet flatness for wardrobes, wall linings, partitions and commercial spaces.'
+    }
+  ];
+}
+
+function renderHighlightIcon(name) {
+  const props = { size: 20, strokeWidth: 1.75 };
+  if (name === 'shield') return <ShieldCheck {...props} />;
+  if (name === 'ruler') return <Ruler {...props} />;
+  if (name === 'wrench') return <Wrench {...props} />;
+  return <Layers {...props} />;
+}
+
 export function generateStaticParams() {
   return [
     ...PRODUCT_CATALOG.map((p) => ({ slug: p.slug })),
@@ -190,6 +270,10 @@ export default async function ProductDetailPage({ params }) {
   }
 
   const frames = buildMaterialTriadFrames(product);
+  const highlights = buildEngineeringHighlights(product);
+  const appVisuals = buildApplicationVisuals(product);
+  const relatedProducts = PRODUCT_CATALOG.filter((p) => p.slug !== product.slug).slice(0, 3);
+
   const posts = await getAllPosts();
   const relatedGuide =
     posts.find((p) =>
@@ -209,10 +293,15 @@ export default async function ProductDetailPage({ params }) {
     ['Bonding System', product.specs.bonding]
   ];
 
+  const heroPlateSrc =
+    product.id === 'commercial-plywood'
+      ? '/assets/neom-brand/face-edge-commercial.jpg'
+      : product.image;
+
   return (
     <main>
-      {/* Breadcrumb & Product Identity Header on Obsidian Forest */}
-      <section className="page-hero">
+      {/* 01 · ARCHITECTURAL SPLIT PRODUCT HERO */}
+      <section className="page-hero pdp-hero">
         <div className="container">
           <nav className="breadcrumb-bar" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
@@ -222,18 +311,12 @@ export default async function ProductDetailPage({ params }) {
             <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>{product.name}</span>
           </nav>
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '1rem'
-            }}
-          >
-            <div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
-                <span className="eyebrow" style={{ marginBottom: 0 }}>{product.brand}</span>
+          <div className="pdp-hero__grid">
+            <div className="pdp-hero__copy">
+              <div className="pdp-hero__badges">
+                <span className="eyebrow eyebrow-light" style={{ marginBottom: 0 }}>
+                  {product.brand}
+                </span>
                 <span
                   className={`status-badge ${
                     product.status === 'Available' ? 'status-available' : 'status-development'
@@ -242,170 +325,422 @@ export default async function ProductDetailPage({ params }) {
                   {product.status}
                 </span>
               </div>
-              <h1 className="display-xl" style={{ marginBottom: '0.5rem' }}>
-                {product.name}
-              </h1>
-              <p className="lead" style={{ margin: 0 }}>{product.shortDesc}</p>
+
+              <h1 className="display-xl pdp-hero__title">{product.name}</h1>
+
+              <p className="lead pdp-hero__lead">{product.shortDesc}</p>
+
+              <p className="pdp-hero__summary">{product.description}</p>
+
+              <div className="btn-group pdp-hero__actions">
+                <Link
+                  href={`/contact?${product.enquiryParams}`}
+                  className="btn btn-light"
+                >
+                  Enquire for {product.name}
+                </Link>
+                <a
+                  href={getWhatsAppHref(product.whatsappType || 'product')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline-light"
+                >
+                  <WhatsAppIcon size={16} />
+                  WhatsApp Desk
+                </a>
+                <a href="#specifications" className="text-link text-link--light">
+                  Specification Table
+                </a>
+              </div>
+
+              {/* Quick Specification Telemetry Strip */}
+              <div className="pdp-hero__metrics">
+                <div className="pdp-metric">
+                  <span className="pdp-metric__label">Category</span>
+                  <span className="pdp-metric__value">{product.category}</span>
+                </div>
+                <div className="pdp-metric">
+                  <span className="pdp-metric__label">Grade Scope</span>
+                  <span className="pdp-metric__value">{product.specs.grade}</span>
+                </div>
+                <div className="pdp-metric">
+                  <span className="pdp-metric__label">Supply Status</span>
+                  <span className="pdp-metric__value">{product.status} · India</span>
+                </div>
+              </div>
             </div>
 
-            {product.brandLogo && (
-              <div
-                style={{
-                  background: 'var(--neom-color-white)',
-                  border: '1px solid var(--neom-color-rule-graphite)',
-                  padding: '0.65rem 1rem',
-                  borderRadius: 4
-                }}
-              >
+            {/* Right: Architectural Hero Visual Plate */}
+            <div className="pdp-hero__visual">
+              <figure className="pdp-hero__plate">
                 <img
-                  src={product.brandLogo}
-                  alt={`${product.brand} logo`}
-                  width={160}
-                  height={46}
-                  style={{ height: 38, width: 'auto' }}
+                  src={heroPlateSrc}
+                  alt={product.imageAlt || product.name}
+                  width={960}
+                  height={720}
+                  fetchPriority="high"
+                  decoding="async"
                 />
-              </div>
-            )}
+                <figcaption className="pdp-hero__plate-bar">
+                  <div>
+                    <span className="pdp-hero__plate-kicker">NEOM Material Plate</span>
+                    <strong className="pdp-hero__plate-name">{product.name}</strong>
+                  </div>
+                  {product.brandLogo && (
+                    <span className="pdp-hero__logo-pill">
+                      <img
+                        src={product.brandLogo}
+                        alt={`${product.brand} logo`}
+                        width={110}
+                        height={32}
+                      />
+                    </span>
+                  )}
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Main Inspection Grid: Face/Edge/Application Gallery + Specs & Preselected Enquiry */}
-      <section className="section section-white section-border-bottom">
+      {/* 02 · FOUR ENGINEERING & MATERIAL HIGHLIGHTS */}
+      <section className="section section-ivory section-border-bottom">
         <div className="container">
-          <div className="grid-split" style={{ alignItems: 'start' }}>
-            {/* Left: Interactive Face · Edge · Application Gallery + Datasheet Request */}
+          <div className="section-header">
+            <div className="section-header-copy">
+              <span className="eyebrow">Material Engineering Highlights</span>
+              <h2 className="display-lg" style={{ marginBottom: '0.45rem' }}>
+                Built for <em>consistency</em> across face, core and bond.
+              </h2>
+              <p className="body-muted" style={{ margin: 0, maxWidth: '58ch' }}>
+                Every sheet of {product.name} is evaluated across veneer preparation, cross-laminated
+                core stability, nominal thickness calibration and commercial application fit.
+              </p>
+            </div>
+            <a href="#inspection-studio" className="text-link">
+              Inspect Face &amp; Edge
+            </a>
+          </div>
+
+          <div className="pdp-highlights-grid">
+            {highlights.map((item) => (
+              <article key={item.num} className="pdp-highlight-card">
+                <div className="pdp-highlight-card__top">
+                  <span className="pdp-highlight-card__icon" aria-hidden="true">
+                    {renderHighlightIcon(item.icon)}
+                  </span>
+                  <span className="mono-label" style={{ color: 'var(--neom-brass-text)' }}>
+                    {item.num}
+                  </span>
+                </div>
+                <h3 className="pdp-highlight-card__title">{item.title}</h3>
+                <p className="pdp-highlight-card__desc">{item.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 03 · INTERACTIVE FACE · EDGE · APPLICATION INSPECTION STUDIO */}
+      <section id="inspection-studio" className="section section-white section-border-bottom">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-header-copy">
+              <span className="eyebrow">Visual Material Inspection</span>
+              <h2 className="display-lg" style={{ marginBottom: '0.45rem' }}>
+                Inspect surface finish, <em>exposed core</em> and workshop use.
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid-split pdp-studio-grid" style={{ alignItems: 'start' }}>
+            {/* Left: Interactive 3-View Gallery + Datasheet/Sample Modal */}
             <ProductDetailGalleryClient productName={product.name} frames={frames} />
 
-            {/* Right: Description, Suitable Applications, Preselected Enquiry & Specs */}
-            <div>
-              <h2 style={{ fontSize: '1.35rem', marginBottom: '0.65rem' }}>
-                Material Overview &amp; Application Fit
-              </h2>
-              <p style={{ margin: '0 0 1.25rem', color: 'var(--neom-color-ink)' }}>
-                {product.description}
-              </p>
-
-              {/* Primary Preselected Enquiry Box */}
-              <div
-                className="arch-card"
-                style={{
-                  backgroundColor: 'var(--neom-color-paper)',
-                  borderLeft: '3px solid var(--neom-color-forest)',
-                  marginBottom: '1.75rem'
-                }}
-              >
-                <span className="mono-label" style={{ color: 'var(--neom-color-forest)', marginBottom: 4 }}>
-                  Preselected Product Enquiry
+            {/* Right: Architectural Overview + Preselected Commercial Desk Card */}
+            <div className="pdp-studio-aside">
+              <div className="pdp-overview-card">
+                <span className="mono-label" style={{ color: 'var(--neom-color-forest)', display: 'block', marginBottom: '0.45rem' }}>
+                  Material Overview &amp; Positioning
                 </span>
-                <p style={{ margin: '0 0 1rem', fontSize: '0.92rem', color: 'var(--neom-color-ink)' }}>
+                <h3 className="display-md" style={{ marginBottom: '0.75rem' }}>
+                  Engineered for dependable everyday joinery &amp; commercial fabrication.
+                </h3>
+                <p className="body-muted" style={{ margin: '0 0 1.1rem' }}>
+                  {product.description}
+                </p>
+                <div className="pdp-overview-pills">
+                  <span>Multi-Ply Cross-Laminated</span>
+                  <span>Sanded Surface Veneer</span>
+                  <span>Batch-Verified Supply</span>
+                </div>
+              </div>
+
+              {/* Preselected Commercial Enquiry Card */}
+              <div className="pdp-enquiry-card">
+                <span className="mono-label" style={{ color: '#E8CDA4', display: 'block', marginBottom: '0.45rem' }}>
+                  Preselected Commercial Desk · {product.name}
+                </span>
+                <h3 style={{ color: '#FFFFFF', fontSize: '1.35rem', marginBottom: '0.55rem' }}>
+                  Request quotation, thickness options or sample swatch.
+                </h3>
+                <p style={{ color: 'rgba(243, 239, 230, 0.8)', fontSize: '0.92rem', margin: '0 0 1.25rem', lineHeight: 1.6 }}>
                   Share required nominal thickness (mm), sheet quantity and delivery city to confirm
                   current batch availability and specifications for <strong>{product.name}</strong>.
                 </p>
                 <div className="btn-group">
                   <Link
                     href={`/contact?${product.enquiryParams}`}
-                    className="btn btn-primary"
+                    className="btn btn-light btn-sm"
                   >
                     Enquire for {product.name}
-
                   </Link>
                   <a
                     href={getWhatsAppHref(product.whatsappType || 'product')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="social-icon-btn social-icon-btn--wa-solid"
-                    aria-label={`Message on WhatsApp about ${product.name}`}
-                    title="WhatsApp Desk"
+                    className="btn btn-outline-light btn-sm"
                   >
-                    <WhatsAppIcon size={19} />
+                    <WhatsAppIcon size={15} />
+                    WhatsApp
                   </a>
                 </div>
               </div>
-
-              {/* Suitable Applications */}
-              <h3 style={{ fontSize: '1.15rem', marginBottom: '0.65rem' }}>
-                Suitable Applications
-              </h3>
-              <ul
-                className="check-list"
-                style={{
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-                  marginBottom: '1.75rem'
-                }}
-              >
-                {product.applications.map((app) => (
-                  <li key={app} style={{ fontSize: '0.92rem' }}>
-                    <CheckCircle2 size={15} color="#10372B" style={{ marginTop: 3, flexShrink: 0 }} />
-                    <span>{app}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Available Specifications Table */}
-              <h3 style={{ fontSize: '1.15rem', marginBottom: '0.65rem' }}>
-                Specification Parameters
-              </h3>
-              <div className="spec-table-wrap" style={{ marginBottom: '1rem' }}>
-                <table className="spec-table">
-                  <thead>
-                    <tr>
-                      <th style={{ width: '36%' }}>Parameter</th>
-                      <th>Details &amp; Verification Scope</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {specRows.map(([label, val]) => (
-                      <tr key={label}>
-                        <td style={{ fontWeight: 600 }}>{label}</td>
-                        <td>{val}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="caption-text" style={{ marginTop: 0 }}>
-                Exact nominal thicknesses, sheet tolerances and bonding classifications are
-                attributed on the verified product sheet issued at quotation stage.
-              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Related Technical Guidance & Back to Catalogue */}
-      <section className="section-sm section-ivory">
+      {/* 04 · SPECIFICATION PARAMETERS & VERIFICATION SCOPE */}
+      <section id="specifications" className="section section-stone section-border-bottom">
         <div className="container">
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '1.5rem'
-            }}
-          >
-            <div>
-              <span className="mono-label" style={{ color: 'var(--neom-color-forest)' }}>
-                Related Materials Intelligence Guide
-              </span>
-              {relatedGuide && (
-                <div style={{ marginTop: 4 }}>
-                  <Link
-                    href={`/materials-intelligence/${relatedGuide.slug}`}
-                    className="text-link"
-                    style={{ fontSize: '1.05rem' }}
-                  >
-                    {relatedGuide.title} ({relatedGuide.readingTime})
-                  </Link>
-                </div>
-              )}
+          <div className="section-header">
+            <div className="section-header-copy">
+              <span className="eyebrow">Technical Specification Sheet</span>
+              <h2 className="display-lg" style={{ marginBottom: '0.45rem' }}>
+                Specification parameters &amp; <em>verification scope.</em>
+              </h2>
+              <p className="body-muted" style={{ margin: 0, maxWidth: '60ch' }}>
+                Structured specification reference for buyers, architects, modular workshops and
+                project procurement teams.
+              </p>
+            </div>
+            <Link href={`/contact?${product.enquiryParams}`} className="btn btn-primary btn-sm">
+              Request Full Datasheet
+            </Link>
+          </div>
+
+          <div className="pdp-spec-layout">
+            <div className="spec-table-wrap">
+              <table className="spec-table">
+                <thead>
+                  <tr>
+                    <th style={{ width: '34%' }}>Parameter</th>
+                    <th>Details &amp; Verification Scope</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {specRows.map(([label, val]) => (
+                    <tr key={label}>
+                      <td>{label}</td>
+                      <td>{val}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
 
-            <Link href="/products" className="btn btn-outline btn-sm">
-              <ArrowLeft size={14} />
-              Back to All Panel Solutions
+            <aside className="pdp-spec-note">
+              <span className="mono-label" style={{ color: 'var(--neom-color-forest)', display: 'block', marginBottom: '0.5rem' }}>
+                Quotation &amp; Batch Verification
+              </span>
+              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.65rem' }}>
+                Confirmed per order specification
+              </h3>
+              <p className="body-muted" style={{ fontSize: '0.88rem', margin: '0 0 1rem' }}>
+                Exact nominal thicknesses, sheet tolerances, core species and bonding classifications
+                are attributed on the verified product sheet issued at quotation stage.
+              </p>
+              <ul className="check-list" style={{ marginBottom: '1.25rem' }}>
+                <li>
+                  <CheckCircle2 size={15} color="#173D2E" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>Standard commercial sheet formats</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={15} color="#173D2E" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>Consistent thickness &amp; flat stacking</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={15} color="#173D2E" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>Direct factory &amp; dealer dispatch coordination</span>
+                </li>
+              </ul>
+              <a href={COMPANY_INFO.phoneHref} className="text-link">
+                Call Commercial Desk · {COMPANY_INFO.phoneDisplay}
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* 05 · APPLICATIONS & INDUSTRY SUITABILITY SHOWCASE */}
+      <section className="section section-white section-border-bottom">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-header-copy">
+              <span className="eyebrow">Applications &amp; Workshop Suitability</span>
+              <h2 className="display-lg" style={{ marginBottom: '0.45rem' }}>
+                Where {product.name} performs <em>best.</em>
+              </h2>
+              <p className="body-muted" style={{ margin: 0, maxWidth: '58ch' }}>
+                Recommended interior, furniture and commercial applications matched to this
+                panel&apos;s construction and surface finish.
+              </p>
+            </div>
+            <Link href="/industries" className="text-link">
+              Explore All Seven Industries
             </Link>
+          </div>
+
+          <div className="pdp-apps-grid">
+            {product.applications.map((app, idx) => (
+              <div key={app} className="pdp-app-card">
+                <span className="pdp-app-card__num">0{idx + 1}</span>
+                <div className="pdp-app-card__body">
+                  <CheckCircle2 size={16} color="#173D2E" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>{app}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid-2 pdp-app-visuals">
+            {appVisuals.map((vis) => (
+              <figure key={vis.label} className="doc-figure pdp-visual-card">
+                <img
+                  src={vis.src}
+                  alt={vis.alt}
+                  width={960}
+                  height={600}
+                  decoding="async"
+                  style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
+                />
+                <figcaption className="doc-figure-caption">
+                  <strong>{vis.label}:</strong> {vis.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 06 · RELATED PANEL SOLUTIONS & TECHNICAL GUIDE */}
+      <section className="section section-ivory section-border-bottom">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-header-copy">
+              <span className="eyebrow">Compare &amp; Explore Portfolio</span>
+              <h2 className="display-lg" style={{ marginBottom: '0.45rem' }}>
+                Related NEOM <em>panel solutions.</em>
+              </h2>
+            </div>
+            <Link href="/products" className="text-link">
+              View Full Product Catalogue
+            </Link>
+          </div>
+
+          <div className="grid-3" style={{ marginBottom: '2rem' }}>
+            {relatedProducts.map((rel, idx) => (
+              <article key={rel.id} className="gallery-plate">
+                <Link href={`/products/${rel.slug}`} className="gallery-plate-media">
+                  <img
+                    src={rel.image}
+                    alt={rel.imageAlt}
+                    width={960}
+                    height={720}
+                    decoding="async"
+                  />
+                </Link>
+                <div className="gallery-plate-body">
+                  <div className="gallery-plate-meta">
+                    <span className="mono-label">0{idx + 1} · {rel.category}</span>
+                    <span className="gallery-plate-status">{rel.status}</span>
+                  </div>
+                  <h3 className="gallery-plate-title">
+                    <Link href={`/products/${rel.slug}`}>{rel.name}</Link>
+                  </h3>
+                  <p className="gallery-plate-desc">{rel.shortDesc}</p>
+                  <div className="gallery-plate-actions">
+                    <Link href={`/products/${rel.slug}`} className="text-link">
+                      View Specifications
+                    </Link>
+                    <Link href={`/contact?${rel.enquiryParams}`} className="gallery-plate-enquire">
+                      Enquire
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {relatedGuide && (
+            <div className="pdp-guide-banner">
+              <div className="pdp-guide-banner__copy">
+                <span className="mono-label" style={{ color: 'var(--neom-color-forest)', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.35rem' }}>
+                  <BookOpen size={14} />
+                  Related Materials Intelligence Guide · {relatedGuide.readingTime}
+                </span>
+                <h3 style={{ fontSize: '1.3rem', margin: '0 0 0.35rem' }}>
+                  {relatedGuide.title}
+                </h3>
+                <p className="body-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
+                  {relatedGuide.summary}
+                </p>
+              </div>
+              <Link
+                href={`/materials-intelligence/${relatedGuide.slug}`}
+                className="btn btn-primary btn-sm"
+              >
+                Read Technical Guide
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 07 · OBSIDIAN FOREST COMMERCIAL ENQUIRY CTA */}
+      <section className="section section-forest">
+        <div className="container">
+          <div className="grid-split" style={{ alignItems: 'center', gap: '2rem' }}>
+            <div>
+              <span className="eyebrow eyebrow-light">Commercial &amp; Specification Desk</span>
+              <h2 className="display-lg" style={{ color: 'var(--neom-linen)', marginBottom: '0.65rem' }}>
+                Specify {product.name} for your next <em>project or workshop batch.</em>
+              </h2>
+              <p style={{ color: 'rgba(243, 239, 230, 0.78)', margin: 0, maxWidth: '54ch', fontSize: '0.98rem' }}>
+                Connect directly with our team for thickness availability, dealer pricing, OEM
+                supply coordination or technical datasheets.
+              </p>
+            </div>
+
+            <div className="btn-group" style={{ justifyContent: 'flex-start' }}>
+              <Link href={`/contact?${product.enquiryParams}`} className="btn btn-light">
+                Request Quote &amp; Swatch
+              </Link>
+              <a
+                href={getWhatsAppHref(product.whatsappType || 'product')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline-light"
+              >
+                <PhoneCall size={15} />
+                WhatsApp Desk
+              </a>
+              <Link href="/products" className="btn btn-outline-light">
+                <ArrowLeft size={15} />
+                All Products
+              </Link>
+            </div>
           </div>
         </div>
       </section>

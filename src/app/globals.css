@@ -7329,3 +7329,346 @@ form.arch-card {
     }
   }
 }
+
+
+/* ============================================================================
+   FLAGSHIP PRODUCT DETAIL MONOGRAPH PAGE (.pdp-*)
+   ============================================================================ */
+.pdp-hero {
+  padding-top: clamp(6.75rem, 10vw, 8.25rem);
+  padding-bottom: clamp(3rem, 5vw, 4.25rem);
+  background:
+    radial-gradient(circle at 82% 24%, rgba(184, 146, 90, 0.16) 0%, rgba(10, 22, 18, 0) 56%),
+    linear-gradient(160deg, #0a1612 0%, #10261d 55%, #0c1d17 100%);
+}
+
+.pdp-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: center;
+}
+
+.pdp-hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.pdp-hero__title {
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.pdp-hero__lead {
+  color: #e8cda4;
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.04rem, 1.4vw, 1.2rem);
+}
+
+.pdp-hero__summary {
+  margin: 0 0 1.65rem;
+  color: rgba(243, 239, 230, 0.82);
+  font-size: 0.96rem;
+  line-height: 1.68;
+  max-width: 56ch;
+}
+
+.pdp-hero__actions {
+  margin-bottom: 1.85rem;
+  align-items: center;
+}
+
+.pdp-hero__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(243, 239, 230, 0.14);
+}
+
+.pdp-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.pdp-metric__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e8cda4;
+}
+
+.pdp-metric__value {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #f3efe6;
+  line-height: 1.35;
+}
+
+.pdp-hero__plate {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(232, 205, 164, 0.24);
+  background: #0d1f18;
+  box-shadow: 0 28px 60px -22px rgba(0, 0, 0, 0.58);
+}
+
+.pdp-hero__plate > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.pdp-hero__plate-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.9rem 1.15rem;
+  background: rgba(10, 22, 18, 0.92);
+  border-top: 1px solid rgba(232, 205, 164, 0.16);
+}
+
+.pdp-hero__plate-kicker {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e8cda4;
+}
+
+.pdp-hero__plate-name {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pdp-hero__logo-pill {
+  background: #ffffff;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pdp-hero__logo-pill img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+/* 02 · Engineering Highlights 4-Card Grid */
+.pdp-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.pdp-highlight-card {
+  background: #ffffff;
+  border: 1px solid rgba(23, 61, 46, 0.11);
+  border-top: 2px solid #173d2e;
+  border-radius: 14px;
+  padding: 1.4rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: 0 12px 28px -22px rgba(10, 22, 18, 0.24);
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+
+.pdp-highlight-card:hover {
+  transform: translateY(-2px);
+  border-top-color: #b8925a;
+}
+
+.pdp-highlight-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.pdp-highlight-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(23, 61, 46, 0.08);
+  color: #173d2e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdp-highlight-card__title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--neom-ink);
+}
+
+.pdp-highlight-card__desc {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--neom-muted);
+}
+
+/* 03 · Inspection Studio Aside */
+.pdp-studio-aside {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.pdp-overview-card {
+  background: #fcfbf7;
+  border: 1px solid rgba(23, 61, 46, 0.11);
+  border-radius: 16px;
+  padding: 1.6rem;
+}
+
+.pdp-overview-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pdp-overview-pills span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(23, 61, 46, 0.08);
+  color: #173d2e;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.pdp-enquiry-card {
+  background: linear-gradient(155deg, #10261d 0%, #173d2e 100%);
+  border: 1px solid rgba(232, 205, 164, 0.24);
+  border-radius: 16px;
+  padding: 1.65rem;
+  box-shadow: 0 20px 44px -22px rgba(10, 22, 18, 0.45);
+}
+
+/* 04 · Specification Monograph Layout */
+.pdp-spec-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.72fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.pdp-spec-note {
+  background: #ffffff;
+  border: 1px solid rgba(23, 61, 46, 0.12);
+  border-top: 3px solid #b8925a;
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+/* 05 · Applications Cards & Visuals */
+.pdp-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.pdp-app-card {
+  background: #fcfbf7;
+  border: 1px solid rgba(23, 61, 46, 0.1);
+  border-radius: 12px;
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pdp-app-card__num {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--neom-brass-text);
+}
+
+.pdp-app-card__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--neom-ink);
+  line-height: 1.45;
+}
+
+.pdp-visual-card {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* 06 · Related Guide Banner */
+.pdp-guide-banner {
+  background: #ffffff;
+  border: 1px solid rgba(23, 61, 46, 0.12);
+  border-left: 3px solid #173d2e;
+  border-radius: 14px;
+  padding: 1.45rem 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.pdp-guide-banner__copy {
+  max-width: 68ch;
+}
+
+@media (max-width: 1024px) {
+  .pdp-hero__grid,
+  .pdp-spec-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdp-highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pdp-apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pdp-hero__metrics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    padding-top: 1rem;
+  }
+
+  .pdp-highlights-grid,
+  .pdp-apps-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .pdp-highlight-card,
+  .pdp-overview-card,
+  .pdp-enquiry-card,
+  .pdp-spec-note,
+  .pdp-guide-banner {
+    padding: 1.15rem;
+  }
+}
