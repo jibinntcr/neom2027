@@ -8686,6 +8686,23 @@ h2,
   }
 }
 
+/* Clean image frame placeholders so blank gaps never appear while decoding */
+.gallery-plate-media,
+.media-card-img,
+.ind-strip__thumb,
+.who-plate__frame,
+.pdp-plate__media,
+.pdp-app-visual {
+  background: linear-gradient(135deg, #e7e1d5 0%, #dcd4c5 50%, #e9e3d7 100%);
+}
+
+.obsidian-plate-img,
+.cinema-hero__slide,
+.ind-stage-v2__media,
+.hero3d__mobile-media {
+  background: linear-gradient(135deg, #0d211a 0%, #153227 50%, #0b1b15 100%);
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -130,8 +130,9 @@ export default function HeroCinemaSlider({ compact = false }) {
                 alt={slide.alt}
                 width={1376}
                 height={768}
-                fetchPriority={idx === 0 ? 'high' : 'auto'}
-                loading={idx === 0 ? 'eager' : 'lazy'}
+                fetchPriority={idx === 0 ? 'high' : 'low'}
+                loading="eager"
+                decoding="async"
                 className="cinema-hero__img"
               />
             </div>

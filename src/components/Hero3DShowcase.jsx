@@ -361,6 +361,9 @@ export default function Hero3DShowcase() {
         <img
           src="/assets/neom-real/neom-facility-overview.jpg"
           alt=""
+          width={1408}
+          height={768}
+          loading="eager"
           fetchPriority="high"
           decoding="async"
           className="hero3d__bg-img"
@@ -430,6 +433,9 @@ export default function Hero3DShowcase() {
                 <img
                   src={preset.thumb}
                   alt={`${preset.name} — ${preset.badge}`}
+                  width={960}
+                  height={600}
+                  loading="eager"
                   decoding="async"
                   fetchPriority="high"
                 />
@@ -576,6 +582,8 @@ export default function Hero3DShowcase() {
                   alt={preset.name}
                   width={52}
                   height={52}
+                  loading="eager"
+                  decoding="async"
                   className="hero3d__grade-thumb"
                 />
                 <span className="hero3d__grade-meta">

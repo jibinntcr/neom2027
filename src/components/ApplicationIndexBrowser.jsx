@@ -102,6 +102,8 @@ export default function ApplicationIndexBrowser({ industries = [] }) {
                   alt=""
                   width={320}
                   height={200}
+                  loading="eager"
+                  fetchPriority="low"
                   decoding="async"
                 />
                 <span className="ind-strip__thumb-scrim" />
@@ -128,6 +130,7 @@ export default function ApplicationIndexBrowser({ industries = [] }) {
             alt={active.imageAlt}
             width={960}
             height={640}
+            loading="eager"
             decoding="async"
           />
           <div className="ind-stage-v2__media-scrim" aria-hidden="true" />

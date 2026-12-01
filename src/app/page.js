@@ -322,6 +322,8 @@ export default async function HomePage() {
                   alt="Multi-daylight hydraulic hot-press line curing adhesive bonds across cross-laminated veneer layers"
                   width={1376}
                   height={768}
+                  loading="eager"
+                  fetchPriority="low"
                   decoding="async"
                 />
               </div>
@@ -340,6 +342,8 @@ export default async function HomePage() {
                     alt="Trimmed multi-ply plywood stacks staged in covered warehouse aisles"
                     width={960}
                     height={600}
+                    loading="eager"
+                    fetchPriority="low"
                     decoding="async"
                   />
                 </div>
@@ -356,6 +360,8 @@ export default async function HomePage() {
                     alt="Internal warehouse loading bay and dispatch aisle"
                     width={960}
                     height={600}
+                    loading="eager"
+                    fetchPriority="low"
                     decoding="async"
                   />
                 </div>
@@ -415,6 +421,8 @@ export default async function HomePage() {
                     alt="Stepped cross-section of multi-ply engineered wood showing face veneer and alternating core plies"
                     width={960}
                     height={540}
+                    loading="eager"
+                    fetchPriority="low"
                     decoding="async"
                   />
                   <span className="journal-lead-card__badge">
