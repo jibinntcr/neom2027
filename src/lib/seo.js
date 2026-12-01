@@ -14,7 +14,7 @@ export const OG_ASSET_ORIGIN =
       ? `https://${LIVE_ASSET_HOST.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
       : SITE_URL;
 export const SITE_NAME = 'NEOM Panels';
-export const DEFAULT_OG_IMAGE = '/assets/og-neom-panels.jpg';
+export const DEFAULT_OG_IMAGE = '/assets/og-neom-3d.jpg';
 export const DEFAULT_OG_WIDTH = 1200;
 export const DEFAULT_OG_HEIGHT = 630;
 
