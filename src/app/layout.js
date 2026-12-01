@@ -8,6 +8,7 @@ import PublicLayoutChrome from '@/components/PublicLayoutChrome';
 import { getVerifiedContactDetails } from '@/lib/storage';
 import {
   SITE_URL,
+  OG_ASSET_ORIGIN,
   SITE_NAME,
   DEFAULT_OG_IMAGE,
   DEFAULT_OG_WIDTH,
@@ -75,7 +76,7 @@ export const metadata = {
     type: 'website',
     images: [
       {
-        url: toAbsoluteAssetUrl(DEFAULT_OG_IMAGE),
+        url: toAbsoluteAssetUrl(DEFAULT_OG_IMAGE, OG_ASSET_ORIGIN),
         width: DEFAULT_OG_WIDTH,
         height: DEFAULT_OG_HEIGHT,
         type: 'image/jpeg',
@@ -90,7 +91,7 @@ export const metadata = {
       'Engineered for Excellence. India-origin engineered wood panel company.',
     images: [
       {
-        url: toAbsoluteAssetUrl(DEFAULT_OG_IMAGE),
+        url: toAbsoluteAssetUrl(DEFAULT_OG_IMAGE, OG_ASSET_ORIGIN),
         alt: 'NEOM Panels — Engineered Wood Panels & Manufacturing Facility'
       }
     ]

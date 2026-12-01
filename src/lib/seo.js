@@ -4,6 +4,15 @@ export const SITE_URL =
   RAW_SITE_URL && !RAW_SITE_URL.includes('vercel.app')
     ? RAW_SITE_URL
     : 'https://www.neompanels.com';
+// Social preview crawlers (WhatsApp, LinkedIn, X) must be able to fetch og:image right now.
+// Uses Vercel's live production host (currently neom2027.vercel.app, and automatically www.neompanels.com once connected).
+const LIVE_ASSET_HOST = (process.env.VERCEL_PROJECT_PRODUCTION_URL || '').trim();
+export const OG_ASSET_ORIGIN =
+  RAW_SITE_URL && !RAW_SITE_URL.includes('vercel.app')
+    ? RAW_SITE_URL
+    : LIVE_ASSET_HOST
+      ? `https://${LIVE_ASSET_HOST.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
+      : SITE_URL;
 export const SITE_NAME = 'NEOM Panels';
 export const DEFAULT_OG_IMAGE = '/assets/og-neom-panels.jpg';
 export const DEFAULT_OG_WIDTH = 1200;
@@ -76,13 +85,13 @@ export function stripBrandSuffix(rawTitle = '') {
     .trim();
 }
 
-export function toAbsoluteAssetUrl(urlOrPath) {
-  if (!urlOrPath) return `${SITE_URL}${DEFAULT_OG_IMAGE}`;
+export function toAbsoluteAssetUrl(urlOrPath, origin = SITE_URL) {
+  if (!urlOrPath) return `${origin}${DEFAULT_OG_IMAGE}`;
   if (urlOrPath.startsWith('http://') || urlOrPath.startsWith('https://')) {
     return urlOrPath;
   }
   const normalizedPath = urlOrPath.startsWith('/') ? urlOrPath : `/${urlOrPath}`;
-  return `${SITE_URL}${normalizedPath}`;
+  return `${origin}${normalizedPath}`;
 }
 
 export function buildPageMetadata({
@@ -98,7 +107,7 @@ export function buildPageMetadata({
 }) {
   const canonicalUrl = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
   const mergedKeywords = Array.from(new Set([...keywords, ...CORE_SEO_KEYWORDS]));
-  const primaryImageUrl = toAbsoluteAssetUrl(ogImage);
+  const primaryImageUrl = toAbsoluteAssetUrl(ogImage, OG_ASSET_ORIGIN);
   const cleanTitle = title ? stripBrandSuffix(title) : SITE_NAME;
   const fullOgTitle = absoluteTitle
     ? absoluteTitle
@@ -116,7 +125,7 @@ export function buildPageMetadata({
   const resolvedOgImages =
     ogImages && ogImages.length > 0
       ? ogImages.map((img) => {
-          const absUrl = toAbsoluteAssetUrl(img.url);
+          const absUrl = toAbsoluteAssetUrl(img.url, OG_ASSET_ORIGIN);
           return {
             url: absUrl,
             width: img.width || DEFAULT_OG_WIDTH,
