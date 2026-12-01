@@ -813,7 +813,8 @@ export async function saveChatLead({
   history = [],
   source = 'NEOM Material Assistant',
   type = 'chat-session',
-  replyCategory = ''
+  replyCategory = '',
+  language = 'en'
 }) {
   const now = new Date().toISOString();
   const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -822,11 +823,12 @@ export async function saveChatLead({
   const record = {
     reference,
     type,
+    language: ['en', 'hi', 'ml'].includes(language) ? language : 'en',
     name: String(name || '').trim(),
     phone: String(phone || '').trim(),
     message: String(message || '').trim(),
     replyCategory: String(replyCategory || '').trim(),
-    history: Array.isArray(history) ? history.slice(-12) : [],
+    history: Array.isArray(history) ? history.slice(-16) : [],
     source,
     status: 'new',
     createdAt: now,

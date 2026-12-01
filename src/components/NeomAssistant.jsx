@@ -8,30 +8,100 @@ import {
   Send,
   RotateCcw,
   PhoneCall,
-  CheckCircle2
+  CheckCircle2,
+  Globe,
+  Sparkles,
+  ArrowRight
 } from 'lucide-react';
 import { COMPANY_INFO, getWhatsAppHref } from '@/lib/neom-data';
 import { WhatsAppIcon } from '@/components/BrandIcons';
 
-const INITIAL_GREETING = {
-  id: 'welcome',
-  role: 'assistant',
-  category: 'NEOM Assistant',
-  text: "Hello! Welcome to NEOM Panels. I can help you compare panel categories, understand core constructions, prepare a Project Supply enquiry or connect with our commercial desk. What are you working on?",
-  followUps: [
-    'Explore Panel Products',
-    'Find the Right Material',
-    'Packing Grade Plywood Enquiry',
-    'Become a Dealer',
-    'Project Supply',
-    'Talk to Our Team'
-  ]
+const LANGUAGES = [
+  { code: 'en', label: 'English', short: 'EN' },
+  { code: 'hi', label: 'हिंदी', short: 'हिंदी' },
+  { code: 'ml', label: 'മലയാളം', short: 'മലയാളം' }
+];
+
+const UI_COPY = {
+  en: {
+    online: 'Online · Replies instantly',
+    tabChat: 'Live Chat',
+    tabCallback: 'Quick Callback',
+    gateKicker: 'Quick Introduction',
+    gateTitle: 'Chat with NEOM Panels',
+    gateSub: 'Share your name and phone number to start chatting in English, Hindi, or Malayalam.',
+    nameLabel: 'Your Name *',
+    namePlaceholder: 'e.g. Rajesh Kumar',
+    phoneLabel: 'Phone / WhatsApp Number *',
+    phonePlaceholder: 'e.g. +91 98765 43210',
+    startBtn: 'Start Chatting',
+    startingBtn: 'Starting Chat…',
+    inputPlaceholder: 'Type your question here…',
+    greeting: (name) =>
+      `Hi${name ? ` ${name}` : ''}! Welcome to NEOM Panels. I can help you choose the right plywood, check STARWOOD tiers, or arrange a quick quotation. What are you looking for today?`,
+    followUps: ['Commercial Plywood', 'STARWOOD Tiers', 'Packing Grade Plywood', 'Get a Price Quote', 'Become a Dealer'],
+    errName: 'Please enter your name to start chatting.',
+    errPhone: 'Please enter a valid 10-digit phone or WhatsApp number.'
+  },
+  hi: {
+    online: 'ऑनलाइन · तुरंत जवाब',
+    tabChat: 'लाइव चैट',
+    tabCallback: 'कॉल बैक',
+    gateKicker: 'त्वरित परिचय',
+    gateTitle: 'NEOM Panels से चैट करें',
+    gateSub: 'हिंदी, English या മലയാളം में चैट शुरू करने के लिए अपना नाम और फ़ोन नंबर दर्ज करें।',
+    nameLabel: 'आपका नाम *',
+    namePlaceholder: 'जैसे: राजेश कुमार',
+    phoneLabel: 'फ़ोन / व्हाट्सएप नंबर *',
+    phonePlaceholder: 'जैसे: +91 98765 43210',
+    startBtn: 'चैट शुरू करें',
+    startingBtn: 'शुरू हो रहा है…',
+    inputPlaceholder: 'अपना सवाल यहाँ लिखें…',
+    greeting: (name) =>
+      `नमस्ते${name ? ` ${name} जी` : ''}! NEOM Panels में आपका स्वागत है। आप घर के फर्नीचर, मॉड्यूलर किचन, प्रोजेक्ट सप्लाई या पैकिंग प्लाईवुड के बारे में क्या जानना चाहते हैं?`,
+    followUps: ['कमर्शियल प्लाईवुड', 'STARWOOD रेंज', 'पैकिंग ग्रेड प्लाईवुड', 'रेट / कोटेशन जानें', 'डीलर बनें'],
+    errName: 'कृपया चैट शुरू करने के लिए अपना नाम लिखें।',
+    errPhone: 'कृपया सही 10 अंकों का फ़ोन या व्हाट्सएप नंबर दर्ज करें।'
+  },
+  ml: {
+    online: 'ഓൺലൈൻ · ഉടൻ മറുപടി',
+    tabChat: 'ലൈവ് ചാറ്റ്',
+    tabCallback: 'കോൾ ബാക്ക്',
+    gateKicker: 'ലളിതമായ തുടക്കം',
+    gateTitle: 'NEOM Panels-മായി ചാറ്റ് ചെയ്യാം',
+    gateSub: 'മലയാളം, English അല്ലെങ്കിൽ हिंदी എന്നിവയിൽ ചാറ്റ് ചെയ്യാൻ നിങ്ങളുടെ പേരും ഫോൺ നമ്പറും നൽകുക.',
+    nameLabel: 'നിങ്ങളുടെ പേര് *',
+    namePlaceholder: 'ഉദാ: രാജേഷ് കുമാർ',
+    phoneLabel: 'ഫോൺ / വാട്സ്ആപ്പ് നമ്പർ *',
+    phonePlaceholder: 'ഉദാ: +91 98765 43210',
+    startBtn: 'ചാറ്റ് ആരംഭിക്കാം',
+    startingBtn: 'തുടങ്ങുന്നു…',
+    inputPlaceholder: 'നിങ്ങളുടെ ചോദ്യം ഇവിടെ എഴുതാം…',
+    greeting: (name) =>
+      `നമസ്കാരം${name ? ` ${name}` : ''}! NEOM Panels-ലേക്ക് സ്വാഗതം. ഫർണിച്ചർ, കിച്ചൺ ക്യാബിനറ്റ്, STARWOOD, അല്ലെങ്കിൽ പാക്കിംഗ് പ്ലൈവുഡ് എന്നിവയിൽ എന്തിനെക്കുറിച്ചാണ് അറിയേണ്ടത്?`,
+    followUps: ['കൊമേഴ്‌സ്യൽ പ്ലൈവുഡ്', 'STARWOOD ശ്രേണി', 'പാക്കിംഗ് ഗ്രേഡ് പ്ലൈവുഡ്', 'വില / കൊട്ടേഷൻ', 'ഡീലർ ആകാൻ'],
+    errName: 'ചാറ്റ് ആരംഭിക്കാൻ ദയവായി നിങ്ങളുടെ പേര് നൽകുക.',
+    errPhone: 'ദയവായി ശരിയായ 10 അക്ക ഫോൺ നമ്പർ നൽകുക.'
+  }
 };
+
+function makeGreeting(lang, name = '') {
+  const copy = UI_COPY[lang] || UI_COPY.en;
+  return {
+    id: `welcome-${lang}`,
+    role: 'assistant',
+    category: lang === 'hi' ? 'NEOM सहायक' : lang === 'ml' ? 'NEOM അസിസ്റ്റന്റ്' : 'NEOM Assistant',
+    text: copy.greeting(name),
+    followUps: copy.followUps,
+    time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+  };
+}
 
 export default function NeomAssistant() {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState('chat');
-  const [messages, setMessages] = useState([INITIAL_GREETING]);
+  const [lang, setLang] = useState('en');
+  const [messages, setMessages] = useState(() => [makeGreeting('en')]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -53,9 +123,14 @@ export default function NeomAssistant() {
   const [gateSaving, setGateSaving] = useState(false);
 
   const scrollRef = useRef(null);
+  const copy = UI_COPY[lang] || UI_COPY.en;
 
   useEffect(() => {
     try {
+      const savedLang = sessionStorage.getItem('neom_assistant_lang');
+      if (savedLang && ['en', 'hi', 'ml'].includes(savedLang)) {
+        setLang(savedLang);
+      }
       const savedVisitor = sessionStorage.getItem('neom_assistant_visitor');
       if (savedVisitor) {
         const parsedV = JSON.parse(savedVisitor);
@@ -87,15 +162,13 @@ export default function NeomAssistant() {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages, open, mode]);
+  }, [messages, open, mode, loading]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape' && open) setOpen(false);
     };
-    const onOpenEvent = () => {
-      setOpen(true);
-    };
+    const onOpenEvent = () => setOpen(true);
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('open-neom-assistant', onOpenEvent);
     return () => {
@@ -104,6 +177,23 @@ export default function NeomAssistant() {
     };
   }, [open]);
 
+  function handleLanguageSwitch(nextLang) {
+    setLang(nextLang);
+    try {
+      sessionStorage.setItem('neom_assistant_lang', nextLang);
+    } catch (_) {
+      // ignore
+    }
+    if (visitor) {
+      setMessages((prev) => {
+        if (prev.length <= 1) {
+          return [makeGreeting(nextLang, visitor.name)];
+        }
+        return [...prev, makeGreeting(nextLang, visitor.name)];
+      });
+    }
+  }
+
   async function handleStartChat(e) {
     e.preventDefault();
     const cleanName = gateName.trim();
@@ -111,11 +201,11 @@ export default function NeomAssistant() {
     const digits = cleanPhone.replace(/\D/g, '');
 
     if (cleanName.length < 2) {
-      setGateError('Please enter your name to start chatting.');
+      setGateError(copy.errName);
       return;
     }
     if (digits.length < 10 || digits.length > 15) {
-      setGateError('Please enter a valid 10-digit phone or WhatsApp number.');
+      setGateError(copy.errPhone);
       return;
     }
 
@@ -125,7 +215,7 @@ export default function NeomAssistant() {
       const res = await fetch('/api/chat-leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: cleanName, phone: cleanPhone })
+        body: JSON.stringify({ name: cleanName, phone: cleanPhone, language: lang })
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -150,12 +240,7 @@ export default function NeomAssistant() {
       } catch (_) {
         // ignore
       }
-      setMessages([
-        {
-          ...INITIAL_GREETING,
-          text: `Hello ${cleanName}! Welcome to NEOM Panels. I can help you compare panel categories, understand core constructions, prepare a Project Supply enquiry or connect with our commercial desk. What are you working on?`
-        }
-      ]);
+      setMessages([makeGreeting(lang, cleanName)]);
     } catch (_) {
       setGateError('Connection issue. Please check your internet and try again.');
     } finally {
@@ -167,25 +252,34 @@ export default function NeomAssistant() {
     const clean = String(text || '').trim();
     if (!clean || loading) return;
 
-    setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', text: clean }]);
+    const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', text: clean, time: nowTime }]);
     setInput('');
     setLoading(true);
 
     try {
-      const res = await fetch('/api/assistant', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: clean,
-          visitorName: visitor?.name || '',
-          visitorPhone: visitor?.phone || '',
-          leadReference: visitor?.reference || '',
-          history: messages.slice(-6).map((m) => ({ role: m.role, text: String(m.text || '').slice(0, 220) }))
-        })
-      });
+      const [res] = await Promise.all([
+        fetch('/api/assistant', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: clean,
+            language: lang,
+            visitorName: visitor?.name || '',
+            visitorPhone: visitor?.phone || '',
+            leadReference: visitor?.reference || '',
+            history: messages.slice(-6).map((m) => ({ role: m.role, text: String(m.text || '').slice(0, 220) }))
+          })
+        }),
+        new Promise((r) => setTimeout(r, 340))
+      ]);
       const data = await res.json();
+      const replyTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      if (data.language && ['en', 'hi', 'ml'].includes(data.language) && data.language !== lang) {
+        setLang(data.language);
+      }
       if (data.ok && data.reply) {
-        setMessages((prev) => [...prev, { id: `a-${Date.now()}`, ...data.reply }]);
+        setMessages((prev) => [...prev, { id: `a-${Date.now()}`, time: replyTime, ...data.reply }]);
       } else {
         setMessages((prev) => [
           ...prev,
@@ -193,7 +287,8 @@ export default function NeomAssistant() {
             id: `e-${Date.now()}`,
             role: 'assistant',
             category: 'NEOM Assistant',
-            text: 'Please connect directly with our team via the Quick Enquiry tab above or WhatsApp.',
+            time: replyTime,
+            text: 'Please connect directly with our team via the Quick Callback tab above or WhatsApp.',
             cta: { label: 'Open Contact Page', href: '/contact' }
           }
         ]);
@@ -205,7 +300,8 @@ export default function NeomAssistant() {
           id: `e-${Date.now()}`,
           role: 'assistant',
           category: 'NEOM Assistant',
-          text: 'Connection interrupted. You can leave a quick enquiry right here or reach us on WhatsApp.',
+          time: nowTime,
+          text: 'Connection interrupted. You can leave a quick callback right here or reach us on WhatsApp.',
           cta: { label: 'Open Contact Page', href: '/contact' }
         }
       ]);
@@ -227,7 +323,7 @@ export default function NeomAssistant() {
           email: leadForm.email,
           category: leadForm.category,
           brand: 'General NEOM Panels Enquiry',
-          description: `[Submitted via NEOM Assistant] ${leadForm.note || leadForm.category}`,
+          description: `[Submitted via NEOM Assistant (${lang.toUpperCase()})] ${leadForm.note || leadForm.category}`,
           preferredContactMethod: leadForm.phone ? 'Phone' : 'Email'
         })
       });
@@ -245,7 +341,7 @@ export default function NeomAssistant() {
 
   return (
     <>
-      {/* Right-Side Non-Intrusive Floating Quick-Access Dock (On-Demand Assistant + WhatsApp) */}
+      {/* Right-Side Non-Intrusive Floating Quick-Access Dock */}
       <div
         className="neom-float-dock"
         role="region"
@@ -283,192 +379,112 @@ export default function NeomAssistant() {
         </a>
       </div>
 
-      {/* Accessible On-Demand Assistant Drawer (Anchored Bottom-Right) */}
+      {/* Modernized Trilingual Assistant Drawer */}
       {open && (
         <div
-          className="product-modal-backdrop"
-          style={{ alignItems: 'flex-end', justifyContent: 'flex-end', padding: '1rem 1.25rem 5.5rem 1rem' }}
+          className="neom-chat-backdrop"
           onClick={() => setOpen(false)}
         >
           <aside
-            className="assistant-drawer"
-            style={{ position: 'relative', right: 'auto', bottom: 'auto' }}
+            className="neom-chat-drawer"
             role="dialog"
             aria-modal="true"
-            aria-label="NEOM Assistant"
+            aria-label="NEOM Material Assistant"
             onClick={(e) => e.stopPropagation()}
           >
-            <div
-              style={{
-                backgroundColor: 'var(--neom-color-deep-green)',
-                color: 'var(--neom-color-white)',
-                padding: '0.85rem 1rem',
-                borderBottom: '2px solid var(--neom-color-brass-accent)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <MessageSquare size={15} color="#CFA66A" />
-                  <strong style={{ fontSize: '0.9rem', letterSpacing: '0.04em' }}>
-                    NEOM Material Assistant
-                  </strong>
+            {/* Header */}
+            <div className="neom-chat-header">
+              <div className="neom-chat-header__row">
+                <div className="neom-chat-header__brand">
+                  <span className="neom-chat-avatar" aria-hidden="true">
+                    <Sparkles size={15} />
+                  </span>
+                  <div>
+                    <strong className="neom-chat-header__title">NEOM Assistant</strong>
+                    <span className="neom-chat-header__status">
+                      <span className="neom-chat-online-dot" aria-hidden="true" />
+                      {copy.online}
+                    </span>
+                  </div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMessages([INITIAL_GREETING]);
-                      sessionStorage.removeItem('neom_assistant_history');
-                    }}
-                    title="Reset conversation"
-                    aria-label="Reset conversation"
-                    style={{
-                      background: 'rgba(255,255,255,0.08)',
-                      border: '1px solid rgba(255,255,255,0.2)',
-                      color: 'var(--neom-color-white)',
-                      width: 32,
-                      height: 32,
-                      borderRadius: 3,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    <RotateCcw size={13} />
-                  </button>
+                <div className="neom-chat-header__controls">
+                  {visitor && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMessages([makeGreeting(lang, visitor.name)]);
+                        sessionStorage.removeItem('neom_assistant_history');
+                      }}
+                      title="Reset conversation"
+                      aria-label="Reset conversation"
+                      className="neom-chat-icon-btn"
+                    >
+                      <RotateCcw size={13} />
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
                     title="Close assistant"
                     aria-label="Close assistant"
-                    style={{
-                      background: 'rgba(255,255,255,0.08)',
-                      border: '1px solid rgba(255,255,255,0.2)',
-                      color: 'var(--neom-color-white)',
-                      width: 32,
-                      height: 32,
-                      borderRadius: 3,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: 'pointer'
-                    }}
+                    className="neom-chat-icon-btn"
                   >
                     <X size={15} />
                   </button>
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.4rem', marginTop: '0.65rem' }}>
+              {/* Language Switcher: English · हिंदी · മലയാളം */}
+              <div className="neom-chat-lang-bar" role="group" aria-label="Select chat language">
+                <span className="neom-chat-lang-icon" aria-hidden="true">
+                  <Globe size={12} />
+                </span>
+                {LANGUAGES.map((item) => (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => handleLanguageSwitch(item.code)}
+                    className={`neom-chat-lang-pill${lang === item.code ? ' is-active' : ''}`}
+                    aria-pressed={lang === item.code}
+                  >
+                    {item.short}
+                  </button>
+                ))}
+              </div>
+
+              {/* Mode Switcher */}
+              <div className="neom-chat-tabs">
                 <button
                   type="button"
                   onClick={() => setMode('chat')}
-                  style={{
-                    padding: '0.42rem',
-                    fontSize: '0.8rem',
-                    fontWeight: 600,
-                    borderRadius: 3,
-                    border: '1px solid rgba(255,255,255,0.22)',
-                    background: mode === 'chat' ? 'var(--neom-color-forest)' : 'transparent',
-                    color: 'var(--neom-color-white)',
-                    cursor: 'pointer'
-                  }}
+                  className={`neom-chat-tab${mode === 'chat' ? ' is-active' : ''}`}
                 >
-                  Material Guide
+                  {copy.tabChat}
                 </button>
                 <button
                   type="button"
                   onClick={() => setMode('lead')}
-                  style={{
-                    padding: '0.42rem',
-                    fontSize: '0.8rem',
-                    fontWeight: 600,
-                    borderRadius: 3,
-                    border: '1px solid rgba(255,255,255,0.22)',
-                    background: mode === 'lead' ? 'var(--neom-color-forest)' : 'transparent',
-                    color: 'var(--neom-color-white)',
-                    cursor: 'pointer'
-                  }}
+                  className={`neom-chat-tab${mode === 'lead' ? ' is-active' : ''}`}
                 >
-                  Quick Callback
+                  {copy.tabCallback}
                 </button>
               </div>
             </div>
 
             {mode === 'chat' ? (
               !visitor ? (
-                <div
-                  style={{
-                    flex: 1,
-                    overflowY: 'auto',
-                    padding: '1.35rem 1.15rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                    gap: '0.9rem',
-                    backgroundColor: 'var(--neom-color-paper)'
-                  }}
-                >
-                  <div
-                    style={{
-                      backgroundColor: 'var(--neom-color-white)',
-                      border: '1px solid var(--neom-color-rule-graphite)',
-                      borderRadius: 10,
-                      padding: '1.15rem'
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.4rem',
-                        fontSize: '0.7rem',
-                        fontWeight: 700,
-                        letterSpacing: '0.09em',
-                        textTransform: 'uppercase',
-                        color: 'var(--neom-color-brass-accent)',
-                        marginBottom: '0.45rem'
-                      }}
-                    >
-                      <PhoneCall size={13} /> Quick Introduction
-                    </div>
-                    <h3
-                      style={{
-                        margin: '0 0 0.35rem',
-                        fontSize: '1.08rem',
-                        fontWeight: 600,
-                        color: 'var(--neom-color-ink)'
-                      }}
-                    >
-                      Start chatting with NEOM Panels
-                    </h3>
-                    <p
-                      style={{
-                        margin: '0 0 1rem',
-                        fontSize: '0.82rem',
-                        lineHeight: 1.5,
-                        color: 'var(--neom-color-text-secondary)'
-                      }}
-                    >
-                      Please share your name and phone number so our panel team can assist you better and follow up if needed.
-                    </p>
+                <div className="neom-chat-gate-wrap">
+                  <div className="neom-chat-gate-card">
+                    <span className="neom-chat-gate-kicker">
+                      <PhoneCall size={12} /> {copy.gateKicker}
+                    </span>
+                    <h3 className="neom-chat-gate-title">{copy.gateTitle}</h3>
+                    <p className="neom-chat-gate-sub">{copy.gateSub}</p>
 
-                    <form onSubmit={handleStartChat} style={{ display: 'grid', gap: '0.75rem' }}>
+                    <form onSubmit={handleStartChat} className="neom-chat-gate-form">
                       <div>
-                        <label
-                          htmlFor="neom-chat-name"
-                          style={{
-                            display: 'block',
-                            fontSize: '0.74rem',
-                            fontWeight: 600,
-                            letterSpacing: '0.04em',
-                            textTransform: 'uppercase',
-                            color: 'var(--neom-color-ink)',
-                            marginBottom: '0.3rem'
-                          }}
-                        >
-                          Your Name *
+                        <label htmlFor="neom-chat-name" className="neom-chat-label">
+                          {copy.nameLabel}
                         </label>
                         <input
                           id="neom-chat-name"
@@ -476,26 +492,14 @@ export default function NeomAssistant() {
                           required
                           value={gateName}
                           onChange={(e) => setGateName(e.target.value)}
-                          placeholder="e.g. Rajesh Kumar"
-                          className="form-input"
-                          style={{ width: '100%', minHeight: 42, padding: '0.5rem 0.75rem' }}
+                          placeholder={copy.namePlaceholder}
+                          className="form-input neom-chat-input"
                         />
                       </div>
 
                       <div>
-                        <label
-                          htmlFor="neom-chat-phone"
-                          style={{
-                            display: 'block',
-                            fontSize: '0.74rem',
-                            fontWeight: 600,
-                            letterSpacing: '0.04em',
-                            textTransform: 'uppercase',
-                            color: 'var(--neom-color-ink)',
-                            marginBottom: '0.3rem'
-                          }}
-                        >
-                          Phone / WhatsApp Number *
+                        <label htmlFor="neom-chat-phone" className="neom-chat-label">
+                          {copy.phoneLabel}
                         </label>
                         <input
                           id="neom-chat-phone"
@@ -503,24 +507,13 @@ export default function NeomAssistant() {
                           required
                           value={gatePhone}
                           onChange={(e) => setGatePhone(e.target.value)}
-                          placeholder="e.g. +91 98765 43210"
-                          className="form-input"
-                          style={{ width: '100%', minHeight: 42, padding: '0.5rem 0.75rem' }}
+                          placeholder={copy.phonePlaceholder}
+                          className="form-input neom-chat-input"
                         />
                       </div>
 
                       {gateError && (
-                        <div
-                          role="alert"
-                          style={{
-                            fontSize: '0.78rem',
-                            color: '#9b1c1c',
-                            background: '#fef2f2',
-                            border: '1px solid #fecaca',
-                            borderRadius: 6,
-                            padding: '0.45rem 0.65rem'
-                          }}
-                        >
+                        <div role="alert" className="neom-chat-error">
                           {gateError}
                         </div>
                       )}
@@ -528,190 +521,176 @@ export default function NeomAssistant() {
                       <button
                         type="submit"
                         disabled={gateSaving}
-                        className="btn btn-primary btn-sm"
-                        style={{ width: '100%', minHeight: 44, marginTop: '0.15rem' }}
+                        className="btn btn-primary btn-sm neom-chat-start-btn"
                       >
-                        {gateSaving ? 'Starting Chat…' : 'Start Chatting'}
-                        <Send size={14} />
+                        <span>{gateSaving ? copy.startingBtn : copy.startBtn}</span>
+                        <ArrowRight size={14} />
                       </button>
                     </form>
                   </div>
                 </div>
               ) : (
-              <>
-                <div
-                  ref={scrollRef}
-                  style={{
-                    flex: 1,
-                    overflowY: 'auto',
-                    padding: '1rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.85rem',
-                    backgroundColor: 'var(--neom-color-paper)'
-                  }}
-                >
-                  {messages.map((m) => (
-                    <div
-                      key={m.id}
-                      style={{
-                        alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start',
-                        maxWidth: '88%',
-                        backgroundColor:
-                          m.role === 'user' ? 'var(--neom-color-forest)' : 'var(--neom-color-white)',
-                        color:
-                          m.role === 'user' ? 'var(--neom-color-white)' : 'var(--neom-color-ink)',
-                        border:
-                          m.role === 'user' ? 'none' : '1px solid var(--neom-color-rule-graphite)',
-                        borderRadius: 4,
-                        padding: '0.75rem 0.9rem',
-                        fontSize: '0.88rem',
-                        lineHeight: 1.52
-                      }}
-                    >
-                      <p style={{ margin: 0 }}>{m.text}</p>
-                      {m.cta && (
-                        <Link
-                          href={m.cta.href}
-                          onClick={() => setOpen(false)}
-                          className="text-link"
-                          style={{ marginTop: '0.55rem', fontSize: '0.84rem' }}
-                        >
-                          {m.cta.label}
-                        </Link>
-                      )}
-                      {Array.isArray(m.followUps) && m.followUps.length > 0 && (
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.65rem' }}>
-                          {m.followUps.map((f) => (
-                            <button
-                              key={f}
-                              type="button"
-                              onClick={() => sendPrompt(f)}
-                              style={{
-                                padding: '0.3rem 0.55rem',
-                                fontSize: '0.76rem',
-                                fontWeight: 600,
-                                background: 'var(--neom-color-paper)',
-                                border: '1px solid var(--neom-color-rule-graphite)',
-                                borderRadius: 2,
-                                color: 'var(--neom-color-ink)',
-                                cursor: 'pointer'
-                              }}
-                            >
-                              {f}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                  {loading && (
-                    <div style={{ fontSize: '0.82rem', color: 'var(--neom-color-text-secondary)' }}>
-                      Checking NEOM material catalogue…
-                    </div>
-                  )}
-                </div>
+                <>
+                  <div ref={scrollRef} className="neom-chat-messages">
+                    {messages.map((m) => (
+                      <div
+                        key={m.id}
+                        className={`neom-chat-bubble ${m.role === 'user' ? 'is-user' : 'is-bot'}`}
+                      >
+                        <p className="neom-chat-bubble__text">{m.text}</p>
 
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    sendPrompt(input);
-                  }}
-                  style={{
-                    padding: '0.75rem',
-                    borderTop: '1px solid var(--neom-color-rule-graphite)',
-                    backgroundColor: 'var(--neom-color-white)',
-                    display: 'flex',
-                    gap: '0.5rem'
-                  }}
-                >
-                  <input
-                    type="text"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask about plywood, grades or supply…"
-                    aria-label="Ask NEOM Assistant"
-                    className="form-input"
-                    style={{ flex: 1, minHeight: 40, padding: '0.45rem 0.75rem' }}
-                  />
-                  <button type="submit" className="btn btn-primary btn-sm" aria-label="Send question">
-                    <Send size={15} />
-                  </button>
-                </form>
-              </>
-              )
-            ) : (
-              <div style={{ flex: 1, overflowY: 'auto', padding: '1rem', background: 'var(--neom-color-paper)' }}>
-                {leadStatus === 'success' ? (
-                  <div className="form-success-box">
-                    <CheckCircle2 size={22} color="#10372B" style={{ marginBottom: 6 }} />
-                    <strong style={{ display: 'block', marginBottom: 4 }}>Enquiry Logged</strong>
-                    <p style={{ margin: '0 0 8px', fontSize: '0.88rem' }}>
-                      Our commercial team will reach out shortly.
-                    </p>
-                    {leadRef && (
-                      <p className="mono-label" style={{ color: 'var(--neom-color-forest)', margin: 0 }}>
-                        Ref: {leadRef}
-                      </p>
+                        {(m.cta || m.whatsapp) && (
+                          <div className="neom-chat-bubble__links">
+                            {m.cta && (
+                              <Link
+                                href={m.cta.href}
+                                onClick={() => setOpen(false)}
+                                className="neom-chat-action-pill"
+                              >
+                                <span>{m.cta.label}</span>
+                                <ArrowRight size={12} />
+                              </Link>
+                            )}
+                            {m.whatsapp && (
+                              <a
+                                href={m.whatsapp.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="neom-chat-action-pill is-wa"
+                              >
+                                <WhatsAppIcon size={13} />
+                                <span>{m.whatsapp.label}</span>
+                              </a>
+                            )}
+                          </div>
+                        )}
+
+                        {Array.isArray(m.followUps) && m.followUps.length > 0 && (
+                          <div className="neom-chat-chips">
+                            {m.followUps.map((f) => (
+                              <button
+                                key={f}
+                                type="button"
+                                onClick={() => sendPrompt(f)}
+                                className="neom-chat-chip"
+                              >
+                                {f}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+
+                        {m.time && <span className="neom-chat-time">{m.time}</span>}
+                      </div>
+                    ))}
+
+                    {loading && (
+                      <div className="neom-chat-bubble is-bot is-typing" aria-label="Typing">
+                        <span className="neom-chat-dot" />
+                        <span className="neom-chat-dot" />
+                        <span className="neom-chat-dot" />
+                      </div>
                     )}
                   </div>
-                ) : (
-                  <form onSubmit={submitQuickLead} style={{ display: 'grid', gap: '0.75rem' }}>
-                    <div>
-                      <label htmlFor="assist-name" className="form-label">Name *</label>
-                      <input
-                        id="assist-name"
-                        type="text"
-                        required
-                        className="form-input"
-                        value={leadForm.name}
-                        onChange={(e) => setLeadForm((p) => ({ ...p, name: e.target.value }))}
-                        placeholder="Your name"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="assist-phone" className="form-label">Phone *</label>
-                      <input
-                        id="assist-phone"
-                        type="tel"
-                        required
-                        className="form-input"
-                        value={leadForm.phone}
-                        onChange={(e) => setLeadForm((p) => ({ ...p, phone: e.target.value }))}
-                        placeholder="+91 XXXXX XXXXX"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="assist-email" className="form-label">Email (Optional)</label>
-                      <input
-                        id="assist-email"
-                        type="email"
-                        className="form-input"
-                        value={leadForm.email}
-                        onChange={(e) => setLeadForm((p) => ({ ...p, email: e.target.value }))}
-                        placeholder="name@company.com"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="assist-note" className="form-label">Requirement *</label>
-                      <textarea
-                        id="assist-note"
-                        required
-                        minLength={10}
-                        className="form-textarea"
-                        style={{ minHeight: 84 }}
-                        value={leadForm.note}
-                        onChange={(e) => setLeadForm((p) => ({ ...p, note: e.target.value }))}
-                        placeholder="Product, thickness, quantity or destination…"
-                      />
-                    </div>
-                    {leadStatus === 'error' && (
-                      <div className="form-error-box">Please enter a valid phone number and 10+ character note.</div>
-                    )}
-                    <button type="submit" disabled={leadStatus === 'submitting'} className="btn btn-primary">
-                      {leadStatus === 'submitting' ? 'Submitting…' : 'Request Callback'}
+
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      sendPrompt(input);
+                    }}
+                    className="neom-chat-composer"
+                  >
+                    <input
+                      type="text"
+                      value={input}
+                      onChange={(e) => setInput(e.target.value)}
+                      placeholder={copy.inputPlaceholder}
+                      aria-label={copy.inputPlaceholder}
+                      className="form-input neom-chat-composer__input"
+                    />
+                    <button
+                      type="submit"
+                      disabled={loading || !input.trim()}
+                      className="neom-chat-composer__send"
+                      aria-label="Send message"
+                    >
+                      <Send size={15} />
                     </button>
                   </form>
+                </>
+              )
+            ) : (
+              <div className="neom-chat-gate-wrap">
+                {leadStatus === 'success' ? (
+                  <div className="neom-chat-gate-card" style={{ textAlign: 'center' }}>
+                    <CheckCircle2 size={32} color="#173d2e" style={{ margin: '0 auto 0.65rem' }} />
+                    <h3 className="neom-chat-gate-title">Callback Recorded</h3>
+                    <p className="neom-chat-gate-sub">
+                      Thank you! Reference: <strong>{leadRef}</strong>. Our commercial desk will reach out shortly.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLeadStatus('idle');
+                        setMode('chat');
+                      }}
+                      className="btn btn-outline btn-sm"
+                    >
+                      Back to Chat
+                    </button>
+                  </div>
+                ) : (
+                  <div className="neom-chat-gate-card">
+                    <span className="neom-chat-gate-kicker">
+                      <PhoneCall size={12} /> Direct Commercial Desk
+                    </span>
+                    <h3 className="neom-chat-gate-title">Request a Callback</h3>
+                    <form onSubmit={submitQuickLead} className="neom-chat-gate-form">
+                      <div>
+                        <label className="neom-chat-label">Full Name *</label>
+                        <input
+                          type="text"
+                          required
+                          value={leadForm.name}
+                          onChange={(e) => setLeadForm((p) => ({ ...p, name: e.target.value }))}
+                          placeholder="Your name"
+                          className="form-input neom-chat-input"
+                        />
+                      </div>
+                      <div>
+                        <label className="neom-chat-label">Phone / WhatsApp *</label>
+                        <input
+                          type="tel"
+                          required
+                          value={leadForm.phone}
+                          onChange={(e) => setLeadForm((p) => ({ ...p, phone: e.target.value }))}
+                          placeholder="+91 98765 43210"
+                          className="form-input neom-chat-input"
+                        />
+                      </div>
+                      <div>
+                        <label className="neom-chat-label">Requirement</label>
+                        <textarea
+                          rows={2}
+                          value={leadForm.note}
+                          onChange={(e) => setLeadForm((p) => ({ ...p, note: e.target.value }))}
+                          placeholder="Thickness, quantity, or city..."
+                          className="form-input neom-chat-input"
+                          style={{ minHeight: 62 }}
+                        />
+                      </div>
+                      {leadStatus === 'error' && (
+                        <div className="neom-chat-error">Could not submit right now. Please try again.</div>
+                      )}
+                      <button
+                        type="submit"
+                        disabled={leadStatus === 'submitting'}
+                        className="btn btn-primary btn-sm neom-chat-start-btn"
+                      >
+                        {leadStatus === 'submitting' ? 'Submitting…' : 'Request Callback'}
+                      </button>
+                    </form>
+                  </div>
                 )}
               </div>
             )}

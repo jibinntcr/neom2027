@@ -35,9 +35,11 @@ export async function POST(request) {
       );
     }
 
+    const language = ['en', 'hi', 'ml'].includes(body.language) ? body.language : 'en';
     const lead = await saveChatLead({
       name,
       phone,
+      language,
       message: String(body.message || 'Started chat session').trim(),
       type: 'chat-session',
       source: 'NEOM Assistant Pre-Chat Gate'
