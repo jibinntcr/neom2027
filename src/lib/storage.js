@@ -807,11 +807,12 @@ export async function listChatLeads() {
 }
 
 export async function saveChatLead({
+  name = '',
   phone = '',
   message = '',
   history = [],
   source = 'NEOM Material Assistant',
-  type = 'callback-lead',
+  type = 'chat-session',
   replyCategory = ''
 }) {
   const now = new Date().toISOString();
@@ -821,10 +822,11 @@ export async function saveChatLead({
   const record = {
     reference,
     type,
+    name: String(name || '').trim(),
     phone: String(phone || '').trim(),
     message: String(message || '').trim(),
     replyCategory: String(replyCategory || '').trim(),
-    history: Array.isArray(history) ? history.slice(-6) : [],
+    history: Array.isArray(history) ? history.slice(-12) : [],
     source,
     status: 'new',
     createdAt: now,
@@ -852,6 +854,63 @@ export async function saveChatLead({
   }
 
   return record;
+}
+
+export async function appendChatMessageToLead(reference, { message = '', replyCategory = '', history = [] }) {
+  if (!reference) return null;
+  const now = new Date().toISOString();
+  const cleanMsg = String(message || '').trim();
+  const cleanCat = String(replyCategory || '').trim();
+  const cleanHistory = Array.isArray(history) ? history.slice(-12) : [];
+
+  try {
+    const existing = readChatLeadsFromDisk();
+    const next = existing.map((item) => {
+      if (item.reference !== reference) return item;
+      const combinedMsg =
+        item.message && item.message !== 'Started chat session'
+          ? `${item.message} | ${cleanMsg}`
+          : cleanMsg;
+      return {
+        ...item,
+        message: combinedMsg.slice(0, 1200),
+        replyCategory: cleanCat || item.replyCategory || '',
+        history: cleanHistory.length > 0 ? cleanHistory : item.history || [],
+        updatedAt: now
+      };
+    });
+    writeChatLeadsToDisk(next);
+  } catch (_) {
+    // ignore
+  }
+
+  try {
+    const { getMongoDatabase } = await import('@/lib/mongodb');
+    const db = await getMongoDatabase();
+    if (db) {
+      const existingDoc = await db.collection('chat_leads').findOne({ reference });
+      if (existingDoc) {
+        const combinedMsg =
+          existingDoc.message && existingDoc.message !== 'Started chat session'
+            ? `${existingDoc.message} | ${cleanMsg}`
+            : cleanMsg;
+        await db.collection('chat_leads').updateOne(
+          { reference },
+          {
+            $set: {
+              message: combinedMsg.slice(0, 1200),
+              replyCategory: cleanCat || existingDoc.replyCategory || '',
+              history: cleanHistory.length > 0 ? cleanHistory : existingDoc.history || [],
+              updatedAt: now
+            }
+          }
+        );
+      }
+    }
+  } catch (_) {
+    // ignore
+  }
+  return true;
 }
 
 export async function updateChatLeadStatus(reference, status) {

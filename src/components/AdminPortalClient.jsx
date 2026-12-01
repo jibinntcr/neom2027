@@ -1302,6 +1302,7 @@ export default function AdminPortalClient({
                 <thead>
                   <tr>
                     <th>Reference</th>
+                    <th>Visitor Name</th>
                     <th>Phone Number</th>
                     <th>Visitor Message</th>
                     <th>Captured At</th>
@@ -1312,8 +1313,8 @@ export default function AdminPortalClient({
                 <tbody>
                   {chatLeads.length === 0 ? (
                     <tr>
-                      <td colSpan={6} style={{ textAlign: 'center', padding: '2rem', color: 'var(--charcoal-600)' }}>
-                        No chat phone leads captured yet. When a visitor types a phone number in NEOM Assistant, it appears here automatically.
+                      <td colSpan={7} className="admin-empty-cell">
+                        No chatbot leads captured yet. When a visitor enters their name and phone number in NEOM Assistant, it appears here automatically.
                       </td>
                     </tr>
                   ) : (
@@ -1321,7 +1322,8 @@ export default function AdminPortalClient({
                       const digits = String(lead.phone || '').replace(/\D/g, '');
                       return (
                         <tr key={lead.reference}>
-                          <td><strong>{lead.reference}</strong></td>
+                          <td style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem' }}><strong>{lead.reference}</strong></td>
+                          <td><strong>{lead.name || '—'}</strong></td>
                           <td>
                             {lead.phone ? (
                               <a href={`tel:${lead.phone}`} style={{ fontWeight: 700, color: '#173d2e' }}>{lead.phone}</a>

@@ -65,9 +65,10 @@ export async function GET(request) {
 
     const chatRows = chatLeads.map((c) => ({
       Reference: c.reference || '',
-      Type: c.type === 'chat-query' ? 'Chatbot Question' : 'Callback Phone Lead',
+      'Visitor Name': c.name || '',
       Phone: c.phone || '',
-      'Visitor Message': c.message || '',
+      Type: c.type === 'chat-query' ? 'Chatbot Question' : 'Chat Lead',
+      'Visitor Messages': c.message || '',
       'Topic / Category': c.replyCategory || '',
       Status: c.status || 'new',
       Source: c.source || 'NEOM Assistant',

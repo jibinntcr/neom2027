@@ -45,10 +45,29 @@ export default function NeomAssistant() {
   const [leadStatus, setLeadStatus] = useState('idle');
   const [leadRef, setLeadRef] = useState('');
 
+  // Pre-chat Name & Phone gate (required once per session before chatting)
+  const [visitor, setVisitor] = useState(null);
+  const [gateName, setGateName] = useState('');
+  const [gatePhone, setGatePhone] = useState('');
+  const [gateError, setGateError] = useState('');
+  const [gateSaving, setGateSaving] = useState(false);
+
   const scrollRef = useRef(null);
 
   useEffect(() => {
     try {
+      const savedVisitor = sessionStorage.getItem('neom_assistant_visitor');
+      if (savedVisitor) {
+        const parsedV = JSON.parse(savedVisitor);
+        if (parsedV?.name && parsedV?.phone) {
+          setVisitor(parsedV);
+          setLeadForm((prev) => ({
+            ...prev,
+            name: prev.name || parsedV.name,
+            phone: prev.phone || parsedV.phone
+          }));
+        }
+      }
       const saved = sessionStorage.getItem('neom_assistant_history');
       if (saved) {
         const parsed = JSON.parse(saved);
@@ -85,6 +104,65 @@ export default function NeomAssistant() {
     };
   }, [open]);
 
+  async function handleStartChat(e) {
+    e.preventDefault();
+    const cleanName = gateName.trim();
+    const cleanPhone = gatePhone.trim();
+    const digits = cleanPhone.replace(/\D/g, '');
+
+    if (cleanName.length < 2) {
+      setGateError('Please enter your name to start chatting.');
+      return;
+    }
+    if (digits.length < 10 || digits.length > 15) {
+      setGateError('Please enter a valid 10-digit phone or WhatsApp number.');
+      return;
+    }
+
+    setGateError('');
+    setGateSaving(true);
+    try {
+      const res = await fetch('/api/chat-leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: cleanName, phone: cleanPhone })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setGateError(data.error || 'Could not save your details. Please try again.');
+        setGateSaving(false);
+        return;
+      }
+
+      const savedVisitor = {
+        name: cleanName,
+        phone: cleanPhone,
+        reference: data.reference || ''
+      };
+      setVisitor(savedVisitor);
+      setLeadForm((prev) => ({
+        ...prev,
+        name: prev.name || cleanName,
+        phone: prev.phone || cleanPhone
+      }));
+      try {
+        sessionStorage.setItem('neom_assistant_visitor', JSON.stringify(savedVisitor));
+      } catch (_) {
+        // ignore
+      }
+      setMessages([
+        {
+          ...INITIAL_GREETING,
+          text: `Hello ${cleanName}! Welcome to NEOM Panels. I can help you compare panel categories, understand core constructions, prepare a Project Supply enquiry or connect with our commercial desk. What are you working on?`
+        }
+      ]);
+    } catch (_) {
+      setGateError('Connection issue. Please check your internet and try again.');
+    } finally {
+      setGateSaving(false);
+    }
+  }
+
   async function sendPrompt(text) {
     const clean = String(text || '').trim();
     if (!clean || loading) return;
@@ -99,6 +177,9 @@ export default function NeomAssistant() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: clean,
+          visitorName: visitor?.name || '',
+          visitorPhone: visitor?.phone || '',
+          leadReference: visitor?.reference || '',
           history: messages.slice(-6).map((m) => ({ role: m.role, text: String(m.text || '').slice(0, 220) }))
         })
       });
@@ -316,6 +397,147 @@ export default function NeomAssistant() {
             </div>
 
             {mode === 'chat' ? (
+              !visitor ? (
+                <div
+                  style={{
+                    flex: 1,
+                    overflowY: 'auto',
+                    padding: '1.35rem 1.15rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    gap: '0.9rem',
+                    backgroundColor: 'var(--neom-color-paper)'
+                  }}
+                >
+                  <div
+                    style={{
+                      backgroundColor: 'var(--neom-color-white)',
+                      border: '1px solid var(--neom-color-rule-graphite)',
+                      borderRadius: 10,
+                      padding: '1.15rem'
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.4rem',
+                        fontSize: '0.7rem',
+                        fontWeight: 700,
+                        letterSpacing: '0.09em',
+                        textTransform: 'uppercase',
+                        color: 'var(--neom-color-brass-accent)',
+                        marginBottom: '0.45rem'
+                      }}
+                    >
+                      <PhoneCall size={13} /> Quick Introduction
+                    </div>
+                    <h3
+                      style={{
+                        margin: '0 0 0.35rem',
+                        fontSize: '1.08rem',
+                        fontWeight: 600,
+                        color: 'var(--neom-color-ink)'
+                      }}
+                    >
+                      Start chatting with NEOM Panels
+                    </h3>
+                    <p
+                      style={{
+                        margin: '0 0 1rem',
+                        fontSize: '0.82rem',
+                        lineHeight: 1.5,
+                        color: 'var(--neom-color-text-secondary)'
+                      }}
+                    >
+                      Please share your name and phone number so our panel team can assist you better and follow up if needed.
+                    </p>
+
+                    <form onSubmit={handleStartChat} style={{ display: 'grid', gap: '0.75rem' }}>
+                      <div>
+                        <label
+                          htmlFor="neom-chat-name"
+                          style={{
+                            display: 'block',
+                            fontSize: '0.74rem',
+                            fontWeight: 600,
+                            letterSpacing: '0.04em',
+                            textTransform: 'uppercase',
+                            color: 'var(--neom-color-ink)',
+                            marginBottom: '0.3rem'
+                          }}
+                        >
+                          Your Name *
+                        </label>
+                        <input
+                          id="neom-chat-name"
+                          type="text"
+                          required
+                          value={gateName}
+                          onChange={(e) => setGateName(e.target.value)}
+                          placeholder="e.g. Rajesh Kumar"
+                          className="form-input"
+                          style={{ width: '100%', minHeight: 42, padding: '0.5rem 0.75rem' }}
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="neom-chat-phone"
+                          style={{
+                            display: 'block',
+                            fontSize: '0.74rem',
+                            fontWeight: 600,
+                            letterSpacing: '0.04em',
+                            textTransform: 'uppercase',
+                            color: 'var(--neom-color-ink)',
+                            marginBottom: '0.3rem'
+                          }}
+                        >
+                          Phone / WhatsApp Number *
+                        </label>
+                        <input
+                          id="neom-chat-phone"
+                          type="tel"
+                          required
+                          value={gatePhone}
+                          onChange={(e) => setGatePhone(e.target.value)}
+                          placeholder="e.g. +91 98765 43210"
+                          className="form-input"
+                          style={{ width: '100%', minHeight: 42, padding: '0.5rem 0.75rem' }}
+                        />
+                      </div>
+
+                      {gateError && (
+                        <div
+                          role="alert"
+                          style={{
+                            fontSize: '0.78rem',
+                            color: '#9b1c1c',
+                            background: '#fef2f2',
+                            border: '1px solid #fecaca',
+                            borderRadius: 6,
+                            padding: '0.45rem 0.65rem'
+                          }}
+                        >
+                          {gateError}
+                        </div>
+                      )}
+
+                      <button
+                        type="submit"
+                        disabled={gateSaving}
+                        className="btn btn-primary btn-sm"
+                        style={{ width: '100%', minHeight: 44, marginTop: '0.15rem' }}
+                      >
+                        {gateSaving ? 'Starting Chat…' : 'Start Chatting'}
+                        <Send size={14} />
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              ) : (
               <>
                 <div
                   ref={scrollRef}
@@ -417,6 +639,7 @@ export default function NeomAssistant() {
                   </button>
                 </form>
               </>
+              )
             ) : (
               <div style={{ flex: 1, overflowY: 'auto', padding: '1rem', background: 'var(--neom-color-paper)' }}>
                 {leadStatus === 'success' ? (
