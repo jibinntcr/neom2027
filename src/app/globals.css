@@ -6608,9 +6608,387 @@ form.arch-card {
   }
 
   .footer-links a {
-    min-height: 38px;
+    min-height: 36px;
     display: inline-flex;
     align-items: center;
+    font-size: 0.8rem !important;
+  }
+}
+
+
+/* ============================================================================
+   MOBILE EDITORIAL POLISH & VERTICAL COMPACTION (<= 768px ONLY — DESKTOP INTACT)
+   ============================================================================ */
+@media (max-width: 768px) {
+  /* Keep .text-link brass underline strictly under its text, never stretched 100% wide */
+  .text-link {
+    width: fit-content !important;
+    max-width: 100%;
+    align-self: flex-start;
+  }
+
+  /* High-contrast bottom scrim on Who We Are wood plate so white caption & CTA pop cleanly */
+  .who-plate__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 22, 18, 0.14) 0%,
+      rgba(10, 22, 18, 0.56) 46%,
+      rgba(10, 22, 18, 0.88) 100%
+    ) !important;
+    padding: 0.95rem 1rem !important;
+  }
+
+  .who-plate__caption {
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@media (max-width: 640px) {
+  /* 1. Hero CTAs & grade pills: clean wrapping on narrow phones so text never clips pill edges */
+  .hero3d__copy .btn {
+    white-space: normal !important;
+    line-height: 1.22 !important;
+    padding: 0.5rem 0.55rem !important;
+    font-size: 0.67rem !important;
+    letter-spacing: 0.03em !important;
+    text-align: center;
+  }
+
+  .hero3d__preset-btn {
+    padding: 0.4rem 0.5rem !important;
+    gap: 0.38rem !important;
+  }
+
+  .hero3d__preset-name {
+    white-space: normal !important;
+    line-height: 1.2 !important;
+    font-size: 0.72rem !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 2. Tighten Who We Are (#philosophy) density */
+  .who-pillars {
+    gap: 0.65rem !important;
+  }
+
+  .who-pillar-item {
+    padding: 0.75rem 0.85rem !important;
+  }
+
+  .who-pillar-item__desc {
+    font-size: 0.83rem !important;
+    line-height: 1.48 !important;
+  }
+
+  .who-actions {
+    margin-top: 0.9rem !important;
+    gap: 0.6rem !important;
+  }
+
+  /* 3. Compact Cinema Band (#cinema-hero) */
+  .cinema-hero--band {
+    min-height: 0 !important;
+  }
+
+  .cinema-hero--band .cinema-hero__content {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  .cinema-hero--band .cinema-hero__title {
+    font-size: 1.45rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .cinema-hero--band .cinema-hero__lead {
+    font-size: 0.84rem !important;
+    line-height: 1.48 !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .cinema-slider-controls {
+    margin-top: 0.85rem !important;
+    padding-top: 0.75rem !important;
+  }
+
+  /* 4. Compact Material Portfolio (#portfolio) & Monograph Split (~1000px lighter!) */
+  .portfolio-grid {
+    margin-bottom: 1.5rem !important;
+    gap: 0.9rem !important;
+  }
+
+  .gallery-plate {
+    border-radius: 16px !important;
+  }
+
+  .gallery-plate-media {
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .gallery-plate-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.83rem !important;
+  }
+
+  .gallery-plate-actions {
+    padding-top: 0.45rem !important;
+    margin-top: 0.15rem !important;
+  }
+
+  .monograph-split {
+    gap: 0.9rem !important;
+  }
+
+  .monograph-panel {
+    padding: 1.1rem 1.05rem !important;
+    border-radius: 16px !important;
+  }
+
+  .monograph-panel .display-md {
+    font-size: 1.3rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .monograph-panel p {
+    font-size: 0.86rem !important;
+    margin-bottom: 0.9rem !important;
+  }
+
+  .starwood-tier-row {
+    padding: 0.45rem 0 !important;
+  }
+
+  .monograph-panel .check-list {
+    margin-bottom: 1rem !important;
+    gap: 0.4rem !important;
+  }
+
+  .monograph-panel .btn-group {
+    margin-top: 1rem !important;
+  }
+
+  /* 5. Symmetrical 2-column architectural sector selector (#industries) */
+  .ind-ux__tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    overflow: visible !important;
+    gap: 0.4rem !important;
+    margin-bottom: 0.9rem !important;
+  }
+
+  .ind-ux__tab {
+    width: 100%;
+    min-width: 0;
+    flex-shrink: 1 !important;
+    white-space: normal !important;
+    justify-content: flex-start !important;
+    text-align: left;
+    font-size: 0.72rem !important;
+    line-height: 1.22 !important;
+    padding: 0.42rem 0.55rem !important;
+    gap: 0.38rem !important;
+    border-radius: 10px !important;
+    min-height: 44px !important;
+  }
+
+  .ind-ux__tab:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .ind-ux__stage {
+    border-radius: 16px !important;
+    overflow: hidden;
+  }
+
+  .ind-ux__title {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  .ind-ux__uses {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.35rem 0.6rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .ind-ux__uses li {
+    font-size: 0.78rem !important;
+  }
+
+  .ind-ux__products {
+    padding-top: 0.75rem !important;
+  }
+
+  /* 6. Compact Craft & Pressing Hall (#craft: 2-col plates + 2-col 5-stage grid) */
+  #craft .grid-split {
+    margin-bottom: 1.35rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .obsidian-triptych {
+    margin-bottom: 1.5rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .obsidian-plate-stack {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.7rem !important;
+  }
+
+  .obsidian-plate-img {
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  .obsidian-plate-stack .obsidian-plate-img {
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  .obsidian-plate-caption {
+    padding: 0.55rem 0.65rem !important;
+    font-size: 0.74rem !important;
+    line-height: 1.4 !important;
+  }
+
+  .obsidian-plate-caption span {
+    font-size: 0.66rem !important;
+    margin-bottom: 0.15rem !important;
+  }
+
+  .process-flow--dark {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
+    border-top: none !important;
+  }
+
+  .process-flow--dark .process-step {
+    padding: 0.75rem 0.8rem !important;
+    background: rgba(243, 239, 230, 0.04);
+    border: 1px solid rgba(243, 239, 230, 0.12) !important;
+    border-radius: 12px;
+  }
+
+  .process-flow--dark .process-step:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .process-step-num {
+    font-size: 0.64rem !important;
+    margin-bottom: 0.2rem !important;
+  }
+
+  .process-step-title {
+    font-size: 0.88rem !important;
+    margin-bottom: 0.2rem !important;
+  }
+
+  .process-step-desc {
+    font-size: 0.76rem !important;
+    line-height: 1.38 !important;
+  }
+
+  /* 7. Compact Materials Intelligence (#intelligence) */
+  .journal-editorial-grid {
+    gap: 0.9rem !important;
+  }
+
+  .journal-lead-card__media {
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .journal-lead-card__body {
+    padding: 1rem 1.05rem !important;
+  }
+
+  .journal-lead-card__title {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .journal-lead-card__summary {
+    font-size: 0.84rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 0.85rem !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .journal-editorial-list {
+    gap: 0.6rem !important;
+  }
+
+  .journal-editorial-item {
+    padding: 0.85rem 1rem !important;
+  }
+
+  .journal-editorial-item__title {
+    font-size: 0.96rem !important;
+    margin: 0.25rem 0 0.3rem !important;
+  }
+
+  .journal-editorial-item__excerpt {
     font-size: 0.81rem !important;
+    line-height: 1.44 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 8. Compact Footer */
+  .site-footer {
+    padding-top: 1.75rem !important;
+    padding-bottom: 4.5rem !important;
+  }
+
+  .footer-brand-desc {
+    font-size: 0.84rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .footer-top .btn-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.45rem !important;
+  }
+
+  .footer-top .btn {
+    width: 100%;
+    padding: 0.5rem 0.55rem !important;
+    font-size: 0.7rem !important;
+  }
+
+  .footer-grid {
+    gap: 0.9rem 0.8rem !important;
+    margin-bottom: 1rem !important;
+  }
+}
+
+@media (max-width: 360px) {
+  /* Extra-narrow 320px tuning so every button & grid stays roomy and readable */
+  .hero3d__preset-num {
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 0.62rem !important;
+  }
+
+  .hero3d__preset-name {
+    font-size: 0.67rem !important;
+  }
+
+  .obsidian-plate-stack,
+  .ind-ux__uses {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
