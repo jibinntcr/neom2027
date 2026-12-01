@@ -2676,62 +2676,117 @@ h3 em {
   background-size: 28px 28px;
 }
 
-.hero3d__slab-stamp {
+/* Direct CNC / Laser Wood-Engraved NEOM Logo (Zero Box — Burned Directly Into Timber Grain) */
+.hero3d__wood-engrave {
   position: absolute;
-  left: 16px;
-  bottom: 14px;
   display: inline-flex;
   align-items: center;
-  gap: 0.48rem;
-  padding: 0.36rem 0.72rem;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(16, 44, 34, 0.88) 0%, rgba(10, 26, 20, 0.82) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(232, 205, 164, 0.58);
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  pointer-events: none;
+  user-select: none;
   overflow: hidden;
-  animation: neomStampPulse 3.8s ease-in-out infinite;
 }
 
-.hero3d__slab-logo-icon {
-  height: 22px;
+.hero3d__wood-engrave--face {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.35rem 0.45rem;
+  animation: neomEngraveBreathe 4.2s ease-in-out infinite;
+}
+
+.hero3d__wood-engrave--face .hero3d__engrave-icon {
+  height: 40px;
   width: auto;
   display: block;
   object-fit: contain;
   flex-shrink: 0;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+  mix-blend-mode: multiply;
+  opacity: 0.86;
+  filter:
+    sepia(0.85)
+    hue-rotate(-14deg)
+    saturate(1.25)
+    brightness(0.46)
+    contrast(1.42)
+    drop-shadow(0 1px 0 rgba(255, 240, 212, 0.58))
+    drop-shadow(0 -1px 1px rgba(24, 12, 4, 0.45));
 }
 
-.hero3d__slab-logo-wordmark {
-  height: 17px;
+.hero3d__wood-engrave--face .hero3d__engrave-wordmark {
+  height: 31px;
   width: auto;
   display: block;
   object-fit: contain;
   flex-shrink: 0;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  filter:
+    sepia(0.88)
+    hue-rotate(-14deg)
+    saturate(1.2)
+    brightness(0.38)
+    contrast(1.48)
+    drop-shadow(0 1px 0 rgba(255, 240, 212, 0.6))
+    drop-shadow(0 -1px 1px rgba(24, 12, 4, 0.42));
 }
 
-.hero3d__slab-stamp-sheen {
+/* Subtle laser-etched core ply marks visible across every exploded timber layer */
+.hero3d__wood-engrave--core {
+  left: 14px;
+  bottom: 12px;
+  gap: 0.35rem;
+  opacity: 0.58;
+}
+
+.hero3d__wood-engrave--core .hero3d__engrave-icon {
+  height: 18px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter:
+    sepia(0.9)
+    brightness(0.42)
+    contrast(1.35)
+    drop-shadow(0 1px 0 rgba(255, 238, 206, 0.38));
+}
+
+.hero3d__wood-engrave--core .hero3d__engrave-wordmark {
+  height: 14px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter:
+    sepia(0.9)
+    brightness(0.38)
+    contrast(1.4)
+    drop-shadow(0 1px 0 rgba(255, 238, 206, 0.38));
+}
+
+.hero3d__engrave-glint {
   position: absolute;
-  inset: -40% -80%;
+  inset: -35% -75%;
   background: linear-gradient(
     115deg,
-    transparent 35%,
-    rgba(232, 205, 164, 0.34) 48%,
-    rgba(255, 255, 255, 0.45) 50%,
-    rgba(232, 205, 164, 0.25) 54%,
-    transparent 66%
+    transparent 38%,
+    rgba(255, 238, 200, 0.32) 49%,
+    rgba(255, 248, 230, 0.5) 51%,
+    rgba(232, 205, 164, 0.24) 54%,
+    transparent 64%
   );
+  mix-blend-mode: soft-light;
   transform: translateX(-100%);
-  animation: neomLogoSheen 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: neomLogoSheen 4.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
 }
 
 @keyframes neomLogoSheen {
-  0%, 58% {
+  0%, 56% {
     transform: translateX(-100%);
   }
   100% {
@@ -2739,20 +2794,14 @@ h3 em {
   }
 }
 
-@keyframes neomStampPulse {
+@keyframes neomEngraveBreathe {
   0%, 100% {
-    border-color: rgba(232, 205, 164, 0.52);
-    box-shadow:
-      0 8px 20px rgba(0, 0, 0, 0.32),
-      0 0 0 0 rgba(232, 205, 164, 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1);
   }
   50% {
-    border-color: rgba(232, 205, 164, 0.9);
-    box-shadow:
-      0 10px 24px rgba(0, 0, 0, 0.38),
-      0 0 16px 2px rgba(232, 205, 164, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.025);
   }
 }
 

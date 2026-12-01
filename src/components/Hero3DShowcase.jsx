@@ -283,19 +283,36 @@ export default function Hero3DShowcase() {
                     >
                       <span className="hero3d__slab-top" style={{ background: topBg }}>
                         {isFace && (
-                          <span className="hero3d__slab-stamp" aria-label={`NEOM Panels ${preset.name}`}>
+                          <span
+                            className="hero3d__wood-engrave hero3d__wood-engrave--face"
+                            aria-label={`NEOM Panels ${preset.name}`}
+                          >
                             <img
                               src="/assets/neom-icon-n.png"
                               alt=""
                               aria-hidden="true"
-                              className="hero3d__slab-logo-icon"
+                              className="hero3d__engrave-icon"
                             />
                             <img
-                              src="/assets/neom-wordmark-dark.png"
+                              src="/assets/neom-wordmark-light.png"
                               alt="NEOM Panels"
-                              className="hero3d__slab-logo-wordmark"
+                              className="hero3d__engrave-wordmark"
                             />
-                            <span className="hero3d__slab-stamp-sheen" aria-hidden="true" />
+                            <span className="hero3d__engrave-glint" aria-hidden="true" />
+                          </span>
+                        )}
+                        {!isFace && !isResin && (
+                          <span className="hero3d__wood-engrave hero3d__wood-engrave--core" aria-hidden="true">
+                            <img
+                              src="/assets/neom-icon-n.png"
+                              alt=""
+                              className="hero3d__engrave-icon"
+                            />
+                            <img
+                              src="/assets/neom-wordmark-light.png"
+                              alt=""
+                              className="hero3d__engrave-wordmark"
+                            />
                           </span>
                         )}
                         {isResin && <span className="hero3d__resin-mesh" />}
