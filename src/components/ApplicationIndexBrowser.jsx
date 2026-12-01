@@ -12,8 +12,7 @@ import {
   Building2,
   Package,
   Landmark,
-  Briefcase,
-  MousePointerClick
+  Briefcase
 } from 'lucide-react';
 
 const SECTOR_ICONS = {
@@ -24,6 +23,16 @@ const SECTOR_ICONS = {
   'industrial-packaging': Package,
   'commercial-institutional': Landmark,
   'project-supply': Briefcase
+};
+
+const SHORT_LABELS = {
+  'construction-building': 'Construction',
+  'furniture-manufacturing': 'Furniture',
+  'interior-design': 'Interiors',
+  'modular-furniture': 'Modular',
+  'industrial-packaging': 'Packaging',
+  'commercial-institutional': 'Commercial',
+  'project-supply': 'Project Supply'
 };
 
 const SUITABLE_PRODUCTS_BY_INDUSTRY = {
@@ -64,142 +73,133 @@ export default function ApplicationIndexBrowser({ industries = [] }) {
   if (!industries.length) return null;
 
   const active = industries[activeIdx] || industries[0];
-  const nextSector = industries[(activeIdx + 1) % industries.length];
   const relatedProducts = SUITABLE_PRODUCTS_BY_INDUSTRY[active.id] || [];
 
   const goPrev = () => setActiveIdx((i) => (i - 1 + industries.length) % industries.length);
   const goNext = () => setActiveIdx((i) => (i + 1) % industries.length);
 
   return (
-    <div className="ind-ux-shell">
-      {/* LEFT / TOP: Interactive Sector Directory Rail */}
-      <aside className="ind-ux-rail">
-        <div className="ind-ux-rail__header">
-          <span className="ind-ux-rail__prompt">
-            <MousePointerClick size={14} aria-hidden="true" />
-            <span>Select a sector to view</span>
-          </span>
+    <div className="ind-gallery">
+      {/* 7-Card Visual Architectural Filmstrip Selector */}
+      <div className="ind-strip" role="tablist" aria-label="Select one of seven industry sectors">
+        {industries.map((item, idx) => {
+          const Icon = SECTOR_ICONS[item.id] || Building2;
+          const isSelected = idx === activeIdx;
+          const shortTitle = SHORT_LABELS[item.id] || item.title;
 
-          <div className="ind-ux-rail__pager">
-            <span className="ind-ux-rail__count">
-              {String(activeIdx + 1).padStart(2, '0')} / {String(industries.length).padStart(2, '0')}
-            </span>
+          return (
             <button
+              key={item.id}
               type="button"
-              className="ind-ux-rail__step"
-              onClick={goPrev}
-              aria-label="Previous industry sector"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => setActiveIdx(idx)}
+              className={`ind-strip__card${isSelected ? ' is-active' : ''}`}
             >
-              <ChevronLeft size={16} />
+              <span className="ind-strip__thumb" aria-hidden="true">
+                <img
+                  src={item.image}
+                  alt=""
+                  width={320}
+                  height={200}
+                  decoding="async"
+                />
+                <span className="ind-strip__thumb-scrim" />
+                <span className="ind-strip__code">{item.index}</span>
+                <span className="ind-strip__icon-badge">
+                  <Icon size={13} />
+                </span>
+              </span>
+              <span className="ind-strip__meta">
+                <span className="ind-strip__name">{shortTitle}</span>
+              </span>
+              <span className="ind-strip__bar" aria-hidden="true" />
             </button>
-            <button
-              type="button"
-              className="ind-ux-rail__step"
-              onClick={goNext}
-              aria-label="Next industry sector"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
-        </div>
+          );
+        })}
+      </div>
 
-        <div className="ind-ux-rail__list" role="tablist" aria-label="Browse seven industry sectors">
-          {industries.map((item, idx) => {
-            const Icon = SECTOR_ICONS[item.id] || Building2;
-            const isSelected = idx === activeIdx;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveIdx(idx)}
-                className={`ind-ux-rail__item${isSelected ? ' is-active' : ''}`}
-              >
-                <span className="ind-ux-rail__num">{item.index}</span>
-                <Icon size={16} className="ind-ux-rail__icon" aria-hidden="true" />
-                <span className="ind-ux-rail__label">{item.title}</span>
-                <ChevronRight size={16} className="ind-ux-rail__arrow" aria-hidden="true" />
-              </button>
-            );
-          })}
-        </div>
-      </aside>
-
-      {/* RIGHT / BOTTOM: Connected Live Sector Preview Stage */}
-      <div className="ind-ux-preview" role="tabpanel" aria-live="polite">
-        <div className="ind-ux-preview__media">
+      {/* Open Editorial Split Showcase */}
+      <div className="ind-stage-v2" role="tabpanel" aria-live="polite">
+        <div className="ind-stage-v2__media">
           <img
             key={active.image}
             src={active.image}
             alt={active.imageAlt}
             width={960}
-            height={540}
+            height={640}
             decoding="async"
           />
-          <div className="ind-ux-preview__scrim" aria-hidden="true" />
-          <div className="ind-ux-preview__media-bar">
-            <span className="ind-ux-preview__badge">
-              Sector {active.index} · {active.title}
+          <div className="ind-stage-v2__media-scrim" aria-hidden="true" />
+
+          <div className="ind-stage-v2__top">
+            <span className="ind-stage-v2__counter">
+              {String(activeIdx + 1).padStart(2, '0')} / {String(industries.length).padStart(2, '0')}
             </span>
-            {nextSector && (
-              <button
-                type="button"
-                className="ind-ux-preview__next-pill"
-                onClick={goNext}
-              >
-                <span>Next: {nextSector.title}</span>
-                <ChevronRight size={14} aria-hidden="true" />
-              </button>
-            )}
+          </div>
+
+          <div className="ind-stage-v2__nav">
+            <button
+              type="button"
+              className="ind-stage-v2__nav-btn"
+              onClick={goPrev}
+              aria-label="Previous industry sector"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              className="ind-stage-v2__nav-btn"
+              onClick={goNext}
+              aria-label="Next industry sector"
+            >
+              <ChevronRight size={18} />
+            </button>
           </div>
         </div>
 
-        <div className="ind-ux-preview__body">
-          <div className="ind-ux-preview__head">
-            <h3 className="ind-ux__title">{active.title}</h3>
-            <p className="ind-ux__desc">{active.detail}</p>
-          </div>
+        <div className="ind-stage-v2__body">
+          <span className="mono-label" style={{ color: 'var(--neom-brass-text)', display: 'block', marginBottom: '0.4rem' }}>
+            Sector {active.index} · Industry Application
+          </span>
+          <h3 className="ind-stage-v2__title">{active.title}</h3>
+          <p className="ind-stage-v2__desc">{active.detail}</p>
 
-          <div className="ind-ux-preview__cols">
-            <div>
-              <div className="ind-ux__subhead">Typical Panel Applications</div>
-              <ul className="ind-ux__uses">
-                {active.applications.map((use) => (
-                  <li key={use}>
-                    <CheckCircle2 size={15} aria-hidden="true" />
-                    <span>{use}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="ind-ux__subhead">Typical Panel Applications</div>
+          <ul className="ind-ux__uses">
+            {active.applications.map((use) => (
+              <li key={use}>
+                <CheckCircle2 size={15} aria-hidden="true" />
+                <span>{use}</span>
+              </li>
+            ))}
+          </ul>
 
-            {relatedProducts.length > 0 && (
-              <div className="ind-ux-preview__rec">
-                <div className="ind-ux__subhead">Recommended NEOM Panel Lines</div>
-                <div className="ind-ux__product-pills">
-                  {relatedProducts.map((prod) => (
-                    <Link key={prod.href + prod.name} href={prod.href} className="ind-ux__product-pill">
-                      {prod.name}
-                    </Link>
-                  ))}
-                </div>
+          {relatedProducts.length > 0 && (
+            <div className="ind-ux__products">
+              <div className="ind-ux__subhead" style={{ marginBottom: '0.55rem' }}>
+                Recommended NEOM Panel Lines
               </div>
-            )}
-          </div>
-
-          <div className="ind-ux-preview__footer">
-            <div className="btn-group">
-              <Link href={`/industries#${active.id}`} className="btn btn-primary btn-sm">
-                Explore {active.title}
-              </Link>
-              <Link
-                href={`/contact?category=Project+Supply&product=${encodeURIComponent(active.title)}`}
-                className="btn btn-outline btn-sm"
-              >
-                Discuss Requirement
-              </Link>
+              <div className="ind-ux__product-pills">
+                {relatedProducts.map((prod) => (
+                  <Link key={prod.href + prod.name} href={prod.href} className="ind-ux__product-pill">
+                    {prod.name}
+                  </Link>
+                ))}
+              </div>
             </div>
+          )}
+
+          <div className="btn-group" style={{ marginTop: '1.35rem' }}>
+            <Link href={`/industries#${active.id}`} className="btn btn-primary btn-sm">
+              Explore {active.title}
+            </Link>
+            <Link
+              href={`/contact?category=Project+Supply&product=${encodeURIComponent(active.title)}`}
+              className="btn btn-outline btn-sm"
+            >
+              Discuss Requirement
+            </Link>
           </div>
         </div>
       </div>
