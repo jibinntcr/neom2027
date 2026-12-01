@@ -325,9 +325,15 @@ export default function Hero3DShowcase() {
               </div>
             </div>
 
-            {/* Floating Glass Card 2: Active Grade Card + Explode/Press Toggle */}
+            {/* Floating Glass Card 2: Active Grade Switcher + Explode/Press Toggle */}
             <div className="hero3d__stage-footer">
-              <Link href={preset.slug} className="hero3d__grade-chip">
+              <button
+                type="button"
+                className="hero3d__grade-chip"
+                onClick={() => setPresetIdx((i) => (i + 1) % PANEL_PRESETS.length)}
+                aria-label={`Switch 3D panel grade (currently ${preset.name})`}
+                style={{ cursor: 'pointer', textAlign: 'left' }}
+              >
                 <img
                   src={preset.thumb}
                   alt={preset.name}
@@ -341,7 +347,7 @@ export default function Hero3DShowcase() {
                     {preset.name}
                   </span>
                 </span>
-              </Link>
+              </button>
 
               <button
                 type="button"
