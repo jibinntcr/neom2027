@@ -8202,3 +8202,317 @@ form.arch-card {
     font-size: 1.3rem;
   }
 }
+
+/* ==========================================================================
+   SUBTLE MODERNIZATION LAYER — MICRO-INTERACTIONS, DEPTH, TYPOGRAPHY & POLISH
+   Preserves NEOM Panels identity, layout, palette & Manrope typography
+   ========================================================================== */
+
+:root {
+  --neom-polish-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --neom-shadow-card: 0 10px 28px -20px rgba(10, 22, 18, 0.18), 0 2px 6px -2px rgba(10, 22, 18, 0.05);
+  --neom-shadow-card-hover: 0 22px 44px -22px rgba(10, 22, 18, 0.28), 0 4px 12px -4px rgba(10, 22, 18, 0.08);
+  --neom-shadow-media: 0 14px 34px -22px rgba(10, 22, 18, 0.24);
+}
+
+/* 1. Optical typography & smooth scroll refinement */
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.section-title,
+.pdp-hero__title,
+.pdp-section-title,
+.ind-stage-v2__title {
+  text-wrap: balance;
+}
+
+h1,
+h2,
+.section-title {
+  letter-spacing: -0.022em;
+}
+
+.lead,
+.body-muted,
+.section-header-copy p {
+  text-wrap: pretty;
+}
+
+.section-header {
+  gap: 1.75rem;
+}
+
+/* 2. Frosted header depth & refined navigation micro-interactions */
+.intl-header {
+  transition:
+    background-color 300ms var(--neom-polish-ease),
+    border-color 300ms var(--neom-polish-ease),
+    box-shadow 300ms var(--neom-polish-ease),
+    backdrop-filter 300ms var(--neom-polish-ease);
+}
+
+.intl-header.is-solid {
+  background: rgba(243, 239, 230, 0.86);
+  backdrop-filter: saturate(165%) blur(16px);
+  -webkit-backdrop-filter: saturate(165%) blur(16px);
+  border-bottom: 1px solid rgba(10, 22, 18, 0.08);
+  box-shadow: 0 10px 30px -20px rgba(10, 22, 18, 0.16);
+}
+
+.intl-nav__link {
+  transition: color 220ms var(--neom-polish-ease), opacity 220ms ease;
+}
+
+.intl-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 2px;
+  height: 1.5px;
+  background-color: var(--neom-brass);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 260ms var(--neom-polish-ease);
+}
+
+.intl-nav__link:hover::after,
+.intl-nav__link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-dropdown {
+  border-radius: 12px;
+  background: rgba(10, 22, 18, 0.94);
+  backdrop-filter: saturate(150%) blur(18px);
+  -webkit-backdrop-filter: saturate(150%) blur(18px);
+  border: 1px solid rgba(243, 239, 230, 0.12);
+  box-shadow: 0 24px 54px -18px rgba(4, 12, 9, 0.55);
+}
+
+.nav-dropdown-link {
+  border-radius: 8px;
+  transition: background-color 200ms var(--neom-polish-ease), transform 200ms var(--neom-polish-ease), color 200ms ease;
+}
+
+.nav-dropdown-link:hover {
+  transform: translateX(3px);
+}
+
+/* 3. Refined buttons, links & tactile press feedback */
+.btn {
+  transition:
+    background-color 240ms var(--neom-polish-ease),
+    border-color 240ms var(--neom-polish-ease),
+    color 240ms var(--neom-polish-ease),
+    box-shadow 260ms var(--neom-polish-ease),
+    transform 220ms var(--neom-polish-ease);
+}
+
+.btn svg,
+.text-link svg,
+.btn-ghost svg,
+.gallery-plate-enquire svg,
+.intl-header__cta svg {
+  transition: transform 240ms var(--neom-polish-ease);
+}
+
+.btn:hover svg,
+.text-link:hover svg,
+.btn-ghost:hover svg,
+.gallery-plate-enquire:hover svg,
+.intl-header__cta:hover svg {
+  transform: translateX(3px);
+}
+
+.btn:active,
+.intl-header__cta:active,
+.chip-filter:active,
+.gallery-plate-enquire:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 22px -10px rgba(23, 61, 46, 0.5);
+}
+
+.btn-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 16px 30px -12px rgba(23, 61, 46, 0.58);
+  transform: translateY(-2px);
+}
+
+.btn-light,
+.btn-gold {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 10px 24px -10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-light:hover,
+.btn-gold:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 16px 32px -12px rgba(0, 0, 0, 0.36);
+  transform: translateY(-2px);
+}
+
+.btn-outline-light {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.text-link {
+  transition: color 220ms var(--neom-polish-ease), border-color 220ms var(--neom-polish-ease), gap 220ms var(--neom-polish-ease);
+}
+
+/* 4. Consistent card depth, soft borders & clean image framing */
+.gallery-plate {
+  box-shadow: var(--neom-shadow-card);
+  transition:
+    transform 320ms var(--neom-polish-ease),
+    box-shadow 320ms var(--neom-polish-ease),
+    border-color 280ms var(--neom-polish-ease);
+}
+
+.gallery-plate:hover {
+  transform: translateY(-4px);
+  border-color: rgba(184, 146, 90, 0.52);
+  box-shadow: var(--neom-shadow-card-hover);
+}
+
+.media-card {
+  border-radius: 14px;
+  border-color: rgba(10, 22, 18, 0.09);
+  box-shadow: var(--neom-shadow-card);
+  transition:
+    transform 300ms var(--neom-polish-ease),
+    box-shadow 300ms var(--neom-polish-ease),
+    border-color 260ms var(--neom-polish-ease);
+}
+
+.media-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(184, 146, 90, 0.48);
+  box-shadow: var(--neom-shadow-card-hover);
+}
+
+.arch-card {
+  border-radius: 14px;
+  border-color: rgba(10, 22, 18, 0.09);
+  box-shadow: 0 8px 24px -18px rgba(10, 22, 18, 0.14);
+  transition:
+    transform 280ms var(--neom-polish-ease),
+    box-shadow 280ms var(--neom-polish-ease),
+    border-color 260ms var(--neom-polish-ease);
+}
+
+.arch-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(184, 146, 90, 0.42);
+  box-shadow: 0 18px 36px -22px rgba(10, 22, 18, 0.22);
+}
+
+.arch-card-dark {
+  border-radius: 14px;
+  transition:
+    transform 280ms var(--neom-polish-ease),
+    border-color 260ms var(--neom-polish-ease),
+    background-color 260ms var(--neom-polish-ease);
+}
+
+.arch-card-dark:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 205, 164, 0.34);
+  background-color: rgba(243, 239, 230, 0.055);
+}
+
+.obsidian-plate-img {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 239, 230, 0.1);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.65);
+}
+
+.philosophy-plate {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--neom-shadow-media);
+  border: 1px solid rgba(10, 22, 18, 0.08);
+}
+
+.philosophy-plate img {
+  transition: transform 700ms var(--neom-polish-ease);
+}
+
+.philosophy-plate:hover img {
+  transform: scale(1.03);
+}
+
+.leader-card {
+  border-radius: 14px;
+  overflow: hidden;
+  transition:
+    transform 300ms var(--neom-polish-ease),
+    box-shadow 300ms var(--neom-polish-ease),
+    border-color 260ms var(--neom-polish-ease);
+}
+
+.leader-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--neom-shadow-card-hover);
+}
+
+/* 5. Floating dock frosted polish */
+.neom-float-btn {
+  backdrop-filter: saturate(150%) blur(12px);
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 30px -8px rgba(10, 22, 18, 0.32);
+}
+
+.neom-float-btn--chat {
+  background-color: rgba(10, 22, 18, 0.88);
+}
+
+.neom-float-btn--wa {
+  background-color: rgba(31, 168, 85, 0.94);
+}
+
+.neom-float-btn:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 18px 38px -10px rgba(10, 22, 18, 0.42);
+}
+
+.neom-float-btn:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gallery-plate,
+  .media-card,
+  .arch-card,
+  .arch-card-dark,
+  .leader-card,
+  .btn,
+  .neom-float-btn,
+  .philosophy-plate img {
+    transition: none !important;
+  }
+}
