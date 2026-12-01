@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { Layers, Minimize2, Sparkles } from 'lucide-react';
+import { Layers, Minimize2, Sparkles, ArrowRight } from 'lucide-react';
 
 const PANEL_PRESETS = [
   {
@@ -422,8 +422,35 @@ export default function Hero3DShowcase() {
             </div>
           </div>
 
-          {/* RIGHT: Interactive 3D Floating Multi-Ply Wood Panel Stage */}
+          {/* RIGHT: Interactive 3D Floating Multi-Ply Wood Panel Stage (Desktop) + Clean Visual Card (Mobile) */}
           <div className="hero3d__stage-wrap">
+            {/* Mobile-Only Clean Layman Panel Showcase (hidden on desktop > 768px) */}
+            <div className="hero3d__mobile-showcase" aria-live="polite">
+              <div className="hero3d__mobile-media" key={preset.id}>
+                <img
+                  src={preset.thumb}
+                  alt={`${preset.name} — ${preset.badge}`}
+                  decoding="async"
+                  fetchPriority="high"
+                />
+                <div className="hero3d__mobile-scrim" aria-hidden="true" />
+                <span className="hero3d__mobile-badge">
+                  <span className="hero3d__pulse-dot" />
+                  <span>{layers.length}-Ply · {preset.badge}</span>
+                </span>
+              </div>
+              <div className="hero3d__mobile-body">
+                <div className="hero3d__mobile-head">
+                  <span className="hero3d__mobile-title">{preset.name}</span>
+                  <Link href={preset.slug} className="hero3d__mobile-link">
+                    <span>Specs</span>
+                    <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                </div>
+                <p className="hero3d__mobile-desc">{preset.specNote}</p>
+              </div>
+            </div>
+
             {/* Floating Glass Card 1: Live Layer Inspector */}
             <div className="hero3d__glass-card hero3d__glass-card--top" aria-live="polite">
               <div className="hero3d__glass-kicker">
