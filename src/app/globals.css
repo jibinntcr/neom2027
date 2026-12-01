@@ -6155,3 +6155,156 @@ form.arch-card {
     font-size: 0.62rem;
   }
 }
+
+
+/* ============================================================================
+   NATIVE MOBILE-ONLY UX POLISH (<= 768px ONLY — DESKTOP 100% UNCHANGED)
+   ============================================================================ */
+@media (max-width: 768px) {
+  /* 1. Replace horizontal swipe rails with clean, tap-ready wrapping grids */
+  .hero3d__presets {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    gap: 0.38rem !important;
+    padding: 0.35rem !important;
+    border-radius: 14px !important;
+  }
+
+  .hero3d__preset-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.45rem 0.65rem !important;
+    border-radius: 10px !important;
+    gap: 0.45rem !important;
+  }
+
+  .hero3d__preset-name {
+    font-size: 0.74rem !important;
+  }
+
+  .ind-ux__tabs,
+  .mi-matcher__tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    gap: 0.45rem !important;
+  }
+
+  .ind-ux__tab,
+  .mi-matcher__tab {
+    font-size: 0.78rem !important;
+    padding: 0.45rem 0.85rem !important;
+    min-height: 40px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 2. Clean, unobstructed mobile hero (no floating box overlapping 3D wood stack) */
+  .hero3d {
+    padding: 4.75rem 0 1.5rem !important;
+  }
+
+  .hero3d__copy .btn-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .hero3d__copy .btn {
+    width: 100%;
+    padding: 0.55rem 0.65rem !important;
+    font-size: 0.69rem !important;
+    letter-spacing: 0.04em !important;
+    white-space: nowrap;
+  }
+
+  .hero3d__glass-card--top {
+    display: none !important;
+  }
+
+  .hero3d__stage-wrap {
+    margin-top: 3.1rem !important;
+  }
+
+  .hero3d__scene {
+    height: 185px !important;
+  }
+
+  .hero3d__assembly {
+    width: 138px !important;
+    height: 138px !important;
+  }
+
+  .hero3d__stage-footer {
+    width: 100% !important;
+    margin-top: 0.35rem !important;
+  }
+
+  /* 3. Clean mobile cinema banner (remove cramped 4-tab slider clutter on small phones) */
+  .cinema-hero--band {
+    min-height: 44svh !important;
+  }
+
+  .cinema-slider-tabs {
+    display: none !important;
+  }
+
+  /* 4. Native mobile journal cards & single-line reading time */
+  .journal-editorial-list {
+    border-top: none !important;
+    gap: 0.75rem !important;
+  }
+
+  .journal-editorial-item {
+    background: #fcfbf7;
+    border: 1px solid rgba(23, 61, 46, 0.09) !important;
+    border-radius: 14px;
+    padding: 1.05rem 1.15rem !important;
+    box-shadow: 0 8px 22px -16px rgba(10, 22, 18, 0.16);
+  }
+
+  .journal-editorial-item__meta {
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+
+  .journal-editorial-item__meta > :first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .journal-editorial-item__meta > :last-child {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* 5. Low-profile horizontal floating quick-action bar at bottom edge (never blocks reading) */
+  .neom-float-dock {
+    flex-direction: row !important;
+    align-items: center;
+    right: 0.75rem !important;
+    bottom: 0.7rem !important;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: rgba(10, 22, 18, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(232, 205, 164, 0.28);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    gap: 0.35rem !important;
+  }
+
+  .neom-float-btn {
+    width: 44px !important;
+    height: 44px !important;
+    box-shadow: none !important;
+  }
+}
