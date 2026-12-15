@@ -42,9 +42,10 @@ const NAV_GROUPS = {
   about: {
     label: 'About',
     href: '/about',
-    matchPaths: ['/about', '/leadership', '/team', '/partnerships', '/governance', '/responsibility'],
+    matchPaths: ['/about', '/leadership', '/team', '/partnerships', '/governance'],
     items: [
       { title: 'About NEOM Panels', sub: 'Company overview, vision, mission & 7 values', href: '/about' },
+      { title: 'Sustainability & Craft', sub: 'Interactive yield explorer, 5-stage craft & UN SDGs', href: '/sustainability' },
       { title: 'Management & Leadership', sub: 'Executive leadership team, roles & governance', href: '/leadership' },
       { title: 'Manufacturing & Capabilities', sub: 'Pressing hall, quality process & 6 capabilities', href: '/about#manufacturing' },
       { title: 'Partnerships & Growth', sub: 'Dealer onboarding, 5-phase roadmap & ecosystem', href: '/partnerships' }
@@ -252,6 +253,16 @@ export default function Navbar() {
                 </Link>
               </li>
 
+              <li className="nav-item-wrap">
+                <Link
+                  href="/sustainability"
+                  className={`intl-nav__link${isActive('/sustainability') || isActive('/responsibility') ? ' active' : ''}`}
+                  aria-current={isActive('/sustainability') ? 'page' : undefined}
+                >
+                  Sustainability
+                </Link>
+              </li>
+
               {renderDropdownItem('resources')}
               {renderDropdownItem('about')}
 
@@ -348,7 +359,14 @@ export default function Navbar() {
             onClick={() => setMobileOpen(false)}
           >
             <span>Industries &amp; Applications</span>
+          </Link>
 
+          <Link
+            href="/sustainability"
+            className={`mobile-drawer-link${isActive('/sustainability') || isActive('/responsibility') ? ' active' : ''}`}
+            onClick={() => setMobileOpen(false)}
+          >
+            <span>Sustainability &amp; Craft</span>
           </Link>
 
           <div className="mobile-drawer-group-label">Resources &amp; Guides</div>

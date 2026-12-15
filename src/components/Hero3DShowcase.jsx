@@ -404,9 +404,8 @@ export default function Hero3DShowcase() {
             </h1>
 
             <p className="hero3d__lead">
-              NEOM Panels unites responsible veneer utilization, cross-laminated panel engineering
-              and calibrated manufacturing across long-life furniture, interior architecture and
-              industrial packaging.
+              Cross-laminated wood panels engineered for decades of interior stability, CNC
+              precision and responsible timber yield across furniture, architecture and packaging.
             </p>
 
             <div className="btn-group" style={{ marginBottom: '1.85rem' }}>

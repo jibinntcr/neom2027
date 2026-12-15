@@ -36,7 +36,7 @@ const FOOTER_COLUMNS = [
       { label: 'Manufacturing & Capabilities', href: '/about#manufacturing' },
       { label: 'Partnerships & Roadmap', href: '/partnerships' },
       { label: 'Dealer & Distributor Enquiry', href: '/partnerships#dealer-enquiry' },
-      { label: 'Responsibility', href: '/responsibility' }
+      { label: 'Sustainability & Craft', href: '/sustainability' }
     ]
   },
   {

@@ -77,13 +77,8 @@ const nextConfig = {
         permanent: true
       },
       {
-        source: '/sustainability',
-        destination: '/about',
-        permanent: true
-      },
-      {
         source: '/responsibility',
-        destination: '/about',
+        destination: '/sustainability',
         permanent: true
       }
     ];

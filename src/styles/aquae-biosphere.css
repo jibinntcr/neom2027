@@ -2491,3 +2491,799 @@ h3 em {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* ==========================================================================
+   17. MODERN LANDING BENTO, INFINITE MARQUEE, 4-CARD MATRIX & GATEWAY CARDS
+   ========================================================================== */
+
+/* Keep 6 top-level nav items roomy and never crowded between 1100px–1360px */
+.intl-nav__link {
+  padding: 0.5rem 0.68rem;
+}
+
+/* 17A. Smooth Infinite Specification Marquee */
+.aq-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #041216;
+  border-bottom: 1px solid rgba(117, 206, 186, 0.2);
+  padding-block: 0.78rem;
+  user-select: none;
+}
+
+.aq-marquee__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 2.25rem;
+  animation: aqMarqueeScroll 38s linear infinite;
+}
+
+.aq-marquee:hover .aq-marquee__track {
+  animation-play-state: paused;
+}
+
+.aq-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--neom-font-mono);
+  font-size: 0.71rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(238, 246, 243, 0.78);
+  white-space: nowrap;
+}
+
+.aq-marquee__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--neom-hi);
+  box-shadow: 0 0 8px var(--neom-hi);
+}
+
+@keyframes aqMarqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aq-marquee__track {
+    animation: none;
+  }
+}
+
+/* 17B. Asymmetric 3-Card Interactive Bento Grid */
+.aq-bento-section,
+.aq-clean-section {
+  padding-block: clamp(3.25rem, 5.2vw, 4.75rem);
+}
+
+.aq-bento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
+  grid-template-rows: auto auto;
+  gap: 1.2rem;
+}
+
+.aq-bento-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(117, 206, 186, 0.24);
+  background: rgba(7, 26, 31, 0.78);
+  padding: clamp(1.35rem, 2.4vw, 1.85rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  transition: transform 280ms var(--neom-ease-out), border-color 260ms ease, box-shadow 280ms ease;
+}
+
+.aq-bento-card:hover {
+  border-color: rgba(117, 206, 186, 0.52);
+  box-shadow: 0 24px 52px -24px rgba(0, 0, 0, 0.68);
+}
+
+.aq-bento-card--story {
+  grid-row: 1 / span 2;
+  min-height: 460px;
+  padding: clamp(1.5rem, 2.8vw, 2.2rem);
+}
+
+.aq-bento-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92) brightness(0.84);
+  transition: transform 720ms var(--neom-ease-out);
+  pointer-events: none;
+}
+
+.aq-bento-card--story:hover .aq-bento-card__bg {
+  transform: scale(1.035);
+}
+
+.aq-bento-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 16, 20, 0.56) 0%,
+    rgba(4, 16, 20, 0.22) 34%,
+    rgba(4, 16, 20, 0.86) 72%,
+    rgba(4, 16, 20, 0.96) 100%
+  );
+  pointer-events: none;
+}
+
+.aq-bento-card__top,
+.aq-bento-card__bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.aq-bento-card__top,
+.aq-bento-card__head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.aq-bento-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(5, 22, 26, 0.82);
+  border: 1px solid rgba(117, 206, 186, 0.36);
+  color: var(--neom-ink-light);
+  font-family: var(--neom-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.aq-bento-pill--mint {
+  background: rgba(12, 70, 59, 0.78);
+  border-color: var(--neom-mint);
+  color: var(--neom-mint);
+}
+
+.aq-bento-kpi,
+.aq-bento-sdg {
+  font-family: var(--neom-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--neom-mint);
+}
+
+.aq-bento-card__copy {
+  margin: 0 0 1.25rem;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: rgba(238, 246, 243, 0.84);
+  max-width: 48ch;
+}
+
+.aq-bento-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+/* Bento Tile 2: Interactive STARWOOD Switcher */
+.aq-bento-card--starwood {
+  background: linear-gradient(155deg, rgba(12, 70, 59, 0.62) 0%, rgba(5, 22, 26, 0.92) 100%);
+}
+
+.aq-bento-logo-chip {
+  background: #ffffff;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.aq-bento-logo-chip img {
+  height: 20px;
+  width: auto;
+}
+
+.aq-tier-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.28rem;
+  border-radius: 12px;
+  background: rgba(4, 16, 20, 0.65);
+  border: 1px solid rgba(117, 206, 186, 0.2);
+}
+
+.aq-tier-tab {
+  min-height: 34px;
+  padding: 0.32rem 0.5rem;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: rgba(238, 246, 243, 0.72);
+  font-family: var(--neom-font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.aq-tier-tab:hover {
+  color: #ffffff;
+}
+
+.aq-tier-tab.is-active {
+  background: var(--neom-mint);
+  color: var(--neom-mint-ink);
+}
+
+.aq-tier-preview__title {
+  font-family: var(--neom-font-heading);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--neom-ink-light);
+  margin: 0.2rem 0 0.3rem;
+}
+
+.aq-tier-preview__desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(238, 246, 243, 0.76);
+}
+
+/* Bento Tile 3: Sustainability & Craft Gateway */
+.aq-bento-card--sust {
+  background: linear-gradient(155deg, rgba(6, 28, 34, 0.94) 0%, rgba(12, 70, 59, 0.42) 100%);
+}
+
+.aq-bento-sust__title {
+  font-family: var(--neom-font-heading);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--neom-ink-light);
+  margin: 0 0 0.35rem;
+}
+
+.aq-bento-sust__desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(238, 246, 243, 0.74);
+}
+
+.aq-bento-sust__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(4, 16, 20, 0.56);
+  border: 1px solid rgba(117, 206, 186, 0.18);
+}
+
+.aq-bento-sust__metrics strong {
+  display: block;
+  font-family: var(--neom-font-mono);
+  font-size: 0.9rem;
+  color: var(--neom-mint);
+}
+
+.aq-bento-sust__metrics span {
+  font-size: 0.68rem;
+  color: rgba(238, 246, 243, 0.66);
+}
+
+/* 17C. Clean 4-Card Visual Product Matrix */
+.aq-clean-products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.aq-prod-tile {
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 260ms var(--neom-ease-out), box-shadow 260ms ease, border-color 240ms ease;
+}
+
+.aq-prod-tile:hover {
+  transform: translateY(-4px);
+}
+
+.aq-prod-tile__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #c5dad0;
+}
+
+.aq-prod-tile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 600ms var(--neom-ease-out);
+}
+
+.aq-prod-tile:hover .aq-prod-tile__media img {
+  transform: scale(1.045);
+}
+
+.aq-prod-tile__body {
+  padding: 1.15rem 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.aq-prod-tile__tag {
+  font-family: var(--neom-font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--neom-forest);
+  margin-bottom: 0.35rem;
+}
+
+.aq-prod-tile__title {
+  font-family: var(--neom-font-heading);
+  font-size: 1.16rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+  color: var(--neom-ink);
+}
+
+.aq-prod-tile__desc {
+  margin: 0 0 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.52;
+  color: var(--neom-muted);
+  flex: 1;
+}
+
+.aq-prod-tile__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--neom-hairline);
+}
+
+/* 17D. 2-Card Interactive Deep-Dive Gateway */
+.aq-gateway-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.aq-gateway-card {
+  position: relative;
+  min-height: 290px;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(117, 206, 186, 0.3);
+  background: #05161a;
+  box-shadow: 0 22px 48px -26px rgba(5, 22, 26, 0.45);
+  transition: transform 280ms var(--neom-ease-out), border-color 260ms ease, box-shadow 280ms ease;
+}
+
+.aq-gateway-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--neom-mint);
+  box-shadow: 0 28px 58px -24px rgba(5, 22, 26, 0.62);
+}
+
+.aq-gateway-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) brightness(0.75);
+  transition: transform 700ms var(--neom-ease-out);
+  pointer-events: none;
+}
+
+.aq-gateway-card:hover .aq-gateway-card__bg {
+  transform: scale(1.045);
+}
+
+.aq-gateway-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 16, 20, 0.52) 0%,
+    rgba(4, 16, 20, 0.25) 36%,
+    rgba(4, 16, 20, 0.88) 76%,
+    rgba(4, 16, 20, 0.96) 100%
+  );
+  pointer-events: none;
+}
+
+.aq-gateway-card__top,
+.aq-gateway-card__bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.aq-gateway-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.aq-gateway-card__arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(117, 206, 186, 0.16);
+  border: 1px solid rgba(117, 206, 186, 0.45);
+  color: var(--neom-mint);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.aq-gateway-card:hover .aq-gateway-card__arrow {
+  background: var(--neom-mint);
+  color: var(--neom-mint-ink);
+  transform: translate(2px, -2px);
+}
+
+.aq-gateway-card__title {
+  font-family: var(--neom-font-heading);
+  font-size: clamp(1.2rem, 1.8vw, 1.48rem);
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--neom-ink-light);
+  margin: 0 0 0.85rem;
+  max-width: 34ch;
+}
+
+.aq-gateway-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.aq-gateway-card__chips span {
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(238, 246, 243, 0.1);
+  border: 1px solid rgba(117, 206, 186, 0.28);
+  color: rgba(238, 246, 243, 0.9);
+  font-family: var(--neom-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(6px);
+}
+
+/* ==========================================================================
+   18. DEDICATED /SUSTAINABILITY PAGE — INTERACTIVE IMPACT EXPLORER & ROADMAP
+   ========================================================================== */
+
+.aq-impact-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.aq-impact-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.aq-impact-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: 16px;
+  background: var(--neom-white);
+  border: 1px solid rgba(12, 70, 59, 0.18);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 220ms ease, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.aq-impact-tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--neom-forest);
+}
+
+.aq-impact-tab.is-active {
+  background: linear-gradient(150deg, #0c463b 0%, #062620 100%);
+  border-color: var(--neom-mint);
+  box-shadow: 0 18px 36px -20px rgba(6, 38, 32, 0.55);
+}
+
+.aq-impact-tab__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aq-impact-tab__code {
+  font-family: var(--neom-font-display);
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--neom-forest);
+}
+
+.aq-impact-tab.is-active .aq-impact-tab__code {
+  color: var(--neom-mint);
+}
+
+.aq-impact-tab__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(12, 70, 59, 0.1);
+  color: var(--neom-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aq-impact-tab.is-active .aq-impact-tab__icon {
+  background: rgba(117, 206, 186, 0.18);
+  color: var(--neom-mint);
+}
+
+.aq-impact-tab__title {
+  font-family: var(--neom-font-heading);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--neom-ink);
+}
+
+.aq-impact-tab.is-active .aq-impact-tab__title {
+  color: var(--neom-ink-light);
+}
+
+.aq-impact-tab__tag {
+  font-family: var(--neom-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+  color: var(--neom-muted);
+}
+
+.aq-impact-tab.is-active .aq-impact-tab__tag {
+  color: var(--neom-mint);
+}
+
+.aq-impact-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  background: var(--neom-white);
+  border: 1px solid rgba(12, 70, 59, 0.18);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 52px -30px rgba(7, 38, 31, 0.25);
+}
+
+.aq-impact-stage__media {
+  position: relative;
+  min-height: 380px;
+  background: #061c20;
+  overflow: hidden;
+}
+
+.aq-impact-stage__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aq-impact-stage__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 16, 20, 0.08) 0%, rgba(4, 16, 20, 0.78) 100%);
+  pointer-events: none;
+}
+
+.aq-impact-stage__telemetry {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.15rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: rgba(4, 18, 22, 0.86);
+  border: 1px solid rgba(117, 206, 186, 0.36);
+  backdrop-filter: blur(10px);
+}
+
+.aq-impact-stage__metric {
+  font-family: var(--neom-font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--neom-mint);
+}
+
+.aq-impact-stage__metric-lbl {
+  font-family: var(--neom-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neom-ink-light);
+}
+
+.aq-impact-stage__body {
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.aq-impact-points {
+  list-style: none;
+  margin: 0 0 1.35rem;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.aq-impact-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--neom-ink);
+}
+
+.aq-impact-points li svg {
+  color: var(--neom-forest);
+  flex-shrink: 0;
+  margin-top: 0.16rem;
+}
+
+.aq-impact-stage__footer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--neom-hairline);
+}
+
+.aq-resp-card {
+  border-top: 2.5px solid var(--neom-forest) !important;
+}
+
+.aq-resp-card__boxes {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.aq-resp-box {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: rgba(219, 233, 227, 0.55);
+  border: 1px solid rgba(12, 70, 59, 0.14);
+}
+
+.aq-resp-box--next {
+  background: rgba(12, 70, 59, 0.07);
+  border-left: 2.5px solid var(--neom-forest);
+}
+
+.aq-resp-box__lbl {
+  display: block;
+  font-family: var(--neom-font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  color: var(--neom-forest);
+  margin-bottom: 0.28rem;
+}
+
+.aq-resp-box p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.54;
+  color: var(--neom-ink);
+}
+
+/* Responsive Breakpoints for Bento, Clean Products, Gateways & Explorer */
+@media (max-width: 1120px) {
+  .aq-clean-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aq-impact-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .aq-bento-grid,
+  .aq-gateway-grid,
+  .aq-impact-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aq-bento-card--story {
+    grid-row: auto;
+    min-height: 360px;
+  }
+
+  .aq-impact-stage__media {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .aq-clean-products,
+  .aq-impact-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aq-bento-card--story {
+    min-height: 320px;
+  }
+
+  .aq-bento-card__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(4, 16, 20, 0.62) 0%,
+      rgba(4, 16, 20, 0.52) 38%,
+      rgba(4, 16, 20, 0.9) 76%,
+      rgba(4, 16, 20, 0.97) 100%
+    );
+  }
+
+  .aq-gateway-card {
+    min-height: 235px;
+  }
+
+  .aq-impact-stage__telemetry {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}
