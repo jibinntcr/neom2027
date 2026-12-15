@@ -62,7 +62,7 @@ export default function ExecutiveProfileTemplate({ leader }) {
                 {leader.name}
               </h1>
               <p className="exec-designation">{leader.designationFull}</p>
-              <p className="mono-label" style={{ color: '#E8CDA4', margin: '0 0 1.15rem' }}>
+              <p className="mono-label" style={{ color: 'var(--neom-mint)', margin: '0 0 1.15rem' }}>
                 {leader.focus}
               </p>
               <p className="lead" style={{ color: 'rgba(243, 239, 230, 0.86)', marginBottom: '1.65rem', maxWidth: '60ch' }}>

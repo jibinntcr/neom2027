@@ -146,7 +146,8 @@ export default function Navbar() {
     pathname === '/site-map' ||
     pathname.startsWith('/previews');
   const isSolid = scrolled || isLightTopRoute;
-  const lockupVariant = mobileOpen || !isSolid ? 'dark' : 'light';
+  // Biosphere dark-glass header keeps luminous dark-bg brand lockup crisp at all scroll states
+  const lockupVariant = 'dark';
 
   const renderDropdownItem = (groupKey) => {
     const group = NAV_GROUPS[groupKey];

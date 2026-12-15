@@ -356,7 +356,7 @@ export default function Hero3DShowcase() {
       onPointerLeave={handlePointerLeave}
       ref={stageRef}
     >
-      {/* Subtle Architectural Background Atmosphere */}
+      {/* Biosphere Scientific Background Atmosphere */}
       <div className="hero3d__bg" aria-hidden="true">
         <img
           src="/assets/neom-real/neom-facility-overview.jpg"
@@ -371,33 +371,48 @@ export default function Hero3DShowcase() {
         <div className="hero3d__bg-overlay" />
         <div
           className="hero3d__aura"
-          style={{ background: `radial-gradient(circle, ${preset.glowColor} 0%, rgba(10, 22, 18, 0) 68%)` }}
+          style={{
+            background:
+              'radial-gradient(circle at 68% 44%, rgba(117, 206, 186, 0.24) 0%, rgba(12, 70, 59, 0.28) 36%, rgba(4, 16, 20, 0) 72%)'
+          }}
         />
         <div className="hero3d__grid-lines" />
+
+        {/* Scientific Cyan-Mint Reticle Telemetry Markers (Desktop Atmosphere) */}
+        <div className="aq-hero-reticle aq-hero-reticle--tl">
+          <span className="aq-reticle-mark">+</span>
+          <span className="aq-reticle-text">CORE · 0°/90° CROSS-LAMINATED</span>
+        </div>
+        <div className="aq-hero-reticle aq-hero-reticle--tr">
+          <span className="aq-reticle-mark">+</span>
+          <span className="aq-reticle-text">STEWARDSHIP · SDG 12 · 9 · 15</span>
+        </div>
       </div>
 
       <div className="container hero3d__container">
         <div className="hero3d__layout">
-          {/* LEFT: Editorial Typography & Grade Switcher */}
+          {/* LEFT: Aquae Impact Biosphere Typography & Grade Switcher */}
           <div className="hero3d__copy">
             <span className="hero3d__eyebrow">
-              <Sparkles size={13} aria-hidden="true" />
-              {preset.eyebrow}
+              <span className="aq-live-dot" aria-hidden="true" />
+              <span>FIELD SHEET IN-KL · {preset.eyebrow}</span>
             </span>
 
-            <h1 id="home-hero-heading" className="hero3d__title">
-              Engineering the <em>next generation</em> of wood panels.
+            <h1 id="home-hero-heading" className="hero3d__title aq-hero-disp">
+              <span className="aq-hero-disp__white">ENGINEERED WOOD.</span>
+              <span className="aq-hero-disp__mint">SUSTAINABLE SPACES.</span>
             </h1>
 
             <p className="hero3d__lead">
-              NEOM Panels unites material research, cross-laminated panel engineering and
-              disciplined manufacturing across furniture, interior architecture and industrial
-              packaging.
+              NEOM Panels unites responsible veneer utilization, cross-laminated panel engineering
+              and calibrated manufacturing across long-life furniture, interior architecture and
+              industrial packaging.
             </p>
 
-            <div className="btn-group" style={{ marginBottom: '2rem' }}>
-              <Link href="/products" className="btn btn-light">
-                Explore Panel Solutions
+            <div className="btn-group" style={{ marginBottom: '1.85rem' }}>
+              <Link href="/products" className="btn btn-mint">
+                <span>Explore Panel Solutions</span>
+                <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <Link href="/contact?category=Project+Supply" className="btn btn-outline-light">
                 Discuss a Project
@@ -604,6 +619,16 @@ export default function Hero3DShowcase() {
                 <span>{exploded ? 'Hot-Press Board' : 'Explode Plies'}</span>
               </button>
             </div>
+          </div>
+        </div>
+
+        {/* Scientific Millimeter Ruler & Biosphere Telemetry Footer Bar */}
+        <div className="aq-hero-ruler" aria-hidden="true">
+          <div className="aq-hero-ruler__ticks" />
+          <div className="aq-hero-ruler__meta">
+            <span>FIG. 00 — MULTI-PLY ANATOMY · {preset.name.toUpperCase()}</span>
+            <span>CALIBRATED YIELD · ±0.3 MM TOLERANCE</span>
+            <span>INDIA ORIGIN · LONG-CYCLE TIMBER</span>
           </div>
         </div>
       </div>

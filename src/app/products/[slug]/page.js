@@ -477,7 +477,7 @@ export default async function ProductDetailPage({ params }) {
 
               {/* Preselected Commercial Enquiry Card */}
               <div className="pdp-enquiry-card">
-                <span className="mono-label" style={{ color: '#E8CDA4', display: 'block', marginBottom: '0.45rem' }}>
+                <span className="mono-label" style={{ color: 'var(--neom-mint)', display: 'block', marginBottom: '0.45rem' }}>
                   Preselected Commercial Desk · {product.name}
                 </span>
                 <h3 style={{ color: '#FFFFFF', fontSize: '1.35rem', marginBottom: '0.55rem' }}>

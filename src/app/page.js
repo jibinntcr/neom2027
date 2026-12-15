@@ -1,10 +1,9 @@
 import Link from 'next/link';
-import { Phone, Search } from 'lucide-react';
+import { Phone, Search, ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   COMPANY_INFO,
   PRODUCT_CATALOG,
   STARWOOD_TIERS,
-  PRODUCT_PROCESS_STEPS,
   INDUSTRIES_LIST,
   getWhatsAppHref
 } from '@/lib/neom-data';
@@ -12,16 +11,16 @@ import { getAllPosts } from '@/lib/posts-store';
 import { buildPageMetadata } from '@/lib/seo';
 import ApplicationIndexBrowser from '@/components/ApplicationIndexBrowser';
 import Hero3DShowcase from '@/components/Hero3DShowcase';
-import HeroCinemaSlider from '@/components/HeroCinemaSlider';
 import WhoWeAreEditorial from '@/components/WhoWeAreEditorial';
+import BiosphereProcessAccordion from '@/components/BiosphereProcessAccordion';
 import { WhatsAppIcon } from '@/components/BrandIcons';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = buildPageMetadata({
-  absoluteTitle: 'NEOM Panels | Engineered Wood Panels & Panel Solutions',
+  absoluteTitle: 'NEOM Panels | Engineered Wood Panels & Sustainable Panel Solutions',
   description:
-    'Engineering the next generation of wood panels. NEOM Panels Pvt. Ltd. brings together material research, product development, panel engineering, manufacturing expertise, STARWOOD plywood, NEOM Packing Grade Plywood and contract manufacturing.',
+    'Engineering the next generation of sustainable wood panels. NEOM Panels Pvt. Ltd. brings together responsible timber utilization, material research, panel engineering, STARWOOD plywood, NEOM Packing Grade Plywood and contract manufacturing.',
   path: '/'
 });
 
@@ -39,6 +38,68 @@ const FACE_EDGE_PLATES = {
     alt: 'NEOM Packing Grade Plywood multi-ply sheets beside an assembled wooden packing crate'
   }
 };
+
+const TELEMETRY_STATS = [
+  {
+    num: '04',
+    unit: 'PANEL LINES',
+    label: 'Commercial, Hardwood, STARWOOD & Packing Grade ecosystems'
+  },
+  {
+    num: '07',
+    unit: 'SECTORS',
+    label: 'Furniture, interiors, construction, modular & industrial transit'
+  },
+  {
+    num: '05',
+    unit: 'QC STAGES',
+    label: 'Veneer conditioning, cross-ply bonding, hot-pressing & calibration'
+  },
+  {
+    num: '12·9·15',
+    unit: 'UN SDG ALIGNED',
+    label: 'Responsible yield, precision manufacturing & agro-forestry focus'
+  }
+];
+
+const ESG_MATRIX_CELLS = [
+  {
+    code: 'UN SDG 12',
+    metric: 'SDG 12',
+    title: 'Responsible Consumption & Yield',
+    desc: 'Cross-laminated multi-ply engineering extends furniture service life and reduces premature sheet replacement.'
+  },
+  {
+    code: 'UN SDG 9',
+    metric: 'SDG 9',
+    title: 'Calibrated Industrial Innovation',
+    desc: 'Multi-daylight hydraulic pressing and process verification across own and vetted partner facilities.'
+  },
+  {
+    code: 'UN SDG 15',
+    metric: 'SDG 15',
+    title: 'Agro-Forestry Timber Stewardship',
+    desc: 'Focused utilization of plantation and agro-forestry veneers engineered into high-strength structural cores.'
+  },
+  {
+    code: 'TOLERANCE',
+    metric: '±0.3MM',
+    title: 'Calibrated Thickness Discipline',
+    desc: 'Precision sanding eliminates on-site planing waste and improves CNC sheet Nesting efficiency.'
+  },
+  {
+    code: 'RECOVERY',
+    metric: 'CIRCULAR',
+    title: 'Edge-Trim Waste Segregation',
+    desc: 'Four-side square trimming off-cuts are segregated cleanly across production & conditioning floors.'
+  },
+  {
+    code: 'GOVERNANCE',
+    metric: 'HONESTY',
+    title: 'Transparent Grade Specification',
+    desc: 'Clear application-matched selection so interior, structural and packing grades are never mis-specified.'
+  }
+];
 
 export default async function HomePage() {
   const allPosts = await getAllPosts();
@@ -59,54 +120,76 @@ export default async function HomePage() {
   return (
     <main>
       {/* =====================================================================
-          01. INTERACTIVE 3D EXPLODED WOOD-PANEL HERO
+          01. INTERACTIVE 3D EXPLODED WOOD-PANEL BIOSPHERE HERO
           ===================================================================== */}
       <Hero3DShowcase />
 
       {/* =====================================================================
-          02. BRAND PHILOSOPHY MANIFESTO (ARCHITECTURAL EDITORIAL DOSSIER)
+          01B. 4-COLUMN ANTON BIOSPHERE TELEMETRY STRIP
+          ===================================================================== */}
+      <section className="aq-telemetry-strip" aria-label="NEOM engineering and sustainability metrics">
+        <div className="container">
+          <div className="aq-telemetry-grid">
+            {TELEMETRY_STATS.map((item) => (
+              <div key={item.unit} className="aq-telemetry-cell">
+                <div className="aq-telemetry-top">
+                  <span className="aq-telemetry-num">{item.num}</span>
+                  <span className="aq-telemetry-unit">{item.unit}</span>
+                </div>
+                <p className="aq-telemetry-desc">{item.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          02. BRAND PHILOSOPHY MANIFESTO (DEEP BIOSPHERE LIVING DOSSIER)
           ===================================================================== */}
       <WhoWeAreEditorial />
 
       {/* =====================================================================
-          02B. REFINED 4-SLIDE FACILITY & MATERIAL CINEMA SHOWCASE
-          ===================================================================== */}
-      <HeroCinemaSlider compact />
-
-      {/* =====================================================================
-          03. CURATED MATERIAL PORTFOLIO GALLERY (WARM STONE)
+          03. BOTANICAL SAGE-MINT TOPOGRAPHIC FIELD-SHEET PORTFOLIO
           ===================================================================== */}
       <section
         id="portfolio"
-        className="section section-stone section-border-bottom"
+        className="section band-topopaper"
         aria-labelledby="portfolio-heading"
       >
+        <span className="aq-corner-plus aq-corner-plus--tl" aria-hidden="true">+</span>
+        <span className="aq-corner-plus aq-corner-plus--tr" aria-hidden="true">+</span>
+
         <div className="container">
+          <div className="aq-fig-rule">
+            <span className="aq-fig-rule__code">FIG. 02 — MATERIAL PORTFOLIO · ENGINEERED TIMBER</span>
+            <span className="aq-fig-rule__line" aria-hidden="true" />
+            <span className="aq-fig-rule__tag">04 CORE SYSTEMS</span>
+          </div>
+
           <div className="section-header portfolio-header">
             <div className="section-header-copy">
-              <span className="eyebrow">Material Portfolio</span>
-              <h2 id="portfolio-heading" className="display-lg" style={{ marginBottom: '0.65rem' }}>
-                Engineered panels for furniture, <em>interiors</em> &amp; packaging.
+              <h2 id="portfolio-heading" className="aq-poppins-h2" style={{ marginBottom: '0.65rem' }}>
+                One ecosystem. Four engineered panel lines.
               </h2>
-              <p className="body-muted" style={{ margin: 0, maxWidth: '58ch' }}>
-                Inspect each panel line by face veneer, multi-ply core construction and intended
-                commercial application.
+              <p className="body-muted" style={{ margin: 0, maxWidth: '60ch' }}>
+                Inspect each sustainable wood panel line by rotary-sanded face veneer, cross-laminated
+                core density and intended architectural or industrial service cycle.
               </p>
             </div>
-            <Link href="/products" className="text-link">
-              View Full Catalogue
-
+            <Link href="/products" className="aq-line-btn">
+              <span>View Full Catalogue</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid-3 portfolio-grid" style={{ marginBottom: '4rem' }}>
+          <div className="grid-3 portfolio-grid" style={{ marginBottom: '3.5rem' }}>
             {corePanelProducts.map((product, idx) => {
               const plate = FACE_EDGE_PLATES[product.id] || {
                 src: product.image,
                 alt: product.imageAlt
               };
               return (
-                <article key={product.id} className="gallery-plate">
+                <article key={product.id} className="gallery-plate aq-paper-card">
                   <Link href={`/products/${product.slug}`} className="gallery-plate-media">
                     <img
                       src={plate.src}
@@ -116,6 +199,7 @@ export default async function HomePage() {
                       loading="eager"
                       decoding="async"
                     />
+                    <span className="aq-plate-tag">SPEC 0{idx + 1}</span>
                   </Link>
 
                   <div className="gallery-plate-body">
@@ -151,25 +235,26 @@ export default async function HomePage() {
             })}
           </div>
 
-          {/* STARWOOD & Engineered Panel Development Architectural Monograph Strip */}
+          {/* STARWOOD & Engineered Panel Development Architectural Monograph Split */}
           <div className="monograph-split">
-            <div className="monograph-panel monograph-panel--dark">
+            <div className="monograph-panel monograph-panel--rainforest">
               <div
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   gap: '1rem',
-                  marginBottom: '1.5rem'
+                  marginBottom: '1.4rem',
+                  flexWrap: 'wrap'
                 }}
               >
-                <span className="eyebrow eyebrow-light" style={{ marginBottom: 0 }}>
-                  Active Brand · NEOM Panels
+                <span className="aq-micro-mint">
+                  ACTIVE BRAND · STRUCTURED TIERS
                 </span>
                 <div
                   style={{
                     background: '#FFFFFF',
-                    padding: '0.4rem 0.78rem',
+                    padding: '0.38rem 0.78rem',
                     borderRadius: '8px',
                     display: 'inline-flex',
                     alignItems: 'center'
@@ -181,17 +266,17 @@ export default async function HomePage() {
                     width={124}
                     height={36}
                     decoding="async"
-                    style={{ height: 28, width: 'auto' }}
+                    style={{ height: 27, width: 'auto' }}
                   />
                 </div>
               </div>
 
-              <h3 className="display-md" style={{ color: 'var(--neom-linen)', marginBottom: '0.75rem' }}>
-                STARWOOD — <em>Three tiers</em> of structured plywood selection.
+              <h3 className="aq-poppins-h3" style={{ color: 'var(--neom-ink-light)', marginBottom: '0.7rem' }}>
+                STARWOOD — Three tiers of calibrated plywood clarity.
               </h3>
-              <p style={{ color: 'rgba(243, 239, 230, 0.72)', marginBottom: '1.75rem', fontSize: '0.94rem' }}>
-                Structured clarity across everyday utility, balanced performance and demanding
-                architectural joinery.
+              <p style={{ color: 'var(--neom-dim-light)', marginBottom: '1.6rem', fontSize: '0.94rem' }}>
+                Eliminating grade guesswork across everyday residential utility, balanced modular
+                performance and demanding architectural millwork.
               </p>
 
               <div className="starwood-tier-strip">
@@ -203,10 +288,9 @@ export default async function HomePage() {
                 ))}
               </div>
 
-              <div className="btn-group" style={{ marginTop: '2rem' }}>
-                <Link href="/products#starwood" className="btn btn-light btn-sm">
+              <div className="btn-group" style={{ marginTop: '1.85rem' }}>
+                <Link href="/products#starwood" className="btn btn-mint btn-sm">
                   Explore STARWOOD Tiers
-
                 </Link>
                 <Link href="/brands/starwoods" className="btn btn-outline-light btn-sm">
                   Brand Overview
@@ -214,21 +298,21 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="monograph-panel monograph-panel--linen">
-              <span className="eyebrow">Custom &amp; Contract Engineering</span>
-              <h3 className="display-md" style={{ marginBottom: '0.75rem' }}>
-                Engineered Panel <em>Development</em> &amp; Contract Manufacturing.
+            <div className="monograph-panel monograph-panel--field">
+              <span className="aq-micro-forest">CUSTOM &amp; CONTRACT ENGINEERING</span>
+              <h3 className="aq-poppins-h3" style={{ marginBottom: '0.75rem', color: 'var(--neom-ink)' }}>
+                Engineered Panel Development &amp; Contract Manufacturing.
               </h3>
-              <p className="body-muted" style={{ marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+              <p className="body-muted" style={{ marginBottom: '1.45rem', fontSize: '0.95rem' }}>
                 For OEM furniture factories, institutional projects and private-label trade partners
-                requiring tailored core constructions, custom press schedules or specialized
+                requiring tailored core densities, custom press schedules or specialized sustainable
                 application grades.
               </p>
 
-              <ul className="check-list" style={{ marginBottom: '2rem' }}>
+              <ul className="check-list" style={{ marginBottom: '1.9rem' }}>
                 <li>
                   <span className="check-list-dot" />
-                  <span>Application-driven core, veneer &amp; bonding formulation</span>
+                  <span>Application-driven core, veneer &amp; low-waste bonding formulation</span>
                 </li>
                 <li>
                   <span className="check-list-dot" />
@@ -243,10 +327,10 @@ export default async function HomePage() {
               <div className="btn-group">
                 <Link href="/products#engineered-panel-development" className="btn btn-primary btn-sm">
                   Development Scope
-
                 </Link>
-                <Link href="/partnerships" className="text-link" style={{ marginLeft: '0.35rem' }}>
-                  Partnerships &amp; Growth
+                <Link href="/partnerships" className="aq-line-btn" style={{ marginLeft: '0.35rem' }}>
+                  <span>Partnerships &amp; Growth</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -255,28 +339,33 @@ export default async function HomePage() {
       </section>
 
       {/* =====================================================================
-          04. INDUSTRIES & APPLICATIONS HAIRLINE DIRECTORY (WARM LINEN)
+          04. LUSH RAINFOREST TOPOGRAPHIC INDUSTRIES BAND (#0c463b)
           ===================================================================== */}
       <section
         id="industries"
-        className="section section-linen section-border-bottom"
+        className="section band-rainforest"
         aria-labelledby="industries-heading"
       >
         <div className="container">
+          <div className="aq-fig-rule aq-fig-rule--dark">
+            <span className="aq-fig-rule__code">FIG. 03 — INDUSTRIES &amp; APPLICATIONS · SECTOR MATRIX</span>
+            <span className="aq-fig-rule__line" aria-hidden="true" />
+            <span className="aq-fig-rule__tag">07 SECTORS</span>
+          </div>
+
           <div className="section-header">
             <div className="section-header-copy">
-              <span className="eyebrow">Industries &amp; Applications</span>
-              <h2 id="industries-heading" className="display-lg" style={{ marginBottom: '0.6rem' }}>
-                Seven sectors shaped by <em>material performance.</em>
+              <h2 id="industries-heading" className="aq-poppins-h2 aq-poppins-h2--light" style={{ marginBottom: '0.6rem' }}>
+                Seven sectors shaped by <span className="aq-mint-span">sustainable performance.</span>
               </h2>
-              <p className="body-muted" style={{ margin: 0 }}>
-                Select an industry below to inspect its application context, or open the dedicated
-                Industries page for full sector details.
+              <p className="aq-light-muted" style={{ margin: 0, maxWidth: '60ch' }}>
+                Select an industry card below to inspect its panel specification context, or open
+                the dedicated Industries directory for full sector schedules.
               </p>
             </div>
-            <Link href="/industries" className="text-link">
-              All Seven Industries
-
+            <Link href="/industries" className="aq-line-btn aq-line-btn--light">
+              <span>All Seven Industries</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
 
@@ -285,136 +374,158 @@ export default async function HomePage() {
       </section>
 
       {/* =====================================================================
-          05. OBSIDIAN FOREST CRAFT, PRESSING & SUPPLY CHAPTER
+          05. DEEP BIOSPHERE 5-STAGE EXPANDING PROCESS ACCORDION
           ===================================================================== */}
       <section
         id="craft"
-        className="section section-obsidian"
+        className="section band-biosphere"
         aria-labelledby="craft-heading"
       >
         <div className="container">
-          <div className="grid-split" style={{ marginBottom: '3.5rem', alignItems: 'end' }}>
+          <div className="aq-fig-rule aq-fig-rule--dark">
+            <span className="aq-fig-rule__code">FIG. 04 — RESPONSIBLE CRAFT &amp; PROCESS DISCIPLINE</span>
+            <span className="aq-fig-rule__line" aria-hidden="true" />
+            <span className="aq-fig-rule__tag">STAGES 01–05</span>
+          </div>
+
+          <div className="grid-split" style={{ marginBottom: '2.5rem', alignItems: 'end' }}>
             <div>
-              <span className="eyebrow eyebrow-light">Manufacturing &amp; Process Discipline</span>
-              <h2 id="craft-heading" className="display-lg" style={{ color: 'var(--neom-linen)', marginBottom: 0 }}>
-                Inside the <em>pressing hall</em> and dispatch floor.
+              <h2 id="craft-heading" className="aq-disp-h2" style={{ marginBottom: 0 }}>
+                <span className="aq-disp-h2__white">FROM RESPONSIBLE VENEER</span>
+                <span className="aq-disp-h2__mint">TO CALIBRATED DISPATCH.</span>
               </h2>
             </div>
             <div>
-              <p style={{ color: 'rgba(243, 239, 230, 0.72)', marginBottom: '1.25rem', fontSize: '0.98rem' }}>
-                Every sheet reflects controlled veneer conditioning, multi-daylight hydraulic
-                hot-pressing and square-trimmed staging across NEOM&apos;s own and partner
-                production lines.
+              <p style={{ color: 'var(--neom-dim-light)', marginBottom: '1.1rem', fontSize: '0.97rem' }}>
+                Every NEOM sheet passes through five verifiable production stages—combining
+                moisture-conditioned veneers, hydraulic hot-pressing and square-trimmed recovery.
               </p>
-              <Link href="/about#manufacturing" className="text-link text-link--light">
-                Explore Manufacturing &amp; Six Capabilities
-
+              <Link href="/about#manufacturing" className="aq-line-btn aq-line-btn--light">
+                <span>Explore Manufacturing &amp; Six Capabilities</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          {/* Borderless Documentary Gallery Triptych */}
-          <div className="obsidian-triptych" style={{ marginBottom: '4rem' }}>
-            <figure className="obsidian-plate obsidian-plate--wide">
-              <div className="obsidian-plate-img">
-                <img
-                  src="/assets/neom-real/neom-hot-press-machinery.jpg"
-                  alt="Multi-daylight hydraulic hot-press line curing adhesive bonds across cross-laminated veneer layers"
-                  width={1376}
-                  height={768}
-                  loading="eager"
-                  fetchPriority="low"
-                  decoding="async"
-                />
-              </div>
-              <figcaption className="obsidian-plate-caption">
-                <span>01 · Hydraulic Hot-Pressing</span>
-                Controlled platen heat and pressure cure the resin bond across cross-laminated
-                veneers for sheet flatness and internal integrity.
-              </figcaption>
-            </figure>
+          <BiosphereProcessAccordion />
+        </div>
+      </section>
 
-            <div className="obsidian-plate-stack">
-              <figure className="obsidian-plate">
-                <div className="obsidian-plate-img">
-                  <img
-                    src="/assets/neom-real/neom-production-stacks.jpg"
-                    alt="Trimmed multi-ply plywood stacks staged in covered warehouse aisles"
-                    width={960}
-                    height={600}
-                    loading="eager"
-                    fetchPriority="low"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption className="obsidian-plate-caption">
-                  <span>02 · Conditioning &amp; Batch Review</span>
-                  Trimmed panel bundles staged flat on level skids prior to thickness verification.
-                </figcaption>
-              </figure>
-
-              <figure className="obsidian-plate">
-                <div className="obsidian-plate-img">
-                  <img
-                    src="/assets/neom-real/neom-dispatch-loading.jpg"
-                    alt="Internal warehouse loading bay and dispatch aisle"
-                    width={960}
-                    height={600}
-                    loading="eager"
-                    fetchPriority="low"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption className="obsidian-plate-caption">
-                  <span>03 · Dispatch Readiness</span>
-                  Protected vehicle loading aligned to workshop, dealer and project delivery windows.
-                </figcaption>
-              </figure>
-            </div>
+      {/* =====================================================================
+          06. ESG & UN SDG SUSTAINABILITY ALIGNMENT MATRIX
+          ===================================================================== */}
+      <section
+        id="sustainability"
+        className="section band-biosphere-alt"
+        aria-labelledby="sustainability-heading"
+      >
+        <div className="container">
+          <div className="aq-fig-rule aq-fig-rule--dark">
+            <span className="aq-fig-rule__code">FIG. 05 — SUSTAINABILITY &amp; CIRCULAR TIMBER STEWARDSHIP</span>
+            <span className="aq-fig-rule__line" aria-hidden="true" />
+            <span className="aq-fig-rule__tag">ESG &amp; UN SDGs</span>
           </div>
 
-          {/* 5-Stage Architectural Process Strip */}
-          <div className="process-flow process-flow--dark" aria-label="NEOM Panels five-stage process">
-            {PRODUCT_PROCESS_STEPS.map((st) => (
-              <div key={st.step} className="process-step">
-                <span className="process-step-num">Stage {st.step}</span>
-                <h3 className="process-step-title">{st.label}</h3>
-                <p className="process-step-desc">{st.desc}</p>
+          <div className="aq-esg-layout">
+            <div className="aq-esg-copy">
+              <h2 id="sustainability-heading" className="aq-poppins-h2 aq-poppins-h2--light">
+                Built to support <span className="aq-mint-span">sustainable architecture</span> &amp; responsible procurement.
+              </h2>
+              <p className="aq-light-muted" style={{ marginBottom: '1.75rem' }}>
+                In engineered wood, true sustainability comes from maximizing structural yield per
+                log, eliminating premature furniture failure and maintaining strict process
+                discipline across pressing and trimming lines.
+              </p>
+
+              <div className="aq-esg-pillars">
+                <div className="aq-esg-pillar">
+                  <span className="aq-esg-pillar__num">01</span>
+                  <div>
+                    <h3 className="aq-esg-pillar__title">Agro-Forestry &amp; Veneer Yield Discipline</h3>
+                    <p className="aq-esg-pillar__desc">
+                      Rotary-peeled plantation and agro-forestry timber engineered into balanced
+                      0°/90° cores that deliver decades of interior stability.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="aq-esg-pillar">
+                  <span className="aq-esg-pillar__num">02</span>
+                  <div>
+                    <h3 className="aq-esg-pillar__title">Calibrated Accuracy &amp; Off-Cut Circularity</h3>
+                    <p className="aq-esg-pillar__desc">
+                      Tight thickness calibration reduces workshop sanding dust and waste, while
+                      factory edge-trim streams are segregated for downstream recovery.
+                    </p>
+                  </div>
+                </div>
               </div>
-            ))}
+
+              <div className="btn-group" style={{ marginTop: '2rem' }}>
+                <Link href="/responsibility" className="btn btn-mint btn-sm">
+                  <span>Our Responsibility Framework</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+                <Link href="/materials-intelligence" className="aq-line-btn aq-line-btn--light">
+                  <span>Material Specification Guides</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="aq-esg-matrix" aria-label="Sustainability and UN SDG alignment matrix">
+              {ESG_MATRIX_CELLS.map((cell) => (
+                <div key={cell.code} className="aq-esg-cell">
+                  <div className="aq-esg-cell__top">
+                    <span className="aq-esg-cell__code">{cell.code}</span>
+                    <span className="aq-esg-cell__plus" aria-hidden="true">+</span>
+                  </div>
+                  <div className="aq-esg-cell__metric">{cell.metric}</div>
+                  <h3 className="aq-esg-cell__title">{cell.title}</h3>
+                  <p className="aq-esg-cell__desc">{cell.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          06. MATERIALS INTELLIGENCE EDITORIAL & CLOSING INVITATION
+          07. BOTANICAL FIELD-SHEET MATERIALS INTELLIGENCE & JOURNAL
           ===================================================================== */}
       <section
         id="intelligence"
-        className="section section-linen section-border-bottom"
+        className="section band-topopaper band-topopaper--light"
         aria-labelledby="intelligence-heading"
       >
         <div className="container">
+          <div className="aq-fig-rule">
+            <span className="aq-fig-rule__code">FIG. 06 — MATERIALS INTELLIGENCE &amp; FIELD NOTES</span>
+            <span className="aq-fig-rule__line" aria-hidden="true" />
+            <span className="aq-fig-rule__tag">TECHNICAL LIBRARY</span>
+          </div>
+
           <div className="section-header">
             <div className="section-header-copy">
-              <span className="eyebrow">Materials Intelligence &amp; Journal</span>
-              <h2 id="intelligence-heading" className="display-lg" style={{ marginBottom: '0.5rem' }}>
-                Technical notes for <em>informed</em> specification.
+              <h2 id="intelligence-heading" className="aq-poppins-h2" style={{ marginBottom: '0.5rem' }}>
+                Technical notes for informed specification.
               </h2>
             </div>
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-              <Link href="/materials-intelligence" className="text-link">
-                Materials Intelligence
+              <Link href="/materials-intelligence" className="aq-line-btn">
+                <span>Materials Intelligence</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
-              <Link href="/blog" className="text-link">
-                Company Blog
+              <Link href="/blog" className="aq-line-btn">
+                <span>Company Blog</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
             </div>
           </div>
 
           <div className="journal-editorial-grid">
             {leadGuide && (
-              <article className="editorial-lead-card journal-lead-card">
+              <article className="editorial-lead-card journal-lead-card aq-paper-card">
                 <Link href={`/materials-intelligence/${leadGuide.slug}`} className="journal-lead-card__media">
                   <img
                     src="/assets/neom-edu/mi-plywood-anatomy.jpg"
@@ -442,8 +553,9 @@ export default async function HomePage() {
                     <Link href={`/materials-intelligence/${leadGuide.slug}`} className="btn btn-primary btn-sm">
                       Read Guide
                     </Link>
-                    <Link href="/resources" className="text-link">
-                      Technical Resources
+                    <Link href="/resources" className="aq-line-btn">
+                      <span>Technical Resources</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -452,7 +564,7 @@ export default async function HomePage() {
 
             <div className="editorial-list journal-editorial-list">
               {recentPosts.map((post, i) => (
-                <article key={post.slug} className="editorial-list-item journal-editorial-item">
+                <article key={post.slug} className="editorial-list-item journal-editorial-item aq-paper-card">
                   <div className="journal-editorial-item__meta">
                     <span className="mono-label" style={{ color: 'var(--neom-muted)' }}>
                       0{i + 1} · {post.category}
@@ -479,27 +591,31 @@ export default async function HomePage() {
       </section>
 
       {/* =====================================================================
-          07. MINIMALIST CLOSING ENQUIRY INVITATION
+          08. BIOSPHERE RAINFOREST CLOSING ENQUIRY INVITATION
           ===================================================================== */}
-      <section className="section section-forest" aria-labelledby="closing-heading">
+      <section className="section band-rainforest-cta" aria-labelledby="closing-heading">
         <div className="container">
           <div className="grid-split" style={{ alignItems: 'center', gap: '2.5rem' }}>
             <div>
-              <span className="eyebrow eyebrow-light">Start a Conversation</span>
-              <h2 id="closing-heading" className="display-lg" style={{ color: 'var(--neom-linen)', marginBottom: '0.75rem' }}>
-                Specify your next <em>panel requirement</em> with our team.
+              <span className="aq-micro-mint" style={{ display: 'inline-block', marginBottom: '0.85rem' }}>
+                START A PROJECT CONVERSATION
+              </span>
+              <h2 id="closing-heading" className="aq-disp-h2" style={{ marginBottom: '0.85rem' }}>
+                <span className="aq-disp-h2__white">SPECIFY RESPONSIBLY.</span>
+                <span className="aq-disp-h2__mint">BUILD FOR DECADES.</span>
               </h2>
-              <p style={{ color: 'rgba(243, 239, 230, 0.74)', margin: 0, maxWidth: '52ch' }}>
-                Share your application, nominal thickness, quantity and delivery city. Product
-                availability, dimensions and dispatch timelines are confirmed directly per enquiry.
+              <p style={{ color: 'var(--neom-dim-light)', margin: 0, maxWidth: '54ch' }}>
+                Share your application, nominal thickness, sheet volume and delivery city. Panel
+                grade availability, dimensions and dispatch timelines are confirmed directly per
+                enquiry.
               </p>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', alignItems: 'flex-start' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem', alignItems: 'flex-start' }}>
               <div className="btn-group">
-                <Link href="/contact?category=Project+Supply" className="btn btn-light">
-                  Project Supply Enquiry
-
+                <Link href="/contact?category=Project+Supply" className="btn btn-mint">
+                  <span>Project Supply Enquiry</span>
+                  <ArrowRight size={15} aria-hidden="true" />
                 </Link>
                 <Link href="/track-enquiry" className="btn btn-outline-light">
                   <Search size={14} />
@@ -507,9 +623,9 @@ export default async function HomePage() {
                 </Link>
               </div>
               <div className="btn-group">
-                <a href={COMPANY_INFO.phoneHref} className="text-link text-link--light">
+                <a href={COMPANY_INFO.phoneHref} className="aq-line-btn aq-line-btn--light">
                   <Phone size={14} />
-                  {COMPANY_INFO.phoneDisplay}
+                  <span>{COMPANY_INFO.phoneDisplay}</span>
                 </a>
                 <a
                   href={getWhatsAppHref('Hello NEOM Panels, I would like to discuss a panel requirement.')}

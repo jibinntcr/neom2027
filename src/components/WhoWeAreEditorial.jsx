@@ -46,24 +46,30 @@ export default function WhoWeAreEditorial() {
   return (
     <section
       id="philosophy"
-      className="section section-linen section-border-bottom who-editorial"
+      className="section band-biosphere who-editorial"
       aria-labelledby="philosophy-heading"
     >
       <div className="container">
-        {/* Asymmetric Editorial Masthead */}
+        <div className="aq-fig-rule aq-fig-rule--dark">
+          <span className="aq-fig-rule__code">FIG. 01 — MATERIAL STEWARDSHIP &amp; PANEL SCIENCE</span>
+          <span className="aq-fig-rule__line" aria-hidden="true" />
+          <span className="aq-fig-rule__tag">DISCIPLINE 01–03</span>
+        </div>
+
+        {/* Asymmetric Biosphere Editorial Masthead */}
         <div className="who-masthead">
           <div className="who-masthead__title">
-            <span className="eyebrow">Who We Are</span>
-            <h2 id="philosophy-heading" className="who-heading">
-              Beyond products. Built around <em>panel expertise.</em>
+            <h2 id="philosophy-heading" className="aq-disp-h2">
+              <span className="aq-disp-h2__white">TODAY ONLY THE SURFACE IS SEEN.</span>
+              <span className="aq-disp-h2__mint">NEOM ENGINEERS EVERY LAYER WITHIN.</span>
             </h2>
           </div>
 
           <div className="who-masthead__lead">
             <p className="lead who-lead-copy">
               NEOM Panels Pvt. Ltd. is an India-origin engineered wood panel company built around
-              material knowledge, disciplined manufacturing coordination and long-term industry
-              partnerships.
+              responsible timber yield, calibrated multi-ply science and long-term sustainable
+              manufacturing partnerships.
             </p>
           </div>
         </div>
@@ -145,13 +151,11 @@ export default function WhoWeAreEditorial() {
             </div>
 
             <div className="who-actions">
-              <Link href="/about" className="btn btn-dark who-actions__primary">
+              <Link href="/about" className="btn btn-mint who-actions__primary">
                 About NEOM Panels
-
               </Link>
-              <Link href="/leadership" className="who-actions__secondary">
-                Management &amp; Leadership
-
+              <Link href="/responsibility" className="who-actions__secondary">
+                Sustainability &amp; Responsibility
               </Link>
             </div>
           </div>

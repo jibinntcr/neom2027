@@ -1,5 +1,6 @@
 import './globals.css';
 import './architectural-ui.css';
+import '../styles/aquae-biosphere.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import NeomAssistant from '@/components/NeomAssistant';
@@ -19,7 +20,7 @@ import {
 } from '@/lib/seo';
 
 export const viewport = {
-  themeColor: '#0A1612',
+  themeColor: '#051318',
   width: 'device-width',
   initialScale: 1
 };
@@ -109,7 +110,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
         />
       </head>
       <body>

@@ -1,0 +1,1725 @@
+/* ==========================================================================
+   NEOM PANELS PVT. LTD. — AQUAE IMPACT BIOSPHERE SUSTAINABILITY DESIGN SYSTEM
+   Deep Biosphere Midnight (#051318) · Lush Rainforest Topographic Emerald (#0c463b)
+   Botanical Field-Sheet Paper (#dbe9e3 / #e7f2ed) · Scientific Mint (#75ceba / #00ffd4)
+   Typography: Anton (Display) · Poppins (Headings/Nav) · Inter (Body) · IBM Plex Mono
+   ========================================================================== */
+
+:root {
+  --aq-topo-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none'%3E%3Cpath d='M-60 140C60 70 190 95 290 165C390 235 510 215 700 120' stroke='%2375ceba' stroke-opacity='0.11' stroke-width='1'/%3E%3Cpath d='M-60 220C80 145 215 170 315 240C415 310 530 295 700 200' stroke='%2375ceba' stroke-opacity='0.09' stroke-width='1'/%3E%3Cpath d='M-60 310C95 235 235 255 340 325C445 395 545 375 700 285' stroke='%2375ceba' stroke-opacity='0.07' stroke-width='1'/%3E%3Cellipse cx='500' cy='470' rx='210' ry='115' transform='rotate(-14 500 470)' stroke='%2375ceba' stroke-opacity='0.09' stroke-width='1'/%3E%3Cellipse cx='500' cy='470' rx='145' ry='76' transform='rotate(-14 500 470)' stroke='%2375ceba' stroke-opacity='0.11' stroke-width='1'/%3E%3Cellipse cx='500' cy='470' rx='82' ry='42' transform='rotate(-14 500 470)' stroke='%2300ffd4' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E");
+  --aq-topo-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none'%3E%3Cpath d='M-60 130C70 60 205 90 305 160C405 230 520 210 700 115' stroke='%230c463b' stroke-opacity='0.085' stroke-width='1'/%3E%3Cpath d='M-60 215C85 140 225 165 325 235C425 305 540 290 700 195' stroke='%230c463b' stroke-opacity='0.07' stroke-width='1'/%3E%3Cellipse cx='510' cy='470' rx='220' ry='120' transform='rotate(-12 510 470)' stroke='%230c463b' stroke-opacity='0.075' stroke-width='1'/%3E%3Cellipse cx='510' cy='470' rx='150' ry='80' transform='rotate(-12 510 470)' stroke='%230c463b' stroke-opacity='0.09' stroke-width='1'/%3E%3Cellipse cx='510' cy='470' rx='84' ry='44' transform='rotate(-12 510 470)' stroke='%230c463b' stroke-opacity='0.11' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* 1. Global Typography Harmonization */
+body {
+  font-family: var(--neom-font-sans);
+  background-color: var(--neom-linen);
+  color: var(--neom-ink);
+}
+
+h1,
+h2,
+h3,
+h4,
+.display-xl,
+.display-lg,
+.display-md,
+.page-hero-title,
+.corp-section-title,
+.page-title,
+.pdp-hero__title,
+.pdp-section-title {
+  font-family: var(--neom-font-heading);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+h1 em,
+h2 em,
+h3 em {
+  font-family: var(--neom-font-heading);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--neom-forest);
+}
+
+.page-hero h1 em,
+.page-hero h2 em,
+.pdp-hero h1 em,
+.section-forest h1 em,
+.section-forest h2 em,
+.section-forest h3 em,
+.section-forest-dark h1 em,
+.section-forest-dark h2 em,
+.section-obsidian h1 em,
+.section-obsidian h2 em,
+.band-biosphere h1 em,
+.band-biosphere h2 em,
+.band-rainforest h1 em,
+.band-rainforest h2 em {
+  color: var(--neom-mint);
+}
+
+.mono-label,
+.eyebrow,
+.breadcrumb-bar,
+.pdp-hero__code {
+  font-family: var(--neom-font-mono);
+}
+
+/* 2. Signature Aquae Display & Heading Utilities */
+.aq-hero-disp {
+  font-family: var(--neom-font-display) !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.85rem, 5.4vw, 5.15rem) !important;
+  line-height: 0.93 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase;
+  max-width: none !important;
+  margin: 0 0 1.25rem !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.06em;
+}
+
+.aq-hero-disp__white {
+  color: var(--neom-ink-light);
+  display: block;
+}
+
+.aq-hero-disp__mint {
+  color: var(--neom-mint);
+  display: block;
+}
+
+.aq-disp-h2 {
+  font-family: var(--neom-font-display);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 4vw, 3.65rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.06em;
+}
+
+.aq-disp-h2__white {
+  color: var(--neom-ink-light);
+  display: block;
+}
+
+.aq-disp-h2__mint {
+  color: var(--neom-mint);
+  display: block;
+}
+
+.aq-poppins-h2 {
+  font-family: var(--neom-font-heading);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 2.9vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: var(--neom-ink);
+}
+
+.aq-poppins-h2--light {
+  color: var(--neom-ink-light);
+}
+
+.aq-poppins-h3 {
+  font-family: var(--neom-font-heading);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 1.85vw, 1.65rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.aq-mint-span {
+  color: var(--neom-mint);
+}
+
+.aq-light-muted {
+  color: var(--neom-dim-light);
+  font-size: 0.98rem;
+  line-height: 1.66;
+}
+
+.aq-micro-mint {
+  font-family: var(--neom-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neom-mint);
+}
+
+.aq-micro-forest {
+  font-family: var(--neom-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neom-forest);
+  display: inline-block;
+  margin-bottom: 0.85rem;
+}
+
+.aq-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--neom-hi);
+  box-shadow: 0 0 10px var(--neom-hi);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* 3. Signature FIG. 0X — Scientific Section Header Rule */
+.aq-fig-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-family: var(--neom-font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neom-forest);
+}
+
+.aq-fig-rule__line {
+  flex: 1;
+  height: 1px;
+  background: rgba(12, 70, 59, 0.24);
+  min-width: 24px;
+}
+
+.aq-fig-rule__tag {
+  color: var(--neom-muted);
+  white-space: nowrap;
+}
+
+.aq-fig-rule--dark {
+  color: var(--neom-mint);
+}
+
+.aq-fig-rule--dark .aq-fig-rule__line {
+  background: var(--neom-hairline-mint);
+}
+
+.aq-fig-rule--dark .aq-fig-rule__tag {
+  color: rgba(238, 246, 243, 0.58);
+}
+
+/* 4. Alternating Biosphere, Rainforest & Botanical Field-Sheet Bands */
+.band-biosphere,
+.section-obsidian {
+  position: relative;
+  background-color: var(--neom-obsidian);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 80% 15%, rgba(12, 70, 59, 0.34) 0%, rgba(5, 19, 24, 0) 70%),
+    var(--aq-topo-dark);
+  background-size: 100% 100%, 640px 640px;
+  color: var(--neom-ink-light);
+  border-bottom: 1px solid rgba(117, 206, 186, 0.16);
+}
+
+.band-biosphere-alt {
+  position: relative;
+  background-color: #06181f;
+  background-image:
+    linear-gradient(to right, rgba(117, 206, 186, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(117, 206, 186, 0.04) 1px, transparent 1px),
+    radial-gradient(ellipse 60% 60% at 16% 50%, rgba(12, 70, 59, 0.32) 0%, rgba(6, 24, 31, 0) 72%);
+  background-size: 64px 64px, 64px 64px, 100% 100%;
+  color: var(--neom-ink-light);
+  border-bottom: 1px solid rgba(117, 206, 186, 0.18);
+}
+
+.band-rainforest,
+.section-forest {
+  position: relative;
+  background-color: var(--neom-forest);
+  background-image:
+    radial-gradient(ellipse 75% 60% at 15% 15%, rgba(117, 206, 186, 0.16) 0%, rgba(12, 70, 59, 0) 65%),
+    linear-gradient(180deg, #0c463b 0%, #09372e 100%),
+    var(--aq-topo-dark);
+  background-blend-mode: screen, normal, normal;
+  color: var(--neom-ink-light);
+  border-bottom: 1px solid rgba(117, 206, 186, 0.24);
+}
+
+.band-rainforest-cta {
+  position: relative;
+  background-color: #08352c;
+  background-image:
+    var(--aq-topo-dark),
+    radial-gradient(ellipse 70% 70% at 82% 50%, rgba(117, 206, 186, 0.2) 0%, rgba(5, 19, 24, 0) 68%),
+    linear-gradient(135deg, #0c463b 0%, #072922 58%, #041216 100%);
+  background-size: 600px 600px, 100% 100%, 100% 100%;
+  color: var(--neom-ink-light);
+  border-top: 1px solid rgba(117, 206, 186, 0.26);
+}
+
+.band-topopaper,
+.section-linen,
+.section-ivory,
+.bg-warm-ivory {
+  position: relative;
+  background-color: var(--neom-linen);
+  background-image:
+    var(--aq-topo-paper),
+    linear-gradient(to right, rgba(12, 70, 59, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 70, 59, 0.038) 1px, transparent 1px);
+  background-size: 640px 640px, 56px 56px, 56px 56px;
+  color: var(--neom-ink);
+  border-bottom: 1px solid var(--neom-hairline);
+}
+
+.band-topopaper--light,
+.section-stone,
+.section-ivory-deep {
+  background-color: var(--neom-stone);
+  background-image: var(--aq-topo-paper);
+  background-size: 640px 640px;
+  color: var(--neom-ink);
+}
+
+.aq-corner-plus {
+  position: absolute;
+  font-family: var(--neom-font-mono);
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(12, 70, 59, 0.42);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.aq-corner-plus--tl {
+  top: 1.15rem;
+  left: 1.35rem;
+}
+
+.aq-corner-plus--tr {
+  top: 1.15rem;
+  right: 1.35rem;
+}
+
+/* 5. Buttons: Signature Mint Pill (.btn-mint), Forest Pill & Underlined Line Button */
+.btn {
+  font-family: var(--neom-font-heading);
+  letter-spacing: 0.04em;
+}
+
+.btn-mint,
+.btn-light,
+.btn-gold {
+  background: var(--neom-mint) !important;
+  color: var(--neom-mint-ink) !important;
+  border: 1px solid #8ce1ce !important;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 12px 26px -10px rgba(0, 255, 212, 0.28) !important;
+}
+
+.btn-mint:hover,
+.btn-light:hover,
+.btn-gold:hover {
+  background: var(--neom-mint-hover) !important;
+  color: #031913 !important;
+  border-color: #b4f2e3 !important;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 16px 32px -10px rgba(117, 206, 186, 0.45) !important;
+}
+
+.btn-primary,
+.btn-dark {
+  background: linear-gradient(180deg, #0e5446 0%, #093a30 100%) !important;
+  color: #eef6f3 !important;
+  border: 1px solid rgba(117, 206, 186, 0.38) !important;
+  box-shadow: 0 10px 24px -10px rgba(7, 38, 31, 0.48) !important;
+}
+
+.btn-primary:hover,
+.btn-dark:hover {
+  background: linear-gradient(180deg, #126656 0%, #0c463b 100%) !important;
+  border-color: var(--neom-mint) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: rgba(246, 251, 249, 0.72);
+  color: var(--neom-ink);
+  border-color: rgba(12, 70, 59, 0.3);
+}
+
+.btn-outline:hover {
+  background: var(--neom-forest);
+  border-color: var(--neom-forest);
+  color: #eef6f3;
+}
+
+.btn-outline-light {
+  background: rgba(117, 206, 186, 0.08);
+  color: var(--neom-ink-light);
+  border-color: rgba(117, 206, 186, 0.42);
+}
+
+.btn-outline-light:hover {
+  background: var(--neom-mint);
+  border-color: var(--neom-mint);
+  color: var(--neom-mint-ink);
+}
+
+.aq-line-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--neom-font-heading);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--neom-ink);
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--neom-forest);
+  transition: color 200ms ease, border-color 200ms ease, gap 200ms ease;
+}
+
+.aq-line-btn:hover {
+  color: var(--neom-forest-mid);
+  border-bottom-color: var(--neom-forest-mid);
+}
+
+.aq-line-btn--light {
+  color: var(--neom-ink-light);
+  border-bottom-color: var(--neom-mint);
+}
+
+.aq-line-btn--light:hover {
+  color: var(--neom-mint);
+  border-bottom-color: var(--neom-hi);
+}
+
+/* 6. Floating Biosphere Glass Header (Dark Frosted Glass at All Scroll States) */
+.intl-header.is-transparent {
+  background: linear-gradient(180deg, rgba(4, 16, 20, 0.9) 0%, rgba(4, 16, 20, 0.58) 70%, rgba(4, 16, 20, 0) 100%);
+  border-bottom: 1px solid rgba(117, 206, 186, 0.18);
+  color: var(--neom-ink-light);
+}
+
+.intl-header.is-solid {
+  background: rgba(5, 19, 24, 0.9) !important;
+  backdrop-filter: saturate(170%) blur(18px) !important;
+  -webkit-backdrop-filter: saturate(170%) blur(18px) !important;
+  border-bottom: 1px solid rgba(117, 206, 186, 0.22) !important;
+  box-shadow: 0 14px 36px -18px rgba(2, 10, 14, 0.65) !important;
+  color: var(--neom-ink-light) !important;
+}
+
+.intl-nav__link {
+  font-family: var(--neom-font-heading);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.intl-header.is-transparent .intl-nav__link,
+.intl-header.is-solid .intl-nav__link {
+  color: rgba(238, 246, 243, 0.84) !important;
+}
+
+.intl-header.is-transparent .intl-nav__link:hover,
+.intl-header.is-transparent .intl-nav__link.active,
+.intl-header.is-solid .intl-nav__link:hover,
+.intl-header.is-solid .intl-nav__link.active {
+  color: var(--neom-mint) !important;
+}
+
+.intl-nav__link::after,
+.intl-nav__link.active::after {
+  background-color: var(--neom-mint) !important;
+}
+
+.intl-header.is-transparent .intl-search-trigger,
+.intl-header.is-solid .intl-search-trigger {
+  background: rgba(117, 206, 186, 0.08) !important;
+  border: 1px solid rgba(117, 206, 186, 0.26) !important;
+  color: rgba(238, 246, 243, 0.84) !important;
+  box-shadow: none !important;
+}
+
+.intl-header.is-transparent .intl-search-trigger:hover,
+.intl-header.is-solid .intl-search-trigger:hover {
+  background: rgba(117, 206, 186, 0.15) !important;
+  border-color: var(--neom-mint) !important;
+  color: #ffffff !important;
+}
+
+.intl-header.is-transparent .intl-search-kbd,
+.intl-header.is-solid .intl-search-kbd {
+  background: rgba(117, 206, 186, 0.14) !important;
+  border: 1px solid rgba(117, 206, 186, 0.28) !important;
+  color: var(--neom-mint) !important;
+  font-family: var(--neom-font-mono);
+}
+
+.intl-header.is-transparent .intl-header__cta,
+.intl-header.is-solid .intl-header__cta {
+  background: var(--neom-mint) !important;
+  border: 1px solid #8ce1ce !important;
+  color: var(--neom-mint-ink) !important;
+  font-family: var(--neom-font-heading);
+  font-weight: 600;
+  box-shadow: 0 8px 20px -8px rgba(117, 206, 186, 0.45) !important;
+}
+
+.intl-header.is-transparent .intl-header__cta:hover,
+.intl-header.is-solid .intl-header__cta:hover {
+  background: var(--neom-mint-hover) !important;
+  border-color: #b4f2e3 !important;
+  color: #031913 !important;
+  transform: translateY(-1px);
+}
+
+.intl-header.is-transparent .mobile-menu-btn,
+.intl-header.is-solid .mobile-menu-btn {
+  border: 1px solid rgba(117, 206, 186, 0.38) !important;
+  color: var(--neom-ink-light) !important;
+  background: rgba(117, 206, 186, 0.08);
+}
+
+.intl-dropdown {
+  background-color: rgba(6, 22, 27, 0.96) !important;
+  backdrop-filter: saturate(160%) blur(20px);
+  -webkit-backdrop-filter: saturate(160%) blur(20px);
+  border: 1px solid rgba(117, 206, 186, 0.24) !important;
+  box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.65) !important;
+}
+
+.intl-dropdown-title {
+  color: var(--neom-ink-light) !important;
+  font-family: var(--neom-font-heading);
+}
+
+.intl-dropdown-sub {
+  color: rgba(238, 246, 243, 0.64) !important;
+}
+
+.intl-dropdown-link:hover {
+  background-color: rgba(117, 206, 186, 0.12) !important;
+}
+
+.intl-dropdown-link:hover .intl-dropdown-title {
+  color: var(--neom-mint) !important;
+}
+
+.mobile-drawer {
+  background-color: var(--neom-deep) !important;
+  background-image: var(--aq-topo-dark);
+  color: var(--neom-ink-light) !important;
+}
+
+.mobile-drawer-link.active {
+  color: var(--neom-mint) !important;
+}
+
+/* 7. Hero3D Biosphere Styling & Scientific Ruler */
+.hero3d {
+  background-color: var(--neom-deep) !important;
+  border-bottom: 1px solid rgba(117, 206, 186, 0.22);
+}
+
+.hero3d__bg-overlay {
+  background:
+    radial-gradient(ellipse 72% 68% at 70% 46%, rgba(12, 70, 59, 0.54) 0%, rgba(4, 16, 20, 0.93) 74%),
+    linear-gradient(180deg, rgba(4, 16, 20, 0.82) 0%, rgba(4, 16, 20, 0.34) 30%, rgba(4, 16, 20, 0.92) 100%) !important;
+}
+
+.hero3d__grid-lines {
+  background-image:
+    var(--aq-topo-dark),
+    linear-gradient(to right, rgba(117, 206, 186, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(117, 206, 186, 0.055) 1px, transparent 1px) !important;
+  background-size: 640px 640px, 64px 64px, 64px 64px !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  opacity: 0.9;
+}
+
+.aq-hero-reticle {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--neom-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(117, 206, 186, 0.65);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.aq-hero-reticle--tl {
+  top: calc(var(--neom-header-height) + 0.9rem);
+  right: 52%;
+}
+
+.aq-hero-reticle--tr {
+  top: calc(var(--neom-header-height) + 0.9rem);
+  right: 4%;
+}
+
+.aq-reticle-mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 255, 212, 0.45);
+  color: var(--neom-hi);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+@media (max-width: 1120px) {
+  .aq-hero-reticle {
+    display: none;
+  }
+}
+
+.hero3d__eyebrow {
+  font-family: var(--neom-font-mono);
+  border-color: rgba(117, 206, 186, 0.36) !important;
+  background: rgba(12, 70, 59, 0.36) !important;
+  color: var(--neom-mint) !important;
+}
+
+.hero3d__lead {
+  color: rgba(238, 246, 243, 0.8) !important;
+}
+
+.hero3d__presets {
+  background: rgba(6, 26, 31, 0.62) !important;
+  border: 1px solid rgba(117, 206, 186, 0.22) !important;
+}
+
+.hero3d__preset-btn {
+  color: rgba(238, 246, 243, 0.78) !important;
+}
+
+.hero3d__preset-btn:hover {
+  background: rgba(117, 206, 186, 0.1) !important;
+  border-color: rgba(117, 206, 186, 0.38) !important;
+}
+
+.hero3d__preset-btn.is-active {
+  background: linear-gradient(135deg, rgba(12, 70, 59, 0.78), rgba(117, 206, 186, 0.16)) !important;
+  border-color: var(--neom-mint) !important;
+  color: #ffffff !important;
+}
+
+.hero3d__preset-code {
+  font-family: var(--neom-font-mono);
+  background: rgba(117, 206, 186, 0.14) !important;
+  color: var(--neom-mint) !important;
+}
+
+.hero3d__preset-btn.is-active .hero3d__preset-code {
+  background: var(--neom-mint) !important;
+  color: var(--neom-mint-ink) !important;
+}
+
+.hero3d__glass-card {
+  background: rgba(5, 22, 26, 0.82) !important;
+  border: 1px solid rgba(117, 206, 186, 0.28) !important;
+}
+
+.hero3d__glass-kicker {
+  font-family: var(--neom-font-mono);
+  color: var(--neom-mint) !important;
+}
+
+.hero3d__pulse-dot {
+  background: var(--neom-hi) !important;
+  box-shadow: 0 0 10px var(--neom-hi) !important;
+}
+
+.hero3d__slab.is-highlighted .hero3d__slab-top {
+  border-color: var(--neom-hi) !important;
+  box-shadow: 0 0 28px rgba(0, 255, 212, 0.28), inset 0 0 18px rgba(117, 206, 186, 0.14) !important;
+}
+
+.hero3d__grade-chip {
+  background: rgba(5, 22, 26, 0.84) !important;
+  border: 1px solid rgba(117, 206, 186, 0.28) !important;
+}
+
+.hero3d__grade-kicker {
+  font-family: var(--neom-font-mono);
+  color: var(--neom-mint) !important;
+}
+
+.hero3d__mode-toggle {
+  background: rgba(12, 70, 59, 0.72) !important;
+  border: 1px solid rgba(117, 206, 186, 0.45) !important;
+  color: var(--neom-ink-light) !important;
+  font-family: var(--neom-font-heading);
+}
+
+.hero3d__mode-toggle:hover {
+  background: var(--neom-mint) !important;
+  border-color: var(--neom-mint) !important;
+  color: var(--neom-mint-ink) !important;
+}
+
+.aq-hero-ruler {
+  margin-top: clamp(1.5rem, 2.8vw, 2.35rem);
+  padding-top: 0.75rem;
+}
+
+.aq-hero-ruler__ticks {
+  width: 100%;
+  height: 8px;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(117, 206, 186, 0.52) 0px,
+      rgba(117, 206, 186, 0.52) 1px,
+      transparent 1px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(117, 206, 186, 0.22) 0px,
+      rgba(117, 206, 186, 0.22) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  border-top: 1px solid rgba(117, 206, 186, 0.24);
+}
+
+.aq-hero-ruler__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.55rem;
+  font-family: var(--neom-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(117, 206, 186, 0.72);
+}
+
+@media (max-width: 768px) {
+  .hero3d__stage-wrap {
+    background: rgba(5, 22, 26, 0.9) !important;
+    border: 1px solid rgba(117, 206, 186, 0.3) !important;
+  }
+
+  .hero3d__mobile-badge {
+    background: rgba(4, 18, 22, 0.86) !important;
+    border-color: rgba(117, 206, 186, 0.45) !important;
+    color: var(--neom-ink-light) !important;
+    font-family: var(--neom-font-mono);
+  }
+
+  .hero3d__mobile-body {
+    background: linear-gradient(180deg, rgba(12, 70, 59, 0.52) 0%, rgba(5, 19, 24, 0.98) 100%) !important;
+  }
+
+  .hero3d__mobile-link {
+    background: var(--neom-mint) !important;
+    border-color: var(--neom-mint) !important;
+    color: var(--neom-mint-ink) !important;
+  }
+
+  .aq-hero-ruler {
+    margin-top: 1rem;
+  }
+
+  .aq-hero-ruler__meta span:nth-child(2),
+  .aq-hero-ruler__meta span:nth-child(3) {
+    display: none;
+  }
+}
+
+/* 8. 4-Column Anton Biosphere Telemetry Strip */
+.aq-telemetry-strip {
+  background-color: #06181e;
+  border-bottom: 1px solid rgba(117, 206, 186, 0.22);
+  padding-block: clamp(1.6rem, 2.8vw, 2.35rem);
+}
+
+.aq-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.aq-telemetry-cell {
+  padding: 0.4rem 1.5rem;
+  border-right: 1px solid rgba(117, 206, 186, 0.22);
+}
+
+.aq-telemetry-cell:first-child {
+  padding-left: 0;
+}
+
+.aq-telemetry-cell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.aq-telemetry-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-bottom: 0.4rem;
+}
+
+.aq-telemetry-num {
+  font-family: var(--neom-font-display);
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 0.95;
+  color: var(--neom-mint);
+  letter-spacing: 0.02em;
+}
+
+.aq-telemetry-unit {
+  font-family: var(--neom-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neom-ink-light);
+}
+
+.aq-telemetry-desc {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: rgba(238, 246, 243, 0.66);
+}
+
+@media (max-width: 980px) {
+  .aq-telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .aq-telemetry-cell {
+    padding: 0.75rem 0.95rem !important;
+    background: rgba(117, 206, 186, 0.04);
+    border: 1px solid rgba(117, 206, 186, 0.18) !important;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .aq-telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .aq-telemetry-cell {
+    padding: 0.7rem 0.75rem !important;
+  }
+
+  .aq-telemetry-top {
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .aq-telemetry-num {
+    font-size: 1.65rem;
+  }
+
+  .aq-telemetry-unit {
+    font-size: 0.63rem;
+  }
+
+  .aq-telemetry-desc {
+    font-size: 0.74rem;
+    line-height: 1.38;
+  }
+}
+
+/* 9. WhoWeAreEditorial on Deep Biosphere Band */
+.band-biosphere .who-masthead {
+  border-bottom-color: rgba(117, 206, 186, 0.22);
+}
+
+.band-biosphere .who-lead-copy {
+  color: rgba(238, 246, 243, 0.88);
+}
+
+.band-biosphere .who-body-copy {
+  color: rgba(238, 246, 243, 0.72);
+}
+
+.band-biosphere .who-plate__frame {
+  border: 1px solid rgba(117, 206, 186, 0.26);
+  box-shadow: 0 24px 54px -24px rgba(0, 0, 0, 0.7);
+}
+
+.band-biosphere .who-plate__tag {
+  background: rgba(4, 18, 22, 0.82);
+  border-color: rgba(117, 206, 186, 0.36);
+  color: var(--neom-mint);
+  font-family: var(--neom-font-mono);
+}
+
+.band-biosphere .who-plate__deep-link {
+  background: rgba(12, 70, 59, 0.72);
+  border-color: rgba(117, 206, 186, 0.45);
+  color: var(--neom-ink-light);
+}
+
+.band-biosphere .who-plate__deep-link:hover {
+  background: var(--neom-mint);
+  border-color: var(--neom-mint);
+  color: var(--neom-mint-ink);
+}
+
+.band-biosphere .who-ledger,
+.band-biosphere .who-ledger__header,
+.band-biosphere .who-ledger__row {
+  border-color: rgba(117, 206, 186, 0.18);
+}
+
+.band-biosphere .who-ledger__header .mono-label,
+.band-biosphere .who-ledger__hint {
+  color: var(--neom-mint);
+}
+
+.band-biosphere .who-ledger__num,
+.band-biosphere .who-ledger__row.is-active .who-ledger__num {
+  font-family: var(--neom-font-mono);
+  color: var(--neom-mint) !important;
+  font-weight: 600;
+}
+
+.band-biosphere .who-ledger__title,
+.band-biosphere .who-ledger__row.is-active .who-ledger__title {
+  color: var(--neom-ink-light) !important;
+  font-family: var(--neom-font-heading);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.18rem;
+}
+
+.band-biosphere .who-ledger__desc,
+.band-biosphere .who-ledger__row.is-active .who-ledger__desc {
+  color: rgba(238, 246, 243, 0.78) !important;
+  font-size: 0.88rem;
+  display: block;
+}
+
+.band-biosphere .who-ledger__row:hover {
+  background: rgba(117, 206, 186, 0.06);
+}
+
+.band-biosphere .who-ledger__row.is-active {
+  background: rgba(12, 70, 59, 0.44);
+  border-left-color: var(--neom-hi);
+}
+
+.band-biosphere .who-actions__secondary {
+  color: var(--neom-mint);
+  border-bottom: 1px solid rgba(117, 206, 186, 0.5);
+  padding-bottom: 3px;
+  font-family: var(--neom-font-heading);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* 10. Botanical Sage-Mint Paper Cards & Monograph Split */
+.aq-paper-card,
+.gallery-plate,
+.media-card,
+.arch-card,
+.leader-card {
+  background: var(--neom-white) !important;
+  border: 1px solid rgba(12, 70, 59, 0.16) !important;
+  box-shadow: 0 14px 34px -22px rgba(7, 38, 31, 0.18);
+}
+
+.aq-paper-card:hover,
+.gallery-plate:hover,
+.media-card:hover,
+.arch-card:hover {
+  border-color: rgba(12, 70, 59, 0.45) !important;
+  box-shadow: 0 22px 46px -22px rgba(7, 38, 31, 0.28);
+}
+
+.aq-plate-tag {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(5, 19, 24, 0.82);
+  border: 1px solid rgba(117, 206, 186, 0.42);
+  color: var(--neom-mint);
+  font-family: var(--neom-font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(6px);
+}
+
+.gallery-plate-enquire {
+  background: var(--neom-forest) !important;
+  color: #eef6f3 !important;
+  border: 1px solid var(--neom-forest) !important;
+  border-radius: 999px !important;
+  padding: 0.36rem 0.9rem !important;
+  font-family: var(--neom-font-heading);
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.gallery-plate-enquire:hover {
+  background: var(--neom-mint) !important;
+  border-color: var(--neom-mint) !important;
+  color: var(--neom-mint-ink) !important;
+}
+
+.monograph-panel--rainforest,
+.monograph-panel--dark {
+  background: linear-gradient(150deg, #0c463b 0%, #062620 100%) !important;
+  background-image:
+    var(--aq-topo-dark),
+    linear-gradient(150deg, #0c463b 0%, #062620 100%) !important;
+  border: 1px solid rgba(117, 206, 186, 0.3) !important;
+  border-radius: 18px;
+  padding: clamp(1.6rem, 3vw, 2.5rem);
+  color: var(--neom-ink-light);
+}
+
+.monograph-panel--rainforest .starwood-tier-row,
+.monograph-panel--dark .starwood-tier-row {
+  border-color: rgba(117, 206, 186, 0.22) !important;
+}
+
+.monograph-panel--rainforest .starwood-tier-name,
+.monograph-panel--dark .starwood-tier-name {
+  color: var(--neom-mint) !important;
+  font-family: var(--neom-font-mono);
+}
+
+.monograph-panel--field,
+.monograph-panel--linen {
+  background: var(--neom-white) !important;
+  border: 1px solid rgba(12, 70, 59, 0.18) !important;
+  border-radius: 18px;
+  padding: clamp(1.6rem, 3vw, 2.5rem);
+}
+
+/* 11. Rainforest Band Industries Showcase (.band-rainforest .ind-gallery) */
+.band-rainforest .ind-strip__card {
+  background: rgba(4, 20, 17, 0.56);
+  border-color: rgba(117, 206, 186, 0.22);
+}
+
+.band-rainforest .ind-strip__card:hover {
+  border-color: var(--neom-mint);
+  background: rgba(4, 20, 17, 0.78);
+}
+
+.band-rainforest .ind-strip__card.is-active {
+  background: #041518;
+  border-color: var(--neom-hi);
+  box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.6);
+}
+
+.band-rainforest .ind-strip__name {
+  color: rgba(238, 246, 243, 0.88);
+  font-family: var(--neom-font-heading);
+}
+
+.band-rainforest .ind-strip__card.is-active .ind-strip__name {
+  color: var(--neom-mint);
+}
+
+.band-rainforest .ind-strip__code {
+  background: rgba(4, 18, 22, 0.82);
+  color: var(--neom-mint);
+  font-family: var(--neom-font-mono);
+}
+
+.band-rainforest .ind-strip__card.is-active .ind-strip__code {
+  background: var(--neom-mint);
+  color: var(--neom-mint-ink);
+}
+
+.band-rainforest .ind-strip__icon-badge {
+  background: rgba(238, 246, 243, 0.9);
+  color: var(--neom-forest);
+}
+
+.band-rainforest .ind-strip__card.is-active .ind-strip__icon-badge {
+  background: var(--neom-forest);
+  color: var(--neom-mint);
+}
+
+.band-rainforest .ind-strip__card.is-active .ind-strip__bar {
+  background: linear-gradient(90deg, var(--neom-mint), var(--neom-hi));
+}
+
+.band-rainforest .ind-stage-v2 {
+  background: #05171b;
+  border: 1px solid rgba(117, 206, 186, 0.28);
+  box-shadow: 0 28px 64px -28px rgba(0, 0, 0, 0.65);
+}
+
+.band-rainforest .ind-stage-v2__counter {
+  border-color: rgba(117, 206, 186, 0.45);
+  color: var(--neom-mint);
+  font-family: var(--neom-font-mono);
+}
+
+.band-rainforest .ind-stage-v2__body .mono-label {
+  color: var(--neom-mint) !important;
+}
+
+.band-rainforest .ind-stage-v2__title {
+  color: var(--neom-ink-light);
+  font-family: var(--neom-font-heading);
+  font-weight: 600;
+}
+
+.band-rainforest .ind-stage-v2__desc {
+  color: rgba(238, 246, 243, 0.76);
+}
+
+.band-rainforest .ind-ux__subhead {
+  color: var(--neom-mint);
+  font-family: var(--neom-font-mono);
+}
+
+.band-rainforest .ind-ux__uses li {
+  color: rgba(238, 246, 243, 0.88);
+}
+
+.band-rainforest .ind-ux__uses li svg {
+  color: var(--neom-hi);
+}
+
+.band-rainforest .ind-ux__products {
+  border-top-color: rgba(117, 206, 186, 0.2);
+}
+
+.band-rainforest .ind-ux__product-pill {
+  background: rgba(117, 206, 186, 0.1);
+  border-color: rgba(117, 206, 186, 0.3);
+  color: var(--neom-ink-light);
+}
+
+.band-rainforest .ind-ux__product-pill:hover {
+  background: var(--neom-mint);
+  border-color: var(--neom-mint);
+  color: var(--neom-mint-ink);
+}
+
+.band-rainforest .ind-stage-v2__body .btn-primary {
+  background: var(--neom-mint) !important;
+  border-color: var(--neom-mint) !important;
+  color: var(--neom-mint-ink) !important;
+}
+
+.band-rainforest .ind-stage-v2__body .btn-outline {
+  background: transparent;
+  border-color: rgba(117, 206, 186, 0.42);
+  color: var(--neom-ink-light);
+}
+
+.band-rainforest .ind-stage-v2__body .btn-outline:hover {
+  background: rgba(117, 206, 186, 0.14);
+  border-color: var(--neom-mint);
+}
+
+/* 12. Aquae Horizontal 5-Panel Expanding Photographic Process Accordion */
+.aq-accordion {
+  display: flex;
+  gap: 0.75rem;
+  height: 470px;
+  width: 100%;
+}
+
+.aq-accordion__panel {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(117, 206, 186, 0.22);
+  background: #071b20;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  transition:
+    flex 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.aq-accordion__panel.is-active {
+  flex: 2.55 1 0%;
+  border-color: var(--neom-mint);
+  box-shadow: 0 26px 56px -24px rgba(0, 0, 0, 0.72);
+}
+
+.aq-accordion__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.75) brightness(0.68);
+  transform: scale(1.03);
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1), filter 380ms ease;
+  pointer-events: none;
+}
+
+.aq-accordion__panel.is-active .aq-accordion__img {
+  filter: saturate(1) brightness(0.86);
+  transform: scale(1);
+}
+
+.aq-accordion__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 16, 20, 0.72) 0%,
+    rgba(4, 16, 20, 0.2) 38%,
+    rgba(4, 16, 20, 0.88) 78%,
+    rgba(4, 16, 20, 0.96) 100%
+  );
+  pointer-events: none;
+}
+
+.aq-accordion__top,
+.aq-accordion__bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.aq-accordion__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.aq-accordion__num {
+  font-family: var(--neom-font-display);
+  font-size: clamp(2.35rem, 3.6vw, 3.5rem);
+  line-height: 0.9;
+  color: rgba(117, 206, 186, 0.55);
+  transition: color 260ms ease;
+}
+
+.aq-accordion__panel.is-active .aq-accordion__num {
+  color: var(--neom-mint);
+}
+
+.aq-accordion__metric {
+  display: none;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(5, 22, 26, 0.82);
+  border: 1px solid rgba(117, 206, 186, 0.42);
+  color: var(--neom-mint);
+  font-family: var(--neom-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+.aq-accordion__panel.is-active .aq-accordion__metric {
+  display: inline-flex;
+}
+
+.aq-accordion__code {
+  display: block;
+  font-family: var(--neom-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--neom-mint);
+  margin-bottom: 0.35rem;
+}
+
+.aq-accordion__title {
+  font-family: var(--neom-font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--neom-ink-light);
+  margin: 0;
+}
+
+.aq-accordion__panel.is-active .aq-accordion__title {
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  margin-bottom: 0.5rem;
+}
+
+.aq-accordion__desc,
+.aq-accordion__link {
+  display: none;
+}
+
+.aq-accordion__panel.is-active .aq-accordion__desc {
+  display: block;
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: rgba(238, 246, 243, 0.82);
+  max-width: 48ch;
+}
+
+.aq-accordion__panel.is-active .aq-accordion__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--neom-font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--neom-mint);
+  border-bottom: 1px solid rgba(117, 206, 186, 0.55);
+  padding-bottom: 2px;
+}
+
+@media (max-width: 960px) {
+  .aq-accordion {
+    flex-direction: column;
+    height: auto;
+    gap: 0.65rem;
+  }
+
+  .aq-accordion__panel {
+    flex: none !important;
+    min-height: 108px;
+    padding: 1rem 1.1rem;
+  }
+
+  .aq-accordion__panel.is-active {
+    min-height: 250px;
+  }
+
+  .aq-accordion__num {
+    font-size: 1.9rem;
+  }
+}
+
+/* 13. Aquae ESG & UN SDG 6-Cell Scientific Reporting Matrix */
+.aq-esg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.aq-esg-pillars {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.aq-esg-pillar {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0.85rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--neom-hi);
+}
+
+.aq-esg-pillar__num {
+  font-family: var(--neom-font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--neom-mint);
+  padding-top: 0.15rem;
+}
+
+.aq-esg-pillar__title {
+  font-family: var(--neom-font-heading);
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--neom-ink-light);
+  margin: 0 0 0.3rem;
+}
+
+.aq-esg-pillar__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: rgba(238, 246, 243, 0.7);
+}
+
+.aq-esg-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(117, 206, 186, 0.28);
+  border-left: 1px solid rgba(117, 206, 186, 0.28);
+  background: rgba(4, 16, 20, 0.55);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.aq-esg-cell {
+  padding: 1.3rem 1.15rem;
+  border-right: 1px solid rgba(117, 206, 186, 0.24);
+  border-bottom: 1px solid rgba(117, 206, 186, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: background-color 220ms ease;
+}
+
+.aq-esg-cell:hover {
+  background: rgba(12, 70, 59, 0.34);
+}
+
+.aq-esg-cell__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.aq-esg-cell__code {
+  font-family: var(--neom-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(117, 206, 186, 0.78);
+}
+
+.aq-esg-cell__plus {
+  font-family: var(--neom-font-mono);
+  font-size: 0.85rem;
+  color: var(--neom-hi);
+  line-height: 1;
+}
+
+.aq-esg-cell__metric {
+  font-family: var(--neom-font-display);
+  font-size: clamp(1.65rem, 2.4vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--neom-mint);
+  margin: 0.2rem 0;
+}
+
+.aq-esg-cell__title {
+  font-family: var(--neom-font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--neom-ink-light);
+  margin: 0;
+}
+
+.aq-esg-cell__desc {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: rgba(238, 246, 243, 0.65);
+}
+
+@media (max-width: 1080px) {
+  .aq-esg-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .aq-esg-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .aq-esg-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 14. Inner Pages (.page-hero, .pdp-hero, Cards, Preloader, Footer & Chatbot) */
+.page-hero,
+.pdp-hero {
+  background-color: var(--neom-obsidian) !important;
+  background-image:
+    var(--aq-topo-dark),
+    radial-gradient(ellipse 68% 65% at 78% 32%, rgba(12, 70, 59, 0.48) 0%, rgba(5, 19, 24, 0) 72%) !important;
+  background-size: 640px 640px, 100% 100% !important;
+  border-bottom: 1px solid rgba(117, 206, 186, 0.24) !important;
+}
+
+.page-hero--paper {
+  background-color: var(--neom-linen) !important;
+  background-image: var(--aq-topo-paper) !important;
+  border-bottom: 1px solid var(--neom-hairline) !important;
+}
+
+.neom-preloader,
+.neom-splash {
+  background-color: var(--neom-deep) !important;
+  background-image: var(--aq-topo-dark);
+}
+
+.neom-splash__glow {
+  background: radial-gradient(circle, rgba(12, 70, 59, 0.52) 0%, rgba(4, 16, 20, 0) 68%) !important;
+}
+
+.neom-preloader__bar,
+.neom-splash__rule-fill {
+  background: linear-gradient(90deg, var(--neom-mint), var(--neom-hi)) !important;
+}
+
+/* Footer Biosphere & Mint-Chrome Monument */
+.site-footer {
+  background-color: var(--neom-deep) !important;
+  background-image:
+    var(--aq-topo-dark),
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(12, 70, 59, 0.34) 0%, rgba(4, 16, 20, 0) 70%);
+  border-top: 1px solid rgba(117, 206, 186, 0.22);
+  color: var(--neom-ink-light);
+}
+
+.aq-footer-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--neom-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--neom-mint);
+  margin-bottom: 0.85rem;
+}
+
+.footer-col-title {
+  font-family: var(--neom-font-mono);
+  color: var(--neom-mint) !important;
+}
+
+.footer-col-idx {
+  color: rgba(117, 206, 186, 0.55);
+  margin-right: 0.25rem;
+}
+
+.footer-credit__link {
+  color: var(--neom-mint) !important;
+  border-bottom-color: rgba(117, 206, 186, 0.45) !important;
+}
+
+.footer-credit__link:hover {
+  color: var(--neom-hi) !important;
+  border-bottom-color: var(--neom-hi) !important;
+}
+
+.footer-monument {
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 18%, rgba(117, 206, 186, 0.16) 0%, rgba(12, 70, 59, 0.3) 44%, rgba(4, 16, 20, 0) 78%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(4, 16, 20, 0) 36%) !important;
+  border-top-color: rgba(117, 206, 186, 0.16) !important;
+}
+
+.footer-monument::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(117, 206, 186, 0.3) 35%,
+    rgba(0, 255, 212, 0.65) 50%,
+    rgba(117, 206, 186, 0.3) 65%,
+    transparent 100%
+  ) !important;
+}
+
+.footer-monument__wordmark {
+  font-family: var(--neom-font-heading) !important;
+  font-weight: 700 !important;
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent 34%,
+      rgba(255, 255, 255, 0.9) 48%,
+      rgba(218, 255, 246, 0.96) 50%,
+      rgba(117, 206, 186, 0.62) 54%,
+      transparent 66%
+    ),
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #dff7f0 24%,
+      #75ceba 50%,
+      rgba(14, 107, 85, 0.58) 72%,
+      rgba(6, 36, 30, 0.22) 86%,
+      rgba(4, 16, 20, 0.02) 98%
+    ) !important;
+}
+
+.footer-monument__links a:hover {
+  color: var(--neom-mint) !important;
+}
+
+/* Chatbot & Floating Dock Biosphere Harmonization */
+.neom-float-btn--chat {
+  background-color: rgba(5, 22, 27, 0.92) !important;
+  border: 1px solid rgba(117, 206, 186, 0.42) !important;
+  color: var(--neom-mint) !important;
+}
+
+.neom-chat-drawer {
+  background: #edf6f2 !important;
+  border-color: rgba(117, 206, 186, 0.4) !important;
+}
+
+.neom-chat-header {
+  background: linear-gradient(155deg, #0c463b 0%, #05161b 100%) !important;
+  border-bottom-color: rgba(117, 206, 186, 0.28) !important;
+}
+
+.neom-chat-avatar {
+  background: linear-gradient(135deg, #0e6b55, #072821) !important;
+  border-color: rgba(117, 206, 186, 0.48) !important;
+  color: var(--neom-mint) !important;
+}
+
+.neom-chat-lang-pill.is-active {
+  background: var(--neom-mint) !important;
+  color: var(--neom-mint-ink) !important;
+}
+
+.neom-chat-tab.is-active {
+  background: rgba(117, 206, 186, 0.18) !important;
+  border-color: var(--neom-mint) !important;
+}
+
+.neom-chat-bubble.is-user,
+.neom-chat-composer__send {
+  background: linear-gradient(155deg, #0e5a4b 0%, #08372e 100%) !important;
+}
+
+/* Keep Admin Workspace Crisp & High-Contrast */
+.admin-shell {
+  background-color: #f3f7f5 !important;
+}
+
+.admin-shell .arch-card {
+  background: #ffffff !important;
+}
+
+/* 15. Product Detail Monograph (.pdp-*) Biosphere & Botanical Harmonization */
+.pdp-hero__lead {
+  color: var(--neom-mint) !important;
+  font-family: var(--neom-font-sans);
+  font-weight: 500;
+}
+
+.pdp-metric__label,
+.pdp-hero__plate-kicker {
+  color: var(--neom-mint) !important;
+  font-family: var(--neom-font-mono);
+}
+
+.pdp-hero__plate {
+  border-color: rgba(117, 206, 186, 0.3) !important;
+  background: #061c20 !important;
+}
+
+.pdp-hero__plate-bar {
+  background: rgba(5, 19, 24, 0.94) !important;
+  border-top-color: rgba(117, 206, 186, 0.22) !important;
+}
+
+.pdp-highlight-card,
+.pdp-overview-card,
+.pdp-spec-note,
+.pdp-app-card {
+  background: var(--neom-white) !important;
+  border-color: rgba(12, 70, 59, 0.16) !important;
+}
+
+.pdp-highlight-card {
+  border-top: 2px solid var(--neom-forest) !important;
+}
+
+.pdp-highlight-card:hover,
+.pdp-spec-note {
+  border-top-color: var(--neom-mint) !important;
+}
+
+.pdp-highlight-card__icon,
+.pdp-overview-pills span {
+  background: rgba(12, 70, 59, 0.1) !important;
+  color: var(--neom-forest) !important;
+}
+
+.pdp-enquiry-card {
+  background: linear-gradient(155deg, #0c463b 0%, #051b1e 100%) !important;
+  border-color: rgba(117, 206, 186, 0.32) !important;
+}
+
+/* Image decode placeholders in botanical & biosphere tones */
+.gallery-plate-media,
+.media-card-img,
+.ind-strip__thumb,
+.who-plate__frame,
+.pdp-plate__media,
+.pdp-app-visual {
+  background: linear-gradient(135deg, #cce0d7 0%, #bfd6cc 50%, #d5e6de 100%) !important;
+}
+
+.obsidian-plate-img,
+.cinema-hero__slide,
+.ind-stage-v2__media,
+.hero3d__mobile-media {
+  background: linear-gradient(135deg, #061a1e 0%, #0c3b32 50%, #051318 100%) !important;
+}
+
+/* Mobile Responsive Polish for Aquae Display & Rules */
+@media (max-width: 768px) {
+  .aq-hero-disp {
+    font-size: clamp(2.1rem, 9.2vw, 2.75rem) !important;
+    line-height: 0.96 !important;
+  }
+
+  .aq-disp-h2 {
+    font-size: clamp(1.75rem, 7.6vw, 2.3rem);
+  }
+
+  .aq-fig-rule {
+    font-size: 0.64rem;
+    gap: 0.55rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .aq-fig-rule__tag {
+    display: none;
+  }
+}

@@ -175,7 +175,7 @@ export default function LeadershipPage() {
 
           <div className="grid-2" style={{ gap: '1.35rem' }}>
             {GOVERNANCE_PILLARS.map((pillar, idx) => (
-              <article key={pillar.title} className="arch-card" style={{ background: '#fcfbf7', borderRadius: 14, padding: '1.6rem' }}>
+              <article key={pillar.title} className="arch-card" style={{ background: 'var(--neom-white)', borderRadius: 14, padding: '1.6rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
                   <span className="mono-label" style={{ color: 'var(--neom-brass-text)' }}>
                     0{idx + 1} · Governance Pillar

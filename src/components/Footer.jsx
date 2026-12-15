@@ -59,19 +59,23 @@ export default function Footer() {
     <footer className="site-footer" role="contentinfo">
       <div className="container">
         <div className="footer-top">
-          <div style={{ maxWidth: 480 }}>
+          <div style={{ maxWidth: 500 }}>
+            <div className="aq-footer-tag">
+              <span className="aq-live-dot" aria-hidden="true" />
+              <span> SUSTAINABLE PANEL ENGINEERING · INDIA ORIGIN</span>
+            </div>
             <div style={{ marginBottom: '0.9rem' }}>
               <BrandLockup variant="dark" asLink={false} />
             </div>
             <p className="footer-brand-desc">
-              An India-origin engineered wood panel company built around material research, product
-              development, panel engineering, manufacturing expertise and long-term industry
+              An India-origin engineered wood panel company uniting responsible veneer utilization,
+              material research, cross-laminated panel engineering and long-cycle manufacturing
               partnerships.
             </p>
           </div>
 
           <div className="footer-top-actions">
-            <Link href="/contact?category=Project+Supply" className="btn btn-light btn-sm">
+            <Link href="/contact?category=Project+Supply" className="btn btn-mint btn-sm">
               Project Enquiry
             </Link>
             <Link href="/track-enquiry" className="btn btn-outline-light btn-sm">
@@ -90,9 +94,11 @@ export default function Footer() {
         </div>
 
         <div className="footer-grid">
-          {FOOTER_COLUMNS.map((group) => (
+          {FOOTER_COLUMNS.map((group, colIdx) => (
             <div key={group.title}>
-              <h2 className="footer-col-title">{group.title}</h2>
+              <h2 className="footer-col-title">
+                <span className="footer-col-idx">0{colIdx + 1} /</span> {group.title}
+              </h2>
               <ul className="footer-links">
                 {group.links.map((item) => (
                   <li key={item.href + item.label}>
