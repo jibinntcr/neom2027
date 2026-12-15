@@ -2,105 +2,72 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, ChevronUp, Linkedin } from 'lucide-react';
+import { ChevronDown, ChevronUp, Linkedin, ArrowUpRight } from 'lucide-react';
 import { LEADERSHIP_PROFILES } from '@/lib/leadership-data';
 
 export default function LeadershipShowcaseClient() {
   const [expandedId, setExpandedId] = useState(null);
 
   return (
-    <div className="grid-2" style={{ gap: '2rem' }}>
-      {LEADERSHIP_PROFILES.map((leader) => {
+    <div className="aq-leaders-grid">
+      {LEADERSHIP_PROFILES.map((leader, idx) => {
         const isExpanded = expandedId === leader.id;
         return (
-          <article key={leader.id} className="leader-card">
-            <div className="leader-portrait">
+          <article key={leader.id} className="leader-card aq-leader-card">
+            <div className="leader-portrait aq-leader-card__portrait">
               <img
                 src={leader.photo}
                 alt={leader.photoAlt}
+                loading="eager"
+                decoding="async"
                 onError={(e) => {
                   if (leader.photoFallback && e.currentTarget.src !== leader.photoFallback) {
                     e.currentTarget.src = leader.photoFallback;
                   }
                 }}
               />
+              <span className="aq-plate-tag">EXEC 0{idx + 1}</span>
             </div>
 
-            <div className="leader-body">
-              <span
-                className="mono-label"
-                style={{ color: 'var(--gold-600)', marginBottom: '0.35rem' }}
-              >
+            <div className="leader-body aq-leader-card__body">
+              <span className="aq-leader-card__role">
                 {leader.role}
               </span>
-              <h3 className="font-serif" style={{ fontSize: '1.75rem', marginBottom: '0.35rem' }}>
+              <h3 className="aq-leader-card__name">
                 {leader.name}
               </h3>
-              <p
-                style={{
-                  fontSize: '0.84rem',
-                  fontWeight: 600,
-                  color: 'var(--forest-900)',
-                  margin: '0 0 1rem'
-                }}
-              >
+              <p className="aq-leader-card__focus">
                 {leader.focus}
               </p>
 
-              <p className="body-muted" style={{ margin: '0 0 1.15rem', fontSize: '0.93rem' }}>
+              <p className="body-muted" style={{ margin: '0 0 1.2rem', fontSize: '0.92rem' }}>
                 {leader.overviewBio}
               </p>
 
-              {/* Key Responsibilities Preview / Expandable Full Profile */}
-              <div
-                style={{
-                  borderTop: '1px solid var(--ivory-200)',
-                  paddingTop: '1rem',
-                  marginTop: 'auto'
-                }}
-              >
+              <div className="aq-leader-card__drawer-wrap">
                 <button
                   type="button"
                   onClick={() => setExpandedId(isExpanded ? null : leader.id)}
                   aria-expanded={isExpanded}
-                  style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    background: 'none',
-                    border: 'none',
-                    padding: '0.25rem 0',
-                    cursor: 'pointer',
-                    fontWeight: 600,
-                    fontSize: '0.86rem',
-                    color: 'var(--forest-900)'
-                  }}
+                  className="aq-leader-card__toggle"
                 >
                   <span>
-                    {isExpanded ? 'Hide Expanded Profile & Responsibilities' : 'View Responsibilities & Background'}
+                    {isExpanded ? 'Hide Responsibilities & Background' : 'Inspect Responsibilities & Background'}
                   </span>
-                  {isExpanded ? <ChevronUp size={17} /> : <ChevronDown size={17} />}
+                  {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                 </button>
 
                 {isExpanded && (
-                  <div style={{ marginTop: '1rem', display: 'grid', gap: '1rem' }}>
-                    {leader.biographyParagraphs.slice(1).map((p, idx) => (
-                      <p key={idx} className="body-muted" style={{ margin: 0, fontSize: '0.88rem' }}>
+                  <div className="aq-leader-card__expanded">
+                    {leader.biographyParagraphs.slice(1).map((p, pIdx) => (
+                      <p key={pIdx} className="body-muted" style={{ margin: 0, fontSize: '0.88rem' }}>
                         {p}
                       </p>
                     ))}
 
                     <div>
-                      <span
-                        className="mono-label"
-                        style={{
-                          color: 'var(--gold-600)',
-                          display: 'block',
-                          marginBottom: '0.55rem'
-                        }}
-                      >
-                        Core Responsibilities
+                      <span className="aq-micro-forest" style={{ marginBottom: '0.5rem' }}>
+                        CORE RESPONSIBILITIES
                       </span>
                       <ul className="check-list">
                         {(leader.responsibilityList || []).map((item) => (
@@ -113,26 +80,11 @@ export default function LeadershipShowcaseClient() {
                     </div>
 
                     {leader.backgroundSummary && (
-                      <div
-                        style={{
-                          backgroundColor: 'var(--ivory-50)',
-                          border: '1px solid var(--ivory-200)',
-                          padding: '0.9rem 1rem',
-                          borderRadius: '2px'
-                        }}
-                      >
-                        <span
-                          className="mono-label"
-                          style={{
-                            color: 'var(--gold-600)',
-                            display: 'block',
-                            marginBottom: '0.35rem',
-                            fontSize: '0.68rem'
-                          }}
-                        >
-                          Background
+                      <div className="aq-leader-card__bg-note">
+                        <span className="aq-micro-forest" style={{ marginBottom: '0.3rem', fontSize: '0.66rem' }}>
+                          BACKGROUND
                         </span>
-                        <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--charcoal-700)' }}>
+                        <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--neom-ink)' }}>
                           {leader.backgroundSummary}
                         </p>
                       </div>
@@ -140,29 +92,10 @@ export default function LeadershipShowcaseClient() {
                   </div>
                 )}
 
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '1rem',
-                    marginTop: '1rem',
-                    paddingTop: '0.85rem',
-                    borderTop: '1px solid var(--ivory-200)'
-                  }}
-                >
-                  <Link
-                    href={leader.profileHref}
-                    style={{
-                      fontSize: '0.84rem',
-                      fontWeight: 600,
-                      color: 'var(--forest-900)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.3rem'
-                    }}
-                  >
-                    Full Executive Profile
+                <div className="aq-leader-card__footer">
+                  <Link href={leader.profileHref} className="aq-line-btn" style={{ fontSize: '0.78rem' }}>
+                    <span>Full Executive Profile</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
                   </Link>
                   {leader.linkedin && (
                     <a
@@ -170,15 +103,10 @@ export default function LeadershipShowcaseClient() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${leader.name} on LinkedIn`}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        fontSize: '0.8rem',
-                        color: 'var(--charcoal-600)'
-                      }}
+                      className="aq-leader-card__linkedin"
                     >
-                      <Linkedin size={14} /> LinkedIn
+                      <Linkedin size={14} />
+                      <span>LinkedIn</span>
                     </a>
                   )}
                 </div>

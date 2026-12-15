@@ -1723,3 +1723,771 @@ h3 em {
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   16. ABOUT PAGE CORPORATE DOSSIER & LEADERSHIP BIOSPHERE DESIGN
+   ========================================================================== */
+
+.aq-about-hero {
+  position: relative;
+  background-color: var(--neom-deep);
+  background-image:
+    var(--aq-topo-dark),
+    linear-gradient(to right, rgba(117, 206, 186, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(117, 206, 186, 0.045) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 65% at 76% 42%, rgba(12, 70, 59, 0.56) 0%, rgba(4, 16, 20, 0.96) 74%);
+  background-size: 640px 640px, 64px 64px, 64px 64px, 100% 100%;
+  color: var(--neom-ink-light);
+  padding-top: calc(var(--neom-header-height) + clamp(2rem, 4.5vw, 3.5rem));
+  padding-bottom: clamp(2rem, 3.8vw, 3rem);
+  border-bottom: 1px solid rgba(117, 206, 186, 0.24);
+  overflow: hidden;
+}
+
+.aq-about-hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.aq-about-hero__container {
+  position: relative;
+  z-index: 2;
+}
+
+.aq-about-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 4.2vw, 3.75rem);
+  align-items: center;
+}
+
+.aq-about-hero__lead {
+  margin: 0 0 1.75rem;
+  font-size: clamp(0.98rem, 1.16vw, 1.08rem);
+  line-height: 1.66;
+  color: rgba(238, 246, 243, 0.82);
+  max-width: 54ch;
+}
+
+.aq-about-hero__plate {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #061b20;
+  border: 1px solid rgba(117, 206, 186, 0.32);
+  box-shadow: 0 28px 64px -22px rgba(0, 0, 0, 0.68);
+}
+
+.aq-about-hero__plate-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  overflow: hidden;
+  background: #072226;
+}
+
+.aq-about-hero__plate-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aq-about-hero__plate-badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(4, 18, 22, 0.84);
+  border: 1px solid rgba(117, 206, 186, 0.42);
+  color: var(--neom-mint);
+  font-family: var(--neom-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(8px);
+}
+
+.aq-about-hero__plate-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.2rem;
+  background: rgba(4, 18, 22, 0.94);
+  border-top: 1px solid rgba(117, 206, 186, 0.2);
+}
+
+.aq-about-hero__plate-kicker {
+  display: block;
+  font-family: var(--neom-font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--neom-mint);
+  margin-bottom: 0.15rem;
+}
+
+.aq-about-hero__plate-title {
+  display: block;
+  font-family: var(--neom-font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--neom-ink-light);
+}
+
+/* Company Overview & Diptych */
+.aq-about-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.aq-purpose-card {
+  background: linear-gradient(150deg, #0c463b 0%, #06251f 100%);
+  background-image:
+    var(--aq-topo-dark),
+    linear-gradient(150deg, #0c463b 0%, #06251f 100%);
+  border: 1px solid rgba(117, 206, 186, 0.34);
+  border-left: 3px solid var(--neom-hi);
+  border-radius: 16px;
+  padding: 1.45rem 1.55rem;
+  color: var(--neom-ink-light);
+  box-shadow: 0 20px 44px -24px rgba(5, 25, 20, 0.45);
+}
+
+.aq-purpose-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+}
+
+.aq-purpose-card__plus {
+  font-family: var(--neom-font-mono);
+  color: var(--neom-hi);
+  font-size: 0.95rem;
+}
+
+.aq-purpose-card__text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: rgba(238, 246, 243, 0.92);
+}
+
+.aq-about-diptych {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.aq-diptych-card {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.aq-diptych-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  overflow: hidden;
+  background: #bfd6cc;
+}
+
+.aq-diptych-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 560ms var(--neom-ease-out);
+}
+
+.aq-diptych-card:hover .aq-diptych-card__media img {
+  transform: scale(1.035);
+}
+
+.aq-diptych-card__caption {
+  padding: 0.95rem 1.15rem 1.05rem;
+  font-size: 0.85rem;
+  line-height: 1.54;
+  color: var(--neom-muted);
+}
+
+.aq-diptych-card__caption strong {
+  color: var(--neom-ink);
+  font-family: var(--neom-font-heading);
+}
+
+/* 6-Capability Scientific Matrix */
+.aq-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.aq-cap-card {
+  background: rgba(7, 28, 34, 0.72);
+  border: 1px solid rgba(117, 206, 186, 0.22);
+  border-radius: 16px;
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  transition: transform 240ms ease, border-color 240ms ease, background-color 240ms ease;
+}
+
+.aq-cap-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--neom-mint);
+  background: rgba(12, 70, 59, 0.34);
+}
+
+.aq-cap-card__top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.aq-cap-card__num {
+  font-family: var(--neom-font-display);
+  font-size: 1.85rem;
+  line-height: 0.95;
+  color: var(--neom-mint);
+}
+
+.aq-cap-card__code {
+  font-family: var(--neom-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.11em;
+  color: rgba(117, 206, 186, 0.72);
+}
+
+.aq-cap-card__plus {
+  margin-left: auto;
+  font-family: var(--neom-font-mono);
+  color: var(--neom-hi);
+}
+
+.aq-cap-card__title {
+  font-family: var(--neom-font-heading);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--neom-ink-light);
+  margin: 0 0 0.45rem;
+}
+
+.aq-cap-card__summary {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: rgba(238, 246, 243, 0.74);
+}
+
+.aq-cap-card__practice {
+  background: rgba(4, 16, 20, 0.62);
+  border: 1px solid rgba(117, 206, 186, 0.2);
+  border-left: 2px solid var(--neom-mint);
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+}
+
+.aq-cap-card__practice-label {
+  display: block;
+  font-family: var(--neom-font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--neom-mint);
+  margin-bottom: 0.25rem;
+}
+
+.aq-cap-card__practice p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: rgba(238, 246, 243, 0.84);
+}
+
+/* Executive Leadership Cards (4-Column Symmetrical Board on Desktop) */
+.aq-leaders-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.aq-leader-card {
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.aq-leader-card__portrait {
+  position: relative;
+  aspect-ratio: 4 / 4.25;
+  background: linear-gradient(145deg, #c7ddd4 0%, #dfece6 100%) !important;
+}
+
+.aq-leader-card__body {
+  padding: 1.25rem !important;
+}
+
+.aq-leader-card__role {
+  display: block;
+  font-family: var(--neom-font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--neom-forest);
+  margin-bottom: 0.28rem;
+}
+
+.aq-leader-card__name {
+  font-family: var(--neom-font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--neom-ink);
+  margin: 0 0 0.25rem;
+}
+
+.aq-leader-card__focus {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--neom-brass-text);
+  margin: 0 0 0.95rem;
+}
+
+.aq-leader-card__drawer-wrap {
+  border-top: 1px solid var(--neom-hairline);
+  padding-top: 0.95rem;
+  margin-top: auto;
+}
+
+.aq-leader-card__toggle {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  background: rgba(12, 70, 59, 0.06);
+  border: 1px solid rgba(12, 70, 59, 0.16);
+  border-radius: 10px;
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+  font-family: var(--neom-font-heading);
+  font-weight: 600;
+  font-size: 0.81rem;
+  color: var(--neom-ink);
+  text-align: left;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.aq-leader-card__toggle:hover {
+  background: rgba(12, 70, 59, 0.12);
+  border-color: var(--neom-forest);
+}
+
+.aq-leader-card__expanded {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.aq-leader-card__bg-note {
+  background: var(--neom-linen);
+  border: 1px solid rgba(12, 70, 59, 0.16);
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+}
+
+.aq-leader-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--neom-hairline);
+}
+
+.aq-leader-card__linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--neom-muted);
+}
+
+.aq-leader-card__linkedin:hover {
+  color: var(--neom-forest);
+}
+
+/* Vision, Mission & 7 Corporate Values on Rainforest Band */
+.aq-vm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.aq-vision-card {
+  background: #041518;
+  border: 1px solid rgba(117, 206, 186, 0.34);
+  border-radius: 18px;
+  padding: clamp(1.6rem, 3vw, 2.35rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 26px 56px -28px rgba(0, 0, 0, 0.65);
+}
+
+.aq-vision-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.aq-vision-card__desc {
+  margin: 0 0 1.65rem;
+  font-size: 0.98rem;
+  line-height: 1.66;
+  color: rgba(238, 246, 243, 0.82);
+}
+
+.aq-vision-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(117, 206, 186, 0.2);
+}
+
+.aq-mission-card {
+  background: rgba(4, 21, 24, 0.56);
+  border: 1px solid rgba(117, 206, 186, 0.28);
+  border-radius: 18px;
+  padding: clamp(1.6rem, 3vw, 2.35rem);
+  backdrop-filter: blur(8px);
+}
+
+.aq-mission-card__count {
+  font-family: var(--neom-font-mono);
+  font-size: 0.68rem;
+  color: rgba(238, 246, 243, 0.64);
+  letter-spacing: 0.1em;
+}
+
+.aq-mission-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.aq-mission-list li {
+  display: grid;
+  grid-template-columns: 1.85rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  font-size: 0.91rem;
+  line-height: 1.52;
+  color: rgba(238, 246, 243, 0.9);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(117, 206, 186, 0.14);
+}
+
+.aq-mission-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.aq-mission-list__idx {
+  font-family: var(--neom-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--neom-hi);
+  padding-top: 0.16rem;
+}
+
+.aq-values-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.aq-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.aq-value-card {
+  background: rgba(4, 21, 24, 0.58);
+  border: 1px solid rgba(117, 206, 186, 0.24);
+  border-radius: 14px;
+  padding: 1.2rem 1.25rem;
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+
+.aq-value-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--neom-mint);
+  background: #041518;
+}
+
+.aq-value-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.aq-value-card__num {
+  font-family: var(--neom-font-display);
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--neom-mint);
+}
+
+.aq-value-card__title {
+  font-family: var(--neom-font-heading);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--neom-ink-light);
+  margin: 0 0 0.3rem;
+}
+
+.aq-value-card__desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(238, 246, 243, 0.74);
+}
+
+/* Manufacturing Section: Photos, 6-Step Matrix & 10 Engineering Dimensions */
+.aq-mfg-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.aq-mfg-photo {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #041216;
+  border: 1px solid rgba(117, 206, 186, 0.24);
+}
+
+.aq-mfg-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  object-fit: cover;
+  display: block;
+}
+
+.aq-mfg-photo figcaption {
+  padding: 0.75rem 0.9rem;
+  font-size: 0.8rem;
+  color: rgba(238, 246, 243, 0.82);
+  line-height: 1.42;
+}
+
+.aq-mfg-photo figcaption span {
+  display: block;
+  font-family: var(--neom-font-mono);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  color: var(--neom-mint);
+  margin-bottom: 0.18rem;
+}
+
+.aq-mfg-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(117, 206, 186, 0.26);
+  border-left: 1px solid rgba(117, 206, 186, 0.26);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(4, 16, 20, 0.58);
+  margin-bottom: 2.5rem;
+}
+
+.aq-mfg-step {
+  padding: 1.35rem 1.3rem;
+  border-right: 1px solid rgba(117, 206, 186, 0.22);
+  border-bottom: 1px solid rgba(117, 206, 186, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: background-color 220ms ease;
+}
+
+.aq-mfg-step:hover {
+  background: rgba(12, 70, 59, 0.34);
+}
+
+.aq-mfg-step__title {
+  font-family: var(--neom-font-heading);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--neom-ink-light);
+  margin: 0;
+}
+
+.aq-mfg-step__desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: rgba(238, 246, 243, 0.72);
+}
+
+.aq-ten-dims {
+  background: rgba(4, 18, 22, 0.72);
+  border: 1px solid rgba(117, 206, 186, 0.26);
+  border-radius: 18px;
+  padding: clamp(1.4rem, 2.8vw, 2.1rem);
+}
+
+.aq-ten-dims__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(117, 206, 186, 0.18);
+}
+
+.aq-ten-dims__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.aq-dim-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(12, 70, 59, 0.28);
+  border: 1px solid rgba(117, 206, 186, 0.24);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--neom-ink-light);
+}
+
+.aq-dim-chip__num {
+  font-family: var(--neom-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--neom-hi);
+  flex-shrink: 0;
+  padding-top: 0.08rem;
+}
+
+.aq-gov-card {
+  border-top: 2.5px solid var(--neom-forest) !important;
+}
+
+.aq-gov-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.aq-gov-card__num {
+  font-family: var(--neom-font-display);
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--neom-forest);
+}
+
+.aq-gov-card__tag {
+  font-family: var(--neom-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--neom-muted);
+}
+
+/* Responsive Breakpoints for About Page */
+@media (max-width: 1160px) {
+  .aq-leaders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  .aq-about-hero__grid,
+  .aq-about-overview,
+  .aq-vm-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aq-cap-grid,
+  .aq-mfg-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aq-values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aq-ten-dims__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .aq-about-hero {
+    padding-top: calc(clamp(4.9rem, 14vw, 5.5rem) + env(safe-area-inset-top, 0px));
+    padding-bottom: 1.65rem;
+  }
+
+  .aq-cap-grid,
+  .aq-mfg-steps,
+  .aq-mfg-photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aq-about-hero__plate-bar {
+    flex-wrap: wrap;
+    padding: 0.8rem 0.95rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .aq-leaders-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .aq-values-grid,
+  .aq-ten-dims__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
