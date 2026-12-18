@@ -3,6 +3,7 @@ import { Phone, Mail, Search } from 'lucide-react';
 import { COMPANY_INFO, SOCIAL_LINKS } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
 import { SocialBrandIcon } from '@/components/BrandIcons';
+import FooterMonumentParticles from '@/components/FooterMonumentParticles';
 
 const FOOTER_COLUMNS = [
   {
@@ -144,11 +145,13 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Monumental Lower-Footer Brand Signature (Fade-to-Obsidian) */}
+      {/* Monumental Lower-Footer Brand Signature (Wood Veneer + Formal Biosphere Particle Field) */}
       <div className="footer-monument">
+        <div className="footer-monument__aurora" aria-hidden="true" />
         <div className="footer-monument__wordmark" aria-hidden="true">
           NEOM PANELS
         </div>
+        <FooterMonumentParticles />
 
         <div className="container footer-monument__bar">
           <div className="footer-monument__links">

@@ -1543,6 +1543,7 @@ h3 em {
 }
 
 .footer-monument {
+  position: relative;
   background:
     radial-gradient(ellipse 56% 54% at 50% 24%, rgba(214, 154, 84, 0.18) 0%, rgba(15, 86, 68, 0.34) 48%, rgba(4, 16, 20, 0) 80%),
     linear-gradient(180deg, rgba(117, 206, 186, 0.04) 0%, rgba(4, 16, 20, 0) 42%) !important;
@@ -1554,23 +1555,102 @@ h3 em {
     90deg,
     transparent 0%,
     rgba(117, 206, 186, 0.36) 26%,
-    rgba(229, 176, 108, 0.82) 50%,
+    rgba(229, 176, 108, 0.85) 50%,
     rgba(117, 206, 186, 0.36) 74%,
     transparent 100%
   ) !important;
 }
 
+/* Formal gliding horizon light pulse along top border */
+.footer-monument::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 34%;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(117, 206, 186, 0.55) 35%,
+    rgba(255, 224, 170, 0.98) 52%,
+    rgba(117, 206, 186, 0.55) 70%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 8px rgba(240, 194, 126, 0.65));
+  pointer-events: none;
+  z-index: 2;
+  animation: aqFooterHorizonBeam 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes aqFooterHorizonBeam {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(470%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* Breathing emerald-and-timber canopy aura behind the wordmark */
+.footer-monument__aurora {
+  position: absolute;
+  inset: -12% 8% 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 55% at 32% 38%, rgba(226, 168, 96, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 58% at 68% 42%, rgba(44, 182, 148, 0.18) 0%, transparent 74%);
+  animation: aqFooterAuroraDrift 9s ease-in-out infinite alternate;
+}
+
+@keyframes aqFooterAuroraDrift {
+  0% {
+    transform: translate3d(-2.5%, 0, 0) scale(0.98);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(2.5%, -2%, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+.footer-monument__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.footer-monument__bar {
+  position: relative;
+  z-index: 3 !important;
+}
+
 .footer-monument__wordmark {
+  position: relative;
+  z-index: 1;
   font-family: var(--neom-font-heading) !important;
   font-weight: 800 !important;
   background-color: #c89254;
   background-image:
     linear-gradient(
       112deg,
-      transparent 33%,
-      rgba(255, 244, 218, 0.48) 47%,
-      rgba(164, 238, 214, 0.28) 52%,
-      transparent 66%
+      transparent 34%,
+      rgba(255, 246, 222, 0.62) 47.5%,
+      rgba(176, 245, 222, 0.34) 52%,
+      transparent 65%
     ),
     linear-gradient(
       180deg,
@@ -1605,7 +1685,15 @@ h3 em {
   filter:
     drop-shadow(0 -1px 0 rgba(255, 226, 178, 0.28))
     drop-shadow(0 14px 28px rgba(2, 10, 12, 0.65)) !important;
-  animation: aqTimberSunSweep 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+  animation: aqTimberSunSweep 6.8s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-monument::after,
+  .footer-monument__aurora,
+  .footer-monument__wordmark {
+    animation: none !important;
+  }
 }
 
 @keyframes aqTimberSunSweep {
