@@ -9,7 +9,7 @@ export default function LeadershipShowcaseClient() {
   const [expandedId, setExpandedId] = useState(null);
 
   return (
-    <div className="aq-leaders-grid">
+    <div className={`aq-leaders-grid${expandedId ? ' has-expanded' : ''}`}>
       {LEADERSHIP_PROFILES.map((leader, idx) => {
         const isExpanded = expandedId === leader.id;
         return (
@@ -30,17 +30,19 @@ export default function LeadershipShowcaseClient() {
             </div>
 
             <div className="leader-body aq-leader-card__body">
-              <span className="aq-leader-card__role">
-                {leader.role}
-              </span>
-              <h3 className="aq-leader-card__name">
-                {leader.name}
-              </h3>
-              <p className="aq-leader-card__focus">
-                {leader.focus}
-              </p>
+              <div className="aq-leader-card__head">
+                <span className="aq-leader-card__role">
+                  {leader.role}
+                </span>
+                <h3 className="aq-leader-card__name">
+                  {leader.name}
+                </h3>
+                <p className="aq-leader-card__focus">
+                  {leader.focus}
+                </p>
+              </div>
 
-              <p className="body-muted" style={{ margin: '0 0 1.2rem', fontSize: '0.92rem' }}>
+              <p className="body-muted aq-leader-card__bio">
                 {leader.overviewBio}
               </p>
 
@@ -93,9 +95,9 @@ export default function LeadershipShowcaseClient() {
                 )}
 
                 <div className="aq-leader-card__footer">
-                  <Link href={leader.profileHref} className="aq-line-btn" style={{ fontSize: '0.78rem' }}>
-                    <span>Full Executive Profile</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
+                  <Link href={leader.profileHref} className="aq-line-btn aq-leader-card__profile-link">
+                    <span>Full Profile</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
                   </Link>
                   {leader.linkedin && (
                     <a
