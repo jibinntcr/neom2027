@@ -4153,3 +4153,206 @@ h3 em {
     padding: 0.8rem 0.95rem;
   }
 }
+
+
+/* ==========================================================================
+   21. MOBILE APP BOTTOM TAB NAVIGATION BAR (INSTAGRAM / FACEBOOK STYLE)
+   ========================================================================== */
+
+.aq-mobile-tabbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --neom-mobile-tabbar-h: 60px;
+  }
+
+  .aq-mobile-tabbar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 130;
+    height: calc(var(--neom-mobile-tabbar-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(4, 17, 21, 0.93);
+    backdrop-filter: saturate(185%) blur(22px);
+    -webkit-backdrop-filter: saturate(185%) blur(22px);
+    border-top: 1px solid rgba(117, 206, 186, 0.24);
+    box-shadow:
+      0 -1px 0 rgba(229, 176, 108, 0.14),
+      0 -16px 38px -14px rgba(2, 10, 14, 0.72);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .aq-mobile-tabbar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 16%;
+    right: 16%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(117, 206, 186, 0.42) 30%,
+      rgba(229, 176, 108, 0.72) 50%,
+      rgba(117, 206, 186, 0.42) 70%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .aq-mobile-tabbar__inner {
+    height: var(--neom-mobile-tabbar-h);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    max-width: 560px;
+    margin: 0 auto;
+    padding-inline: 0.2rem;
+  }
+
+  .aq-mobile-tab {
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    padding: 0.32rem 0.15rem 0.28rem;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    color: rgba(238, 246, 243, 0.66);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: var(--neom-font-heading);
+    transition: color 180ms ease, transform 160ms ease;
+  }
+
+  .aq-mobile-tab:active {
+    transform: scale(0.93);
+  }
+
+  /* Sleek glowing top indicator pill on active tab */
+  .aq-mobile-tab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 22px;
+    height: 2.5px;
+    border-radius: 0 0 999px 999px;
+    background: var(--neom-mint);
+    box-shadow: 0 2px 10px rgba(117, 206, 186, 0.75);
+    transform: translateX(-50%) scaleX(0);
+    opacity: 0;
+    transition: transform 200ms var(--neom-ease-out), opacity 180ms ease;
+  }
+
+  .aq-mobile-tab.is-active {
+    color: var(--neom-mint);
+  }
+
+  .aq-mobile-tab.is-active::before {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 1;
+  }
+
+  .aq-mobile-tab__icon {
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 180ms ease, filter 180ms ease;
+  }
+
+  .aq-mobile-tab.is-active .aq-mobile-tab__icon {
+    filter: drop-shadow(0 0 8px rgba(117, 206, 186, 0.42));
+  }
+
+  /* Center Instagram-style [+] Rounded-Square Signature Action Badge */
+  .aq-mobile-tab__plus-box {
+    width: 31px;
+    height: 26px;
+    border-radius: 8.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.65px solid rgba(117, 206, 186, 0.88);
+    background: linear-gradient(155deg, rgba(16, 88, 72, 0.72) 0%, rgba(7, 36, 31, 0.88) 100%);
+    color: #eef6f3;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 6px 16px -6px rgba(0, 0, 0, 0.55);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .aq-mobile-tab--center.is-active .aq-mobile-tab__plus-box {
+    background: var(--neom-mint);
+    border-color: #a3ebdb;
+    color: var(--neom-mint-ink);
+    box-shadow: 0 6px 18px -4px rgba(117, 206, 186, 0.55);
+  }
+
+  .aq-mobile-tab__label {
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .aq-mobile-tab.is-active .aq-mobile-tab__label {
+    font-weight: 600;
+  }
+
+  /* Lift right-side floating dock (Chatbot + WhatsApp) cleanly above bottom tab bar */
+  .neom-float-dock {
+    right: calc(0.7rem + env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(var(--neom-mobile-tabbar-h) + 0.7rem + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 0.5rem !important;
+  }
+
+  .neom-float-btn,
+  .neom-float-btn__icon {
+    width: 43px !important;
+    height: 43px !important;
+  }
+
+  /* Ensure full-screen modals sit cleanly above mobile tab bar */
+  .neom-chat-backdrop {
+    z-index: 240 !important;
+    padding: 0.6rem 0.6rem calc(0.75rem + env(safe-area-inset-bottom, 0px)) 0.6rem !important;
+  }
+
+  .site-search-backdrop {
+    z-index: 260 !important;
+  }
+
+  /* Give mobile drawer & lower footer clean breathing room above the sticky bottom bar */
+  .mobile-drawer {
+    padding-bottom: calc(var(--neom-mobile-tabbar-h) + 2.25rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .footer-monument {
+    padding-bottom: calc(var(--neom-mobile-tabbar-h) + 1.15rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@media (max-width: 350px) {
+  .aq-mobile-tab__label {
+    font-size: 0.58rem;
+  }
+
+  .aq-mobile-tab__plus-box {
+    width: 28px;
+    height: 24px;
+  }
+}

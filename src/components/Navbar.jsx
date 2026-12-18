@@ -13,6 +13,7 @@ import {
 import { COMPANY_INFO } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
 import SiteSearchModal from '@/components/SiteSearchModal';
+import MobileBottomNav from '@/components/MobileBottomNav';
 
 const NAV_GROUPS = {
   products: {
@@ -445,6 +446,14 @@ export default function Navbar() {
           </div>
         </div>
       )}
+
+      {/* Instagram / Facebook-Style Mobile Bottom Tab Navigation Bar (<= 768px) */}
+      <MobileBottomNav
+        pathname={pathname}
+        mobileOpen={mobileOpen}
+        onToggleMenu={() => setMobileOpen((v) => !v)}
+        onNavigate={() => setMobileOpen(false)}
+      />
 
       {/* Global Site-Wide Instant Search Modal */}
       <SiteSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
