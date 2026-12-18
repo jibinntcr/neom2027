@@ -42,6 +42,18 @@ export const SITE_NAVIGATION_ITEMS = [
       'Company overview, vision, mission, values, leadership & governance, and manufacturing capabilities.'
   },
   {
+    name: 'Events & Media Gallery',
+    path: '/gallery',
+    description:
+      'Academic and industry sustainability forums—including the Central University of Kerala National Conference—and manufacturing photography.'
+  },
+  {
+    name: 'Sustainability & Craft',
+    path: '/sustainability',
+    description:
+      'Responsible timber yield explorer, 5-stage cross-laminated craft workflow and UN Sustainable Development Goal alignment.'
+  },
+  {
     name: 'Products & Panel Solutions',
     path: '/products',
     description:

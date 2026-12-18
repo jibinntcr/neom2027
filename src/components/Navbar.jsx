@@ -47,6 +47,7 @@ const NAV_GROUPS = {
     matchPaths: ['/about', '/leadership', '/team', '/partnerships', '/governance'],
     items: [
       { title: 'About NEOM Panels', sub: 'Company overview, vision, mission & 7 values', href: '/about' },
+      { title: 'Events & Media Gallery', sub: 'Central University of Kerala conference & archive', href: '/gallery' },
       { title: 'Sustainability & Craft', sub: 'Interactive yield explorer, 5-stage craft & UN SDGs', href: '/sustainability' },
       { title: 'Management & Leadership', sub: 'Executive leadership team, roles & governance', href: '/leadership' },
       { title: 'Manufacturing & Capabilities', sub: 'Pressing hall, quality process & 6 capabilities', href: '/about#manufacturing' },
@@ -262,6 +263,16 @@ export default function Navbar() {
                   aria-current={isActive('/sustainability') ? 'page' : undefined}
                 >
                   Sustainability
+                </Link>
+              </li>
+
+              <li className="nav-item-wrap">
+                <Link
+                  href="/gallery"
+                  className={`intl-nav__link${isActive('/gallery') ? ' active' : ''}`}
+                  aria-current={isActive('/gallery') ? 'page' : undefined}
+                >
+                  Gallery
                 </Link>
               </li>
 

@@ -158,6 +158,11 @@ export const LEADERSHIP_PROFILES = [
         summary: 'Leads executive operations, product-market alignment, manufacturing coordination and commercial partnerships.'
       },
       {
+        organisation: 'Central University of Kerala — School of Business Studies (Dec 2026)',
+        role: 'Invited Industry Panellist · National Conference',
+        summary: 'Featured speaker on "The Future of Business in a Disruptive World: Integrating AI, Sustainability, Innovation and Responsible Leadership" at the Two-Day National Conference on Transforming Business for a Sustainable Future.'
+      },
+      {
         organisation: 'Wood-Panel Operations & Industry Networks',
         role: 'Operations & Commercial Execution',
         summary: 'Hands-on experience aligning panel product specifications with manufacturing and B2B market requirements.'

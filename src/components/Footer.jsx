@@ -34,6 +34,7 @@ const FOOTER_COLUMNS = [
     title: 'Company',
     links: [
       { label: 'About NEOM Panels', href: '/about' },
+      { label: 'Events & Media Gallery', href: '/gallery' },
       { label: 'Management & Leadership', href: '/leadership' },
       { label: 'Manufacturing & Capabilities', href: '/about#manufacturing' },
       { label: 'Partnerships & Roadmap', href: '/partnerships' },

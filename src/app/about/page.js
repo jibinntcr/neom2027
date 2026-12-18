@@ -343,6 +343,71 @@ export default function AboutPage() {
           </div>
 
           <LeadershipShowcaseClient />
+
+          {/* Recent Leadership Forum & Conference Gallery Spotlight */}
+          <div className="aq-forum-spotlight">
+            <div className="aq-forum-spotlight__copy">
+              <span className="aq-event-dossier__badge" style={{ marginBottom: '0.65rem' }}>
+                <span>NATIONAL CONFERENCE · 15 DECEMBER 2026</span>
+              </span>
+              <h3 className="aq-poppins-h3" style={{ color: 'var(--neom-ink-light)', marginBottom: '0.45rem' }}>
+                Central University of Kerala — &ldquo;Transforming Business for a Sustainable Future&rdquo;
+              </h3>
+              <p className="aq-light-muted" style={{ margin: '0 0 1.15rem', fontSize: '0.91rem' }}>
+                Chief Executive Officer <strong>Mr. Muneer K H</strong> represented NEOM Panels Pvt. Ltd. on
+                the invited panel discussion <em>&ldquo;The Future of Business in a Disruptive World:
+                Integrating AI, Sustainability, Innovation and Responsible Leadership&rdquo;</em> hosted by
+                the School of Business Studies, Central University of Kerala (Kasaragod).
+              </p>
+              <Link href="/gallery" className="btn btn-mint btn-sm">
+                <span>View Full Conference Gallery</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="aq-forum-spotlight__thumbs">
+              <Link href="/gallery" className="aq-forum-spotlight__thumb" aria-label="Stage felicitation at Central University of Kerala">
+                <img
+                  src="/assets/gallery/cuk-2026-felicitation.jpg"
+                  alt="Mr. Muneer K H receiving conference memento at Central University of Kerala"
+                  width={480}
+                  height={320}
+                  loading="eager"
+                  decoding="async"
+                />
+              </Link>
+              <Link href="/gallery" className="aq-forum-spotlight__thumb" aria-label="Panel discussion address at Central University of Kerala">
+                <img
+                  src="/assets/gallery/cuk-2026-panel-discussion.jpg"
+                  alt="Mr. Muneer K H speaking during panel discussion at Central University of Kerala"
+                  width={480}
+                  height={320}
+                  loading="eager"
+                  decoding="async"
+                />
+              </Link>
+              <Link href="/gallery" className="aq-forum-spotlight__thumb" aria-label="Podium address at School of Business Studies CUK">
+                <img
+                  src="/assets/gallery/cuk-2026-podium-address.jpg"
+                  alt="Mr. Muneer K H addressing delegates from School of Business Studies podium"
+                  width={480}
+                  height={320}
+                  loading="eager"
+                  decoding="async"
+                />
+              </Link>
+              <Link href="/gallery" className="aq-forum-spotlight__thumb" aria-label="Plenary stage panel lineup at Central Library Hall">
+                <img
+                  src="/assets/gallery/cuk-2026-plenary-stage.jpg"
+                  alt="Panel discussion lineup at Central Library Hall, Central University of Kerala"
+                  width={480}
+                  height={320}
+                  loading="eager"
+                  decoding="async"
+                />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

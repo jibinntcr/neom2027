@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Phone, Search, ArrowRight, ArrowUpRight, Leaf, BookOpen } from 'lucide-react';
+import { Phone, Search, ArrowRight, ArrowUpRight, Leaf, BookOpen, Award } from 'lucide-react';
 import {
   COMPANY_INFO,
   INDUSTRIES_LIST,
@@ -117,14 +117,14 @@ export default function HomePage() {
           <div className="aq-fig-rule">
             <span className="aq-fig-rule__code">04 — EXPLORE DEEPER</span>
             <span className="aq-fig-rule__line" aria-hidden="true" />
-            <span className="aq-fig-rule__tag">CRAFT &amp; GUIDES</span>
+            <span className="aq-fig-rule__tag">CRAFT · FORUMS · GUIDES</span>
           </div>
 
           <h2 id="explore-heading" className="visually-hidden">
-            Explore Sustainability, Process and Materials Intelligence
+            Explore Sustainability, Events Gallery and Materials Intelligence
           </h2>
 
-          <div className="aq-gateway-grid">
+          <div className="aq-gateway-grid aq-gateway-grid--3">
             {/* Gateway 1 -> /sustainability */}
             <Link href="/sustainability" className="aq-gateway-card aq-gateway-card--dark">
               <img
@@ -154,14 +154,51 @@ export default function HomePage() {
                   Responsible timber yield, hydraulic pressing &amp; UN SDG alignment.
                 </h3>
                 <div className="aq-gateway-card__chips">
-                  <span>Interactive Yield Explorer</span>
+                  <span>Yield Explorer</span>
                   <span>5-Stage Process</span>
                   <span>SDG 12 · 9 · 15</span>
                 </div>
               </div>
             </Link>
 
-            {/* Gateway 2 -> /materials-intelligence */}
+            {/* Gateway 2 -> /gallery */}
+            <Link href="/gallery" className="aq-gateway-card aq-gateway-card--dark">
+              <img
+                src="/assets/gallery/cuk-2026-felicitation.jpg"
+                alt=""
+                width={960}
+                height={560}
+                loading="eager"
+                fetchPriority="low"
+                decoding="async"
+                className="aq-gateway-card__bg"
+                style={{ objectPosition: 'center 20%' }}
+              />
+              <div className="aq-gateway-card__scrim" aria-hidden="true" />
+
+              <div className="aq-gateway-card__top">
+                <span className="aq-bento-pill aq-bento-pill--mint">
+                  <Award size={13} aria-hidden="true" />
+                  <span>Events &amp; Conference Gallery</span>
+                </span>
+                <span className="aq-gateway-card__arrow">
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </span>
+              </div>
+
+              <div className="aq-gateway-card__bottom">
+                <h3 className="aq-gateway-card__title">
+                  Central University of Kerala National Conference &amp; visual archive.
+                </h3>
+                <div className="aq-gateway-card__chips">
+                  <span>15 Dec 2026</span>
+                  <span>Sustainable Future</span>
+                  <span>Event Photos</span>
+                </div>
+              </div>
+            </Link>
+
+            {/* Gateway 3 -> /materials-intelligence */}
             <Link href="/materials-intelligence" className="aq-gateway-card aq-gateway-card--dark">
               <img
                 src="/assets/neom-edu/mi-plywood-anatomy.jpg"

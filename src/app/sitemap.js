@@ -8,6 +8,8 @@ export default async function sitemap() {
   const staticRoutes = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE_URL}/gallery`, lastModified: now, changeFrequency: 'weekly', priority: 0.88 },
+    { url: `${SITE_URL}/sustainability`, lastModified: now, changeFrequency: 'monthly', priority: 0.88 },
     { url: `${SITE_URL}/products`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${SITE_URL}/industries`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/materials-intelligence`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },

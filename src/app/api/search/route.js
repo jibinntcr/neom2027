@@ -11,6 +11,7 @@ import {
   GOVERNANCE_PILLARS
 } from '@/lib/neom-data';
 import { LEADERSHIP_PROFILES } from '@/lib/leadership-data';
+import { FEATURED_CONFERENCE_EVENT } from '@/lib/gallery-data';
 import { getAllPosts } from '@/lib/posts-store';
 
 export const dynamic = 'force-dynamic';
@@ -31,6 +32,22 @@ const STATIC_PAGES = [
     subtitle: 'Company overview, vision, mission, 7 values, manufacturing & 10 engineering considerations',
     href: '/about',
     keywords: 'about company vision mission values manufacturing capabilities india'
+  },
+  {
+    id: 'page-gallery',
+    type: 'Pages',
+    title: 'Events, Conferences & Media Gallery',
+    subtitle: 'Central University of Kerala National Conference ("Transforming Business for a Sustainable Future") & visual archive',
+    href: '/gallery',
+    keywords: 'gallery events conference photos media central university of kerala kasaragod muneer sustainable future'
+  },
+  {
+    id: 'page-sustainability',
+    type: 'Pages',
+    title: 'Sustainability & 5-Stage Craft',
+    subtitle: 'Responsible timber yield explorer, 5-stage cross-laminated craft & UN SDG alignment',
+    href: '/sustainability',
+    keywords: 'sustainability esg sdg craft process timber yield environment'
   },
   {
     id: 'page-leadership',
@@ -202,6 +219,14 @@ export async function GET(request) {
       href: '/leadership#governance',
       keywords: `governance ${gp.title} ${gp.description}`
     })),
+    {
+      id: `event-${FEATURED_CONFERENCE_EVENT.id}`,
+      type: 'Company',
+      title: `${FEATURED_CONFERENCE_EVENT.conferenceTitle} — National Conference`,
+      subtitle: `${FEATURED_CONFERENCE_EVENT.organiser} · ${FEATURED_CONFERENCE_EVENT.dateDisplay} · ${FEATURED_CONFERENCE_EVENT.neomSpeaker}`,
+      href: '/gallery#featured-event',
+      keywords: `gallery event conference ${FEATURED_CONFERENCE_EVENT.conferenceTitle} ${FEATURED_CONFERENCE_EVENT.sessionTitle} ${FEATURED_CONFERENCE_EVENT.sessionSubtitle} ${FEATURED_CONFERENCE_EVENT.organiser} ${FEATURED_CONFERENCE_EVENT.venue} ${FEATURED_CONFERENCE_EVENT.neomSpeaker}`
+    },
     ...STATIC_PAGES
   ];
 
