@@ -7,6 +7,9 @@ import { PRODUCT_CATALOG } from '@/lib/neom-data';
 import SampleDatasheetModal from '@/components/SampleDatasheetModal';
 
 const CONSISTENT_CROPS = {
+  'zen-wood-ultra-marine-plywood': '/assets/neom-products/zen-wood-ultra-marine-plywood.jpg',
+  'pre-laminated-particle-board': '/assets/neom-products/neom-pre-laminated-particle-board.jpg',
+  'film-face-shuttering-plywood': '/assets/neom-products/neom-film-face-shuttering-plywood.jpg',
   'commercial-plywood': '/assets/neom-brand/face-edge-commercial.jpg',
   'hardwood-panels': '/assets/neom-real/neom-hardwood-panels.jpg',
   'neom-packing-grade-plywood': '/assets/neom-brand/face-edge-packing.jpg'
@@ -87,8 +90,12 @@ export default function ProductsExplorerClient() {
                   alt={product.imageAlt}
                   width={960}
                   height={720}
+                  loading="eager"
                   decoding="async"
                 />
+                {product.badgeLabel && (
+                  <span className="aq-plate-tag">{product.badgeLabel}</span>
+                )}
               </Link>
 
               <div className="media-card-body">
@@ -135,18 +142,46 @@ export default function ProductsExplorerClient() {
                     style={{
                       background: 'var(--neom-color-paper)',
                       border: '1px solid var(--neom-color-rule-subtle)',
-                      borderRadius: 3,
-                      padding: '0.75rem 0.9rem',
+                      borderRadius: 8,
+                      padding: '0.8rem 0.95rem',
                       marginBottom: '1.15rem',
-                      fontSize: '0.86rem'
+                      fontSize: '0.85rem',
+                      display: 'grid',
+                      gap: '0.28rem'
                     }}
                   >
                     <div>
-                      <strong>Construction:</strong> {product.specs.construction}
-                    </div>
-                    <div style={{ marginTop: 4, color: 'var(--neom-color-text-secondary)' }}>
                       <strong>Grade:</strong> {product.specs.grade}
                     </div>
+                    <div style={{ color: 'var(--neom-color-text-secondary)' }}>
+                      <strong>Construction:</strong> {product.specs.construction}
+                    </div>
+                    {product.id === 'film-face-shuttering-plywood' && (
+                      <div style={{ color: 'var(--neom-color-forest)', fontWeight: 600 }}>
+                        <strong>Thicknesses:</strong> {product.specs.thickness} &middot; {product.specs.dimensions}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {Array.isArray(product.keyFeatures) && product.keyFeatures.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1.1rem' }}>
+                    {product.keyFeatures.map((feat) => (
+                      <span
+                        key={feat}
+                        style={{
+                          padding: '0.24rem 0.62rem',
+                          borderRadius: 999,
+                          background: 'rgba(12, 70, 59, 0.08)',
+                          border: '1px solid rgba(12, 70, 59, 0.18)',
+                          color: 'var(--neom-ink)',
+                          fontSize: '0.75rem',
+                          fontWeight: 600
+                        }}
+                      >
+                        {feat}
+                      </span>
+                    ))}
                   </div>
                 )}
 

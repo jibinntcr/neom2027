@@ -59,6 +59,87 @@ function resolveProductRecord(slug) {
 }
 
 function buildMaterialTriadFrames(product) {
+  if (product.id === 'zen-wood-ultra-marine-plywood') {
+    return [
+      {
+        shortLabel: '01 · IS 710 BWP Face',
+        role: '01 · Marine Face & Moisture Resistance',
+        src: '/assets/neom-products/zen-wood-ultra-marine-plywood.jpg',
+        alt: 'ZEN WOOD ULTRA IS 710 BWP Marine Grade Plywood sheets and water-beading sample block',
+        caption: 'Boiling Water Proof (IS 710 – BWP) marine plywood engineered for high-humidity interiors, modular kitchens and marine joinery.'
+      },
+      {
+        shortLabel: '02 · Dense BWP Core',
+        role: '02 · Gap-Free Phenolic Bonded Core',
+        src: '/assets/neom-brand/face-edge-hardwood.jpg',
+        alt: 'Dense hardwood cross-laminated multi-ply edge block',
+        caption: 'Undiluted PF resin bonding across high-density hardwood veneers delivers superior structural strength and screw holding.'
+      },
+      {
+        shortLabel: '03 · Kitchen & Marine Use',
+        role: '03 · Real Application',
+        src: '/assets/industry-modular-interiors.jpg',
+        alt: 'Modular kitchen cabinetry and premium interior joinery',
+        caption: 'Ideal for modular kitchens, wet-zone wardrobes, premium furniture, marine cabinetry and long-life interior projects.',
+        badge: 'Application Example · Modular Kitchens & Marine'
+      }
+    ];
+  }
+
+  if (product.id === 'pre-laminated-particle-board') {
+    return [
+      {
+        shortLabel: '01 · Decorative Surface',
+        role: '01 · Factory-Applied Laminate Finish',
+        src: '/assets/neom-products/neom-pre-laminated-particle-board.jpg',
+        alt: 'NEOM Pre-Laminated Particle Board sheets in walnut and oak decorative finishes',
+        caption: 'Factory-pressed decorative melamine laminate surface with uniform texture and exposed 3-layer fine-chip core.'
+      },
+      {
+        shortLabel: '02 · OEM Processing',
+        role: '02 · Clean Machining & Edge-Banding',
+        src: '/assets/industry-furniture-oem.jpg',
+        alt: 'Modular furniture workshop processing panel components',
+        caption: 'Uniform calibrated board density supports fast panel-saw sizing, CNC drilling and clean PVC edge-banding.'
+      },
+      {
+        shortLabel: '03 · Modular Interiors',
+        role: '03 · Real Application',
+        src: '/assets/arch-modern-office.jpg',
+        alt: 'Modern office workstations, shelving and modular storage cabinetry',
+        caption: 'Cost-effective, ready-finished solution for wardrobes, modular kitchen shutters/cabinets, office workstations and shelves.',
+        badge: 'Application Example · Modular & Office Furniture'
+      }
+    ];
+  }
+
+  if (product.id === 'film-face-shuttering-plywood') {
+    return [
+      {
+        shortLabel: '01 · Phenolic Film Face',
+        role: '01 · Protective Phenolic Film (PF) Surface',
+        src: '/assets/neom-products/neom-film-face-shuttering-plywood.jpg',
+        alt: 'NEOM Film Face Shuttering Plywood bundles with glossy dark Phenolic Film coating',
+        caption: 'Smooth protective Phenolic Film (PF) coating resists concrete moisture and alkali while delivering clean slab finishes.'
+      },
+      {
+        shortLabel: '02 · Structural Core',
+        role: '02 · Densified Formwork Core (12 / 16 / 18 mm)',
+        src: '/assets/neom-real/neom-hot-press-machinery.jpg',
+        alt: 'High-pressure multi-daylight hydraulic hot press curing structural plywood',
+        caption: 'High-compression multi-ply hardwood core available in 12 mm, 16 mm and 18 mm across multiple sheet sizes.'
+      },
+      {
+        shortLabel: '03 · Site Formwork',
+        role: '03 · Real Application',
+        src: '/assets/sector-construction.jpg',
+        alt: 'Commercial building and concrete construction site',
+        caption: 'Engineered for repeated formwork cycles across slab shuttering, beam & column boxes and structural wall pours.',
+        badge: 'Application Example · Concrete Formwork'
+      }
+    ];
+  }
+
   if (product.id === 'neom-packing-grade-plywood') {
     return [
       {
@@ -168,6 +249,22 @@ function buildMaterialTriadFrames(product) {
 }
 
 function buildEngineeringHighlights(product) {
+  if (Array.isArray(product.keyFeatures) && product.keyFeatures.length === 4) {
+    const icons = ['shield', 'layers', 'ruler', 'wrench'];
+    const details = [
+      product.specs.grade,
+      product.specs.bonding,
+      `${product.specs.thickness} · ${product.specs.dimensions}`,
+      product.specs.faceBack
+    ];
+    return product.keyFeatures.map((feat, idx) => ({
+      num: `0${idx + 1}`,
+      icon: icons[idx],
+      title: feat,
+      detail: details[idx]
+    }));
+  }
+
   return [
     {
       num: '01',
@@ -197,6 +294,57 @@ function buildEngineeringHighlights(product) {
 }
 
 function buildApplicationVisuals(product) {
+  if (product.id === 'film-face-shuttering-plywood') {
+    return [
+      {
+        src: '/assets/sector-construction.jpg',
+        alt: 'Structural building construction and concrete slab/column formwork context',
+        label: 'Slab, Beam, Column & Wall Formwork',
+        caption: 'High load-bearing stiffness and smooth PF release surface across 12 mm, 16 mm and 18 mm thicknesses.'
+      },
+      {
+        src: '/assets/neom-products/neom-film-face-shuttering-plywood.jpg',
+        alt: 'Strapped bundles of NEOM Film Face Shuttering Plywood staged for site dispatch',
+        label: 'Repeated Formwork Cycles & Site Supply',
+        caption: 'Moisture-sealed edges and waterproof PF bonding engineered for multiple pours across project schedules.'
+      }
+    ];
+  }
+
+  if (product.id === 'pre-laminated-particle-board') {
+    return [
+      {
+        src: '/assets/neom-products/neom-pre-laminated-particle-board.jpg',
+        alt: 'Pre-laminated particle board decors in modern modular studio',
+        label: 'Modular Wardrobes, Cabinets & Shelving',
+        caption: 'Factory-finished decorative surfaces eliminate secondary laminating steps for faster OEM turnaround.'
+      },
+      {
+        src: '/assets/arch-modern-office.jpg',
+        alt: 'Contemporary office workstations and commercial cabinetry',
+        label: 'Office Workstations & Interior Fit-Outs',
+        caption: 'Uniform surface finish and cost-effective processing for workstations, storage units and commercial interiors.'
+      }
+    ];
+  }
+
+  if (product.id === 'zen-wood-ultra-marine-plywood') {
+    return [
+      {
+        src: '/assets/industry-modular-interiors.jpg',
+        alt: 'Premium modular kitchen and moisture-exposed interior cabinetry',
+        label: 'Modular Kitchens & Wet-Zone Joinery',
+        caption: 'IS 710 – BWP waterproof bonding protects kitchen sink cabinets, utility zones and coastal wardrobes.'
+      },
+      {
+        src: '/assets/arch-executive-lounge.jpg',
+        alt: 'High-end architectural wood interior and bespoke furniture',
+        label: 'Premium Furniture & Marine Applications',
+        caption: 'Superior structural density and moisture endurance for luxury furniture, hospitality and marine interiors.'
+      }
+    ];
+  }
+
   if (product.id === 'neom-packing-grade-plywood') {
     return [
       {

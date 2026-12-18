@@ -14,7 +14,7 @@ import { WhatsAppIcon } from '@/components/BrandIcons';
 export const metadata = buildPageMetadata({
   absoluteTitle: 'Products & Panel Solutions | NEOM Panels',
   description:
-    'Explore NEOM Panels’ portfolio of Commercial Plywood, Hardwood Panels, NEOM Packing Grade Plywood, STARWOOD (SELECT, SIGNATURE, SUPREME), Engineered Panel Development and Contract Manufacturing.',
+    'Explore NEOM Panels’ portfolio of ZEN WOOD ULTRA (IS 710 – BWP Marine Grade Plywood), NEOM Pre-Laminated Particle Board, NEOM Film Face Shuttering Plywood, Commercial Plywood, Hardwood Panels, STARWOOD and Packing Grade Plywood.',
   path: '/products'
 });
 
@@ -46,17 +46,17 @@ export default function ProductsPage() {
             </div>
 
             <div className="btn-group">
+              <a href="#zen-wood-ultra-marine-plywood" className="btn btn-mint btn-sm">
+                ZEN WOOD ULTRA · IS 710 BWP
+              </a>
+              <a href="#pre-laminated-particle-board" className="btn btn-outline-light btn-sm">
+                Pre-Lam Particle Board
+              </a>
+              <a href="#film-face-shuttering-plywood" className="btn btn-outline-light btn-sm">
+                Film Face Shuttering
+              </a>
               <a href="#starwood" className="btn btn-outline-light btn-sm">
                 STARWOOD Tiers
-              </a>
-              <a href="#neom-packing-grade-plywood" className="btn btn-outline-light btn-sm">
-                Packing Grade Plywood
-              </a>
-              <a href="#contract-manufacturing" className="btn btn-outline-light btn-sm">
-                Contract Manufacturing
-              </a>
-              <a href="#future-portfolio" className="btn btn-outline-light btn-sm">
-                Future Portfolio
               </a>
             </div>
           </div>
@@ -70,7 +70,7 @@ export default function ProductsPage() {
             <div className="section-header-copy">
               <span className="eyebrow">Material Catalogue</span>
               <h2 className="display-lg" style={{ marginBottom: '0.5rem' }}>
-                Commercial, hardwood, packaging and engineered panel solutions.
+                Marine BWP, pre-laminated boards, shuttering, commercial &amp; packaging panels.
               </h2>
               <p className="body-muted" style={{ margin: 0 }}>
                 Filter by category or open any product page to inspect surface finish, exposed edge

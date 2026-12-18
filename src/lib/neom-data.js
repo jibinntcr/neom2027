@@ -344,6 +344,133 @@ export const GOVERNANCE_PILLARS = [
 // Products & Panel Solutions (Strictly honest, CMS-structured, no invented specs)
 export const PRODUCT_CATALOG = [
   {
+    id: 'zen-wood-ultra-marine-plywood',
+    slug: 'zen-wood-ultra-marine-plywood',
+    name: 'ZEN WOOD ULTRA – Premium Marine Grade Plywood',
+    shortTitle: 'ZEN WOOD ULTRA Marine Plywood',
+    category: 'Marine Grade Plywood',
+    brand: 'ZEN WOOD ULTRA · NEOM Panels',
+    status: 'Available',
+    isNewAddition: true,
+    badgeLabel: 'IS 710 – BWP · NEW',
+    shortDesc: 'IS 710 – BWP premium marine-grade plywood for superior strength, durability and moisture resistance.',
+    description:
+      'Premium marine-grade plywood (Grade: IS 710 – BWP) designed for superior strength, durability and moisture resistance. Ideal for premium furniture, modular kitchens, wardrobes, marine applications and interior projects.',
+    keyFeatures: [
+      'IS 710 – BWP Boiling Water Proof grade',
+      'Strong structural bonding',
+      'Durable multi-ply construction',
+      'Excellent moisture & humidity resistance'
+    ],
+    image: '/assets/neom-products/zen-wood-ultra-marine-plywood.jpg',
+    imageAlt: 'ZEN WOOD ULTRA IS 710 BWP Premium Marine Grade Plywood sheets with moisture-beading test block',
+    brandLogo: null,
+    specs: {
+      construction: 'High-density multi-ply cross-laminated marine construction',
+      grade: 'IS 710 – BWP (Boiling Water Proof Marine Grade)',
+      thickness: 'Standard marine & modular thicknesses confirmed per order',
+      dimensions: 'Standard 8 × 4 ft and project-aligned sheet sizes',
+      woodSpecies: 'Selected high-density hardwood veneers',
+      faceBack: 'Smooth calibrated hardwood face and back veneers for premium laminates, veneers or marine finishes',
+      coreComposition: 'Gap-free cross-laminated hardwood core engineered for wet & humid zones',
+      bonding: 'BWP Grade Phenol Formaldehyde (PF) waterproof synthetic resin bonding'
+    },
+    applications: [
+      'Premium furniture',
+      'Modular kitchens',
+      'Wardrobes',
+      'Marine applications',
+      'High-moisture interior projects',
+      'Bathroom & utility vanities'
+    ],
+    whatsappType: 'product',
+    enquiryParams: 'category=Product+Enquiry&product=ZEN+WOOD+ULTRA+Marine+Grade+Plywood+(IS+710+BWP)'
+  },
+  {
+    id: 'pre-laminated-particle-board',
+    slug: 'pre-laminated-particle-board',
+    name: 'NEOM – Pre-Laminated Particle Board',
+    shortTitle: 'Pre-Laminated Particle Board',
+    category: 'Pre-Laminated Boards',
+    brand: 'NEOM Panels',
+    status: 'Available',
+    isNewAddition: true,
+    badgeLabel: 'FACTORY PRE-LAM · NEW',
+    shortDesc: 'Factory-applied decorative laminate engineered wood panel for modern furniture & interiors.',
+    description:
+      'An engineered wood panel with a factory-applied decorative laminate finish, designed for modern furniture manufacturing and interior applications—offering a smooth decorative finish, uniform surface, easy processing and a cost-effective furniture solution.',
+    keyFeatures: [
+      'Smooth factory-applied decorative finish',
+      'Uniform calibrated surface',
+      'Easy CNC routing, sawing & edge-banding',
+      'Cost-effective modern furniture solution'
+    ],
+    image: '/assets/neom-products/neom-pre-laminated-particle-board.jpg',
+    imageAlt: 'NEOM Pre-Laminated Particle Board sheets in walnut and oak finishes with exposed engineered particle edge',
+    brandLogo: null,
+    specs: {
+      construction: '3-layer graded engineered wood-particle board with factory-fused decorative laminate surface',
+      grade: 'Interior & modular furniture pre-laminated engineered board',
+      thickness: 'Standard modular furniture thicknesses confirmed per shade and order',
+      dimensions: 'Standard modular factory sheet formats',
+      woodSpecies: 'Graded fine surface & structural core wood particles',
+      faceBack: 'Factory-applied smooth decorative laminate finish (woodgrain, matte & solid decors)',
+      coreComposition: 'Uniform high-stability particle matrix engineered for clean machining and hardware assembly',
+      bonding: 'Controlled resin-bonded core with thermally fused melamine decorative overlay'
+    },
+    applications: [
+      'Modular kitchens',
+      'Wardrobes',
+      'Office furniture & workstations',
+      'Cabinets',
+      'Shelves & storage systems',
+      'Interior projects'
+    ],
+    whatsappType: 'product',
+    enquiryParams: 'category=Product+Enquiry&product=NEOM+Pre-Laminated+Particle+Board'
+  },
+  {
+    id: 'film-face-shuttering-plywood',
+    slug: 'film-face-shuttering-plywood',
+    name: 'NEOM – Film Face Shuttering Plywood',
+    shortTitle: 'Film Face Shuttering Plywood',
+    category: 'Shuttering & Formwork',
+    brand: 'NEOM Panels',
+    status: 'Available',
+    isNewAddition: true,
+    badgeLabel: '12 / 16 / 18 MM · PF COATED',
+    shortDesc: 'High-strength Phenolic Film (PF) coated plywood for concrete formwork and construction projects.',
+    description:
+      'High-strength plywood with a protective Phenolic Film (PF) coating, specially designed for concrete formwork and construction applications. Combines a moisture-resistant phenolic surface with a strong plywood core suitable for repeated formwork use.',
+    keyFeatures: [
+      'Protective Phenolic Film (PF) surface',
+      'High-strength densified plywood core',
+      'Moisture-resistant smooth concrete release face',
+      'Suitability for repeated formwork use'
+    ],
+    image: '/assets/neom-products/neom-film-face-shuttering-plywood.jpg',
+    imageAlt: 'NEOM Film Face Shuttering Plywood bundles with glossy dark Phenolic Film PF coating and dense hardwood core edges',
+    brandLogo: null,
+    specs: {
+      construction: 'High-strength densified multi-ply structural core hot-pressed with Phenolic Film (PF) coating',
+      grade: 'Phenolic Film (PF) Faced Concrete Formwork / Shuttering Grade',
+      thickness: '12 mm, 16 mm and 18 mm',
+      dimensions: 'Multiple sheet sizes available',
+      woodSpecies: 'Selected high-density structural hardwood veneers',
+      faceBack: 'Smooth protective Phenolic Film (PF) coating with moisture-sealed edges',
+      coreComposition: 'Strong cross-laminated veneer core resisting deflection under wet concrete loads',
+      bonding: 'Waterproof Phenol Formaldehyde (PF) structural resin bonding'
+    },
+    applications: [
+      'Slab shuttering',
+      'Beam and column formwork',
+      'Wall formwork',
+      'Civil & commercial construction projects'
+    ],
+    whatsappType: 'project',
+    enquiryParams: 'category=Project+Supply&product=NEOM+Film+Face+Shuttering+Plywood+(12mm+%2F+16mm+%2F+18mm)'
+  },
+  {
     id: 'neom-packing-grade-plywood',
     slug: 'neom-packing-grade-plywood',
     name: 'NEOM Packing Grade Plywood',
@@ -550,9 +677,8 @@ export const STARWOOD_TIERS = [
 export const FUTURE_PORTFOLIO_CATEGORIES = [
   { name: 'MDF', status: 'Future Portfolio', note: 'Medium Density Fibreboard evaluated for smooth routing and interior fabrication.' },
   { name: 'HDHMR', status: 'Under Evaluation', note: 'High Density High Moisture Resistance boards for humid interior zones.' },
-  { name: 'Pre-Laminated MDF', status: 'Future Portfolio', note: 'Factory-finished decorative board surfaces for modular furniture.' },
-  { name: 'Particle Board', status: 'Future Portfolio', note: 'Cost-efficient engineered board substrates for dry furniture applications.' },
-  { name: 'Decorative Panels', status: 'Future Portfolio', note: 'Architectural fluted, textured and design-forward interior surfaces.' },
+  { name: 'Pre-Laminated MDF', status: 'Future Portfolio', note: 'Factory-finished decorative MDF board surfaces for routed modular fronts.' },
+  { name: 'Decorative Fluted Panels', status: 'Future Portfolio', note: 'Architectural fluted, textured and design-forward interior surfaces.' },
   { name: 'Laminates', status: 'Future Portfolio', note: 'High-pressure decorative surfaces aligned with modern interior palettes.' },
   { name: 'Veneers', status: 'Future Portfolio', note: 'Natural and engineered decorative wood veneers for bespoke spaces.' },
   { name: 'Specialty Engineered Boards', status: 'Development', note: 'Application-specific board constructions developed around buyer needs.' },
@@ -568,7 +694,7 @@ export const INDUSTRIES_LIST = [
       'Panel materials for building-related applications, interior elements, joinery and application-specific requirements.',
     detail:
       'We focus on material selection, grade suitability, dimensional alignment and practical site requirements rather than unsupported structural claims.',
-    applications: ['Interior partitions & linings', 'Architectural joinery elements', 'Site-specific panel schedules', 'Commercial building fit-outs'],
+    applications: ['Slab, beam, column & wall formwork', 'Interior partitions & linings', 'Architectural joinery elements', 'Commercial building fit-outs'],
     image: '/assets/sector-construction.jpg',
     imageAlt: 'Modern construction and architectural building development'
   },

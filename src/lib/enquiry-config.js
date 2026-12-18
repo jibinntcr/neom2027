@@ -2,7 +2,10 @@
 
 export const ENQUIRY_BRANDS = [
   'General NEOM Panels Enquiry',
+  'ZEN WOOD ULTRA',
   'STARWOOD',
+  'NEOM Pre-Laminated Particle Board',
+  'NEOM Film Face Shuttering Plywood',
   'NEOM Packing Grade Plywood',
   'Commercial & Hardwood Panels',
   'Engineered Panel Development',
@@ -46,6 +49,9 @@ export const PRIMARY_ENQUIRY_TYPES = [
 ];
 
 export const PRODUCT_INTEREST_OPTIONS = [
+  'ZEN WOOD ULTRA Marine Grade Plywood (IS 710 BWP)',
+  'NEOM Pre-Laminated Particle Board',
+  'NEOM Film Face Shuttering Plywood (12mm / 16mm / 18mm)',
   'Commercial Plywood',
   'Hardwood Panels',
   'NEOM Packing Grade Plywood',
@@ -54,7 +60,6 @@ export const PRODUCT_INTEREST_OPTIONS = [
   'STARWOOD SUPREME',
   'Engineered Panel Development',
   'Contract Manufacturing / Private Label',
-  'Future Portfolio (MDF / HDHMR / Decorative)',
   'Multiple / Not Sure Yet'
 ];
 

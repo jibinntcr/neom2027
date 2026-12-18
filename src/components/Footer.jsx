@@ -9,11 +9,13 @@ const FOOTER_COLUMNS = [
     title: 'Panel Solutions',
     links: [
       { label: 'All Panel Solutions', href: '/products' },
+      { label: 'ZEN WOOD ULTRA (IS 710 BWP)', href: '/products/zen-wood-ultra-marine-plywood' },
+      { label: 'Pre-Laminated Particle Board', href: '/products/pre-laminated-particle-board' },
+      { label: 'Film Face Shuttering Plywood', href: '/products/film-face-shuttering-plywood' },
       { label: 'Commercial Plywood', href: '/products/commercial-plywood' },
       { label: 'Hardwood Panels', href: '/products/hardwood-panels' },
       { label: 'NEOM Packing Grade Plywood', href: '/products/neom-packing-grade-plywood' },
-      { label: 'STARWOOD Collection', href: '/products#starwood' },
-      { label: 'Engineered Panel Development', href: '/products#engineered-panel-development' }
+      { label: 'STARWOOD Collection', href: '/products#starwood' }
     ]
   },
   {

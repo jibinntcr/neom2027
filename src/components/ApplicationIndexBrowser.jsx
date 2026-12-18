@@ -37,33 +37,39 @@ const SHORT_LABELS = {
 
 const SUITABLE_PRODUCTS_BY_INDUSTRY = {
   'project-supply': [
-    { name: 'Commercial Plywood', href: '/products/commercial-plywood' },
-    { name: 'STARWOOD Tiers', href: '/products#starwood' },
-    { name: 'Packing Grade Plywood', href: '/products/neom-packing-grade-plywood' }
+    { name: 'ZEN WOOD ULTRA (IS 710 BWP)', href: '/products/zen-wood-ultra-marine-plywood' },
+    { name: 'Film Face Shuttering Plywood', href: '/products/film-face-shuttering-plywood' },
+    { name: 'Pre-Laminated Particle Board', href: '/products/pre-laminated-particle-board' },
+    { name: 'Commercial Plywood', href: '/products/commercial-plywood' }
   ],
   'industrial-packaging': [
     { name: 'NEOM Packing Grade Plywood', href: '/products/neom-packing-grade-plywood' }
   ],
   'furniture-manufacturing': [
+    { name: 'Pre-Laminated Particle Board', href: '/products/pre-laminated-particle-board' },
     { name: 'Commercial Plywood', href: '/products/commercial-plywood' },
     { name: 'Hardwood Panels', href: '/products/hardwood-panels' },
-    { name: 'STARWOOD SELECT & SIGNATURE', href: '/products#starwood' }
+    { name: 'ZEN WOOD ULTRA (IS 710 BWP)', href: '/products/zen-wood-ultra-marine-plywood' }
   ],
   'modular-furniture': [
-    { name: 'Commercial Plywood', href: '/products/commercial-plywood' },
+    { name: 'ZEN WOOD ULTRA (IS 710 BWP)', href: '/products/zen-wood-ultra-marine-plywood' },
+    { name: 'Pre-Laminated Particle Board', href: '/products/pre-laminated-particle-board' },
     { name: 'STARWOOD SIGNATURE', href: '/products#starwood' }
   ],
   'interior-design': [
-    { name: 'Hardwood Panels', href: '/products/hardwood-panels' },
+    { name: 'ZEN WOOD ULTRA (IS 710 BWP)', href: '/products/zen-wood-ultra-marine-plywood' },
+    { name: 'Pre-Laminated Particle Board', href: '/products/pre-laminated-particle-board' },
     { name: 'STARWOOD SUPREME', href: '/products#starwood' }
   ],
   'construction-building': [
-    { name: 'Commercial Plywood', href: '/products/commercial-plywood' },
-    { name: 'Hardwood Panels', href: '/products/hardwood-panels' }
+    { name: 'Film Face Shuttering Plywood', href: '/products/film-face-shuttering-plywood' },
+    { name: 'ZEN WOOD ULTRA (IS 710 BWP)', href: '/products/zen-wood-ultra-marine-plywood' },
+    { name: 'Commercial Plywood', href: '/products/commercial-plywood' }
   ],
   'commercial-institutional': [
-    { name: 'STARWOOD SIGNATURE & SUPREME', href: '/products#starwood' },
-    { name: 'Commercial Plywood', href: '/products/commercial-plywood' }
+    { name: 'ZEN WOOD ULTRA (IS 710 BWP)', href: '/products/zen-wood-ultra-marine-plywood' },
+    { name: 'Pre-Laminated Particle Board', href: '/products/pre-laminated-particle-board' },
+    { name: 'STARWOOD SIGNATURE & SUPREME', href: '/products#starwood' }
   ]
 };
 

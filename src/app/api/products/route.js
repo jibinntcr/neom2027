@@ -18,13 +18,49 @@ function getDefaultCatalogState() {
   };
 }
 
+function mergeCatalogWithCodeDefaults(savedData) {
+  if (!savedData || !Array.isArray(savedData.products)) {
+    return getDefaultCatalogState();
+  }
+  const savedById = new Map(savedData.products.map((p) => [p.id, p]));
+  // Preserve code order & any newly added PRODUCT_CATALOG products, merging CMS edits for existing IDs
+  const mergedProducts = PRODUCT_CATALOG.map((codeProd) => {
+    const saved = savedById.get(codeProd.id);
+    if (!saved) return codeProd;
+    return {
+      ...codeProd,
+      status: saved.status || codeProd.status,
+      shortDesc: saved.shortDesc || codeProd.shortDesc,
+      description: saved.description || codeProd.description,
+      specs: {
+        ...codeProd.specs,
+        ...(saved.specs || {})
+      }
+    };
+  });
+  // Keep any custom CMS-created items not in PRODUCT_CATALOG
+  for (const p of savedData.products) {
+    if (!PRODUCT_CATALOG.some((cp) => cp.id === p.id)) {
+      mergedProducts.push(p);
+    }
+  }
+  return {
+    ...savedData,
+    products: mergedProducts,
+    starwoodTiers: Array.isArray(savedData.starwoodTiers) && savedData.starwoodTiers.length > 0
+      ? savedData.starwoodTiers
+      : STARWOOD_TIERS,
+    futurePortfolio: FUTURE_PORTFOLIO_CATEGORIES
+  };
+}
+
 export function readProductsCms() {
   ensureStorageInitialized();
   try {
     if (fs.existsSync(PRODUCTS_CMS_PATH)) {
       const parsed = JSON.parse(fs.readFileSync(PRODUCTS_CMS_PATH, 'utf8'));
       if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) {
-        return parsed;
+        return mergeCatalogWithCodeDefaults(parsed);
       }
     }
   } catch (_) {
@@ -47,7 +83,7 @@ export async function GET() {
       if (db) {
         const doc = await db.collection('site_catalog').findOne({ key: 'primary' }, { projection: { _id: 0 } });
         if (doc && Array.isArray(doc.products)) {
-          data = doc;
+          data = mergeCatalogWithCodeDefaults(doc);
         }
       }
     } catch (_) {

@@ -6,14 +6,14 @@ import { ArrowUpRight, Layers, Leaf, Sparkles } from 'lucide-react';
 import { COMPANY_INFO, STARWOOD_TIERS } from '@/lib/neom-data';
 
 const TICKER_ITEMS = [
-  '0° / 90° CROSS-LAMINATED CORE',
-  '±0.3 MM CALIBRATED PRECISION',
+  'ZEN WOOD ULTRA · IS 710 – BWP MARINE PLYWOOD',
+  'NEOM PRE-LAMINATED PARTICLE BOARD',
+  'NEOM FILM FACE SHUTTERING PLYWOOD (12 / 16 / 18 MM)',
   'STARWOOD · SELECT · SIGNATURE · SUPREME',
   'COMMERCIAL & DENSE HARDWOOD PANELS',
   'NEOM PACKING GRADE PLYWOOD',
-  'AGRO-FORESTRY VENEER STEWARDSHIP',
-  'SDG 12 · 9 · 15 TOPIC ALIGNMENT',
-  'INDIA MANUFACTURING & CONTRACT SUPPLY'
+  '0° / 90° CROSS-LAMINATED · ±0.3 MM CALIBRATED',
+  'SDG 12 · 9 · 15 STEWARDSHIP'
 ];
 
 export default function ModernBentoHighlights() {
@@ -62,7 +62,7 @@ export default function ModernBentoHighlights() {
                   <Layers size={13} aria-hidden="true" />
                   <span>Material Science &amp; Manufacturing</span>
                 </span>
-                <span className="aq-bento-kpi">4 Panel Lines · 7 Sectors</span>
+                <span className="aq-bento-kpi">7 Panel Lines · 7 Sectors</span>
               </div>
 
               <div className="aq-bento-card__bottom">

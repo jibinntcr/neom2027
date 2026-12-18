@@ -39,6 +39,24 @@ function detectIntent(inputText = '') {
     return 'pricing';
   }
   if (
+    q.includes('zen') || q.includes('marine') || q.includes('710') || q.includes('bwp') ||
+    q.includes('waterproof') || q.includes('water proof') || q.includes('മറൈൻ') || q.includes('मरीन')
+  ) {
+    return 'marine_zen';
+  }
+  if (
+    q.includes('particle') || q.includes('pre-lam') || q.includes('prelam') || q.includes('pre lam') ||
+    q.includes('പാർട്ടിക്കിൾ') || q.includes('पार्टिकल')
+  ) {
+    return 'particle_board';
+  }
+  if (
+    q.includes('shutter') || q.includes('formwork') || q.includes('film face') || q.includes('phenolic') ||
+    q.includes('concrete') || q.includes('slab') || q.includes('ഷട്ടറിംഗ്') || q.includes('शटरिंग')
+  ) {
+    return 'shuttering';
+  }
+  if (
     q.includes('packing') || q.includes('crate') || q.includes('box') || q.includes('packaging') ||
     q.includes('export') || q.includes('പാക്കിംഗ്') || q.includes('पैकिंग')
   ) {
@@ -100,15 +118,15 @@ function buildTrilingualReply(intent, lang, name = '') {
 
   const FOLLOW_UPS = {
     en: {
-      default: ['Commercial Plywood', 'STARWOOD Tiers', 'Packing Grade Plywood', 'Get a Price Quote', 'Become a Dealer'],
+      default: ['ZEN WOOD ULTRA (Marine BWP)', 'Pre-Lam Particle Board', 'Film Face Shuttering', 'STARWOOD Tiers', 'Get a Price Quote'],
       quote: ['Project Supply Enquiry', 'WhatsApp Sales Team', 'Compare Panel Grades']
     },
     hi: {
-      default: ['कमर्शियल प्लाईवुड', 'STARWOOD रेंज', 'पैकिंग ग्रेड प्लाईवुड', 'रेट / कोटेशन जानें', 'डीलर बनें'],
+      default: ['ZEN WOOD ULTRA (मरीन BWP)', 'प्री-लैम पार्टिकल बोर्ड', 'फिल्म फेस शटरिंग प्लाई', 'STARWOOD रेंज', 'रेट / कोटेशन जानें'],
       quote: ['प्रोजेक्ट सप्लाई पूछताछ', 'व्हाट्सएप पर बात करें', 'कौन सा प्लाईवुड बेहतर है?']
     },
     ml: {
-      default: ['കൊമേഴ്‌സ്യൽ പ്ലൈവുഡ്', 'STARWOOD ശ്രേണി', 'പാക്കിംഗ് ഗ്രേഡ് പ്ലൈവുഡ്', 'വില / കൊട്ടേഷൻ', 'ഡീലർ ആകാൻ'],
+      default: ['ZEN WOOD ULTRA (മറൈൻ BWP)', 'പ്രീ-ലാം പാർട്ടിക്കിൾ ബോർഡ്', 'ഷട്ടറിംഗ് പ്ലൈവുഡ്', 'STARWOOD ശ്രേണി', 'വില / കൊട്ടേഷൻ'],
       quote: ['പ്രോജക്ട് സപ്ലൈ', 'വാട്സ്ആപ്പിൽ ബന്ധപ്പെടാം', 'ഏത് പ്ലൈവുഡ് ആണ് നല്ലത്?']
     }
   };
@@ -129,6 +147,33 @@ function buildTrilingualReply(intent, lang, name = '') {
           text: `प्लाईवुड का सही रेट थिकनेस (6mm, 12mm, 16mm, 18mm, 19mm), ग्रेड (Commercial, Hardwood, STARWOOD या Packing Grade) और आपकी क्वांटिटी व डिलीवरी शहर पर निर्भर करता है।\n\nअगर आप अपनी ज़रूरी थिकनेस और शीट्स की संख्या बता दें, तो हमारी सेल्स टीम तुरंत आपको सही कोटेशन भेज देगी।`,
           cta: { label: 'तुरंत कोटेशन फॉर्म भरें', href: '/contact?category=Product+Enquiry' },
           whatsapp: { label: 'व्हाट्सएप पर रेट पूछें', href: getWhatsAppHref('product') },
+          followUps: FOLLOW_UPS.hi.quote
+        };
+      case 'marine_zen':
+        return {
+          role: 'assistant',
+          category: 'ZEN WOOD ULTRA · IS 710 BWP',
+          text: `ZEN WOOD ULTRA हमारा प्रीमियम मरीन ग्रेड प्लाईवुड (IS 710 – BWP) है। यह बेहतरीन मजबूती, टिकाऊपन और वॉटरप्रूफ सुरक्षा देता है — मॉड्यूलर किचन, वार्डरोब, प्रीमियम फर्नीचर और मरीन उपयोग के लिए बिल्कुल उपयुक्त।`,
+          cta: { label: 'ZEN WOOD ULTRA देखें', href: '/products/zen-wood-ultra-marine-plywood' },
+          whatsapp: { label: 'WhatsApp पर रेट पूछें', href: getWhatsAppHref('product') },
+          followUps: FOLLOW_UPS.hi.quote
+        };
+      case 'particle_board':
+        return {
+          role: 'assistant',
+          category: 'प्री-लैमिनेटेड पार्टिकल बोर्ड',
+          text: `NEOM Pre-Laminated Particle Board फैक्ट्री-लैमिनेटेड डेकोरेटिव फिनिश के साथ आता है। मॉड्यूलर किचन, वार्डरोब, ऑफिस फर्नीचर, कैबिनेट और शेल्व्स के लिए यह स्मूथ, आसान प्रोसेसिंग और किफायती समाधान है।`,
+          cta: { label: 'Pre-Lam Particle Board देखें', href: '/products/pre-laminated-particle-board' },
+          whatsapp: { label: 'WhatsApp पूछताछ', href: getWhatsAppHref('product') },
+          followUps: FOLLOW_UPS.hi.quote
+        };
+      case 'shuttering':
+        return {
+          role: 'assistant',
+          category: 'फिल्म फेस शटरिंग प्लाईवुड',
+          text: `NEOM Film Face Shuttering Plywood पर मजबूत Phenolic Film (PF) कोटिंग होती है, जो कंक्रीट फॉर्मवर्क (स्लैब, बीम, कॉलम और वॉल शटरिंग) और बार-बार उपयोग के लिए बनाया गया है।\n• उपलब्ध थिकनेस: 12 mm, 16 mm और 18 mm (कई शीट साइज़ उपलब्ध)।`,
+          cta: { label: 'Shuttering Plywood देखें', href: '/products/film-face-shuttering-plywood' },
+          whatsapp: { label: 'प्रोजेक्ट कोटेशन (WhatsApp)', href: getWhatsAppHref('project') },
           followUps: FOLLOW_UPS.hi.quote
         };
       case 'commercial_home':
@@ -232,6 +277,33 @@ function buildTrilingualReply(intent, lang, name = '') {
           whatsapp: { label: 'വാട്സ്ആപ്പിൽ വില ചോദിക്കാം', href: getWhatsAppHref('product') },
           followUps: FOLLOW_UPS.ml.quote
         };
+      case 'marine_zen':
+        return {
+          role: 'assistant',
+          category: 'ZEN WOOD ULTRA · IS 710 BWP',
+          text: `ZEN WOOD ULTRA ഞങ്ങളുടെ പ്രീമിയം മറൈൻ ഗ്രേഡ് പ്ലൈവുഡ് (IS 710 – BWP) ആണ്. ഉയർന്ന കരുത്തും ഈർപ്പ പ്രതിരോധവും (Boiling Water Proof) ഉള്ളതിനാൽ മോഡുലാർ കിച്ചൺ, വാർഡ്രോബ്, പ്രീമിയം ഫർണിച്ചർ, മറൈൻ ആവശ്യങ്ങൾ എന്നിവയ്ക്ക് ഏറ്റവും അനുയോജ്യമാണ്.`,
+          cta: { label: 'ZEN WOOD ULTRA കാണാം', href: '/products/zen-wood-ultra-marine-plywood' },
+          whatsapp: { label: 'വാട്സ്ആപ്പിൽ വില ചോദിക്കാം', href: getWhatsAppHref('product') },
+          followUps: FOLLOW_UPS.ml.quote
+        };
+      case 'particle_board':
+        return {
+          role: 'assistant',
+          category: 'പ്രീ-ലാമിനേറ്റഡ് പാർട്ടിക്കിൾ ബോർഡ്',
+          text: `ഫാക്ടറിയിൽ തന്നെ ഡെക്കറേറ്റീവ് ലാമിനേറ്റ് ഫിനിഷ് നൽകിയ എഞ്ചിനീയേർഡ് ബോർഡാണ് NEOM Pre-Laminated Particle Board. മോഡുലാർ കിച്ചൺ, വാർഡ്രോബ്, ഓഫീസ് ഫർണിച്ചർ, ക്യാബിനറ്റുകൾ, ഷെൽഫുകൾ എന്നിവയ്ക്ക് ലാഭകരവും മികച്ചതുമായ പരിഹാരമാണിത്.`,
+          cta: { label: 'Pre-Lam Particle Board കാണാം', href: '/products/pre-laminated-particle-board' },
+          whatsapp: { label: 'വാട്സ്ആപ്പ് എൻക്വയറി', href: getWhatsAppHref('product') },
+          followUps: FOLLOW_UPS.ml.quote
+        };
+      case 'shuttering':
+        return {
+          role: 'assistant',
+          category: 'ഫിലിം ഫേസ് ഷട്ടറിംഗ് പ്ലൈവുഡ്',
+          text: `കോൺക്രീറ്റ് ഫോംവർക്കുകൾക്കും നിർമ്മാണ പ്രോജക്ടുകൾക്കുമായി Phenolic Film (PF) കോട്ടിംഗോട് കൂടി നിർമ്മിച്ചതാണ് NEOM Film Face Shuttering Plywood.\n• ലഭ്യമായ കനം: 12 mm, 16 mm, 18 mm (വിവിധ ഷീറ്റ് സൈസുകളിൽ ലഭ്യമാണ്).\n• സ്ലാബ്, ബീം, കോളം, വാൾ ഷട്ടറിംഗുകൾക്ക് ആവർത്തിച്ച് ഉപയോഗിക്കാം.`,
+          cta: { label: 'Shuttering Plywood കാണാം', href: '/products/film-face-shuttering-plywood' },
+          whatsapp: { label: 'പ്രോജക്ട് ഡെസ്ക് (WhatsApp)', href: getWhatsAppHref('project') },
+          followUps: FOLLOW_UPS.ml.quote
+        };
       case 'commercial_home':
         return {
           role: 'assistant',
@@ -331,6 +403,33 @@ function buildTrilingualReply(intent, lang, name = '') {
         text: `Panel pricing depends on thickness (6mm, 12mm, 16mm, 18mm, 19mm), grade (Commercial, Hardwood, STARWOOD, or Packing Grade), sheet quantity, and your delivery city.\n\nJust share your approximate sheet count and thickness here — or tap below — and our commercial desk will send a tailored quotation right away.`,
         cta: { label: 'Request a Quick Quote', href: '/contact?category=Product+Enquiry' },
         whatsapp: { label: 'Get Quote on WhatsApp', href: getWhatsAppHref('product') },
+        followUps: FOLLOW_UPS.en.quote
+      };
+    case 'marine_zen':
+      return {
+        role: 'assistant',
+        category: 'ZEN WOOD ULTRA · IS 710 BWP',
+        text: `ZEN WOOD ULTRA is our Premium Marine Grade Plywood (Grade: IS 710 – BWP) engineered for superior strength, strong PF bonding, and boiling-water-proof moisture resistance — ideal for modular kitchens, wet-zone wardrobes, premium furniture, and marine applications.`,
+        cta: { label: 'View ZEN WOOD ULTRA', href: '/products/zen-wood-ultra-marine-plywood' },
+        whatsapp: { label: 'Get Quote on WhatsApp', href: getWhatsAppHref('product') },
+        followUps: FOLLOW_UPS.en.quote
+      };
+    case 'particle_board':
+      return {
+        role: 'assistant',
+        category: 'Pre-Laminated Particle Board',
+        text: `NEOM Pre-Laminated Particle Board features a smooth factory-applied decorative laminate finish over a uniform engineered core — offering easy CNC/saw processing and cost-effective production for modular kitchens, wardrobes, office furniture, cabinets, and shelves.`,
+        cta: { label: 'View Pre-Lam Particle Board', href: '/products/pre-laminated-particle-board' },
+        whatsapp: { label: 'WhatsApp Product Desk', href: getWhatsAppHref('product') },
+        followUps: FOLLOW_UPS.en.quote
+      };
+    case 'shuttering':
+      return {
+        role: 'assistant',
+        category: 'Film Face Shuttering Plywood',
+        text: `NEOM Film Face Shuttering Plywood combines a protective Phenolic Film (PF) coating with a high-strength plywood core for concrete formwork and repeated site cycles.\n• Available Thicknesses: 12 mm, 16 mm & 18 mm (multiple sheet sizes)\n• Applications: Slab shuttering, beam & column formwork, and wall formwork.`,
+        cta: { label: 'View Shuttering Plywood', href: '/products/film-face-shuttering-plywood' },
+        whatsapp: { label: 'WhatsApp Project Desk', href: getWhatsAppHref('project') },
         followUps: FOLLOW_UPS.en.quote
       };
     case 'commercial_home':

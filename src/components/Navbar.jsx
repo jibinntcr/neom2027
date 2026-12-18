@@ -21,11 +21,13 @@ const NAV_GROUPS = {
     matchPaths: ['/products', '/brands'],
     items: [
       { title: 'All Panel Solutions', sub: 'Complete engineered wood portfolio', href: '/products' },
+      { title: 'ZEN WOOD ULTRA (Marine BWP)', sub: 'IS 710 – BWP premium marine-grade plywood', href: '/products/zen-wood-ultra-marine-plywood' },
+      { title: 'Pre-Laminated Particle Board', sub: 'Factory decorative laminate board for modular furniture', href: '/products/pre-laminated-particle-board' },
+      { title: 'Film Face Shuttering Plywood', sub: 'Phenolic Film (PF) concrete formwork · 12/16/18 mm', href: '/products/film-face-shuttering-plywood' },
       { title: 'Commercial Plywood', sub: 'Furniture, cabinetry & interior joinery', href: '/products/commercial-plywood' },
       { title: 'Hardwood Panels', sub: 'Dense hardwood core & selected veneers', href: '/products/hardwood-panels' },
       { title: 'NEOM Packing Grade Plywood', sub: 'Industrial crates, boxes & skids', href: '/products/neom-packing-grade-plywood' },
-      { title: 'STARWOOD Collection', sub: 'SELECT · SIGNATURE · SUPREME', href: '/products#starwood' },
-      { title: 'Engineered Panel Development', sub: 'Custom & contract manufacturing', href: '/products#engineered-panel-development' }
+      { title: 'STARWOOD Collection', sub: 'SELECT · SIGNATURE · SUPREME', href: '/products#starwood' }
     ]
   },
   resources: {
@@ -339,6 +341,15 @@ export default function Navbar() {
           </Link>
 
           <div className="mobile-subchips" aria-label="Direct product shortcuts">
+            <Link href="/products/zen-wood-ultra-marine-plywood" className="mobile-subchip" onClick={() => setMobileOpen(false)}>
+              ZEN WOOD ULTRA (BWP)
+            </Link>
+            <Link href="/products/pre-laminated-particle-board" className="mobile-subchip" onClick={() => setMobileOpen(false)}>
+              Pre-Lam Particle Board
+            </Link>
+            <Link href="/products/film-face-shuttering-plywood" className="mobile-subchip" onClick={() => setMobileOpen(false)}>
+              Shuttering Plywood
+            </Link>
             <Link href="/products/commercial-plywood" className="mobile-subchip" onClick={() => setMobileOpen(false)}>
               Commercial Plywood
             </Link>

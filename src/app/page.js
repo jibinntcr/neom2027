@@ -9,6 +9,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import ApplicationIndexBrowser from '@/components/ApplicationIndexBrowser';
 import Hero3DShowcase from '@/components/Hero3DShowcase';
 import ModernBentoHighlights from '@/components/ModernBentoHighlights';
+import HomePortfolioShowcase from '@/components/HomePortfolioShowcase';
 import { WhatsAppIcon } from '@/components/BrandIcons';
 
 export const dynamic = 'force-dynamic';
@@ -16,52 +17,9 @@ export const dynamic = 'force-dynamic';
 export const metadata = buildPageMetadata({
   absoluteTitle: 'NEOM Panels | Engineered Wood Panels & Sustainable Panel Solutions',
   description:
-    'Engineering the next generation of sustainable wood panels. NEOM Panels Pvt. Ltd. brings together responsible timber utilization, material research, panel engineering, STARWOOD plywood, NEOM Packing Grade Plywood and contract manufacturing.',
+    'Engineering the next generation of sustainable wood panels. Explore ZEN WOOD ULTRA (IS 710 – BWP Marine Grade Plywood), NEOM Pre-Laminated Particle Board, NEOM Film Face Shuttering Plywood, Commercial & Hardwood Panels, STARWOOD and Packing Grade Plywood.',
   path: '/'
 });
-
-const CLEAN_PRODUCT_CARDS = [
-  {
-    code: '01',
-    tag: 'INTERIOR & CABINETRY',
-    name: 'Commercial Plywood',
-    desc: 'Rotary-sanded face veneer with balanced 6-ply cross-laminated core for clean modular joinery.',
-    image: '/assets/neom-brand/face-edge-commercial.jpg',
-    alt: 'Commercial plywood sanded top face veneer and balanced multi-ply exposed edge',
-    href: '/products/commercial-plywood',
-    enquireHref: '/contact?category=Product+Enquiry&product=Commercial+Plywood'
-  },
-  {
-    code: '02',
-    tag: 'STRUCTURAL JOINERY',
-    name: 'Hardwood Panels',
-    desc: 'High-density 7-ply hardwood construction engineered for heavy load spans and superior screw holding.',
-    image: '/assets/neom-real/neom-hardwood-panels.jpg',
-    alt: 'Dense hardwood plywood panel stacks arranged inside the NEOM manufacturing facility',
-    href: '/products/hardwood-panels',
-    enquireHref: '/contact?category=Product+Enquiry&product=Hardwood+Panels'
-  },
-  {
-    code: '03',
-    tag: 'SELECT · SIGNATURE · SUPREME',
-    name: 'STARWOOD Collection',
-    desc: 'Three structured plywood tiers calibrated for residential utility, modular kitchens and luxury millwork.',
-    image: '/assets/starwoods-brand-showcase.jpg',
-    alt: 'STARWOOD calibrated plywood swatch blocks and architectural finish samples',
-    href: '/products#starwood',
-    enquireHref: '/contact?category=Product+Enquiry&product=STARWOOD+Collection'
-  },
-  {
-    code: '04',
-    tag: 'INDUSTRIAL TRANSIT',
-    name: 'Packing Grade Plywood',
-    desc: 'High-impact 5-ply industrial sheets built for heavy export crates, pneumatic nailing and skid bases.',
-    image: '/assets/neom-brand/face-edge-packing.jpg',
-    alt: 'NEOM Packing Grade Plywood multi-ply sheets beside an assembled wooden packing crate',
-    href: '/products/neom-packing-grade-plywood',
-    enquireHref: '/contact?category=Product+Enquiry&product=NEOM+Packing+Grade+Plywood'
-  }
-];
 
 export default function HomePage() {
   return (
@@ -89,19 +47,19 @@ export default function HomePage() {
 
         <div className="container">
           <div className="aq-fig-rule">
-            <span className="aq-fig-rule__code">02 — PANEL PORTFOLIO</span>
+            <span className="aq-fig-rule__code">02 — PANEL PORTFOLIO · NEW LAUNCHES &amp; CORE LINES</span>
             <span className="aq-fig-rule__line" aria-hidden="true" />
-            <span className="aq-fig-rule__tag">04 ENGINEERED LINES</span>
+            <span className="aq-fig-rule__tag">06 ACTIVE LINES + STARWOOD</span>
           </div>
 
-          <div className="section-header" style={{ marginBottom: '2.1rem' }}>
+          <div className="section-header" style={{ marginBottom: '1.6rem' }}>
             <div className="section-header-copy">
               <h2 id="portfolio-heading" className="aq-poppins-h2" style={{ marginBottom: '0.45rem' }}>
-                Four engineered panel lines. Zero grade guesswork.
+                Marine BWP, pre-laminated boards, shuttering &amp; core plywood.
               </h2>
               <p className="body-muted" style={{ margin: 0 }}>
-                Purpose-built constructions across furniture, architectural interiors and export
-                packaging.
+                Filter by category to inspect our latest product additions alongside core commercial,
+                hardwood and industrial packaging lines.
               </p>
             </div>
             <Link href="/products" className="aq-line-btn">
@@ -110,41 +68,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="aq-clean-products">
-            {CLEAN_PRODUCT_CARDS.map((card) => (
-              <article key={card.code} className="aq-prod-tile aq-paper-card">
-                <Link href={card.href} className="aq-prod-tile__media">
-                  <img
-                    src={card.image}
-                    alt={card.alt}
-                    width={720}
-                    height={520}
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <span className="aq-plate-tag">{card.code}</span>
-                </Link>
-
-                <div className="aq-prod-tile__body">
-                  <span className="aq-prod-tile__tag">{card.tag}</span>
-                  <h3 className="aq-prod-tile__title">
-                    <Link href={card.href}>{card.name}</Link>
-                  </h3>
-                  <p className="aq-prod-tile__desc">{card.desc}</p>
-
-                  <div className="aq-prod-tile__actions">
-                    <Link href={card.href} className="aq-line-btn" style={{ fontSize: '0.76rem' }}>
-                      <span>Specs</span>
-                      <ArrowUpRight size={13} aria-hidden="true" />
-                    </Link>
-                    <Link href={card.enquireHref} className="gallery-plate-enquire">
-                      Enquire
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <HomePortfolioShowcase />
         </div>
       </section>
 

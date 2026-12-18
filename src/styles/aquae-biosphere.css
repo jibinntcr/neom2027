@@ -3287,3 +3287,112 @@ h3 em {
     gap: 0.2rem;
   }
 }
+
+
+/* ==========================================================================
+   19. HOMEPAGE INTERACTIVE PORTFOLIO FILTER PILLS & 3x2 NEW LAUNCH MATRIX
+   ========================================================================== */
+
+.aq-portfolio-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+}
+
+.aq-portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.aq-portfolio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.44rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(12, 70, 59, 0.24);
+  background: rgba(246, 251, 249, 0.78);
+  color: var(--neom-ink);
+  font-family: var(--neom-font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.aq-portfolio-pill:hover {
+  border-color: var(--neom-forest);
+  background: #ffffff;
+}
+
+.aq-portfolio-pill.is-highlight {
+  border-color: rgba(12, 70, 59, 0.42);
+}
+
+.aq-portfolio-pill.is-active {
+  background: var(--neom-forest);
+  border-color: var(--neom-forest);
+  color: var(--neom-ink-light);
+  box-shadow: 0 10px 22px -12px rgba(7, 38, 31, 0.55);
+}
+
+.aq-portfolio-pill.is-active svg {
+  color: var(--neom-mint);
+}
+
+.aq-portfolio-3col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.aq-prod-tile--new {
+  border-color: rgba(12, 70, 59, 0.28) !important;
+}
+
+.aq-plate-tag--new {
+  background: rgba(5, 22, 26, 0.9);
+  border-color: var(--neom-hi);
+  color: var(--neom-hi);
+}
+
+.aq-prod-tile__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.aq-prod-tile__chips span {
+  padding: 0.2rem 0.56rem;
+  border-radius: 999px;
+  background: rgba(12, 70, 59, 0.08);
+  border: 1px solid rgba(12, 70, 59, 0.16);
+  color: var(--neom-forest);
+  font-family: var(--neom-font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 1024px) {
+  .aq-portfolio-3col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .aq-portfolio-3col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aq-portfolio-pill {
+    min-height: 42px;
+    font-size: 0.76rem;
+    padding: 0.4rem 0.85rem;
+  }
+}

@@ -116,11 +116,17 @@ export default function ContactFormClient() {
       fd.append('category', form.category);
       fd.append(
         'brand',
-        form.productInterest.toUpperCase().includes('STARWOOD')
-          ? 'STARWOOD'
-          : form.productInterest.toLowerCase().includes('packing')
-            ? 'NEOM Packing Grade Plywood'
-            : 'General NEOM Panels Enquiry'
+        form.productInterest.toUpperCase().includes('ZEN WOOD')
+          ? 'ZEN WOOD ULTRA'
+          : form.productInterest.toUpperCase().includes('STARWOOD')
+            ? 'STARWOOD'
+            : form.productInterest.toLowerCase().includes('particle')
+              ? 'NEOM Pre-Laminated Particle Board'
+              : form.productInterest.toLowerCase().includes('shuttering')
+                ? 'NEOM Film Face Shuttering Plywood'
+                : form.productInterest.toLowerCase().includes('packing')
+                  ? 'NEOM Packing Grade Plywood'
+                  : 'General NEOM Panels Enquiry'
       );
       fd.append('applicationProduct', form.productInterest || form.category);
       fd.append(
