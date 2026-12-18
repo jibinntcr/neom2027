@@ -1544,43 +1544,77 @@ h3 em {
 
 .footer-monument {
   background:
-    radial-gradient(ellipse 68% 60% at 50% 18%, rgba(117, 206, 186, 0.16) 0%, rgba(12, 70, 59, 0.3) 44%, rgba(4, 16, 20, 0) 78%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(4, 16, 20, 0) 36%) !important;
-  border-top-color: rgba(117, 206, 186, 0.16) !important;
+    radial-gradient(ellipse 56% 54% at 50% 24%, rgba(214, 154, 84, 0.18) 0%, rgba(15, 86, 68, 0.34) 48%, rgba(4, 16, 20, 0) 80%),
+    linear-gradient(180deg, rgba(117, 206, 186, 0.04) 0%, rgba(4, 16, 20, 0) 42%) !important;
+  border-top-color: rgba(186, 146, 94, 0.24) !important;
 }
 
 .footer-monument::before {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(117, 206, 186, 0.3) 35%,
-    rgba(0, 255, 212, 0.65) 50%,
-    rgba(117, 206, 186, 0.3) 65%,
+    rgba(117, 206, 186, 0.36) 26%,
+    rgba(229, 176, 108, 0.82) 50%,
+    rgba(117, 206, 186, 0.36) 74%,
     transparent 100%
   ) !important;
 }
 
 .footer-monument__wordmark {
   font-family: var(--neom-font-heading) !important;
-  font-weight: 700 !important;
+  font-weight: 800 !important;
+  background-color: #c89254;
   background-image:
     linear-gradient(
-      110deg,
-      transparent 34%,
-      rgba(255, 255, 255, 0.9) 48%,
-      rgba(218, 255, 246, 0.96) 50%,
-      rgba(117, 206, 186, 0.62) 54%,
+      112deg,
+      transparent 33%,
+      rgba(255, 244, 218, 0.48) 47%,
+      rgba(164, 238, 214, 0.28) 52%,
       transparent 66%
     ),
     linear-gradient(
       180deg,
-      #ffffff 0%,
-      #dff7f0 24%,
-      #75ceba 50%,
-      rgba(14, 107, 85, 0.58) 72%,
-      rgba(6, 36, 30, 0.22) 86%,
-      rgba(4, 16, 20, 0.02) 98%
-    ) !important;
+      rgba(255, 234, 196, 0.3) 0%,
+      rgba(208, 144, 72, 0.24) 40%,
+      rgba(136, 82, 34, 0.44) 66%,
+      rgba(19, 108, 84, 0.62) 86%,
+      rgba(9, 54, 43, 0.82) 98%
+    ),
+    url('/assets/wood-textures/starwood-0.jpg') !important;
+  background-size: 240% 100%, 100% 100%, cover !important;
+  background-repeat: no-repeat, no-repeat, no-repeat !important;
+  background-position: -120% 0, 0 0, center center !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.96) 44%,
+    rgba(0, 0, 0, 0.56) 73%,
+    rgba(0, 0, 0, 0.06) 97%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.96) 44%,
+    rgba(0, 0, 0, 0.56) 73%,
+    rgba(0, 0, 0, 0.06) 97%
+  );
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 226, 178, 0.28))
+    drop-shadow(0 14px 28px rgba(2, 10, 12, 0.65)) !important;
+  animation: aqTimberSunSweep 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+}
+
+@keyframes aqTimberSunSweep {
+  0%, 46% {
+    background-position: -120% 0, 0 0, center center;
+  }
+  100% {
+    background-position: 140% 0, 0 0, center center;
+  }
 }
 
 .footer-monument__links a:hover {
