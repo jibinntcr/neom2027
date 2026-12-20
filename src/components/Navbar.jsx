@@ -8,12 +8,10 @@ import {
   X,
   Phone,
   ChevronDown,
-  Search,
-  Sparkles
+  Search
 } from 'lucide-react';
-import { COMPANY_INFO, getWhatsAppHref } from '@/lib/neom-data';
+import { COMPANY_INFO } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
-import { WhatsAppIcon } from '@/components/BrandIcons';
 import SiteSearchModal from '@/components/SiteSearchModal';
 import MobileBottomNav from '@/components/MobileBottomNav';
 
@@ -310,31 +308,13 @@ export default function Navbar() {
               <kbd className="intl-search-kbd">⌘K</kbd>
             </button>
 
-            {/* Mobile-Only (< 768px) 44x44 Brand Logo Actions — Zero Text Clutter, Zero Floating Overlap */}
-            <button
-              type="button"
-              className="mapp-header-icon-btn mapp-header-icon-btn--ai"
-              onClick={() => {
-                if (typeof window !== 'undefined') {
-                  window.dispatchEvent(new CustomEvent('neom:open-assistant'));
-                }
-              }}
-              aria-label="Open NEOM AI Assistant (English, Hindi, Malayalam)"
-              title="NEOM AI Assistant"
+            {/* Mobile-Only (< 768px) Clean Primary Enquire Pill — Floating Dock handles WhatsApp + AI */}
+            <Link
+              href="/contact?category=Project+Supply"
+              className="mapp-header-enquire-pill"
             >
-              <Sparkles size={18} aria-hidden="true" />
-            </button>
-
-            <a
-              href={getWhatsAppHref('general')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mapp-header-icon-btn mapp-header-icon-btn--wa"
-              aria-label="Chat on WhatsApp"
-              title="WhatsApp NEOM Panels"
-            >
-              <WhatsAppIcon size={19} />
-            </a>
+              Enquire
+            </Link>
 
             <Link
               href="/contact?category=Project+Supply"
