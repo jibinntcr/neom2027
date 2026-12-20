@@ -55,6 +55,7 @@ export default function ProductsExplorerClient() {
         }}
       >
         <div
+          className="mapp-filter-strip"
           style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}
           role="tablist"
           aria-label="Filter panel catalogue by category"
@@ -73,7 +74,7 @@ export default function ProductsExplorerClient() {
           ))}
         </div>
 
-        <span style={{ fontSize: '0.85rem', color: 'var(--neom-color-text-secondary)' }}>
+        <span className="mapp-hide-mobile" style={{ fontSize: '0.85rem', color: 'var(--neom-color-text-secondary)' }}>
           Showing {visibleProducts.length} of {products.length} panel offerings
         </span>
       </div>
@@ -133,12 +134,13 @@ export default function ProductsExplorerClient() {
                   {product.shortDesc}
                 </p>
 
-                <p className="body-muted" style={{ margin: '0 0 1.15rem' }}>
+                <p className="body-muted mapp-hide-mobile" style={{ margin: '0 0 1.15rem' }}>
                   {product.description}
                 </p>
 
                 {product.specs && (
                   <div
+                    className="mapp-compact-specbox"
                     style={{
                       background: 'var(--neom-color-paper)',
                       border: '1px solid var(--neom-color-rule-subtle)',
@@ -153,7 +155,7 @@ export default function ProductsExplorerClient() {
                     <div>
                       <strong>Grade:</strong> {product.specs.grade}
                     </div>
-                    <div style={{ color: 'var(--neom-color-text-secondary)' }}>
+                    <div className="mapp-hide-mobile" style={{ color: 'var(--neom-color-text-secondary)' }}>
                       <strong>Construction:</strong> {product.specs.construction}
                     </div>
                     {product.id === 'film-face-shuttering-plywood' && (
@@ -186,6 +188,7 @@ export default function ProductsExplorerClient() {
                 )}
 
                 <div
+                  className="mapp-hide-mobile"
                   style={{
                     borderTop: '1px solid var(--neom-color-rule-subtle)',
                     paddingTop: '0.9rem',

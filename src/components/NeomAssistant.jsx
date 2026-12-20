@@ -126,6 +126,12 @@ export default function NeomAssistant() {
   const copy = UI_COPY[lang] || UI_COPY.en;
 
   useEffect(() => {
+    const onOpenAssistant = () => setOpen(true);
+    window.addEventListener('neom:open-assistant', onOpenAssistant);
+    return () => window.removeEventListener('neom:open-assistant', onOpenAssistant);
+  }, []);
+
+  useEffect(() => {
     try {
       const savedLang = sessionStorage.getItem('neom_assistant_lang');
       if (savedLang && ['en', 'hi', 'ml'].includes(savedLang)) {

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Phone, Mail, Search } from 'lucide-react';
+import { Phone, Mail, Search, ChevronDown } from 'lucide-react';
 import { COMPANY_INFO, SOCIAL_LINKS } from '@/lib/neom-data';
 import BrandLockup from '@/components/BrandLockup';
 import { SocialBrandIcon } from '@/components/BrandIcons';
@@ -111,6 +111,27 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
+          ))}
+        </div>
+
+        {/* Mobile-Only Compact App Accordions (<= 768px) */}
+        <div className="mapp-footer-accordions" aria-label="Footer quick directories">
+          {FOOTER_COLUMNS.map((group, colIdx) => (
+            <details key={group.title} className="mapp-footer-acc">
+              <summary className="mapp-footer-acc__sum">
+                <span>
+                  <em className="footer-col-idx">0{colIdx + 1} /</em> {group.title}
+                </span>
+                <ChevronDown size={15} aria-hidden="true" />
+              </summary>
+              <ul className="mapp-footer-acc__list">
+                {group.links.map((item) => (
+                  <li key={item.href + item.label}>
+                    <Link href={item.href}>{item.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
           ))}
         </div>
 

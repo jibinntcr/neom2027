@@ -10,6 +10,7 @@ import ApplicationIndexBrowser from '@/components/ApplicationIndexBrowser';
 import Hero3DShowcase from '@/components/Hero3DShowcase';
 import ModernBentoHighlights from '@/components/ModernBentoHighlights';
 import HomePortfolioShowcase from '@/components/HomePortfolioShowcase';
+import MobileAppHomeView from '@/components/MobileAppHomeView';
 import { WhatsAppIcon } from '@/components/BrandIcons';
 
 export const dynamic = 'force-dynamic';
@@ -24,6 +25,15 @@ export const metadata = buildPageMetadata({
 export default function HomePage() {
   return (
     <main>
+      {/* =====================================================================
+          MOBILE-ONLY LIGHTWEIGHT APPLICATION VIEW (<= 768px)
+          ===================================================================== */}
+      <MobileAppHomeView />
+
+      {/* =====================================================================
+          DESKTOP FULL SHOWCASE VIEW (> 768px — UNCHANGED)
+          ===================================================================== */}
+      <div className="aq-desktop-home">
       {/* =====================================================================
           01. INTERACTIVE 3D EXPLODED WOOD-PANEL BIOSPHERE HERO
           ===================================================================== */}
@@ -288,6 +298,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </div>
     </main>
   );
 }
