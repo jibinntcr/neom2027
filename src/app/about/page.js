@@ -17,7 +17,7 @@ import { WhatsAppIcon } from '@/components/BrandIcons';
 export const metadata = buildPageMetadata({
   absoluteTitle: 'About NEOM Panels | Sustainable Engineered Wood Panel Expertise',
   description:
-    'NEOM Panels Pvt. Ltd. is an India-origin engineered wood panel company focused on responsible timber yield, material research, product development, panel engineering, manufacturing expertise, leadership & governance.',
+    'NEOM Panels Pvt. Ltd. is an engineered wood panel company focused on responsible timber yield, material research, product development, panel engineering, manufacturing expertise, leadership & governance.',
   path: '/about'
 });
 
@@ -25,7 +25,7 @@ const CAPABILITY_EXAMPLES = {
   '01': 'Evaluating veneer species, moisture equilibrium and agro-forestry substrates before introducing new grades.',
   '02': 'Structuring STARWOOD across SELECT, SIGNATURE and SUPREME tiers around distinct furniture and joinery lifecycles.',
   '03': 'Balancing 0°/90° cross-laminated veneer core plies and resin cure for clean CNC routing and superior screw holding.',
-  '04': 'Coordinating multi-daylight hydraulic hot-pressing, post-press conditioning and ±0.3 mm calibration routines.',
+  '04': 'Coordinating multi-daylight hydraulic hot-pressing, post-press conditioning and precision sanding routines.',
   '05': 'Aligning custom OEM or private-label panel specifications with vetted partner production lines.',
   '06': 'Supporting dealers, furniture factories, packaging teams and project specifiers with honest grade clarity.'
 };
@@ -47,9 +47,9 @@ const ABOUT_TELEMETRY = [
     label: 'Material, core, bonding & moisture parameters verified per program'
   },
   {
-    num: 'IN',
-    unit: 'INDIA ORIGIN',
-    label: 'Domestic manufacturing foundation with scalable export readiness'
+    num: '08',
+    unit: 'GOVERNANCE PILLARS',
+    label: 'Accountable specifications, quality verification & long-term supply'
   }
 ];
 
@@ -63,7 +63,7 @@ export default function AboutPage() {
         <div className="aq-about-hero__bg" aria-hidden="true">
           <div className="aq-hero-reticle aq-hero-reticle--tl">
             <span className="aq-reticle-mark">+</span>
-            <span className="aq-reticle-text">ORIGIN · INDIA ENGINEERED TIMBER</span>
+            <span className="aq-reticle-text">ARCHITECTURE · CROSS-LAMINATED TIMBER</span>
           </div>
           <div className="aq-hero-reticle aq-hero-reticle--tr">
             <span className="aq-reticle-mark">+</span>
@@ -86,12 +86,12 @@ export default function AboutPage() {
               </span>
 
               <h1 id="about-hero-heading" className="aq-hero-disp">
-                <span className="aq-hero-disp__white">BUILT AROUND</span>
-                <span className="aq-hero-disp__mint">PANEL SCIENCE &amp; STEWARDSHIP.</span>
+                <span className="aq-hero-disp__white">Built Around</span>
+                <span className="aq-hero-disp__mint">Panel Science &amp; Stewardship.</span>
               </h1>
 
               <p className="aq-about-hero__lead">
-                NEOM Panels Pvt. Ltd. is an India-origin engineered wood panel company uniting
+                NEOM Panels Pvt. Ltd. is an engineered wood panel company uniting
                 material research, cross-laminated panel engineering, disciplined manufacturing and
                 transparent commercial supply across furniture, architecture and industrial
                 packaging.
@@ -192,7 +192,7 @@ export default function AboutPage() {
                 Every panel decision begins with understanding the material.
               </h2>
               <p className="lead" style={{ marginBottom: '1rem' }}>
-                NEOM Panels Pvt. Ltd. is an India-origin company focused on engineered wood panels,
+                NEOM Panels Pvt. Ltd. is an engineered wood panel company focused on
                 panel material development, manufacturing expertise, product solutions and
                 market-oriented business development.
               </p>
@@ -229,7 +229,7 @@ export default function AboutPage() {
                     alt="Multi-ply wood panel edges and hardwood sample blocks verified with a calliper"
                     width={960}
                     height={620}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                   />
                   <span className="aq-plate-tag">PLATE 01 · R&amp;D</span>
@@ -247,7 +247,7 @@ export default function AboutPage() {
                     alt="Organized hardwood plywood stacks inside the NEOM manufacturing facility"
                     width={960}
                     height={620}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                   />
                   <span className="aq-plate-tag">PLATE 02 · STAGING</span>
@@ -276,8 +276,8 @@ export default function AboutPage() {
           <div className="grid-split" style={{ marginBottom: '2.5rem', alignItems: 'end' }}>
             <div>
               <h2 id="capabilities-heading" className="aq-disp-h2">
-                <span className="aq-disp-h2__white">SIX INTEGRATED DISCIPLINES.</span>
-                <span className="aq-disp-h2__mint">PROVEN ON THE SHOP FLOOR.</span>
+                <span className="aq-disp-h2__white">Six Integrated Disciplines.</span>
+                <span className="aq-disp-h2__mint">Proven on the Shop Floor.</span>
               </h2>
             </div>
             <div>
@@ -372,7 +372,7 @@ export default function AboutPage() {
                   alt="Mr. Muneer K H receiving conference memento at Central University of Kerala"
                   width={480}
                   height={320}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
               </Link>
@@ -382,7 +382,7 @@ export default function AboutPage() {
                   alt="Mr. Muneer K H speaking during panel discussion at Central University of Kerala"
                   width={480}
                   height={320}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
               </Link>
@@ -392,7 +392,7 @@ export default function AboutPage() {
                   alt="Mr. Muneer K H addressing delegates from School of Business Studies podium"
                   width={480}
                   height={320}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
               </Link>
@@ -402,7 +402,7 @@ export default function AboutPage() {
                   alt="Panel discussion lineup at Central Library Hall, Central University of Kerala"
                   width={480}
                   height={320}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
               </Link>
@@ -438,7 +438,7 @@ export default function AboutPage() {
               </h2>
               <p className="aq-vision-card__desc">
                 To build NEOM Panels into a trusted, scalable and internationally relevant
-                engineered wood panel company originating from India—recognized for grade honesty,
+                engineered wood panel company—recognized for grade honesty,
                 calibrated quality and sustainable timber stewardship.
               </p>
               <div className="aq-vision-card__footer">
@@ -530,8 +530,7 @@ export default function AboutPage() {
                   alt="Multi-daylight hydraulic hot-pressing line curing cross-ply bonds"
                   width={640}
                   height={420}
-                  loading="eager"
-                  fetchPriority="low"
+                  loading="lazy"
                   decoding="async"
                 />
                 <figcaption>
@@ -546,8 +545,7 @@ export default function AboutPage() {
                   alt="Calibrated panel stacks staged on level skids for inspection"
                   width={640}
                   height={420}
-                  loading="eager"
-                  fetchPriority="low"
+                  loading="lazy"
                   decoding="async"
                 />
                 <figcaption>
@@ -656,8 +654,8 @@ export default function AboutPage() {
                 CONNECT WITH NEOM PANELS
               </span>
               <h2 id="about-closing-heading" className="aq-disp-h2" style={{ marginBottom: '0.85rem' }}>
-                <span className="aq-disp-h2__white">PARTNER IN MATERIAL</span>
-                <span className="aq-disp-h2__mint">EXCELLENCE &amp; SUPPLY.</span>
+                <span className="aq-disp-h2__white">Partner in Material</span>
+                <span className="aq-disp-h2__mint">Excellence &amp; Supply.</span>
               </h2>
               <p style={{ color: 'var(--neom-dim-light)', margin: 0, maxWidth: '54ch' }}>
                 Whether specifying engineered wood panels for a project, exploring dealer onboarding

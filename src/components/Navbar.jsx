@@ -36,7 +36,7 @@ const NAV_GROUPS = {
     href: '/materials-intelligence',
     matchPaths: ['/materials-intelligence', '/blog', '/resources'],
     items: [
-      { title: 'Materials Intelligence', sub: 'Visual plywood guide, room matcher & quality checks', href: '/materials-intelligence' },
+      { title: 'Insights & Resources', sub: 'Visual plywood guide, room matcher & quality checks', href: '/materials-intelligence' },
       { title: 'Blog & Buyer Guides', sub: 'Plain-English homeowner & technical articles', href: '/blog' },
       { title: 'Technical Datasheets', sub: 'Request product sheets & material swatches', href: '/resources' },
       { title: 'Track Enquiry', sub: 'Check status of your enquiry or datasheet request', href: '/track-enquiry' }

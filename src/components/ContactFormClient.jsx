@@ -15,7 +15,7 @@ import {
   PRODUCT_INTEREST_OPTIONS,
   normalizeCategoryParam
 } from '@/lib/enquiry-config';
-import { getWhatsAppHref } from '@/lib/neom-data';
+import { getWhatsAppHref, getProductWhatsAppHref } from '@/lib/neom-data';
 import { WhatsAppIcon } from '@/components/BrandIcons';
 
 const CONDITIONAL_PRODUCT_CATEGORIES = new Set([
@@ -254,7 +254,11 @@ export default function ContactFormClient() {
                 Submit Another Enquiry
               </button>
               <a
-                href={getWhatsAppHref('general')}
+                href={
+                  form.productInterest
+                    ? getProductWhatsAppHref(form.productInterest)
+                    : getWhatsAppHref('general')
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"

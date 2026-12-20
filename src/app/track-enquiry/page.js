@@ -98,7 +98,7 @@ function TrackEnquiryInner() {
             </button>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+          <div className="track-sample-refs" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
             <span style={{ fontSize: '0.82rem', color: 'var(--neom-color-text-secondary)' }}>
               Sample references:
             </span>

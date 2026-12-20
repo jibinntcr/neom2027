@@ -19,7 +19,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata = buildPageMetadata({
-  absoluteTitle: 'Materials Intelligence | Plywood Buying Guide, Grades & Engineered Wood Explained | NEOM Panels',
+  absoluteTitle: 'Insights & Resources | Plywood Buying Guide, Grades & Engineered Wood Explained | NEOM Panels',
   description:
     'Learn how plywood is engineered in plain English. Visual guide to commercial plywood vs hardwood panels, MR vs BWR vs BWP moisture grades, calibrated thickness, packing grade plywood and 60-second quality checks by NEOM Panels India.',
   path: '/materials-intelligence',
@@ -199,13 +199,13 @@ export default async function MaterialsIntelligencePage() {
             <Link href="/">Home</Link>
             <span>/</span>
             <span style={{ color: 'var(--neom-linen)', fontWeight: 600 }}>
-              Materials Intelligence
+              Insights &amp; Resources
             </span>
           </nav>
 
           <div className="grid-split" style={{ alignItems: 'center', gap: 'clamp(2rem, 4vw, 3.5rem)' }}>
             <div>
-              <span className="eyebrow">Materials Intelligence · Visual Wood Panel Guide</span>
+              <span className="eyebrow">Insights &amp; Resources · Materials Intelligence</span>
               <h1 className="display-xl" style={{ marginBottom: '0.9rem' }}>
                 Engineered wood panels, explained <em>clearly.</em>
               </h1>

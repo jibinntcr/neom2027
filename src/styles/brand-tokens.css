@@ -1,66 +1,78 @@
 /* ==========================================================================
-   NEOM PANELS PVT. LTD. — BIOSPHERE SUSTAINABILITY & SCIENTIFIC TIMBER TOKENS
-   Inspired by Aquae Impact biosphere architecture — Deep Midnight Forest,
-   Lush Rainforest Topographic Emerald, Botanical Field-Sheet Paper & Mint.
+   NEOM PANELS PVT. LTD. — ARCHITECTURAL WOOD & PRECISION ENGINEERING TOKENS
+   Maintains the signature NEOM Forest & Emerald-Mint identity while pairing
+   natural warm timber & stone supporting surfaces and a strict 2-font system:
+   1. Plus Jakarta Sans (Headings, Display & Controls)
+   2. Manrope (Body Copy, Specifications & Tabular Data)
    ========================================================================== */
 
 :root {
-  /* 1. Core Biosphere & Botanical Sustainability Palette */
-  --neom-deep: #041014;              /* Deepest biosphere midnight base (Footer, Preloader, Hero floor) */
-  --neom-obsidian: #051318;          /* Primary dark biosphere canvas (Hero, Process, ESG Matrix) */
-  --neom-navy-bio: #081e24;          /* Elevated dark biosphere card surface */
-  --neom-forest: #0c463b;            /* Lush rainforest emerald band & primary botanical control */
-  --neom-forest-hover: #0a3a31;      /* Deepened rainforest emerald hover */
-  --neom-forest-mid: #0e6b55;        /* Mid-canopy emerald highlight */
+  /* 1. Core NEOM Architectural Forest & Natural Wood Supporting Palette */
+  --neom-deep: #071411;              /* Deep architectural forest-obsidian base (Footer, Hero floor) */
+  --neom-obsidian: #0A1B17;          /* Primary dark architectural forest canvas */
+  --neom-navy-bio: #0F2620;          /* Elevated dark forest card surface */
+  --neom-forest: #1C3E32;            /* Signature NEOM Forest Green (#203B30 family) */
+  --neom-forest-hover: #153127;      /* Deepened forest green hover */
+  --neom-forest-mid: #255343;        /* Mid-canopy architectural emerald */
 
-  --neom-linen: #dbe9e3;             /* Botanical sage-mint field-sheet primary light canvas */
-  --neom-stone: #e7f2ed;             /* Lighter cool botanical field-sheet surface */
-  --neom-white: #f6fbf9;             /* Crisp misty botanical card elevation */
-  --neom-pure-white: #ffffff;        /* Pure white for form inputs & admin surfaces */
+  /* Warm Architectural Neutrals & Natural Wood Supporting Accents */
+  --neom-warm-ivory: #F8F6F1;        /* Warm Ivory supporting light background */
+  --neom-natural-sand: #EAE3D8;      /* Natural Sand warm rule & accent surface */
+  --neom-soft-stone: #F1F0EC;        /* Soft Stone secondary section canvas */
+  --neom-charcoal: #20221F;          /* Deep Charcoal primary editorial ink */
+  --neom-walnut: #65452F;            /* Walnut Brown timber accent */
+  --neom-natural-oak: #BF966A;       /* Natural Oak precision timber highlight */
 
-  --neom-ink: #07261f;               /* Deep rainforest charcoal-green ink on sage/paper bands */
-  --neom-muted: #2d554a;             /* Accessible botanical slate-moss secondary copy */
-  --neom-ink-light: #eef6f3;         /* Misty crisp white text on dark biosphere & rainforest bands */
-  --neom-dim-light: rgba(238, 246, 243, 0.72);
+  /* Harmonised Light Surfaces (Warm Architectural Stone & Ivory with Forest Undertone) */
+  --neom-linen: #F4F3EE;             /* Refined warm architectural stone-ivory light canvas */
+  --neom-stone: #ECEAE3;             /* Subtle architectural stone elevation */
+  --neom-white: #FCFBF8;             /* Crisp warm architectural card surface */
+  --neom-pure-white: #FFFFFF;        /* Pure white for form inputs & high-clarity cards */
 
-  /* Signature Scientific Mint & Bioluminescent Cyan Accents */
-  --neom-mint: #75ceba;              /* Primary sage-aqua mint (2nd display line, pill CTAs, eyebrows) */
-  --neom-mint-hover: #8be0cd;        /* Luminous mint hover */
-  --neom-mint-ink: #05251d;          /* High-contrast deep forest ink inside mint pill CTAs */
-  --neom-hi: #00ffd4;                /* Bioluminescent cyan-mint (+ crosshairs, live dots, active rules) */
+  /* WCAG 2.2 AA High-Contrast Ink & Muted Text */
+  --neom-ink: #1B221E;               /* Deep architectural charcoal-forest ink (> 13:1 contrast) */
+  --neom-muted: #425049;             /* Accessible architectural slate secondary copy (> 7.5:1 contrast) */
+  --neom-ink-light: #F4F6F3;         /* Warm crisp off-white text on dark forest bands */
+  --neom-dim-light: rgba(244, 246, 243, 0.82);
 
-  /* Remapped Legacy Accent Tokens -> Biosphere Mint & Emerald */
-  --neom-brass: #75ceba;
-  --neom-brass-text: #0b5a49;
-  --neom-brass-light: #75ceba;
+  /* Refined NEOM Emerald-Mint & Warm Natural Oak Accents (Zero Harsh Neon) */
+  --neom-mint: #7BC9B5;              /* Refined architectural sage-mint brand accent */
+  --neom-mint-hover: #90D7C5;        /* Soft luminous sage-mint hover */
+  --neom-mint-ink: #08231B;          /* High-contrast deep forest ink inside mint CTAs */
+  --neom-hi: #C8A276;                /* Warm Natural Oak indicator dot & caliper accent */
 
-  /* Scientific Hairlines & Semantic States */
-  --neom-hairline: rgba(8, 44, 36, 0.16);
-  --neom-hairline-strong: rgba(8, 44, 36, 0.3);
-  --neom-hairline-dark: rgba(117, 206, 186, 0.24);
-  --neom-hairline-mint: rgba(117, 206, 186, 0.32);
-  --neom-tint-bg: #cae2d8;
-  --neom-tint-border: #8ac5b4;
-  --neom-error: #9b2c2c;
-  --neom-error-bg: #fdf5f5;
+  /* Legacy Accent Tokens Mapped to Warm Natural Oak & Forest */
+  --neom-brass: #BF966A;
+  --neom-brass-text: #65452F;
+  --neom-brass-light: #D5B188;
 
-  /* 2. Scientific & Impact Typography Quad */
-  --neom-font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
-  --neom-font-heading: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --neom-font-sans: 'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --neom-font-editorial: 'Poppins', 'Inter', sans-serif;
-  --neom-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  /* Subtle Architectural Borders & Semantic States */
+  --neom-hairline: rgba(32, 34, 31, 0.13);
+  --neom-hairline-strong: rgba(32, 34, 31, 0.24);
+  --neom-hairline-dark: rgba(123, 201, 181, 0.22);
+  --neom-hairline-mint: rgba(123, 201, 181, 0.3);
+  --neom-tint-bg: #EAE7DF;
+  --neom-tint-border: #C8C1B4;
+  --neom-error: #9B2C2C;
+  --neom-error-bg: #FDF5F5;
 
-  /* Sculptural & Scientific Scale */
-  --neom-text-hero: clamp(2.65rem, 5.8vw, 5.35rem);
-  --neom-text-display: clamp(2rem, 3.7vw, 3.45rem);
-  --neom-text-h2: clamp(1.7rem, 2.8vw, 2.65rem);
-  --neom-text-h3: clamp(1.22rem, 1.6vw, 1.55rem);
-  --neom-text-lead: clamp(1.02rem, 1.22vw, 1.18rem);
+  /* 2. Strict Two-Font Architectural Typography System */
+  --neom-font-display: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --neom-font-heading: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --neom-font-editorial: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --neom-font-sans: var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --neom-font-mono: var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Balanced Architectural Type Scale */
+  --neom-text-hero: clamp(2.45rem, 4.4vw, 4.15rem);
+  --neom-text-display: clamp(1.9rem, 3.2vw, 3.05rem);
+  --neom-text-h2: clamp(1.65rem, 2.55vw, 2.45rem);
+  --neom-text-h3: clamp(1.2rem, 1.55vw, 1.5rem);
+  --neom-text-lead: clamp(1.02rem, 1.18vw, 1.15rem);
   --neom-text-body: 1rem;
-  --neom-text-eyebrow: 0.74rem;
+  --neom-text-eyebrow: 0.75rem;
 
-  /* 3. Gallery Spacing & Geometry */
+  /* 3. Architectural Spacing & Geometry */
   --neom-container-max: 1380px;
   --neom-container-narrow: 880px;
   --neom-page-pad: clamp(1.25rem, 4.2vw, 4rem);
@@ -71,12 +83,12 @@
   --neom-radius-sm: 8px;
   --neom-control-height: 48px;
 
-  /* 4. Cinematic Motion */
+  /* 4. Controlled 180–350ms Architectural Motion */
   --neom-ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
   --neom-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --neom-duration-fast: 220ms;
-  --neom-duration-med: 420ms;
-  --neom-duration-slow: 760ms;
-  --neom-focus-ring: 2px solid var(--neom-hi);
+  --neom-duration-fast: 200ms;
+  --neom-duration-med: 300ms;
+  --neom-duration-slow: 480ms;
+  --neom-focus-ring: 2px solid #7BC9B5;
   --neom-focus-offset: 3px;
 }

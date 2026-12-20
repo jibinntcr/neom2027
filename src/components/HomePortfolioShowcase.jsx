@@ -70,8 +70,8 @@ const PORTFOLIO_ITEMS = [
     name: 'Hardwood Panels',
     desc: 'High-density 7-ply hardwood construction engineered for heavy load spans, architectural millwork and superior screw holding.',
     features: ['Dense Hardwood', 'High Screw Grip', 'Heavy Spans'],
-    image: '/assets/neom-real/neom-hardwood-panels.jpg',
-    alt: 'Dense hardwood plywood panel stacks arranged inside the NEOM manufacturing facility',
+    image: '/assets/neom-brand/face-edge-hardwood.jpg',
+    alt: 'Dense hardwood multi-ply cross-laminated wood panel block showing tight core layers',
     href: '/products/hardwood-panels',
     enquireHref: '/contact?category=Product+Enquiry&product=Hardwood+Panels'
   },
@@ -141,7 +141,7 @@ export default function HomePortfolioShowcase() {
                 alt={card.alt}
                 width={800}
                 height={600}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
               <span className={`aq-plate-tag${card.isNew ? ' aq-plate-tag--new' : ''}`}>
@@ -163,8 +163,8 @@ export default function HomePortfolioShowcase() {
               </div>
 
               <div className="aq-prod-tile__actions">
-                <Link href={card.href} className="aq-line-btn" style={{ fontSize: '0.76rem' }}>
-                  <span>View Specs</span>
+                <Link href={card.href} className="aq-line-btn" style={{ fontSize: '0.78rem' }}>
+                  <span>View Specifications</span>
                   <ArrowUpRight size={13} aria-hidden="true" />
                 </Link>
                 <Link href={card.enquireHref} className="gallery-plate-enquire">

@@ -12,8 +12,8 @@ const TICKER_ITEMS = [
   'STARWOOD · SELECT · SIGNATURE · SUPREME',
   'COMMERCIAL & DENSE HARDWOOD PANELS',
   'NEOM PACKING GRADE PLYWOOD',
-  '0° / 90° CROSS-LAMINATED · ±0.3 MM CALIBRATED',
-  'SDG 12 · 9 · 15 STEWARDSHIP'
+  '0° / 90° CROSS-LAMINATED MULTI-PLY CONSTRUCTION',
+  'RESPONSIBLE TIMBER STEWARDSHIP · SDG 12 · 9 · 15'
 ];
 
 export default function ModernBentoHighlights() {
@@ -40,7 +40,7 @@ export default function ModernBentoHighlights() {
           <div className="aq-fig-rule aq-fig-rule--dark">
             <span className="aq-fig-rule__code">01 — ENGINEERED MATERIAL ECOSYSTEM</span>
             <span className="aq-fig-rule__line" aria-hidden="true" />
-            <span className="aq-fig-rule__tag">INDIA ORIGIN</span>
+            <span className="aq-fig-rule__tag">PANEL ENGINEERING</span>
           </div>
 
           <div className="aq-bento-grid">
@@ -51,7 +51,7 @@ export default function ModernBentoHighlights() {
                 alt="Engineered multi-ply wood swatches and brass calliper verification"
                 width={1080}
                 height={760}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 className="aq-bento-card__bg"
               />
@@ -67,8 +67,8 @@ export default function ModernBentoHighlights() {
 
               <div className="aq-bento-card__bottom">
                 <h2 id="bento-heading" className="aq-disp-h2" style={{ marginBottom: '0.65rem' }}>
-                  <span className="aq-disp-h2__white">BEYOND SURFACES.</span>
-                  <span className="aq-disp-h2__mint">ENGINEERED IN EVERY PLY.</span>
+                  <span className="aq-disp-h2__white">Beyond Surfaces.</span>
+                  <span className="aq-disp-h2__mint">Engineered in Every Ply.</span>
                 </h2>
                 <p className="aq-bento-card__copy">
                   We unite veneer research, calibrated hot-pressing and honest grade specification
@@ -148,22 +148,22 @@ export default function ModernBentoHighlights() {
 
               <div>
                 <h3 className="aq-bento-sust__title">
-                  Responsible timber yield &amp; 5-stage calibrated craft.
+                  The Engineering Behind Every Panel
                 </h3>
                 <p className="aq-bento-sust__desc">
-                  Explore our interactive yield explorer, hydraulic pressing stages and circular
-                  edge-trim handling.
+                  Explore our responsible timber yield framework, hydraulic pressing stages and
+                  calibrated quality checks.
                 </p>
               </div>
 
               <div className="aq-bento-sust__metrics">
                 <div>
-                  <strong>10–12%</strong>
-                  <span>Veneer MC</span>
+                  <strong>Conditioned</strong>
+                  <span>Veneer Plies</span>
                 </div>
                 <div>
-                  <strong>±0.3mm</strong>
-                  <span>Calibrated</span>
+                  <strong>Calibrated</strong>
+                  <span>Flatness</span>
                 </div>
                 <div>
                   <strong>5-Stage</strong>

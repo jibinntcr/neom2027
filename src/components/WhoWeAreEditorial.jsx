@@ -67,7 +67,7 @@ export default function WhoWeAreEditorial() {
 
           <div className="who-masthead__lead">
             <p className="lead who-lead-copy">
-              NEOM Panels Pvt. Ltd. is an India-origin engineered wood panel company built around
+              NEOM Panels Pvt. Ltd. is an engineered wood panel company built around
               responsible timber yield, calibrated multi-ply science and long-term sustainable
               manufacturing partnerships.
             </p>

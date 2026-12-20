@@ -153,7 +153,7 @@ export default function EcosystemDiagram() {
             Accountability
           </span>
           <span className="mono-label" style={{ color: 'var(--gold-400)' }}>
-            INDIA ORIGIN · GLOBAL OUTLOOK
+            MATERIAL PRECISION · GLOBAL OUTLOOK
           </span>
         </div>
       </div>

@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Droplets,
   Layers,
+  Briefcase,
   Building2,
   Home,
   Ruler,
@@ -18,25 +19,25 @@ import {
   Sparkles,
   Search
 } from 'lucide-react';
-import { getWhatsAppHref } from '@/lib/neom-data';
+import { getProductWhatsAppHref } from '@/lib/neom-data';
 import { WhatsAppIcon } from '@/components/BrandIcons';
 
 const HERO_MATERIALS = [
   {
     id: 'marine',
     tab: 'IS 710 Marine',
-    cert: 'IS 710 – BWP CERTIFIED',
+    cert: 'IS 710 – BWP GRADE',
     name: 'ZEN WOOD ULTRA Marine Plywood',
-    specLine: '100% Boiling Water Proof · Undiluted PF Resin',
+    specLine: 'Boiling Water Proof PF Bond · Kitchens & Marine Joinery',
     image: '/assets/neom-products/zen-wood-ultra-marine-plywood.jpg',
     href: '/products/zen-wood-ultra-marine-plywood'
   },
   {
     id: 'prelam',
     tab: 'Pre-Lam Board',
-    cert: 'FACTORY MELAMINE FINISH',
+    cert: 'FACTORY DECORATIVE FINISH',
     name: 'NEOM Pre-Laminated Particle Board',
-    specLine: 'Ready Decorative Surface · Precision CNC Core',
+    specLine: 'Ready Laminate Surface · Modular Wardrobes & Offices',
     image: '/assets/neom-products/neom-pre-laminated-particle-board.jpg',
     href: '/products/pre-laminated-particle-board'
   },
@@ -45,16 +46,16 @@ const HERO_MATERIALS = [
     tab: 'PF Shuttering',
     cert: '12 · 16 · 18 MM PHENOLIC FILM',
     name: 'NEOM Film Face Shuttering Plywood',
-    specLine: 'Mirror-Smooth Concrete Finish · Multi-Repeat Core',
+    specLine: 'Protective Phenolic Surface · Repeated Concrete Formwork',
     image: '/assets/neom-products/neom-film-face-shuttering-plywood.jpg',
     href: '/products/film-face-shuttering-plywood'
   },
   {
     id: 'core',
-    tab: 'Calibrated Core',
-    cert: '±0.3 MM CALIBRATED 6-PLY',
+    tab: 'Commercial Core',
+    cert: 'CALIBRATED MULTI-PLY',
     name: 'Commercial & Hardwood Panels',
-    specLine: 'Cross-Laminated Veneers · High Screw Retention',
+    specLine: 'Cross-Laminated Veneers · Clean Carpentry & Cabinetry',
     image: '/assets/neom-brand/face-edge-commercial.jpg',
     href: '/products/commercial-plywood'
   }
@@ -63,64 +64,73 @@ const HERO_MATERIALS = [
 const PANEL_FINDER_CASES = [
   {
     id: 'kitchen',
-    label: 'Kitchen & Bath',
-    cue: 'Wet zones & sinks',
+    label: 'Kitchen & Bathroom',
+    cue: 'Sink units & humid areas',
     Icon: Droplets,
-    cert: 'IS 710 – BWP CERTIFIED',
+    cert: 'IS 710 – BWP GRADE',
     pick: 'ZEN WOOD ULTRA Marine Plywood',
     summary:
-      'Engineered with undiluted Phenol Formaldehyde (PF) resin to withstand boiling water, steam, sink moisture and coastal humidity without delamination.',
-    highlights: ['72-Hr Boil Proof', 'High Screw Grip', 'Kitchen & Marine'],
+      'Bonded with waterproof Phenol Formaldehyde (PF) resin to resist steam, sink moisture and high humidity without swelling or layer separation.',
+    highlights: ['Boiling Water Proof', 'Strong Screw Grip', 'Wet & Coastal Zones'],
     image: '/assets/neom-products/zen-wood-ultra-marine-plywood.jpg',
-    href: '/products/zen-wood-ultra-marine-plywood',
-    waMsg: 'Hello NEOM Panels, I need ZEN WOOD ULTRA (IS 710 BWP) Marine Plywood for a kitchen / wet-zone project.'
+    href: '/products/zen-wood-ultra-marine-plywood'
   },
   {
     id: 'wardrobe',
     label: 'Wardrobes',
-    cue: 'Modular & office',
+    cue: 'Bedroom & dressing storage',
     Icon: Layers,
-    cert: 'FACTORY LAMINATED',
+    cert: 'ARCHITECTURAL PLYWOOD',
+    pick: 'STARWOOD & Commercial Plywood',
+    summary:
+      'Balanced cross-laminated veneer construction keeps tall wardrobe shutters and shelves straight while offering a smooth sanded face for laminates or veneers.',
+    highlights: ['Warp-Resistant Plies', 'Smooth Sanded Face', 'Clean Edge Finishing'],
+    image: '/assets/starwoods-brand-showcase.jpg',
+    href: '/products#starwood'
+  },
+  {
+    id: 'modular',
+    label: 'Modular & Office',
+    cue: 'Workstations & shelving',
+    Icon: Briefcase,
+    cert: 'FACTORY PRE-LAMINATED',
     pick: 'NEOM Pre-Laminated Particle Board',
     summary:
-      'Factory-pressed decorative laminate finish over a uniform 3-layer core — ready for rapid CNC sizing, clean edge-banding and modular installation.',
-    highlights: ['Ready Decorative Face', 'Zero Extra Pressing', 'Wardrobes & Desks'],
+      'Supplied with a factory-applied decorative laminate finish over a uniform board core—saving pressing time across modular cabinets, desks and storage.',
+    highlights: ['Ready Decorative Face', 'Easy CNC & Edge-Band', 'Cost-Effective Build'],
     image: '/assets/neom-products/neom-pre-laminated-particle-board.jpg',
-    href: '/products/pre-laminated-particle-board',
-    waMsg: 'Hello NEOM Panels, I need Pre-Laminated Particle Board for modular wardrobes / office furniture.'
+    href: '/products/pre-laminated-particle-board'
   },
   {
     id: 'formwork',
-    label: 'Site Formwork',
-    cue: 'Slabs & columns',
+    label: 'Construction & Formwork',
+    cue: 'Slabs, beams & columns',
     Icon: Building2,
-    cert: '12 · 16 · 18 MM PF FILM',
+    cert: '12 · 16 · 18 MM PF COATED',
     pick: 'NEOM Film Face Shuttering Plywood',
     summary:
-      'High-compression hardwood core sealed with protective Phenolic Film (PF) for smooth architectural concrete finishes across repeated pour cycles.',
-    highlights: ['12 / 16 / 18 mm', 'Alkali & Water Shield', 'Repeated Pours'],
+      'High-strength densified plywood sealed with a smooth Phenolic Film (PF) coating for clean concrete release and dependable reuse on construction sites.',
+    highlights: ['12 / 16 / 18 mm', 'Phenolic Film Surface', 'Repeated Formwork Use'],
     image: '/assets/neom-products/neom-film-face-shuttering-plywood.jpg',
-    href: '/products/film-face-shuttering-plywood',
-    waMsg: 'Hello NEOM Panels, I need Film Face Shuttering Plywood (12/16/18 mm) for site concrete formwork.'
+    href: '/products/film-face-shuttering-plywood'
   },
   {
     id: 'living',
-    label: 'Beds & Living',
-    cue: 'Interior carpentry',
+    label: 'Beds & Living Spaces',
+    cue: 'Home furniture & wall panels',
     Icon: Home,
-    cert: 'CALIBRATED MULTI-PLY',
-    pick: 'Commercial & Hardwood Plywood',
+    cert: 'DENSE HARDWOOD & INTERIOR',
+    pick: 'Hardwood Panels & Commercial Plywood',
     summary:
-      'Balanced 0°/90° cross-laminated sheets with rotary-sanded faces for warp-free beds, TV consoles, wall panelling and everyday architectural joinery.',
-    highlights: ['±0.3 mm Tolerance', 'Sanded Smooth Face', 'Warp-Free Stability'],
-    image: '/assets/neom-brand/face-edge-commercial.jpg',
-    href: '/products/commercial-plywood',
-    waMsg: 'Hello NEOM Panels, I need Commercial / Hardwood Plywood for interior home furniture.'
+      'Dense hardwood and balanced interior multi-ply sheets designed for bed frames, TV consoles, partitions and custom residential joinery.',
+    highlights: ['Dense Veneer Core', 'Reliable Fastening', 'Dry Interior Joinery'],
+    image: '/assets/neom-brand/face-edge-hardwood.jpg',
+    href: '/products/hardwood-panels'
   }
 ];
 
 const PORTFOLIO_FILTERS = [
-  { id: 'all', label: 'All Panels' },
+  { id: 'all', label: 'All Products' },
   { id: 'marine', label: 'Marine BWP' },
   { id: 'prelam', label: 'Pre-Laminated' },
   { id: 'formwork', label: 'Shuttering' },
@@ -135,111 +145,105 @@ const PORTFOLIO_PANELS = [
     category: 'Marine Grade Plywood',
     cert: 'IS 710 – BWP',
     name: 'ZEN WOOD ULTRA Marine Plywood',
-    desc: 'Boiling-water-proof marine plywood built for superior structural strength and lasting moisture defence in kitchens, bathrooms and marine interiors.',
-    specA: ['Grade Standard', 'IS 710 – BWP (PF Bond)'],
-    specB: ['Primary Use', 'Modular Kitchens & Wet Zones'],
-    benefits: ['100% Waterproof', 'Gap-Free Core', 'High Screw Grip'],
-    image: '/assets/neom-products/zen-wood-ultra-marine-plywood.jpg',
-    waMsg: 'Hello NEOM Panels, please share specifications & pricing for ZEN WOOD ULTRA Marine Plywood.'
+    desc: 'Premium IS 710 – BWP marine-grade plywood engineered for high moisture resistance and structural longevity across modular kitchens, bathrooms and marine interiors.',
+    specA: ['Grade & Bond', 'IS 710 – BWP (PF Resin)'],
+    specB: ['Recommended Use', 'Modular Kitchens & Wet Areas'],
+    benefits: ['Boiling Water Proof', 'Multi-Ply Hardwood', 'Strong Bonding'],
+    image: '/assets/neom-products/zen-wood-ultra-marine-plywood.jpg'
   },
   {
     slug: 'pre-laminated-particle-board',
     group: 'prelam',
     featured: true,
-    category: 'Engineered Decorative Board',
-    cert: 'FACTORY LAMINATE',
+    category: 'Pre-Laminated Boards',
+    cert: 'FACTORY PRE-LAM',
     name: 'NEOM Pre-Laminated Particle Board',
-    desc: 'Engineered wood board with a factory-applied decorative melamine surface for clean, cost-effective modular wardrobes, workstations and shelving.',
+    desc: 'Engineered wood panel with a factory-applied decorative laminate finish for clean, efficient manufacturing of wardrobes, office furniture and modular cabinets.',
     specA: ['Surface Finish', 'Factory Decorative Laminate'],
-    specB: ['Primary Use', 'Wardrobes, Offices & Cabinets'],
-    benefits: ['Uniform Density', 'Clean CNC Cut', 'Ready to Assemble'],
-    image: '/assets/neom-products/neom-pre-laminated-particle-board.jpg',
-    waMsg: 'Hello NEOM Panels, please share shade options & pricing for NEOM Pre-Laminated Particle Board.'
+    specB: ['Recommended Use', 'Wardrobes, Desks & Shelving'],
+    benefits: ['Uniform Surface', 'Easy Machining', 'Ready Finish'],
+    image: '/assets/neom-products/neom-pre-laminated-particle-board.jpg'
   },
   {
     slug: 'film-face-shuttering-plywood',
     group: 'formwork',
     featured: true,
-    category: 'Structural Formwork Plywood',
+    category: 'Shuttering & Formwork',
     cert: '12 · 16 · 18 MM PF',
     name: 'NEOM Film Face Shuttering Plywood',
-    desc: 'High-strength densified plywood coated with protective Phenolic Film (PF) for smooth concrete slab, beam, column and wall shuttering.',
-    specA: ['Thickness Range', '12 mm · 16 mm · 18 mm'],
-    specB: ['Primary Use', 'Slabs, Columns & Civil Formwork'],
-    benefits: ['Phenolic Film Face', 'Moisture Sealed', 'Multi-Cycle Reuse'],
-    image: '/assets/neom-products/neom-film-face-shuttering-plywood.jpg',
-    waMsg: 'Hello NEOM Panels, please share pricing for 12/16/18 mm Film Face Shuttering Plywood.'
+    desc: 'High-strength structural plywood coated with protective Phenolic Film (PF) for slab, beam, column and wall concrete formwork across repeated site cycles.',
+    specA: ['Thicknesses', '12 mm · 16 mm · 18 mm'],
+    specB: ['Recommended Use', 'Concrete Slabs & Columns'],
+    benefits: ['Phenolic Film Face', 'Moisture-Resistant', 'Repeated Pour Use'],
+    image: '/assets/neom-products/neom-film-face-shuttering-plywood.jpg'
   },
   {
     slug: 'commercial-plywood',
     group: 'interior',
     featured: true,
-    category: 'Interior Joinery Plywood',
-    cert: 'CALIBRATED CORE',
+    category: 'Commercial Plywood',
+    cert: 'INTERIOR MULTI-PLY',
     name: 'Commercial Plywood',
-    desc: 'Calibrated multi-ply interior sheets with smooth rotary-sanded faces prepared for laminate pressing, veneer overlay and dry-zone cabinetry.',
-    specA: ['Core Anatomy', '0°/90° Balanced Multi-Ply'],
-    specB: ['Primary Use', 'Beds, Partitions & Cabinetry'],
-    benefits: ['±0.3 mm Calibrated', 'Smooth Veneer Face', 'Clean Carpentry'],
-    image: '/assets/neom-brand/face-edge-commercial.jpg',
-    waMsg: 'Hello NEOM Panels, please share details & pricing for Commercial Plywood.'
+    desc: 'Balanced cross-laminated interior plywood with smooth sanded face veneers prepared for laminate pressing, veneer finishes and everyday cabinetry.',
+    specA: ['Core Structure', '0°/90° Cross-Laminated Plies'],
+    specB: ['Recommended Use', 'Furniture, Partitions & Joinery'],
+    benefits: ['Sanded Smooth Face', 'Dimensional Flatness', 'Clean Carpentry'],
+    image: '/assets/neom-brand/face-edge-commercial.jpg'
   },
   {
     slug: 'hardwood-panels',
     group: 'interior',
     featured: false,
-    category: 'Structural Interior Panel',
-    cert: 'HIGH-DENSITY CORE',
+    category: 'Hardwood Panels',
+    cert: 'DENSE HARDWOOD',
     name: 'Hardwood Panels',
-    desc: 'Selected dense hardwood core veneers delivering high load capacity, screw retention and edge machining stability for demanding fit-outs.',
-    specA: ['Core Density', 'Selected Hardwood Veneers'],
-    specB: ['Primary Use', 'Heavy Joinery & Commercial OEM'],
-    benefits: ['High Load Bearing', 'Superior Fastening', 'Batch Verified'],
-    image: '/assets/neom-real/neom-hardwood-panels.jpg',
-    waMsg: 'Hello NEOM Panels, please share details & pricing for Hardwood Panels.'
+    desc: 'High-density hardwood veneer core construction offering dependable load support, screw holding and machining stability for demanding interior fit-outs.',
+    specA: ['Core Material', 'Selected Hardwood Veneers'],
+    specB: ['Recommended Use', 'Heavy Furniture & Millwork'],
+    benefits: ['High Screw Grip', 'Structural Rigidity', 'Uniform Veneers'],
+    image: '/assets/neom-brand/face-edge-hardwood.jpg'
   },
   {
     slug: 'neom-packing-grade-plywood',
     group: 'formwork',
     featured: false,
-    category: 'Industrial Packaging Panel',
-    cert: 'LOGISTICS GRADE',
+    category: 'Industrial Packaging',
+    cert: 'PACKING GRADE',
     name: 'NEOM Packing Grade Plywood',
-    desc: 'Dependable cross-laminated utility sheets engineered for high nail and staple retention across export crates, machinery boxes and pallet decks.',
-    specA: ['Fastening Grip', 'High Nail & Staple Hold'],
-    specB: ['Primary Use', 'Export Crates, Skids & Boxes'],
-    benefits: ['Impact Resistant', 'Dimensional Hold', 'Bulk Dispatch'],
-    image: '/assets/neom-brand/face-edge-packing.jpg',
-    waMsg: 'Hello NEOM Panels, please share bulk supply pricing for NEOM Packing Grade Plywood.'
+    desc: 'Cross-laminated industrial sheets built for dependable nail and staple holding across protective crates, machinery boxes, pallets and transit skids.',
+    specA: ['Fastening', 'High Nail & Staple Retention'],
+    specB: ['Recommended Use', 'Crates, Boxes & Transit Skids'],
+    benefits: ['Impact Protection', 'Reliable Fastening', 'Project Volumes'],
+    image: '/assets/neom-brand/face-edge-packing.jpg'
   }
 ];
 
 const MATERIAL_STORIES = [
   {
-    step: '01 · EDGE PRECISION',
-    title: 'Cross-Laminated Multi-Ply Anatomy',
-    desc: 'Alternating 0°/90° grain veneers balance internal stress and keep sheets flat to ±0.3 mm tolerance.',
+    step: '01 · CORE GEOMETRY',
+    title: 'Cross-Laminated Veneer Construction',
+    desc: 'Alternating 0°/90° wood grain layers balance natural timber movement and keep panels flat across furniture spans.',
     image: '/assets/neom-brand/detail-edge-commercial.jpg',
-    href: '/manufacturing'
+    href: '/about#manufacturing'
   },
   {
-    step: '02 · RESIN & FILM SHIELD',
-    title: 'Boiling-Water & Phenolic Protection',
-    desc: 'Undiluted PF bonding and mirror-smooth phenolic film protect cores in wet kitchens and concrete pours.',
+    step: '02 · BONDING & PROTECTION',
+    title: 'Waterproof Resin & Phenolic Surfaces',
+    desc: 'Application-matched PF bonding and phenolic film finishes protect panels in wet kitchens and concrete formwork.',
     image: '/assets/neom-brand/face-edge-hardwood.jpg',
     href: '/products/zen-wood-ultra-marine-plywood'
   },
   {
-    step: '03 · REAL APPLICATIONS',
-    title: 'Engineered for Clean CNC & Joinery',
-    desc: 'Sanded faces and uniform core density deliver crisp edge-banding, laminate pressing and screw grip.',
+    step: '03 · INTERIOR APPLICATIONS',
+    title: 'Prepared for Modular & Custom Joinery',
+    desc: 'Smooth sanded surfaces and uniform core density support clean sawing, edge-banding, laminate pressing and fastening.',
     image: '/assets/industry-modular-interiors.jpg',
     href: '/industries'
   },
   {
-    step: '04 · RESPONSIBLE YIELD',
-    title: '5-Stage Sustainable Timber Craft',
-    desc: 'Calibrated hot-press curing and responsible fibre utilisation aligned with SDG 12, 9 & 15.',
+    step: '04 · RESPONSIBLE MANUFACTURING',
+    title: 'Disciplined Pressing & Timber Yield',
+    desc: 'Controlled hydraulic hot-pressing and responsible veneer utilisation aligned with long-life interior performance.',
     image: '/assets/neom-real/neom-hot-press-machinery.jpg',
     href: '/sustainability'
   }
@@ -278,28 +282,28 @@ export default function MobileAppHomeView() {
           <div className="mapp-origin-row">
             <span className="mapp-origin-pill">
               <span className="aq-live-dot" aria-hidden="true" />
-              <span>INDIA ORIGIN · ENGINEERED WOOD</span>
+              <span>NEOM PANELS · ENGINEERED FOR EXCELLENCE</span>
             </span>
           </div>
 
-          <h1 className="mapp-hero-h1">
-            Precision Wood Panels{' '}
-            <span className="mapp-hero-h1__accent">Built for Lasting Spaces.</span>
-          </h1>
+          <div className="mapp-hero-h1" role="heading" aria-level={2}>
+            Engineered for Strength.{' '}
+            <span className="mapp-hero-h1__accent">Designed for Lasting Spaces.</span>
+          </div>
 
           <p className="mapp-hero-lead">
-            IS 710 marine BWP plywood, pre-laminated boards and phenolic shuttering
-            engineered for dimensional stability, clean joinery and sustainable yield.
+            Discover engineered plywood and panel solutions for contemporary interiors,
+            modular furniture and construction.
           </p>
 
           <div className="mapp-hero-ctas">
             <Link href="/products" className="mapp-cta-primary">
-              <span>Explore Panel Range</span>
+              <span>Explore Products</span>
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <a href="#mobile-panel-finder" className="mapp-cta-secondary">
               <Sparkles size={16} aria-hidden="true" />
-              <span>Panel Finder</span>
+              <span>Find Your Panel</span>
             </a>
           </div>
 
@@ -309,18 +313,24 @@ export default function MobileAppHomeView() {
               key={activeHero.id}
               href={activeHero.href}
               className="mapp-hero-plate"
-              aria-label={`Inspect ${activeHero.name}`}
+              aria-label={`View ${activeHero.name}`}
             >
-              <img
-                src={activeHero.image}
-                alt={activeHero.name}
-                width={900}
-                height={675}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="mapp-hero-plate__img"
-              />
+              <picture>
+                <source
+                  media="(min-width: 768px)"
+                  srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+                />
+                <img
+                  src={activeHero.image}
+                  alt={activeHero.name}
+                  width={900}
+                  height={675}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="mapp-hero-plate__img"
+                />
+              </picture>
               <span className="mapp-hero-plate__scrim" aria-hidden="true" />
 
               <div className="mapp-hero-plate__top">
@@ -345,7 +355,7 @@ export default function MobileAppHomeView() {
             <div
               className="mapp-hero-tabs"
               role="tablist"
-              aria-label="Preview NEOM signature panel materials"
+              aria-label="Preview NEOM panel categories"
             >
               {HERO_MATERIALS.map((mat, idx) => {
                 const active = idx === heroIdx;
@@ -365,27 +375,27 @@ export default function MobileAppHomeView() {
             </div>
           </div>
 
-          {/* Technical Trust & Certification Telemetry Bar */}
-          <div className="mapp-trust-bar" aria-label="Material engineering benchmarks">
+          {/* Verified Material Benchmarks Strip */}
+          <div className="mapp-trust-bar" aria-label="NEOM panel quality pillars">
             <div className="mapp-trust-item">
               <ShieldCheck size={16} aria-hidden="true" />
               <div>
                 <strong>IS 710 BWP</strong>
-                <span>Marine Standard</span>
+                <span>Marine Grade</span>
               </div>
             </div>
             <div className="mapp-trust-item">
               <Ruler size={16} aria-hidden="true" />
               <div>
-                <strong>±0.3 mm</strong>
-                <span>Calibrated Core</span>
+                <strong>Calibrated</strong>
+                <span>Uniform Plies</span>
               </div>
             </div>
             <div className="mapp-trust-item">
               <Leaf size={16} aria-hidden="true" />
               <div>
-                <strong>SDG 12·9·15</strong>
-                <span>Responsible Yield</span>
+                <strong>Responsible</strong>
+                <span>Timber Yield</span>
               </div>
             </div>
           </div>
@@ -393,7 +403,7 @@ export default function MobileAppHomeView() {
       </section>
 
       {/* ====================================================================
-          02 · INTERACTIVE PANEL FINDER (VISUAL CHIPS + ANIMATED MATCH)
+          02 · INTERACTIVE PANEL FINDER ("FIND THE RIGHT PANEL")
           ==================================================================== */}
       <section
         id="mobile-panel-finder"
@@ -402,18 +412,18 @@ export default function MobileAppHomeView() {
       >
         <div className="mapp-sec-header">
           <span className="mapp-eyebrow mapp-eyebrow--mint">
-            APPLICATION MATCHMAKER
+            PANEL SELECTOR
           </span>
           <h2 id="mapp-finder-h2" className="mapp-sec-h2 mapp-sec-h2--light">
-            Interactive Panel Finder
+            Find the Right Panel
           </h2>
           <p className="mapp-sec-lead mapp-sec-lead--light">
-            Select your project zone to match the recommended grade, core construction
-            and bonding standard.
+            Choose where the panel will be used to see our recommended material and why
+            it fits your project.
           </p>
         </div>
 
-        {/* Large Visual 2x2 Category Cards (>= 78px tall) */}
+        {/* Visual Application Category Cards */}
         <div
           className="mapp-finder-grid"
           role="tablist"
@@ -437,8 +447,10 @@ export default function MobileAppHomeView() {
                   </span>
                   <span className="mapp-finder-tile__dot" aria-hidden="true" />
                 </span>
-                <strong className="mapp-finder-tile__label">{item.label}</strong>
-                <span className="mapp-finder-tile__cue">{item.cue}</span>
+                <span className="mapp-finder-tile__copy">
+                  <strong className="mapp-finder-tile__label">{item.label}</strong>
+                  <span className="mapp-finder-tile__cue">{item.cue}</span>
+                </span>
               </button>
             );
           })}
@@ -456,12 +468,12 @@ export default function MobileAppHomeView() {
               alt={activeCase.pick}
               width={800}
               height={500}
-              loading="eager"
+              loading="lazy"
               decoding="async"
             />
             <span className="mapp-finder-result__scrim" aria-hidden="true" />
             <div className="mapp-finder-result__badges">
-              <span className="mapp-match-pill">RECOMMENDED PANEL</span>
+              <span className="mapp-match-pill">RECOMMENDED</span>
               <span className="mapp-match-cert">{activeCase.cert}</span>
             </div>
           </Link>
@@ -486,15 +498,15 @@ export default function MobileAppHomeView() {
                 href={activeCase.href}
                 className="mapp-btn-strong mapp-btn-strong--mint"
               >
-                <span>Open Panel</span>
+                <span>View Specifications</span>
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <a
-                href={getWhatsAppHref(activeCase.waMsg)}
+                href={getProductWhatsAppHref(activeCase.pick)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mapp-wa-square"
-                aria-label={`Request ${activeCase.pick} quote on WhatsApp`}
+                aria-label={`Enquire about ${activeCase.pick} on WhatsApp`}
               >
                 <WhatsAppIcon size={21} />
               </a>
@@ -504,7 +516,7 @@ export default function MobileAppHomeView() {
       </section>
 
       {/* ====================================================================
-          03 · TACTILE PRODUCT CARDS (20-22PX TITLES, LARGE 4:3 VISUALS & SPECS)
+          03 · TACTILE PRODUCT CARDS ("EXPLORE OUR PRODUCTS")
           ==================================================================== */}
       <section
         id="mobile-core-panels"
@@ -512,25 +524,24 @@ export default function MobileAppHomeView() {
         aria-labelledby="mapp-portfolio-h2"
       >
         <div className="mapp-sec-header">
-          <span className="mapp-eyebrow">ENGINEERED PORTFOLIO</span>
+          <span className="mapp-eyebrow">PRODUCT CATALOGUE</span>
           <h2 id="mapp-portfolio-h2" className="mapp-sec-h2">
-            Core Wood Panel Range
+            Explore Our Products
           </h2>
           <p className="mapp-sec-lead">
-            Certified marine plywood, decorative pre-laminated boards, structural
-            formwork and calibrated joinery cores.
+            Marine BWP plywood, decorative pre-laminated boards, phenolic shuttering and
+            interior joinery panels.
           </p>
         </div>
 
-        {/* 46px Search Trigger + 44px+ Filter Chips */}
         <button
           type="button"
           onClick={openSearch}
           className="mapp-catalog-search"
-          aria-label="Search panels, grades, thicknesses or technical guides"
+          aria-label="Search panels, grades, thicknesses or guides"
         >
           <Search size={17} aria-hidden="true" />
-          <span>Search grades, IS 710, 18 mm, shuttering…</span>
+          <span>Search products, IS 710, 18 mm, shuttering…</span>
         </button>
 
         <div
@@ -570,7 +581,7 @@ export default function MobileAppHomeView() {
                   alt={panel.name}
                   width={840}
                   height={630}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
                 <span className="mapp-tactile-card__scrim" aria-hidden="true" />
@@ -592,7 +603,6 @@ export default function MobileAppHomeView() {
 
                 <p className="mapp-tactile-card__desc">{panel.desc}</p>
 
-                {/* Highlighted 2-Column Technical Spec Ledger */}
                 <div className="mapp-spec-ledger">
                   <div className="mapp-spec-cell">
                     <span>{panel.specA[0]}</span>
@@ -604,7 +614,6 @@ export default function MobileAppHomeView() {
                   </div>
                 </div>
 
-                {/* Standout Key Benefits */}
                 <div className="mapp-benefit-pills">
                   {panel.benefits.map((b) => (
                     <span key={b} className="mapp-benefit-pill">
@@ -619,12 +628,12 @@ export default function MobileAppHomeView() {
                     href={`/products/${panel.slug}`}
                     className="mapp-btn-strong mapp-btn-strong--forest"
                   >
-                    <span>View Specs</span>
+                    <span>View Specifications</span>
                     <ArrowRight size={17} aria-hidden="true" />
                   </Link>
 
                   <a
-                    href={getWhatsAppHref(panel.waMsg)}
+                    href={getProductWhatsAppHref(panel.name)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mapp-wa-square"
@@ -645,10 +654,10 @@ export default function MobileAppHomeView() {
               onClick={() => setShowAllPanels(true)}
               className="mapp-btn-outline-wide"
             >
-              <span>Show All 6 Engineered Panels</span>
+              <span>Show All 6 Product Lines</span>
             </button>
             <Link href="/products" className="mapp-btn-link-wide">
-              <span>Compare Full Catalogue &amp; STARWOOD Series</span>
+              <span>Full Catalogue &amp; STARWOOD Series</span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -656,7 +665,7 @@ export default function MobileAppHomeView() {
       </section>
 
       {/* ====================================================================
-          04 · MATERIAL STORYTELLING — WOOD EDGES, FILM FACE & CRAFT
+          04 · MATERIAL STORYTELLING ("THE ENGINEERING BEHIND EVERY PANEL")
           ==================================================================== */}
       <section
         className="mapp-craft-sec"
@@ -664,14 +673,14 @@ export default function MobileAppHomeView() {
       >
         <div className="mapp-sec-header mapp-sec-header--padded">
           <span className="mapp-eyebrow mapp-eyebrow--mint">
-            MATERIAL ANATOMY &amp; SUSTAINABILITY
+            MANUFACTURING &amp; CRAFT
           </span>
           <h2 id="mapp-craft-h2" className="mapp-sec-h2 mapp-sec-h2--light">
-            Inside Every NEOM Sheet
+            The Engineering Behind Every Panel
           </h2>
           <p className="mapp-sec-lead mapp-sec-lead--light">
-            Precision veneer grading, cross-laminated hardwood plies and calibrated
-            hot-press curing built for long-cycle performance.
+            Graded veneers, cross-laminated hardwood cores and controlled hot-press
+            curing built for reliable long-term performance.
           </p>
         </div>
 
@@ -684,7 +693,7 @@ export default function MobileAppHomeView() {
                   alt={story.title}
                   width={680}
                   height={480}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
                 <span className="mapp-craft-card__step">{story.step}</span>
@@ -693,7 +702,7 @@ export default function MobileAppHomeView() {
                 <h3 className="mapp-craft-card__title">{story.title}</h3>
                 <p className="mapp-craft-card__desc">{story.desc}</p>
                 <span className="mapp-craft-card__cta">
-                  <span>Inspect Detail</span>
+                  <span>Learn More</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </span>
               </div>
@@ -701,7 +710,6 @@ export default function MobileAppHomeView() {
           ))}
         </div>
 
-        {/* Clean Events & Technical Buyer Guides Pair */}
         <div className="mapp-highlights-pair">
           <Link href="/gallery" className="mapp-highlight-banner">
             <img
@@ -709,7 +717,7 @@ export default function MobileAppHomeView() {
               alt="NEOM Panels at Central University of Kerala National Conference"
               width={680}
               height={420}
-              loading="eager"
+              loading="lazy"
               decoding="async"
               className="mapp-highlight-banner__img"
             />
@@ -721,7 +729,7 @@ export default function MobileAppHomeView() {
               </span>
               <strong>Central University of Kerala Forum</strong>
               <span className="mapp-highlight-banner__link">
-                <span>Open Events Gallery</span>
+                <span>View Events Gallery</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </span>
             </div>
@@ -733,28 +741,29 @@ export default function MobileAppHomeView() {
                 <BookOpen size={18} />
               </span>
               <span className="mapp-eyebrow mapp-eyebrow--mint" style={{ marginBottom: 0 }}>
-                MATERIALS INTELLIGENCE
+                INSIGHTS &amp; RESOURCES
               </span>
             </div>
             <h3 className="mapp-guide-card__title">
-              How to Inspect Plywood Core, Calibration &amp; Bonding
+              How to Evaluate Plywood Grades, Core Layers &amp; Moisture Fit
             </h3>
             <p className="mapp-guide-card__desc">
-              Practical field benchmarks for architects, OEM workshops and project buyers.
+              Clear buying guides for architects, interior contractors, furniture makers
+              and homeowners.
             </p>
             <div className="mapp-guide-card__actions">
               <Link
                 href="/materials-intelligence"
                 className="mapp-btn-strong mapp-btn-strong--mint"
               >
-                <span>Read Buyer Guides</span>
+                <span>Explore Insights &amp; Guides</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link
                 href="/contact?category=Project+Supply"
                 className="mapp-cta-secondary mapp-cta-secondary--full"
               >
-                <span>Request Swatch / Quote</span>
+                <span>Enquire Now</span>
               </Link>
             </div>
           </div>

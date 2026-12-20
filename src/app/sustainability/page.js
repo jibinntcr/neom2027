@@ -36,10 +36,10 @@ const ESG_MATRIX_CELLS = [
     href: 'https://sdgs.un.org/goals/goal15'
   },
   {
-    code: 'TOLERANCE',
-    metric: '±0.3MM',
-    title: 'Calibrated Thickness Discipline',
-    desc: 'Precision sanding eliminates on-site planing waste and improves CNC sheet nesting efficiency.'
+    code: 'CALIBRATION',
+    metric: 'SANDED',
+    title: 'Precision Thickness Discipline',
+    desc: 'Wide-belt sanding reduces on-site planing waste and improves CNC sheet nesting efficiency.'
   },
   {
     code: 'RECOVERY',
@@ -123,8 +123,8 @@ export default function SustainabilityPage() {
               </span>
 
               <h1 id="sust-hero-heading" className="aq-hero-disp">
-                <span className="aq-hero-disp__white">MAXIMIZING YIELD.</span>
-                <span className="aq-hero-disp__mint">ENGINEERING LONGEVITY.</span>
+                <span className="aq-hero-disp__white">Maximising Timber Yield.</span>
+                <span className="aq-hero-disp__mint">Engineering Longevity.</span>
               </h1>
 
               <p className="aq-about-hero__lead">
@@ -182,7 +182,7 @@ export default function SustainabilityPage() {
             <div className="aq-hero-ruler__ticks" />
             <div className="aq-hero-ruler__meta">
               <span>FIG. 00 — SUSTAINABILITY &amp; PROCESS MONOGRAPH</span>
-              <span>10–12% MC EQUILIBRIUM · ±0.3 MM CALIBRATION</span>
+              <span>CONDITIONED VENEERS · PRECISION CALIBRATION</span>
               <span>SDG 12 · SDG 9 · SDG 15</span>
             </div>
           </div>
@@ -383,8 +383,8 @@ export default function SustainabilityPage() {
                 SPECIFY FIT-FOR-PURPOSE PANELS
               </span>
               <h2 id="sust-closing-heading" className="aq-disp-h2" style={{ marginBottom: '0.85rem' }}>
-                <span className="aq-disp-h2__white">NEED CLEAR GUIDANCE</span>
-                <span className="aq-disp-h2__mint">FOR YOUR NEXT PROJECT?</span>
+                <span className="aq-disp-h2__white">Need Clear Guidance</span>
+                <span className="aq-disp-h2__mint">For Your Next Project?</span>
               </h2>
               <p style={{ color: 'var(--neom-dim-light)', margin: 0, maxWidth: '54ch' }}>
                 Speak directly with our technical desk about exposure conditions, calibrated

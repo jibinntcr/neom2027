@@ -65,21 +65,56 @@ h3 em {
 .breadcrumb-bar,
 .pdp-hero__code {
   font-family: var(--neom-font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-/* 2. Signature Aquae Display & Heading Utilities */
+/* Subtle 220–280ms Architectural Micro-Interactions & Accessible Focus Rings */
+.media-card,
+.aq-prod-tile,
+.gallery-plate,
+.pdp-highlight-card,
+.arch-card {
+  transition: transform 240ms var(--neom-ease-out), border-color 220ms ease, box-shadow 240ms var(--neom-ease-out);
+}
+
+.media-card-img img,
+.aq-prod-tile__media img,
+.gallery-plate-media img {
+  transition: transform 320ms var(--neom-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .media-card:hover .media-card-img img,
+  .aq-prod-tile:hover .aq-prod-tile__media img,
+  .gallery-plate:hover .gallery-plate-media img {
+    transform: scale(1.028);
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--neom-mint) !important;
+  outline-offset: 3px !important;
+}
+
+/* 2. Signature Architectural Display & Heading Utilities (Plus Jakarta Sans) */
 .aq-hero-disp {
   font-family: var(--neom-font-display) !important;
-  font-weight: 400 !important;
-  font-size: clamp(2.85rem, 5.4vw, 5.15rem) !important;
-  line-height: 0.93 !important;
-  letter-spacing: 0.01em !important;
-  text-transform: uppercase;
+  font-weight: 700 !important;
+  font-size: clamp(2.45rem, 4.35vw, 4.15rem) !important;
+  line-height: 1.07 !important;
+  letter-spacing: -0.032em !important;
+  text-transform: none;
+  text-wrap: balance;
   max-width: none !important;
   margin: 0 0 1.25rem !important;
   display: flex;
   flex-direction: column;
-  gap: 0.06em;
+  gap: 0.08em;
 }
 
 .aq-hero-disp__white {
@@ -94,11 +129,12 @@ h3 em {
 
 .aq-disp-h2 {
   font-family: var(--neom-font-display);
-  font-weight: 400;
-  font-size: clamp(2.15rem, 4vw, 3.65rem);
-  line-height: 0.95;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.3vw, 3.05rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  text-transform: none;
+  text-wrap: balance;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -312,7 +348,10 @@ h3 em {
 /* 5. Buttons: Signature Mint Pill (.btn-mint), Forest Pill & Underlined Line Button */
 .btn {
   font-family: var(--neom-font-heading);
-  letter-spacing: 0.04em;
+  letter-spacing: -0.005em;
+  text-transform: none !important;
+  font-weight: 600;
+  transition: transform 220ms var(--neom-ease-out), background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .btn-mint,
@@ -320,11 +359,11 @@ h3 em {
 .btn-gold {
   background: var(--neom-mint) !important;
   color: var(--neom-mint-ink) !important;
-  border: 1px solid #8ce1ce !important;
+  border: 1px solid #8ad6c3 !important;
   font-weight: 600;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 12px 26px -10px rgba(0, 255, 212, 0.28) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 10px 22px -12px rgba(9, 44, 35, 0.36) !important;
 }
 
 .btn-mint:hover,
@@ -332,19 +371,19 @@ h3 em {
 .btn-gold:hover {
   background: var(--neom-mint-hover) !important;
   color: #031913 !important;
-  border-color: #b4f2e3 !important;
-  transform: translateY(-2px);
+  border-color: #a9e6d7 !important;
+  transform: translateY(-1.5px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 16px 32px -10px rgba(117, 206, 186, 0.45) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 14px 28px -12px rgba(9, 44, 35, 0.46) !important;
 }
 
 .btn-primary,
 .btn-dark {
-  background: linear-gradient(180deg, #0e5446 0%, #093a30 100%) !important;
-  color: #eef6f3 !important;
-  border: 1px solid rgba(117, 206, 186, 0.38) !important;
-  box-shadow: 0 10px 24px -10px rgba(7, 38, 31, 0.48) !important;
+  background: linear-gradient(180deg, #21483a 0%, #17342a 100%) !important;
+  color: #f4f6f3 !important;
+  border: 1px solid rgba(123, 201, 181, 0.32) !important;
+  box-shadow: 0 8px 20px -10px rgba(7, 30, 24, 0.38) !important;
 }
 
 .btn-primary:hover,
@@ -4540,8 +4579,8 @@ h3 em {
   .mapp-home {
     display: flex;
     flex-direction: column;
-    background: #f2f6f4;
-    color: #0b221d;
+    background: #F8F6F1;
+    color: #1B221E;
     font-family: var(--mapp-font-body);
     overflow-x: clip;
   }
@@ -4697,6 +4736,13 @@ h3 em {
       0 24px 48px -20px rgba(0, 0, 0, 0.8),
       0 4px 14px rgba(0, 0, 0, 0.4);
     animation: mappPlateFade 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .mapp-hero-plate picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
   }
 
   .mapp-hero-plate__img {
@@ -4956,6 +5002,27 @@ h3 em {
     transform: scale(0.97);
   }
 
+  .mapp-finder-tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    min-height: 68px;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mapp-finder-tile:last-child:nth-child(odd) .mapp-finder-tile__top {
+    width: auto;
+    margin-bottom: 0;
+  }
+
+  .mapp-finder-tile:last-child:nth-child(odd) .mapp-finder-tile__dot {
+    display: none;
+  }
+
+  .mapp-finder-tile:last-child:nth-child(odd) .mapp-finder-tile__copy {
+    flex: 1;
+  }
+
   .mapp-finder-tile__top {
     width: 100%;
     display: flex;
@@ -5125,7 +5192,7 @@ h3 em {
   /* 22C. Tactile Product Cards (20-22px Titles, 4:3 Visuals, Ledger & Elevation) */
   .mapp-portfolio-sec {
     padding: 38px 18px 40px;
-    background: #eef4f1;
+    background: #F1F0EC;
   }
 
   .mapp-catalog-search {
@@ -5323,8 +5390,8 @@ h3 em {
     padding: 12px 13px;
     margin-bottom: 14px;
     border-radius: 14px;
-    background: #f3f8f6;
-    border: 1px solid rgba(12, 70, 59, 0.12);
+    background: #F8F6F1;
+    border: 1px solid #EAE3D8;
   }
 
   .mapp-spec-cell span {
@@ -5867,6 +5934,28 @@ h3 em {
     align-items: center !important;
   }
 
+  /* Preserve natural baseline alignment for inline links inside paragraphs & lists */
+  p .text-link,
+  li .text-link,
+  figcaption .text-link {
+    min-height: 0 !important;
+    min-width: 0 !important;
+    display: inline !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+    vertical-align: baseline !important;
+  }
+
+  p .text-link::after,
+  li .text-link::after,
+  figcaption .text-link::after {
+    display: none !important;
+  }
+
   .btn-group,
   .social-icon-row {
     gap: 10px !important;
@@ -5925,15 +6014,44 @@ h3 em {
     align-items: center;
   }
 
-  /* Spacious Inner-Page Sections & Photo-First Product Detail Hero */
-  .section {
+  /* Spacious Inner-Page Sections & Universal 58px Header Clearance Across All Templates */
+  .container,
+  .container-narrow {
+    padding-inline: 18px !important;
+  }
+
+  .section,
+  .section-spacing {
     padding-block: 2.35rem !important;
   }
 
   .page-hero,
-  .aq-about-hero {
-    padding-top: calc(58px + 16px + env(safe-area-inset-top, 0px)) !important;
-    padding-bottom: 1.75rem !important;
+  .aq-about-hero,
+  .page-header,
+  .page-header-dark,
+  main.section:first-of-type,
+  main > section:first-child:not(.mapp-immersive-hero):not(.hero3d) {
+    padding-top: calc(58px + 20px + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 1.85rem !important;
+  }
+
+  .breadcrumb-bar,
+  .breadcrumb-nav {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-bottom: 12px !important;
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+  }
+
+  .hero3d__eyebrow {
+    max-width: 100% !important;
+    white-space: normal !important;
+    line-height: 1.35 !important;
+    padding: 6px 12px !important;
+    font-size: 11px !important;
   }
 
   .mapp-back-pill {
@@ -6091,7 +6209,8 @@ h3 em {
 
   .form-submit-btn,
   form button[type="submit"].btn {
-    width: 100%;
+    width: 100% !important;
+    justify-content: center !important;
     min-height: 50px !important;
     border-radius: 14px !important;
     font-size: 15px !important;
@@ -6162,8 +6281,7 @@ h3 em {
   }
 
   .mapp-filter-strip,
-  .aq-portfolio-filters,
-  .page-hero:not(.pdp-hero) .btn-group {
+  .aq-portfolio-filters {
     display: flex !important;
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
@@ -6174,16 +6292,331 @@ h3 em {
   }
 
   .mapp-filter-strip::-webkit-scrollbar,
-  .aq-portfolio-filters::-webkit-scrollbar,
-  .page-hero:not(.pdp-hero) .btn-group::-webkit-scrollbar {
+  .aq-portfolio-filters::-webkit-scrollbar {
     display: none;
   }
 
   .mapp-filter-strip > *,
-  .aq-portfolio-filters > *,
-  .page-hero:not(.pdp-hero) .btn-group > * {
+  .aq-portfolio-filters > * {
     flex: 0 0 auto !important;
     width: auto !important;
+  }
+
+  /* ========================================================================
+     22F. UNIVERSAL MOBILE PAGE ALIGNMENT (HEROES, CARDS, TABLES & FOOTER)
+     ======================================================================== */
+
+  /* Symmetrical Hero CTA Grids Across /about, /sustainability, /gallery, /products, /materials-intelligence, /team/* */
+  .aq-about-hero .btn-group,
+  .page-hero:not(.pdp-hero) .btn-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    align-items: stretch !important;
+  }
+
+  .aq-about-hero .btn-group > .btn,
+  .page-hero:not(.pdp-hero) .btn-group > .btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding-inline: 10px !important;
+    font-size: 13.2px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+  }
+
+  /* 1 or 3 items: Primary CTA spans full row, remaining 2 sit 50% / 50%; 2 items: both span full row cleanly */
+  .aq-about-hero .btn-group > :first-child:nth-last-child(1),
+  .aq-about-hero .btn-group > :first-child:nth-last-child(3),
+  .aq-about-hero .btn-group > :first-child:nth-last-child(2),
+  .aq-about-hero .btn-group > :nth-child(2):last-child,
+  .page-hero:not(.pdp-hero) .btn-group > :first-child:nth-last-child(1),
+  .page-hero:not(.pdp-hero) .btn-group > :first-child:nth-last-child(3),
+  .page-hero:not(.pdp-hero) .btn-group > :first-child:nth-last-child(2),
+  .page-hero:not(.pdp-hero) .btn-group > :nth-child(2):last-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Standalone Hero Header Action (e.g. /contact "Track Existing Enquiry") */
+  .page-hero .container > div > a.btn {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  /* Section Headers & Grid Splits */
+  .section-header,
+  .corp-section-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .section-header > .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .grid-split,
+  .grid-split-wide,
+  .pdp-spec-layout,
+  .aq-event-dossier__header,
+  .aq-event-photos-grid,
+  .corp-audience-grid,
+  .committee-grid,
+  .exec-hero-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px !important;
+  }
+
+  /* About Hero Plate Caption Bar & Telemetry 2x2 Grid */
+  .aq-about-hero__plate-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    padding: 12px 14px !important;
+  }
+
+  .aq-telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .aq-telemetry-cell {
+    padding: 16px 14px !important;
+  }
+
+  .aq-vision-card__footer {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px 16px !important;
+  }
+
+  /* Products Catalogue Card Footer Grid (/products) */
+  .media-card .btn-group {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 48px !important;
+    gap: 10px !important;
+    width: 100% !important;
+    align-items: stretch !important;
+  }
+
+  .media-card .btn-group > .btn-primary {
+    grid-column: 1 / 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .media-card .btn-group > .social-icon-btn {
+    grid-column: 2 / 3 !important;
+    grid-row: 1 !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 14px !important;
+    justify-content: center !important;
+  }
+
+  .media-card .btn-group > .btn-outline {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .media-card .btn-group > .text-link {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    background: rgba(28, 62, 50, 0.06) !important;
+    border: 1px solid rgba(28, 62, 50, 0.14) !important;
+    text-decoration: none !important;
+    font-weight: 700 !important;
+  }
+
+  /* Product Detail Pages (/products/[slug]) */
+  .pdp-highlights-grid,
+  .pdp-apps-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .pdp-enquiry-card .btn-group {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .pdp-enquiry-card .btn-group > :first-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 11px 12px !important;
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+    vertical-align: top !important;
+    word-break: break-word !important;
+  }
+
+  .gallery-plate-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .pdp-guide-banner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    padding: 18px !important;
+    border-radius: 18px !important;
+  }
+
+  .pdp-guide-banner > .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .section-forest .btn-group {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 48px !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .section-forest .btn-group > :first-child {
+    grid-column: 1 / 2 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .section-forest .btn-group > .mapp-wa-logo-btn {
+    grid-column: 2 / 3 !important;
+  }
+
+  .section-forest .btn-group > :nth-child(3) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Closing Rainforest CTA Band (/about, /sustainability, /gallery) */
+  .band-rainforest-cta .grid-split > div:last-child {
+    width: 100% !important;
+    align-items: stretch !important;
+  }
+
+  .band-rainforest-cta .grid-split > div:last-child > .btn-group:first-child {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .band-rainforest-cta .grid-split > div:last-child > .btn-group:first-child > .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .band-rainforest-cta .grid-split > div:last-child > .btn-group:last-child {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding-top: 4px;
+  }
+
+  /* Standalone Card Buttons (/partnerships, /blog, /industries) */
+  .arch-card > div > a.btn,
+  .grid-split .btn-group > a.btn:only-of-type {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  /* Track Enquiry Sample Reference Pills & Result Actions (/track-enquiry) */
+  .track-sample-refs {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .track-sample-refs > .chip-filter {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 44px !important;
+  }
+
+  .arch-card .btn-group {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .arch-card .btn-group > .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Leadership Directory & Executive Profiles (/leadership, /team/[slug]) */
+  .leader-jump-strip {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .leader-jump-pill {
+    width: 100% !important;
+  }
+
+  .committee-card__actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .committee-card__actions > .btn {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+  }
+
+  .exec-hero-portrait {
+    max-width: 220px !important;
+    margin-inline: 0 !important;
+  }
+
+  /* Gallery Archive Bar (/gallery) */
+  .aq-archive-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
   }
 
   .aq-cap-grid,
@@ -6317,8 +6750,43 @@ h3 em {
     line-height: 1.35;
   }
 
+  .footer-utility-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 14px !important;
+    padding-block: 14px !important;
+  }
+
+  .footer-utility-bar .social-icon-row {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+
+  .footer-monument__bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 10px !important;
+  }
+
+  .footer-monument__links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px 14px !important;
+  }
+
+  .footer-monument__entity {
+    flex: 0 0 100% !important;
+    text-align: center !important;
+  }
+
   .footer-monument {
-    padding-bottom: calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 3.85rem + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 4.15rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   .mapp-hide-mobile {
@@ -6351,5 +6819,173 @@ h3 em {
   .mapp-hero-plate {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* Site Map Directory Page Styling (/site-map) */
+.page-header-dark {
+  background:
+    var(--aq-topo-dark),
+    linear-gradient(155deg, #0b241d 0%, #061511 100%);
+  color: var(--neom-ink-light);
+  padding-top: clamp(6.5rem, 9vw, 8.5rem);
+  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  border-bottom: 1px solid rgba(123, 201, 181, 0.2);
+}
+
+.page-header-dark .breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  margin-bottom: 0.9rem;
+  color: rgba(238, 246, 243, 0.68);
+}
+
+.page-header-dark .breadcrumb-link {
+  color: rgba(238, 246, 243, 0.78);
+  text-decoration: none;
+}
+
+.page-header-dark .breadcrumb-current,
+.page-header-dark .text-gold {
+  color: var(--neom-mint);
+  font-weight: 600;
+}
+
+.page-header-dark .section-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+.page-header-dark .page-hero-title {
+  color: #ffffff;
+  font-family: var(--neom-font-heading);
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  margin: 0 0 0.65rem;
+}
+
+.page-header-dark .page-hero-lead {
+  color: rgba(238, 246, 243, 0.82);
+  max-width: 60ch;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.bg-warm-ivory {
+  background-color: var(--neom-paper);
+}
+
+.section-spacing {
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.corp-section-header {
+  margin-bottom: 1.5rem;
+}
+
+.corp-section-header .section-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--neom-forest);
+  margin-bottom: 0.35rem;
+}
+
+.corp-section-title {
+  font-family: var(--neom-font-heading);
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  color: var(--neom-ink);
+  margin: 0;
+}
+
+.corp-audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 960px) {
+  .corp-audience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .corp-audience-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+}
+
+.corp-audience-card {
+  background: #ffffff;
+  border: 1px solid rgba(28, 62, 50, 0.14);
+  border-radius: 18px;
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  box-shadow: 0 10px 26px -18px rgba(16, 36, 29, 0.18);
+}
+
+.corp-audience-card .brand-card__relationship {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--neom-forest);
+}
+
+.corp-audience-card__title {
+  font-family: var(--neom-font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--neom-ink);
+  margin: 0;
+}
+
+.corp-audience-card__summary {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--neom-dim);
+  margin: 0 0 0.5rem;
+  flex: 1;
+}
+
+.corp-text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  background: rgba(28, 62, 50, 0.07);
+  border: 1px solid rgba(28, 62, 50, 0.18);
+  color: var(--neom-forest);
+  font-weight: 700;
+  font-size: 0.86rem;
+  text-decoration: none;
+  align-self: flex-start;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.corp-text-link:hover {
+  background: var(--neom-forest);
+  color: #ffffff;
+}
+
+@media (max-width: 767.98px) {
+  .corp-text-link {
+    width: 100%;
   }
 }

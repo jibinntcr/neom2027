@@ -48,8 +48,8 @@ export default function GalleryPage() {
               </span>
 
               <h1 id="gallery-hero-heading" className="aq-hero-disp">
-                <span className="aq-hero-disp__white">INDUSTRY DIALOGUE.</span>
-                <span className="aq-hero-disp__mint">SUSTAINABLE LEADERSHIP.</span>
+                <span className="aq-hero-disp__white">Industry Dialogue.</span>
+                <span className="aq-hero-disp__mint">Sustainable Leadership.</span>
               </h1>
 
               <p className="aq-about-hero__lead">
@@ -149,8 +149,8 @@ export default function GalleryPage() {
                 INDUSTRY &amp; ACADEMIC COLLABORATION
               </span>
               <h2 id="gallery-closing-heading" className="aq-disp-h2" style={{ marginBottom: '0.8rem' }}>
-                <span className="aq-disp-h2__white">CONNECT WITH OUR</span>
-                <span className="aq-disp-h2__mint">LEADERSHIP &amp; TECHNICAL DESK.</span>
+                <span className="aq-disp-h2__white">Connect with Our</span>
+                <span className="aq-disp-h2__mint">Leadership &amp; Technical Desk.</span>
               </h2>
               <p style={{ color: 'var(--neom-dim-light)', margin: 0, maxWidth: '54ch' }}>
                 For industry panels, institutional partnerships, dealer enquiries or project material

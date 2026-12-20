@@ -157,7 +157,7 @@ export default function GalleryLightboxClient() {
                   alt={photo.alt}
                   width={1200}
                   height={800}
-                  loading="eager"
+                  loading={idx < 2 ? 'eager' : 'lazy'}
                   decoding="async"
                 />
                 <div className="aq-gallery-card__scrim" aria-hidden="true" />
@@ -227,7 +227,7 @@ export default function GalleryLightboxClient() {
                   alt={item.alt}
                   width={800}
                   height={560}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
                 <span className="aq-plate-tag">{item.code}</span>

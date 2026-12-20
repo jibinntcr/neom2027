@@ -2,9 +2,9 @@ export const PARENT_COMPANY = {
   name: 'NEOM Panels',
   tagline: 'Engineered Excellence, Designed for Spaces.',
   descriptor:
-    'NEOM Panels is an Indian panel manufacturing company and the company behind Starwoods and NEOM Packing Plywood.',
+    'NEOM Panels is an engineered wood panel company and the company behind Starwoods and NEOM Packing Plywood.',
   footerDescriptor:
-    'NEOM Panels is an Indian panel manufacturing company and the company behind Starwoods and NEOM Packing Plywood.',
+    'NEOM Panels is an engineered wood panel company and the company behind Starwoods and NEOM Packing Plywood.',
   purpose: 'To make buying panel materials more dependable and transparent.',
   vision:
     'To be a trusted name in panel materials, known for dependable choices, transparent business practices and lasting customer relationships.',

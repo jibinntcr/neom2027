@@ -18,7 +18,7 @@ export default function LeadershipShowcaseClient() {
               <img
                 src={leader.photo}
                 alt={leader.photoAlt}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 onError={(e) => {
                   if (leader.photoFallback && e.currentTarget.src !== leader.photoFallback) {

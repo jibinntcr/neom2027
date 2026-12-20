@@ -44,6 +44,13 @@ export function getWhatsAppHref(type = 'general', customText = '') {
   return `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+export function getProductWhatsAppHref(productName, extraContext = '') {
+  const cleanName = String(productName || 'your engineered wood panels').trim();
+  const suffix = extraContext ? ` ${extraContext}` : '';
+  const message = `Hello NEOM Panels, I would like to know more about ${cleanName}, including available thicknesses, pricing and availability in my location.${suffix}`;
+  return `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
 export const SOCIAL_LINKS = [
   {
     id: 'instagram',
@@ -88,7 +95,7 @@ export const MAIN_NAVIGATION = [
   { label: 'About NEOM Panels', href: '/about' },
   { label: 'Products & Panel Solutions', href: '/products' },
   { label: 'Industries & Applications', href: '/industries' },
-  { label: 'Materials Intelligence', href: '/materials-intelligence' },
+  { label: 'Insights & Resources', href: '/materials-intelligence' },
   { label: 'Partnerships & Growth', href: '/partnerships' },
   { label: 'Contact', href: '/contact' }
 ];
@@ -477,11 +484,11 @@ export const PRODUCT_CATALOG = [
     category: 'Packing Grade Plywood',
     brand: 'NEOM Packing Grade Plywood',
     status: 'Available',
-    shortDesc: 'Panel solutions for industrial packaging and transport applications.',
+    shortDesc: 'Industrial plywood engineered for protective crates, wooden boxes, skids and heavy transit packaging.',
     description:
-      'NEOM Packing Grade Plywood is positioned for packaging-oriented applications where panel selection is driven by the intended packaging design, dimensional requirements, handling conditions and commercial needs.',
-    image: '/assets/neom-real/neom-packing-plywood-production.jpg',
-    imageAlt: 'NEOM Packing Grade Plywood stacks and industrial hydraulic pressing line',
+      'NEOM Packing Grade Plywood is built for industrial packaging and transport protection—combining cross-laminated impact resistance with dependable nail and staple holding across crates, machinery boxes and pallet bases.',
+    image: '/assets/neom-brand/face-edge-packing.jpg',
+    imageAlt: 'NEOM Packing Grade Plywood multi-ply sheets beside an industrial wooden shipping crate',
     brandLogo: '/assets/neom-packing-plywood-logo-horizontal.svg',
     specs: {
       construction: 'Multi-ply wood panel construction aligned to packaging requirements',
@@ -513,11 +520,11 @@ export const PRODUCT_CATALOG = [
     category: 'Commercial Plywood',
     brand: 'NEOM Panels / STARWOOD',
     status: 'Available',
-    shortDesc: 'Panel solutions for furniture, interiors, joinery and general applications.',
+    shortDesc: 'Balanced multi-ply interior plywood with smooth sanded faces for furniture, cabinetry and clean joinery.',
     description:
-      'Commercial plywood products engineered for furniture, cabinetry, interior fit-outs, joinery, construction-related applications and diverse commercial uses—matched to grade and exposure requirements.',
-    image: '/assets/neom-real/neom-commercial-plywood-stack.jpg',
-    imageAlt: 'Commercial plywood multi-ply panel stack showing precision veneer layers',
+      'Commercial Plywood engineered for dry-zone residential and commercial interiors—offering balanced cross-laminated stability, smooth sanded face veneers for laminate or veneer pressing, and clean workshop machining.',
+    image: '/assets/neom-brand/face-edge-commercial.jpg',
+    imageAlt: 'Commercial plywood rotary-sanded face veneer and exposed multi-ply cross-laminated edge',
     brandLogo: null,
     specs: {
       construction: 'Balanced multi-ply cross-laminated construction',
@@ -547,11 +554,11 @@ export const PRODUCT_CATALOG = [
     category: 'Hardwood Panels',
     brand: 'NEOM Panels / STARWOOD',
     status: 'Available',
-    shortDesc: 'Material understanding meets application requirements.',
+    shortDesc: 'Dense hardwood-core panels built for structural rigidity, load-bearing spans and strong screw retention.',
     description:
-      'Hardwood panels are an important category within engineered wood panel materials. Product selection and development are guided by wood species, veneer characteristics, core composition, panel construction, surface characteristics and intended application.',
-    image: '/assets/neom-real/neom-hardwood-panels.jpg',
-    imageAlt: 'Hardwood engineered wood panel stacks inside production hall',
+      'Hardwood Panels crafted from selected dense hardwood core veneers for furniture frames, tall shutters, architectural millwork and commercial interiors demanding superior fastening grip and dimensional strength.',
+    image: '/assets/neom-brand/face-edge-hardwood.jpg',
+    imageAlt: 'Dense hardwood multi-ply cross-laminated wood panel block showing tight core layers',
     brandLogo: null,
     specs: {
       construction: 'Engineered multi-layer hardwood panel construction',
@@ -580,11 +587,11 @@ export const PRODUCT_CATALOG = [
     category: 'Engineered Panel Solutions',
     brand: 'NEOM Panels',
     status: 'Development',
-    shortDesc: 'Developing panel solutions around specific application and commercial requirements.',
+    shortDesc: 'Custom-engineered panel constructions developed around OEM furniture, project and private-label specifications.',
     description:
-      'NEOM Panels’ engineered panel development capability focuses on understanding product requirements, material characteristics, construction options, manufacturing feasibility and application objectives.',
-    image: '/assets/neom-real/neom-hot-press-machinery.jpg',
-    imageAlt: 'Hydraulic hot-pressing and engineered wood panel development line',
+      'NEOM Panels collaborates with OEM manufacturers, commercial specifiers and trade brands to align core composition, veneer layup, bonding chemistry and production capability around specific market needs.',
+    image: '/assets/neom-real/neom-production-stacks.jpg',
+    imageAlt: 'Graded engineered wood panel stacks staged inside manufacturing facility',
     brandLogo: null,
     specs: {
       construction: 'Custom-evaluated core composition, veneer layup and panel layers',
@@ -635,8 +642,8 @@ export const STARWOOD_TIERS = [
     tier: 'STARWOOD SIGNATURE',
     subtitle: 'Elevated Panel Construction',
     status: 'Available',
-    image: '/assets/neom-real/neom-hardwood-panels.jpg',
-    imageAlt: 'STARWOOD SIGNATURE elevated hardwood plywood panel construction',
+    image: '/assets/starwoods-brand-showcase.jpg',
+    imageAlt: 'STARWOOD SIGNATURE curated hardwood veneers and precision thickness inspection',
     positioning:
       'Positioned as a higher-tier plywood selection within the STARWOOD product family, subject to verified construction and specifications.',
     construction:
@@ -767,8 +774,8 @@ export const INDUSTRIES_LIST = [
     detail:
       'NEOM Panels works alongside procurement teams, builders and contractors to align material selection, product availability and phased project needs.',
     applications: ['Material selection & specification review', 'Quantity & BOQ schedule alignment', 'Procurement & supplier coordination', 'Product availability planning'],
-    image: '/assets/arch-modern-office.jpg',
-    imageAlt: 'Modern commercial project interior architecture'
+    image: '/assets/hero-architectural-panels.jpg',
+    imageAlt: 'Contemporary architectural wood-panelled commercial interior space'
   }
 ];
 
@@ -898,7 +905,7 @@ export const FOOTER_COLUMNS = {
     { label: 'Projects', href: '/industries#project-supply' }
   ],
   explore: [
-    { label: 'Materials Intelligence', href: '/materials-intelligence' },
+    { label: 'Insights & Resources', href: '/materials-intelligence' },
     { label: 'Knowledge Centre', href: '/materials-intelligence#knowledge-centre' },
     { label: 'Manufacturing', href: '/about#manufacturing' },
     { label: 'Partnerships & Growth', href: '/partnerships' },

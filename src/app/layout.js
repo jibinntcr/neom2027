@@ -1,6 +1,7 @@
 import './globals.css';
 import './architectural-ui.css';
 import '../styles/aquae-biosphere.css';
+import { Plus_Jakarta_Sans, Manrope } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import NeomAssistant from '@/components/NeomAssistant';
@@ -19,6 +20,20 @@ import {
   getOrganizationJsonLd
 } from '@/lib/seo';
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-jakarta',
+  display: 'swap'
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-manrope',
+  display: 'swap'
+});
+
 export const viewport = {
   themeColor: '#051318',
   width: 'device-width',
@@ -33,7 +48,7 @@ export const metadata = {
     template: '%s | NEOM Panels'
   },
   description:
-    'NEOM Panels Pvt. Ltd. is an India-origin engineered wood panel company built around material research, product development, panel engineering, manufacturing expertise, STARWOOD plywood and NEOM Packing Grade Plywood.',
+    'NEOM Panels Pvt. Ltd. is an engineered wood panel company built around material research, product development, panel engineering, manufacturing expertise, STARWOOD plywood and NEOM Packing Grade Plywood.',
   keywords: CORE_SEO_KEYWORDS,
   authors: [{ name: 'NEOM Panels Pvt. Ltd.', url: SITE_URL }],
   creator: 'NEOM Panels Pvt. Ltd.',
@@ -89,7 +104,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'NEOM Panels | Engineered Wood Panels & Panel Solutions',
     description:
-      'Engineered for Excellence. India-origin engineered wood panel company.',
+      'Engineered for Excellence. Architectural engineered wood panel solutions.',
     images: [
       {
         url: toAbsoluteAssetUrl(DEFAULT_OG_IMAGE, OG_ASSET_ORIGIN),
@@ -104,15 +119,7 @@ export default function RootLayout({ children }) {
   const orgJsonLd = getOrganizationJsonLd(contact);
 
   return (
-    <html lang="en-IN">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
-        />
-      </head>
+    <html lang="en-IN" className={`${plusJakarta.variable} ${manrope.variable}`}>
       <body>
         <script
           type="application/ld+json"

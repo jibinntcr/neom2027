@@ -1,10 +1,11 @@
 import { SITE_URL } from '@/lib/seo';
 import { getAllPosts } from '@/lib/posts-store';
 import { LEADERSHIP_PROFILES } from '@/lib/leadership-data';
-import { PRODUCT_CATALOG } from '@/lib/neom-data';
+import { PRODUCT_CATALOG, STARWOOD_TIERS } from '@/lib/neom-data';
 
 export default async function sitemap() {
   const now = new Date();
+  // Strictly canonical 200-OK routes (excludes 301 redirect aliases)
   const staticRoutes = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
@@ -16,22 +17,25 @@ export default async function sitemap() {
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.88 },
     { url: `${SITE_URL}/partnerships`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${SITE_URL}/leadership`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${SITE_URL}/brands`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${SITE_URL}/brands/starwoods`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${SITE_URL}/brands/neom-packing-plywood`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${SITE_URL}/manufacturing`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE_URL}/resources`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/track-enquiry`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 }
+    { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE_URL}/site-map`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 }
   ];
 
   const productRoutes = (PRODUCT_CATALOG || []).map((product) => ({
     url: `${SITE_URL}/products/${product.slug}`,
     lastModified: now,
     changeFrequency: 'monthly',
-    priority: 0.9
+    priority: 0.92
+  }));
+
+  const starwoodRoutes = (STARWOOD_TIERS || []).map((tier) => ({
+    url: `${SITE_URL}/products/${tier.id}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.86
   }));
 
   const leaderRoutes = LEADERSHIP_PROFILES.map((leader) => ({
@@ -54,5 +58,5 @@ export default async function sitemap() {
     articleRoutes = [];
   }
 
-  return [...staticRoutes, ...productRoutes, ...leaderRoutes, ...articleRoutes];
+  return [...staticRoutes, ...productRoutes, ...starwoodRoutes, ...leaderRoutes, ...articleRoutes];
 }

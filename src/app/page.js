@@ -57,7 +57,7 @@ export default function HomePage() {
 
         <div className="container">
           <div className="aq-fig-rule">
-            <span className="aq-fig-rule__code">02 — PANEL PORTFOLIO · NEW LAUNCHES &amp; CORE LINES</span>
+            <span className="aq-fig-rule__code">02 — EXPLORE OUR PRODUCTS · ENGINEERED PANEL RANGE</span>
             <span className="aq-fig-rule__line" aria-hidden="true" />
             <span className="aq-fig-rule__tag">06 ACTIVE LINES + STARWOOD</span>
           </div>
@@ -65,15 +65,15 @@ export default function HomePage() {
           <div className="section-header" style={{ marginBottom: '1.6rem' }}>
             <div className="section-header-copy">
               <h2 id="portfolio-heading" className="aq-poppins-h2" style={{ marginBottom: '0.45rem' }}>
-                Marine BWP, pre-laminated boards, shuttering &amp; core plywood.
+                Explore Our Products
               </h2>
               <p className="body-muted" style={{ margin: 0 }}>
-                Filter by category to inspect our latest product additions alongside core commercial,
-                hardwood and industrial packaging lines.
+                Marine BWP plywood, decorative pre-laminated boards, phenolic shuttering, interior
+                joinery plywood and industrial packaging panels.
               </p>
             </div>
             <Link href="/products" className="aq-line-btn">
-              <span>Full Catalogue &amp; Custom OEM</span>
+              <span>View All Products</span>
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
@@ -142,8 +142,7 @@ export default function HomePage() {
                 alt=""
                 width={960}
                 height={560}
-                loading="eager"
-                fetchPriority="low"
+                loading="lazy"
                 decoding="async"
                 className="aq-gateway-card__bg"
               />
@@ -178,8 +177,7 @@ export default function HomePage() {
                 alt=""
                 width={960}
                 height={560}
-                loading="eager"
-                fetchPriority="low"
+                loading="lazy"
                 decoding="async"
                 className="aq-gateway-card__bg"
                 style={{ objectPosition: 'center 20%' }}
@@ -215,8 +213,7 @@ export default function HomePage() {
                 alt=""
                 width={960}
                 height={560}
-                loading="eager"
-                fetchPriority="low"
+                loading="lazy"
                 decoding="async"
                 className="aq-gateway-card__bg"
               />
@@ -225,7 +222,7 @@ export default function HomePage() {
               <div className="aq-gateway-card__top">
                 <span className="aq-bento-pill">
                   <BookOpen size={13} aria-hidden="true" />
-                  <span>Materials Intelligence &amp; Guides</span>
+                  <span>Insights &amp; Resources</span>
                 </span>
                 <span className="aq-gateway-card__arrow">
                   <ArrowUpRight size={18} aria-hidden="true" />
@@ -234,7 +231,7 @@ export default function HomePage() {
 
               <div className="aq-gateway-card__bottom">
                 <h3 className="aq-gateway-card__title">
-                  Interactive room-by-room panel matcher, anatomy &amp; buyer checklists.
+                  Plywood buying guides, room-by-room panel matching &amp; quality checks.
                 </h3>
                 <div className="aq-gateway-card__chips">
                   <span>Room Matcher</span>
@@ -258,8 +255,8 @@ export default function HomePage() {
                 START A PROJECT CONVERSATION
               </span>
               <h2 id="closing-heading" className="aq-disp-h2" style={{ marginBottom: '0.75rem' }}>
-                <span className="aq-disp-h2__white">SPECIFY RESPONSIBLY.</span>
-                <span className="aq-disp-h2__mint">BUILD FOR DECADES.</span>
+                <span className="aq-disp-h2__white">Specify Responsibly.</span>
+                <span className="aq-disp-h2__mint">Build for Decades.</span>
               </h2>
               <p style={{ color: 'var(--neom-dim-light)', margin: 0, maxWidth: '50ch' }}>
                 Share your application, thickness, sheet volume and delivery city for direct

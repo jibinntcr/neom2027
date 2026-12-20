@@ -14,10 +14,11 @@ import {
   PRODUCT_CATALOG,
   STARWOOD_TIERS,
   COMPANY_INFO,
-  getWhatsAppHref
+  getWhatsAppHref,
+  getProductWhatsAppHref
 } from '@/lib/neom-data';
 import { getAllPosts } from '@/lib/posts-store';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, getProductDetailJsonLd } from '@/lib/seo';
 import { WhatsAppIcon } from '@/components/BrandIcons';
 import ProductDetailGalleryClient from '@/components/ProductDetailGalleryClient';
 
@@ -105,7 +106,7 @@ function buildMaterialTriadFrames(product) {
       {
         shortLabel: '03 · Modular Interiors',
         role: '03 · Real Application',
-        src: '/assets/arch-modern-office.jpg',
+        src: '/assets/industry-commercial-projects.jpg',
         alt: 'Modern office workstations, shelving and modular storage cabinetry',
         caption: 'Cost-effective, ready-finished solution for wardrobes, modular kitchen shutters/cabinets, office workstations and shelves.',
         badge: 'Application Example · Modular & Office Furniture'
@@ -320,7 +321,7 @@ function buildApplicationVisuals(product) {
         caption: 'Factory-finished decorative surfaces eliminate secondary laminating steps for faster OEM turnaround.'
       },
       {
-        src: '/assets/arch-modern-office.jpg',
+        src: '/assets/industry-commercial-projects.jpg',
         alt: 'Contemporary office workstations and commercial cabinetry',
         label: 'Office Workstations & Interior Fit-Outs',
         caption: 'Uniform surface finish and cost-effective processing for workstations, storage units and commercial interiors.'
@@ -406,6 +407,7 @@ export function generateMetadata({ params }) {
     absoluteTitle: `${product.name} | Specifications & Applications | NEOM Panels`,
     description: product.description,
     path: `/products/${product.slug}`,
+    ogImage: product.image,
     ogImageAlt: product.imageAlt || `${product.name} — NEOM Panels`
   });
 }
@@ -445,8 +447,17 @@ export default async function ProductDetailPage({ params }) {
       ? '/assets/neom-brand/face-edge-commercial.jpg'
       : product.image;
 
+  const productJsonLd = getProductDetailJsonLd(product);
+
   return (
     <main>
+      {productJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        />
+      )}
+
       {/* 01 · ARCHITECTURAL SPLIT PRODUCT HERO */}
       <section className="page-hero pdp-hero">
         <div className="container">
@@ -493,7 +504,7 @@ export default async function ProductDetailPage({ params }) {
                   <span className="mapp-only-mobile">Get Price &amp; Quote</span>
                 </Link>
                 <a
-                  href={getWhatsAppHref(product.whatsappType || 'product')}
+                  href={getProductWhatsAppHref(product.name)}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Chat on WhatsApp about ${product.name}`}
@@ -526,7 +537,7 @@ export default async function ProductDetailPage({ params }) {
                 </div>
                 <div className="pdp-metric">
                   <span className="pdp-metric__label">Supply Status</span>
-                  <span className="pdp-metric__value">{product.status} · India</span>
+                  <span className="pdp-metric__value">{product.status} · Verified Supply</span>
                 </div>
               </div>
             </div>
@@ -657,7 +668,7 @@ export default async function ProductDetailPage({ params }) {
                     Enquire for {product.name}
                   </Link>
                   <a
-                    href={getWhatsAppHref(product.whatsappType || 'product')}
+                    href={getProductWhatsAppHref(product.name)}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`WhatsApp enquiry for ${product.name}`}
@@ -890,7 +901,7 @@ export default async function ProductDetailPage({ params }) {
                 Request Quote &amp; Swatch
               </Link>
               <a
-                href={getWhatsAppHref(product.whatsappType || 'product')}
+                href={getProductWhatsAppHref(product.name)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`WhatsApp desk for ${product.name}`}

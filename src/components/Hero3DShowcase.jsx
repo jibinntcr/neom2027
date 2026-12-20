@@ -214,7 +214,7 @@ const PANEL_PRESETS = [
         id: 's-core-2',
         num: 'L4',
         title: 'Cross-Tensioned Equilibrium Core (90°)',
-        detail: 'Precision-calibrated perpendicular center ply holding tight ±0.3 mm thickness tolerance.',
+        detail: 'Precision-calibrated perpendicular center ply engineered for uniform sheet flatness.',
         type: 'core-dark',
         explodedZ: 4,
         pressedZ: 0
@@ -358,16 +358,22 @@ export default function Hero3DShowcase() {
     >
       {/* Biosphere Scientific Background Atmosphere */}
       <div className="hero3d__bg" aria-hidden="true">
-        <img
-          src="/assets/neom-real/neom-facility-overview.jpg"
-          alt=""
-          width={1408}
-          height={768}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="hero3d__bg-img"
-        />
+        <picture>
+          <source
+            media="(max-width: 767.98px)"
+            srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+          />
+          <img
+            src="/assets/neom-real/neom-facility-overview.jpg"
+            alt=""
+            width={1408}
+            height={768}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="hero3d__bg-img"
+          />
+        </picture>
         <div className="hero3d__bg-overlay" />
         <div
           className="hero3d__aura"
@@ -395,26 +401,26 @@ export default function Hero3DShowcase() {
           <div className="hero3d__copy">
             <span className="hero3d__eyebrow">
               <span className="aq-live-dot" aria-hidden="true" />
-              <span>FIELD SHEET IN-KL · {preset.eyebrow}</span>
+              <span>NEOM PANELS · {preset.eyebrow}</span>
             </span>
 
             <h1 id="home-hero-heading" className="hero3d__title aq-hero-disp">
-              <span className="aq-hero-disp__white">ENGINEERED WOOD.</span>
-              <span className="aq-hero-disp__mint">SUSTAINABLE SPACES.</span>
+              <span className="aq-hero-disp__white">Engineered for Strength.</span>
+              <span className="aq-hero-disp__mint">Designed for Lasting Spaces.</span>
             </h1>
 
             <p className="hero3d__lead">
-              Cross-laminated wood panels engineered for decades of interior stability, CNC
-              precision and responsible timber yield across furniture, architecture and packaging.
+              Discover engineered plywood and panel solutions for contemporary interiors, modular
+              furniture, architectural millwork and construction.
             </p>
 
             <div className="btn-group" style={{ marginBottom: '1.85rem' }}>
               <Link href="/products" className="btn btn-mint">
-                <span>Explore Panel Solutions</span>
+                <span>Explore Products</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <Link href="/contact?category=Project+Supply" className="btn btn-outline-light">
-                Discuss a Project
+                Enquire Now
               </Link>
             </div>
 
@@ -449,9 +455,8 @@ export default function Hero3DShowcase() {
                   alt={`${preset.name} — ${preset.badge}`}
                   width={960}
                   height={600}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
-                  fetchPriority="high"
                 />
                 <div className="hero3d__mobile-scrim" aria-hidden="true" />
                 <span className="hero3d__mobile-badge">
@@ -596,7 +601,7 @@ export default function Hero3DShowcase() {
                   alt={preset.name}
                   width={52}
                   height={52}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   className="hero3d__grade-thumb"
                 />
@@ -626,8 +631,8 @@ export default function Hero3DShowcase() {
           <div className="aq-hero-ruler__ticks" />
           <div className="aq-hero-ruler__meta">
             <span>FIG. 00 — MULTI-PLY ANATOMY · {preset.name.toUpperCase()}</span>
-            <span>CALIBRATED YIELD · ±0.3 MM TOLERANCE</span>
-            <span>INDIA ORIGIN · LONG-CYCLE TIMBER</span>
+            <span>CALIBRATED CONSTRUCTION · UNIFORM FLATNESS</span>
+            <span>ENGINEERED FOR EXCELLENCE · RESPONSIBLE MANUFACTURING</span>
           </div>
         </div>
       </div>

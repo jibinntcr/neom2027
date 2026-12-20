@@ -14,18 +14,24 @@ export const DEFAULT_OG_HEIGHT = 630;
 
 export const CORE_SEO_KEYWORDS = [
   'NEOM Panels',
+  'plywood manufacturers in India',
+  'premium plywood manufacturers',
   'engineered wood panels',
-  'plywood products',
+  'marine plywood',
+  'BWP plywood',
+  'IS 710 plywood',
+  'ZEN WOOD ULTRA marine plywood',
   'commercial plywood',
+  'shuttering plywood',
+  'film face shuttering plywood',
+  'pre-laminated particle boards',
   'hardwood plywood',
   'packing grade plywood',
-  'industrial packing plywood',
-  'engineered panel solutions',
   'STARWOOD plywood',
-  'contract manufacturing plywood',
-  'furniture panel materials',
-  'interior panel materials',
-  'board and panel materials'
+  'plywood for modular kitchens',
+  'plywood for wardrobes',
+  'construction plywood',
+  'contract manufacturing plywood'
 ];
 
 export const SITE_NAVIGATION_ITEMS = [
@@ -204,13 +210,19 @@ export function getOrganizationJsonLd(contact = {}) {
         ],
         slogan: 'Engineered for Excellence',
         description:
-          'NEOM Panels Pvt. Ltd. is an India-origin engineered wood panel company focused on material research, product development, panel engineering, manufacturing expertise, contract manufacturing and commercial solutions.',
+          'NEOM Panels Pvt. Ltd. is an engineered wood panel company focused on material research, product development, panel engineering, manufacturing expertise, contract manufacturing and commercial solutions.',
         areaServed: [{ '@type': 'Country', name: 'India' }],
         address: {
           '@type': 'PostalAddress',
           addressCountry: 'IN'
         },
         brand: [
+          {
+            '@type': 'Brand',
+            name: 'ZEN WOOD ULTRA',
+            description: 'IS 710 – BWP Premium Marine Grade Plywood by NEOM Panels.',
+            url: `${SITE_URL}/products/zen-wood-ultra-marine-plywood`
+          },
           {
             '@type': 'Brand',
             name: 'STARWOOD',
@@ -221,7 +233,7 @@ export function getOrganizationJsonLd(contact = {}) {
             '@type': 'Brand',
             name: 'NEOM Packing Grade Plywood',
             description: 'Panel solutions for industrial packaging and transport applications.',
-            url: `${SITE_URL}/products#neom-packing-grade-plywood`
+            url: `${SITE_URL}/products/neom-packing-grade-plywood`
           }
         ],
         contactPoint: [
@@ -272,6 +284,65 @@ export function getBreadcrumbJsonLd(items = []) {
       name: item.name,
       item: item.path === '/' ? SITE_URL : `${SITE_URL}${item.path}`
     }))
+  };
+}
+
+export function getProductDetailJsonLd(product) {
+  if (!product) return null;
+  const productUrl = `${SITE_URL}/products/${product.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Product',
+        '@id': `${productUrl}#product`,
+        name: product.name,
+        description: product.description,
+        url: productUrl,
+        image: [toAbsoluteAssetUrl(product.image)],
+        category: product.category,
+        material: product.specs?.woodSpecies || 'Engineered Wood Veneer & Panel Core',
+        brand: {
+          '@type': 'Brand',
+          name: product.brand || 'NEOM Panels'
+        },
+        manufacturer: {
+          '@type': 'Organization',
+          '@id': `${SITE_URL}/#organization`,
+          name: 'NEOM Panels Pvt. Ltd.'
+        },
+        additionalProperty: [
+          product.specs?.grade && {
+            '@type': 'PropertyValue',
+            name: 'Grade & Standard',
+            value: product.specs.grade
+          },
+          product.specs?.construction && {
+            '@type': 'PropertyValue',
+            name: 'Construction',
+            value: product.specs.construction
+          },
+          product.specs?.thickness && {
+            '@type': 'PropertyValue',
+            name: 'Nominal Thickness',
+            value: product.specs.thickness
+          },
+          product.specs?.bonding && {
+            '@type': 'PropertyValue',
+            name: 'Bonding System',
+            value: product.specs.bonding
+          }
+        ].filter(Boolean)
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Products & Panel Solutions', item: `${SITE_URL}/products` },
+          { '@type': 'ListItem', position: 3, name: product.name, item: productUrl }
+        ]
+      }
+    ]
   };
 }
 

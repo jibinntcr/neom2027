@@ -3,7 +3,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { FileText } from 'lucide-react';
-import { PRODUCT_CATALOG } from '@/lib/neom-data';
+import { PRODUCT_CATALOG, getProductWhatsAppHref } from '@/lib/neom-data';
+import { WhatsAppIcon } from '@/components/BrandIcons';
 import SampleDatasheetModal from '@/components/SampleDatasheetModal';
 
 const CONSISTENT_CROPS = {
@@ -11,8 +12,9 @@ const CONSISTENT_CROPS = {
   'pre-laminated-particle-board': '/assets/neom-products/neom-pre-laminated-particle-board.jpg',
   'film-face-shuttering-plywood': '/assets/neom-products/neom-film-face-shuttering-plywood.jpg',
   'commercial-plywood': '/assets/neom-brand/face-edge-commercial.jpg',
-  'hardwood-panels': '/assets/neom-real/neom-hardwood-panels.jpg',
-  'neom-packing-grade-plywood': '/assets/neom-brand/face-edge-packing.jpg'
+  'hardwood-panels': '/assets/neom-brand/face-edge-hardwood.jpg',
+  'neom-packing-grade-plywood': '/assets/neom-brand/face-edge-packing.jpg',
+  'engineered-panel-development': '/assets/neom-real/neom-production-stacks.jpg'
 };
 
 export default function ProductsExplorerClient() {
@@ -80,7 +82,7 @@ export default function ProductsExplorerClient() {
       </div>
 
       <div className="grid-2">
-        {visibleProducts.map((product) => {
+        {visibleProducts.map((product, idx) => {
           const slug = product.slug || product.id;
           const imgSrc = CONSISTENT_CROPS[product.id] || product.image;
           return (
@@ -91,7 +93,7 @@ export default function ProductsExplorerClient() {
                   alt={product.imageAlt}
                   width={960}
                   height={720}
-                  loading="eager"
+                  loading={idx < 2 ? 'eager' : 'lazy'}
                   decoding="async"
                 />
                 {product.badgeLabel && (
@@ -213,8 +215,7 @@ export default function ProductsExplorerClient() {
 
                 <div className="btn-group" style={{ marginTop: 'auto' }}>
                   <Link href={`/products/${slug}`} className="btn btn-primary btn-sm">
-                    Inspect Face, Edge &amp; Specs
-
+                    View Specifications
                   </Link>
                   <button
                     type="button"
@@ -224,12 +225,22 @@ export default function ProductsExplorerClient() {
                     <FileText size={14} />
                     Datasheet / Sample
                   </button>
+                  <a
+                    href={getProductWhatsAppHref(product.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Enquire on WhatsApp about ${product.name}`}
+                    title={`WhatsApp about ${product.name}`}
+                    className="social-icon-btn social-icon-btn--wa-solid"
+                  >
+                    <WhatsAppIcon size={17} />
+                  </a>
                   <Link
                     href={`/contact?${product.enquiryParams}`}
                     className="text-link"
                     style={{ marginLeft: '0.25rem', fontSize: '0.88rem' }}
                   >
-                    Enquire
+                    Enquire Now
                   </Link>
                 </div>
               </div>

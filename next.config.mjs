@@ -4,10 +4,38 @@ const nextConfig = {
     process.env.NEXT_BUILD_DIR ||
     (process.env.NODE_ENV === 'development' ? '.next.nosync' : '.next'),
   reactStrictMode: true,
-  optimizeFonts: false,
+  compress: true,
+  poweredByHeader: false,
   staticPageGenerationTimeout: 60,
   images: {
     unoptimized: true
+  },
+  async headers() {
+    const isPreviewEnv =
+      process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production';
+    const baseHeaders = [
+      {
+        source: '/assets/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable'
+          }
+        ]
+      }
+    ];
+    if (isPreviewEnv) {
+      baseHeaders.push({
+        source: '/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow'
+          }
+        ]
+      });
+    }
+    return baseHeaders;
   },
   async redirects() {
     return [

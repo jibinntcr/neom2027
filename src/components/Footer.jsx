@@ -44,9 +44,9 @@ const FOOTER_COLUMNS = [
     ]
   },
   {
-    title: 'Knowledge & Desk',
+    title: 'Insights & Desk',
     links: [
-      { label: 'Materials Intelligence', href: '/materials-intelligence' },
+      { label: 'Insights & Resources', href: '/materials-intelligence' },
       { label: 'Blog & Updates', href: '/blog' },
       { label: 'Technical Resources', href: '/resources' },
       { label: 'Project Enquiry', href: '/contact?category=Project+Supply' },
@@ -66,13 +66,13 @@ export default function Footer() {
           <div style={{ maxWidth: 500 }}>
             <div className="aq-footer-tag">
               <span className="aq-live-dot" aria-hidden="true" />
-              <span> SUSTAINABLE PANEL ENGINEERING · INDIA ORIGIN</span>
+              <span> SUSTAINABLE PANEL ENGINEERING · ARCHITECTURAL WOOD</span>
             </div>
             <div style={{ marginBottom: '0.9rem' }}>
               <BrandLockup variant="dark" asLink={false} />
             </div>
             <p className="footer-brand-desc">
-              An India-origin engineered wood panel company uniting responsible veneer utilization,
+              An engineered wood panel company uniting responsible veneer utilization,
               material research, cross-laminated panel engineering and long-cycle manufacturing
               partnerships.
             </p>
