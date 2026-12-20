@@ -29,7 +29,8 @@ export default function SampleDatasheetModal({ productTitle = 'Panel Specificati
           name: form.name,
           organisation: form.organisation,
           email: form.email,
-          applicationScope: form.applicationScope || `Request for ${productTitle}`
+          applicationScope: form.applicationScope || `Request for ${productTitle}`,
+          testMode: true
         })
       });
       const data = await res.json();
@@ -59,7 +60,7 @@ export default function SampleDatasheetModal({ productTitle = 'Panel Specificati
       aria-label={`Request datasheet or sample for ${productTitle}`}
     >
       <div
-        className="arch-card"
+        className="arch-card mapp-modal-sheet"
         style={{ width: 'min(520px, 100%)', maxHeight: '92vh', overflowY: 'auto' }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -87,18 +88,19 @@ export default function SampleDatasheetModal({ productTitle = 'Panel Specificati
             onClick={onClose}
             aria-label="Close modal"
             style={{
-              width: 34,
-              height: 34,
+              width: 44,
+              height: 44,
+              flexShrink: 0,
               background: 'var(--ivory-50)',
               border: '1px solid var(--ivory-200)',
-              borderRadius: 4,
+              borderRadius: 999,
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer'
             }}
           >
-            <X size={16} />
+            <X size={18} />
           </button>
         </div>
 
@@ -145,6 +147,7 @@ export default function SampleDatasheetModal({ productTitle = 'Panel Specificati
                 <label className="form-label">Your Name *</label>
                 <input
                   type="text"
+                  autoComplete="name"
                   required
                   className="form-input"
                   value={form.name}
@@ -156,6 +159,7 @@ export default function SampleDatasheetModal({ productTitle = 'Panel Specificati
                 <label className="form-label">Company / Studio *</label>
                 <input
                   type="text"
+                  autoComplete="organization"
                   required
                   className="form-input"
                   value={form.organisation}
@@ -169,6 +173,8 @@ export default function SampleDatasheetModal({ productTitle = 'Panel Specificati
               <label className="form-label">Work Email *</label>
               <input
                 type="email"
+                inputMode="email"
+                autoComplete="email"
                 required
                 className="form-input"
                 value={form.email}

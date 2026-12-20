@@ -6,6 +6,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Phone,
+  Mail,
   Sparkles,
   Droplets,
   Layers,
@@ -16,53 +17,53 @@ import {
   BookOpen,
   Users
 } from 'lucide-react';
-import { COMPANY_INFO, getWhatsAppHref } from '@/lib/neom-data';
-import { WhatsAppIcon } from '@/components/BrandIcons';
+import { COMPANY_INFO, SOCIAL_LINKS, getWhatsAppHref } from '@/lib/neom-data';
+import { WhatsAppIcon, SocialBrandIcon } from '@/components/BrandIcons';
 
-const HERO_QUICK_PANELS = [
+const HERO_PANELS = [
   {
     id: 'bwp',
-    pill: 'BWP Marine',
-    badge: 'IS 710 – BWP · NEW',
-    title: 'ZEN WOOD ULTRA Marine Plywood',
-    oneLiner: 'Boiling-water-proof strength for kitchens, bathrooms & premium furniture.',
+    pill: 'Marine BWP',
+    badge: 'IS 710 – BWP',
+    title: 'ZEN WOOD ULTRA Marine',
+    summary: '100% waterproof plywood for kitchens, baths & humid interiors.',
     image: '/assets/neom-products/zen-wood-ultra-marine-plywood.jpg',
     href: '/products/zen-wood-ultra-marine-plywood',
-    quoteHref: '/contact?category=Product+Enquiry&product=ZEN+WOOD+ULTRA+Marine+Plywood'
+    waMsg: 'Hello NEOM Panels, please share details & pricing for ZEN WOOD ULTRA (IS 710 BWP) Marine Plywood.'
   },
   {
     id: 'prelam',
     pill: 'Pre-Lam',
-    badge: 'READY FINISH · NEW',
-    title: 'NEOM Pre-Lam Particle Board',
-    oneLiner: 'Factory-laminated decorative boards for fast wardrobes & modular offices.',
+    badge: 'READY LAMINATE',
+    title: 'Pre-Lam Particle Board',
+    summary: 'Factory-finished decorative boards for fast wardrobes & offices.',
     image: '/assets/neom-products/neom-pre-laminated-particle-board.jpg',
     href: '/products/pre-laminated-particle-board',
-    quoteHref: '/contact?category=Product+Enquiry&product=NEOM+Pre-Laminated+Particle+Board'
+    waMsg: 'Hello NEOM Panels, please share details & pricing for NEOM Pre-Laminated Particle Board.'
   },
   {
     id: 'shuttering',
     pill: 'Shuttering',
-    badge: '12 / 16 / 18 MM · PF FILM',
-    title: 'NEOM Film Face Shuttering',
-    oneLiner: 'Phenolic-film coated structural formwork for repeatable concrete pours.',
+    badge: '12 · 16 · 18 MM PF',
+    title: 'Film Face Shuttering',
+    summary: 'Phenolic-film formwork sheets for smooth, repeatable concrete pours.',
     image: '/assets/neom-products/neom-film-face-shuttering-plywood.jpg',
     href: '/products/film-face-shuttering-plywood',
-    quoteHref: '/contact?category=Project+Supply&product=NEOM+Film+Face+Shuttering+Plywood'
+    waMsg: 'Hello NEOM Panels, please share details & pricing for NEOM Film Face Shuttering Plywood.'
   },
   {
     id: 'commercial',
     pill: 'Core Ply',
     badge: 'CALIBRATED CORE',
-    title: 'Commercial & Hardwood Plywood',
-    oneLiner: 'Smooth, balanced interior sheets for home carpentry, beds & cabinetry.',
+    title: 'Commercial & Hardwood',
+    summary: 'Warp-free interior plywood for beds, cabinets & home carpentry.',
     image: '/assets/neom-brand/face-edge-commercial.jpg',
     href: '/products/commercial-plywood',
-    quoteHref: '/contact?category=Product+Enquiry&product=Commercial+Plywood'
+    waMsg: 'Hello NEOM Panels, please share details & pricing for Commercial & Hardwood Plywood.'
   }
 ];
 
-const STORY_SHORTCUTS = [
+const QUICK_STORIES = [
   {
     id: 'bwp',
     label: 'Marine BWP',
@@ -107,111 +108,115 @@ const STORY_SHORTCUTS = [
   }
 ];
 
-const SWIPE_PRODUCTS = [
+const CATALOGUE_CARDS = [
   {
     slug: 'zen-wood-ultra-marine-plywood',
     tag: 'IS 710 – BWP',
     name: 'ZEN WOOD ULTRA',
-    sub: 'Premium Marine Grade Plywood',
+    benefit: 'Waterproof kitchens & marine joinery',
     image: '/assets/neom-products/zen-wood-ultra-marine-plywood.jpg'
   },
   {
     slug: 'pre-laminated-particle-board',
-    tag: 'DECORATIVE LAMINATE',
+    tag: 'READY FINISH',
     name: 'Pre-Lam Particle Board',
-    sub: 'Ready-finish modular furniture board',
+    benefit: 'Modular wardrobes & office desks',
     image: '/assets/neom-products/neom-pre-laminated-particle-board.jpg'
   },
   {
     slug: 'film-face-shuttering-plywood',
-    tag: '12 · 16 · 18 MM PF',
+    tag: '12 / 16 / 18 MM',
     name: 'Film Face Shuttering',
-    sub: 'High-strength concrete formwork',
+    benefit: 'Reusable slab & column formwork',
     image: '/assets/neom-products/neom-film-face-shuttering-plywood.jpg'
   },
   {
     slug: 'commercial-plywood',
     tag: 'INTERIOR CORE',
     name: 'Commercial Plywood',
-    sub: 'Calibrated sheets for dry interiors',
+    benefit: 'Smooth sheets for dry home interiors',
     image: '/assets/neom-brand/face-edge-commercial.jpg'
   },
   {
     slug: 'hardwood-panels',
-    tag: 'HIGH DENSITY',
+    tag: 'DENSE CORE',
     name: 'Hardwood Panels',
-    sub: 'Strong screw-holding joinery core',
+    benefit: 'High screw-holding structural joinery',
     image: '/assets/neom-real/neom-hardwood-panels.jpg'
   },
   {
     slug: 'neom-packing-grade-plywood',
-    tag: 'CRATES & SKIDS',
+    tag: 'LOGISTICS',
     name: 'Packing Grade Plywood',
-    sub: 'Export boxes & industrial logistics',
+    benefit: 'Export crates, boxes & pallet skids',
     image: '/assets/neom-brand/face-edge-packing.jpg'
   }
 ];
 
-const ROOM_MATCHES = [
+const CUSTOMER_SPACES = [
   {
     id: 'kitchen',
-    label: 'Kitchen & Wet',
+    label: 'Kitchen & Bath',
     Icon: Droplets,
-    recName: 'ZEN WOOD ULTRA (IS 710 – BWP)',
-    recWhy: '100% boiling-water-proof bond built for sink cabinets, kitchens & coastal humidity.',
-    href: '/products/zen-wood-ultra-marine-plywood'
+    pick: 'ZEN WOOD ULTRA (IS 710 – BWP)',
+    reason: 'Boiling-water-proof marine bond built for wet cabinets & coastal homes.',
+    href: '/products/zen-wood-ultra-marine-plywood',
+    waMsg: 'Hi NEOM Panels, I need waterproof plywood for a kitchen / bathroom project.'
   },
   {
     id: 'wardrobe',
     label: 'Wardrobes',
     Icon: Layers,
-    recName: 'Pre-Lam Board & STARWOOD',
-    recWhy: 'Smooth factory finish & calibrated thickness for fast modular wardrobes & workstations.',
-    href: '/products/pre-laminated-particle-board'
+    pick: 'Pre-Lam Board & STARWOOD',
+    reason: 'Ready decorative laminate finish for fast, clean modular wardrobes.',
+    href: '/products/pre-laminated-particle-board',
+    waMsg: 'Hi NEOM Panels, I need panels for wardrobes / modular furniture.'
   },
   {
     id: 'construction',
-    label: 'Formwork',
+    label: 'Site Formwork',
     Icon: Building2,
-    recName: 'NEOM Film Face Shuttering',
-    recWhy: 'Phenolic film coating (12/16/18 mm) for clean slab, beam & column concrete pours.',
-    href: '/products/film-face-shuttering-plywood'
+    pick: 'NEOM Film Face Shuttering',
+    reason: 'Phenolic film coating (12, 16 & 18 mm) for repeated concrete pours.',
+    href: '/products/film-face-shuttering-plywood',
+    waMsg: 'Hi NEOM Panels, I need Film Face Shuttering Plywood for construction formwork.'
   },
   {
     id: 'home',
-    label: 'Home Interiors',
+    label: 'Living & Beds',
     Icon: Home,
-    recName: 'Commercial & Hardwood Panels',
-    recWhy: 'Dependable, warp-resistant sheets for beds, TV units, partitions & ceilings.',
-    href: '/products/commercial-plywood'
+    pick: 'Commercial & Hardwood Ply',
+    reason: 'Balanced, warp-free sheets for beds, TV units & living room furniture.',
+    href: '/products/commercial-plywood',
+    waMsg: 'Hi NEOM Panels, I need Commercial / Hardwood Plywood for home furniture.'
   }
 ];
 
-const HIGHLIGHT_CARDS = [
+const DISCOVER_CARDS = [
   {
-    tag: '15 DEC 2026 · CONFERENCE',
-    title: 'Central University of Kerala Forum',
+    tag: '15 DEC 2026',
+    title: 'CUK National Conference',
     image: '/assets/gallery/cuk-2026-felicitation.jpg',
     href: '/gallery',
     Icon: Award
   },
   {
-    tag: 'SUSTAINABILITY',
-    title: '5-Stage Timber Craft & UN SDGs',
+    tag: 'ECO CRAFT',
+    title: '5-Stage Sustainable Craft',
     image: '/assets/neom-real/neom-hot-press-machinery.jpg',
     href: '/sustainability',
     Icon: Leaf
   },
   {
     tag: 'BUYER GUIDE',
-    title: '60-Second Plywood Quality Check',
+    title: '60-Sec Plywood Checklist',
     image: '/assets/neom-edu/mi-plywood-anatomy.jpg',
     href: '/materials-intelligence',
     Icon: BookOpen
   },
   {
-    tag: 'COMPANY & TEAM',
-    title: 'About NEOM & Leadership Board',
+    tag: 'LEADERSHIP',
+    title: 'About NEOM & Team',
     image: '/assets/neom-real/neom-facility-overview.jpg',
     href: '/about',
     Icon: Users
@@ -220,10 +225,10 @@ const HIGHLIGHT_CARDS = [
 
 export default function MobileAppHomeView() {
   const [heroIdx, setHeroIdx] = useState(0);
-  const [roomId, setRoomId] = useState('kitchen');
+  const [spaceId, setSpaceId] = useState('kitchen');
 
-  const activeHero = HERO_QUICK_PANELS[heroIdx] || HERO_QUICK_PANELS[0];
-  const activeRoom = ROOM_MATCHES.find((r) => r.id === roomId) || ROOM_MATCHES[0];
+  const activeHero = HERO_PANELS[heroIdx] || HERO_PANELS[0];
+  const activeSpace = CUSTOMER_SPACES.find((s) => s.id === spaceId) || CUSTOMER_SPACES[0];
 
   const openAssistant = () => {
     if (typeof window !== 'undefined') {
@@ -232,28 +237,26 @@ export default function MobileAppHomeView() {
   };
 
   return (
-    <div className="mapp-home" aria-label="NEOM Panels Mobile Application View">
-      {/* 1. COMPACT APP HERO + INTERACTIVE PANEL SWITCHER */}
+    <div className="mapp-home" aria-label="NEOM Panels Mobile Customer Experience">
+      {/* 1. CUSTOMER-FIRST HERO WITH BREATHABLE SPACING & ICON-LOGO ACTIONS */}
       <section className="mapp-hero">
-        <div className="mapp-hero__top">
-          <span className="mapp-status-pill">
-            <span className="aq-live-dot" aria-hidden="true" />
-            <span>NEOM PANELS · ENGINEERED WOOD</span>
-          </span>
+        <span className="mapp-status-pill">
+          <span className="aq-live-dot" aria-hidden="true" />
+          <span>NEOM PANELS · INDIA</span>
+        </span>
 
-          <h1 className="mapp-hero__title">
-            <span>ENGINEERED WOOD.</span>
-            <span className="mapp-hero__mint">BUILT FOR DECADES.</span>
-          </h1>
+        <h1 className="mapp-hero__title">
+          <span>RIGHT WOOD PANEL</span>
+          <span className="mapp-hero__mint">FOR EVERY SPACE.</span>
+        </h1>
 
-          <p className="mapp-hero__sub">
-            Tap a panel line below to preview or swipe through our catalogue.
-          </p>
-        </div>
+        <p className="mapp-hero__sub">
+          Tap a grade to preview specs, or tap an icon to connect instantly.
+        </p>
 
-        {/* 4-Pill Segmented Switcher */}
-        <div className="mapp-seg-tabs" role="tablist" aria-label="Preview panel lines">
-          {HERO_QUICK_PANELS.map((item, idx) => {
+        {/* Horizontal 44px+ Touch-Target Grade Selector */}
+        <div className="mapp-pill-strip" role="tablist" aria-label="Preview panel grades">
+          {HERO_PANELS.map((item, idx) => {
             const active = idx === heroIdx;
             return (
               <button
@@ -262,7 +265,7 @@ export default function MobileAppHomeView() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setHeroIdx(idx)}
-                className={`mapp-seg-tab${active ? ' is-active' : ''}`}
+                className={`mapp-grade-pill${active ? ' is-active' : ''}`}
               >
                 {item.pill}
               </button>
@@ -270,8 +273,8 @@ export default function MobileAppHomeView() {
           })}
         </div>
 
-        {/* Live Visual App Hero Card */}
-        <div className="mapp-featured-card">
+        {/* Clean Featured Card — 16px Readability + Pure Brand Logo Buttons */}
+        <article className="mapp-featured-card">
           <Link href={activeHero.href} className="mapp-featured-card__media">
             <img
               src={activeHero.image}
@@ -287,32 +290,49 @@ export default function MobileAppHomeView() {
 
           <div className="mapp-featured-card__body">
             <h2 className="mapp-featured-card__title">{activeHero.title}</h2>
-            <p className="mapp-featured-card__desc">{activeHero.oneLiner}</p>
+            <p className="mapp-featured-card__desc">{activeHero.summary}</p>
 
-            <div className="mapp-featured-card__actions">
-              <Link href={activeHero.href} className="mapp-btn mapp-btn--mint">
-                <span>View Panel</span>
-                <ArrowRight size={14} aria-hidden="true" />
+            <div className="mapp-featured-card__bar">
+              <Link href={activeHero.href} className="mapp-btn mapp-btn--mint mapp-btn--grow">
+                <span>View Details</span>
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link href={activeHero.quoteHref} className="mapp-btn mapp-btn--ghost">
-                <span>Get Quote</span>
-              </Link>
+
+              <a
+                href={getWhatsAppHref(activeHero.waMsg)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mapp-logo-btn mapp-logo-btn--wa"
+                aria-label={`Ask about ${activeHero.title} on WhatsApp`}
+                title="WhatsApp"
+              >
+                <WhatsAppIcon size={21} />
+              </a>
+
+              <a
+                href={COMPANY_INFO.phoneHref}
+                className="mapp-logo-btn mapp-logo-btn--call"
+                aria-label={`Call ${COMPANY_INFO.phoneDisplay}`}
+                title="Call NEOM Panels"
+              >
+                <Phone size={18} aria-hidden="true" />
+              </a>
             </div>
           </div>
-        </div>
+        </article>
       </section>
 
-      {/* 2. INSTAGRAM-STYLE QUICK STORY CIRCLES */}
-      <section className="mapp-stories-band" aria-label="Quick shortcuts">
+      {/* 2. QUICK VISUAL STORY CIRCLES (68px x 76px TAP TARGETS) */}
+      <section className="mapp-stories-band" aria-label="Quick product and event shortcuts">
         <div className="mapp-stories-track">
-          {STORY_SHORTCUTS.map((st) => (
+          {QUICK_STORIES.map((st) => (
             <Link key={st.id} href={st.href} className="mapp-story">
               <span className={`mapp-story__ring mapp-story__ring--${st.ring}`}>
                 <img
                   src={st.image}
                   alt={st.label}
-                  width={112}
-                  height={112}
+                  width={116}
+                  height={116}
                   loading="eager"
                   decoding="async"
                 />
@@ -323,21 +343,21 @@ export default function MobileAppHomeView() {
         </div>
       </section>
 
-      {/* 3. HORIZONTAL SWIPEABLE PRODUCT CATALOGUE SHELF */}
+      {/* 3. SWIPEABLE VISUAL CATALOGUE (CLEAR PEEK OVERFLOW CUE + MINIMAL COPY) */}
       <section className="mapp-shelf mapp-shelf--paper" aria-labelledby="mapp-cat-heading">
         <div className="mapp-shelf__head">
           <div>
-            <span className="mapp-kicker">SWIPE CATALOGUE</span>
-            <h2 id="mapp-cat-heading" className="mapp-h2">All 6 Panel Lines</h2>
+            <span className="mapp-kicker">SWIPE RANGE →</span>
+            <h2 id="mapp-cat-heading" className="mapp-h2">Our Panel Catalogue</h2>
           </div>
           <Link href="/products" className="mapp-see-all">
-            <span>See All</span>
-            <ArrowUpRight size={14} aria-hidden="true" />
+            <span>All 6</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
 
         <div className="mapp-hscroll">
-          {SWIPE_PRODUCTS.map((prod) => (
+          {CATALOGUE_CARDS.map((prod) => (
             <article key={prod.slug} className="mapp-prod-card">
               <Link href={`/products/${prod.slug}`} className="mapp-prod-card__img">
                 <img
@@ -350,21 +370,27 @@ export default function MobileAppHomeView() {
                 />
                 <span className="mapp-prod-card__tag">{prod.tag}</span>
               </Link>
+
               <div className="mapp-prod-card__body">
                 <h3 className="mapp-prod-card__title">
                   <Link href={`/products/${prod.slug}`}>{prod.name}</Link>
                 </h3>
-                <p className="mapp-prod-card__sub">{prod.sub}</p>
+                <p className="mapp-prod-card__sub">{prod.benefit}</p>
+
                 <div className="mapp-prod-card__row">
                   <Link href={`/products/${prod.slug}`} className="mapp-chip-link">
-                    Specs <ArrowRight size={12} aria-hidden="true" />
+                    <span>Explore</span>
+                    <ArrowRight size={14} aria-hidden="true" />
                   </Link>
-                  <Link
-                    href={`/contact?category=Product+Enquiry&product=${encodeURIComponent(prod.name)}`}
-                    className="mapp-chip-link mapp-chip-link--outline"
+                  <a
+                    href={getWhatsAppHref(`Hello NEOM Panels, please share details for ${prod.name}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mapp-logo-btn mapp-logo-btn--wa-sm"
+                    aria-label={`WhatsApp enquiry for ${prod.name}`}
                   >
-                    Enquire
-                  </Link>
+                    <WhatsAppIcon size={19} />
+                  </a>
                 </div>
               </div>
             </article>
@@ -372,59 +398,69 @@ export default function MobileAppHomeView() {
         </div>
       </section>
 
-      {/* 4. LAYMAN-FRIENDLY 2x2 "PICK BY NEED" QUICK MATCHER */}
+      {/* 4. CUSTOMER SPACE SELECTOR ("WHERE ARE YOU USING IT?") */}
       <section className="mapp-matcher" aria-labelledby="mapp-match-heading">
-        <div className="mapp-shelf__head" style={{ paddingInline: 0 }}>
-          <div>
-            <span className="mapp-kicker mapp-kicker--mint">QUICK SELECTOR</span>
-            <h2 id="mapp-match-heading" className="mapp-h2 mapp-h2--light">
-              Choose by Your Space
-            </h2>
-          </div>
+        <div className="mapp-matcher__head">
+          <span className="mapp-kicker mapp-kicker--mint">SIMPLE BUYER HELPER</span>
+          <h2 id="mapp-match-heading" className="mapp-h2 mapp-h2--light">
+            Where are you building?
+          </h2>
         </div>
 
-        <div className="mapp-room-grid" role="tablist" aria-label="Select application need">
-          {ROOM_MATCHES.map((rm) => {
-            const active = rm.id === roomId;
-            const Icon = rm.Icon;
+        <div className="mapp-room-grid" role="tablist" aria-label="Choose your space">
+          {CUSTOMER_SPACES.map((sp) => {
+            const active = sp.id === spaceId;
+            const Icon = sp.Icon;
             return (
               <button
-                key={rm.id}
+                key={sp.id}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setRoomId(rm.id)}
+                onClick={() => setSpaceId(sp.id)}
                 className={`mapp-room-tile${active ? ' is-active' : ''}`}
               >
-                <Icon size={17} aria-hidden="true" />
-                <span>{rm.label}</span>
+                <Icon size={18} aria-hidden="true" />
+                <span>{sp.label}</span>
               </button>
             );
           })}
         </div>
 
         <div className="mapp-room-result">
-          <span className="mapp-room-result__eyebrow">BEST MATCH</span>
-          <strong className="mapp-room-result__title">{activeRoom.recName}</strong>
-          <p className="mapp-room-result__desc">{activeRoom.recWhy}</p>
-          <Link href={activeRoom.href} className="mapp-btn mapp-btn--mint mapp-btn--full">
-            <span>Open {activeRoom.recName.split(' (')[0]}</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
+          <span className="mapp-room-result__eyebrow">RECOMMENDED PANEL</span>
+          <strong className="mapp-room-result__title">{activeSpace.pick}</strong>
+          <p className="mapp-room-result__desc">{activeSpace.reason}</p>
+
+          <div className="mapp-featured-card__bar">
+            <Link href={activeSpace.href} className="mapp-btn mapp-btn--mint mapp-btn--grow">
+              <span>See Specifications</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <a
+              href={getWhatsAppHref(activeSpace.waMsg)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mapp-logo-btn mapp-logo-btn--wa"
+              aria-label={`WhatsApp about ${activeSpace.pick}`}
+            >
+              <WhatsAppIcon size={21} />
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* 5. SWIPEABLE HIGHLIGHTS: GALLERY, SUSTAINABILITY, GUIDE & ABOUT */}
+      {/* 5. SWIPEABLE VISUAL HIGHLIGHTS + PURE LOGO DIRECT CONNECT DOCK */}
       <section className="mapp-shelf mapp-shelf--paper" aria-labelledby="mapp-stories-heading">
         <div className="mapp-shelf__head">
           <div>
-            <span className="mapp-kicker">EXPLORE NEOM</span>
+            <span className="mapp-kicker">DISCOVER →</span>
             <h2 id="mapp-stories-heading" className="mapp-h2">Events, Craft &amp; Guides</h2>
           </div>
         </div>
 
         <div className="mapp-hscroll">
-          {HIGHLIGHT_CARDS.map((card) => {
+          {DISCOVER_CARDS.map((card) => {
             const Icon = card.Icon;
             return (
               <Link key={card.href} href={card.href} className="mapp-story-card">
@@ -445,7 +481,7 @@ export default function MobileAppHomeView() {
                 <div className="mapp-story-card__bottom">
                   <strong>{card.title}</strong>
                   <span className="mapp-story-card__go" aria-hidden="true">
-                    <ArrowUpRight size={15} />
+                    <ArrowUpRight size={16} />
                   </span>
                 </div>
               </Link>
@@ -453,34 +489,66 @@ export default function MobileAppHomeView() {
           })}
         </div>
 
-        {/* 6. COMPACT 1-ROW DIRECT CONNECT BAR */}
+        {/* Pure Brand-Logo Direct Connect Dock (No written "WhatsApp" text!) */}
         <div className="mapp-connect-card">
           <div className="mapp-connect-card__text">
-            <strong>Need quick pricing or advice?</strong>
-            <span>Talk to our desk or ask NEOM AI in EN · हिंदी · മലയാളം</span>
+            <strong>Direct Desk &amp; Instant Support</strong>
+            <span>Tap an icon to message, call, email or open AI guidance.</span>
           </div>
-          <div className="mapp-connect-card__btns">
-            <a href={COMPANY_INFO.phoneHref} className="mapp-action-chip">
-              <Phone size={14} aria-hidden="true" />
-              <span>Call</span>
-            </a>
+
+          <div className="mapp-logo-dock" role="group" aria-label="Direct contact channels">
             <a
-              href={getWhatsAppHref('Hello NEOM Panels, I need help choosing a panel.')}
+              href={getWhatsAppHref('Hello NEOM Panels, I would like assistance choosing panels.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="mapp-action-chip mapp-action-chip--wa"
+              className="mapp-dock-circle mapp-dock-circle--wa"
+              aria-label="WhatsApp NEOM Panels"
+              title="WhatsApp"
             >
-              <WhatsAppIcon size={15} />
-              <span>WhatsApp</span>
+              <WhatsAppIcon size={22} />
             </a>
+
+            <a
+              href={COMPANY_INFO.phoneHref}
+              className="mapp-dock-circle"
+              aria-label={`Call ${COMPANY_INFO.phoneDisplay}`}
+              title={COMPANY_INFO.phoneDisplay}
+            >
+              <Phone size={19} aria-hidden="true" />
+            </a>
+
             <button
               type="button"
               onClick={openAssistant}
-              className="mapp-action-chip mapp-action-chip--ai"
+              className="mapp-dock-circle mapp-dock-circle--ai"
+              aria-label="Open Trilingual AI Assistant (EN, Hindi, Malayalam)"
+              title="AI Assistant"
             >
-              <Sparkles size={14} aria-hidden="true" />
-              <span>AI Chat</span>
+              <Sparkles size={19} aria-hidden="true" />
             </button>
+
+            <a
+              href={COMPANY_INFO.emailHref}
+              className="mapp-dock-circle"
+              aria-label={`Email ${COMPANY_INFO.email}`}
+              title={COMPANY_INFO.email}
+            >
+              <Mail size={19} aria-hidden="true" />
+            </a>
+
+            {SOCIAL_LINKS.filter((s) => s.id === 'linkedin').map((soc) => (
+              <a
+                key={soc.id}
+                href={soc.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mapp-dock-circle"
+                aria-label={soc.name}
+                title={soc.name}
+              >
+                <SocialBrandIcon id={soc.id} size={18} />
+              </a>
+            ))}
           </div>
         </div>
       </section>

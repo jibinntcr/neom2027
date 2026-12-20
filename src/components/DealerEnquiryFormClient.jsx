@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CheckCircle2, PhoneCall } from 'lucide-react';
 import { getWhatsAppHref } from '@/lib/neom-data';
+import { WhatsAppIcon } from '@/components/BrandIcons';
 import { PRODUCT_INTEREST_OPTIONS } from '@/lib/enquiry-config';
 
 export default function DealerEnquiryFormClient() {
@@ -112,9 +113,11 @@ export default function DealerEnquiryFormClient() {
               href={getWhatsAppHref('dealer')}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline btn-sm"
+              aria-label="Follow up on WhatsApp"
+              className="btn btn-outline btn-sm mapp-wa-logo-btn"
             >
-              <PhoneCall size={14} /> Follow Up on WhatsApp
+              <WhatsAppIcon size={18} />
+              <span className="mapp-hide-mobile">Follow Up on WhatsApp</span>
             </a>
           </div>
         </div>
@@ -300,10 +303,11 @@ export default function DealerEnquiryFormClient() {
           href={getWhatsAppHref('dealer')}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-outline"
+          aria-label="Message Dealer Desk on WhatsApp"
+          className="btn btn-outline mapp-wa-logo-btn"
         >
-          <PhoneCall size={15} />
-          WhatsApp Dealer Desk
+          <WhatsAppIcon size={18} />
+          <span className="mapp-hide-mobile">WhatsApp Dealer Desk</span>
         </a>
       </div>
     </form>

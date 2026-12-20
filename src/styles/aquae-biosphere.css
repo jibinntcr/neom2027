@@ -4156,19 +4156,107 @@ h3 em {
 
 
 /* ==========================================================================
-   21. 3D FLOATING CAPSULE MOBILE CONTROL (INSTAGRAM / FACEBOOK 3D PILL DOCK)
+   21. 3D FLOATING CAPSULE MOBILE CONTROL (< 768px STRICT MOBILE SCOPE)
+   Desktop (>= 1024px) & Tablet (768px - 1023px) remain 100% untouched.
    ========================================================================== */
 
-.aq-mobile-tabbar {
+.aq-mobile-tabbar,
+.mapp-header-icon-btn,
+.mapp-home,
+.mapp-footer-accordions {
   display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   :root {
     --neom-mobile-tabbar-h: 64px;
     --neom-mobile-dock-offset: 10px;
+    --neom-page-pad: 16px;
   }
 
+  /* Prevent any horizontal page overflow & enforce 16px horizontal screen padding */
+  html,
+  body {
+    overflow-x: hidden !important;
+    max-width: 100vw;
+  }
+
+  .container {
+    padding-inline: 16px !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     21A. Top Mobile App Bar: 44x44 Brand Logo Actions & Zero Overlap Glitches
+     ------------------------------------------------------------------------ */
+  .intl-header__actions {
+    gap: 8px !important;
+  }
+
+  .intl-search-trigger {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .intl-search-placeholder,
+  .intl-search-kbd {
+    display: none !important;
+  }
+
+  /* Hide redundant top hamburger on < 768px (Menu lives in bottom 3D thumb dock) */
+  .mobile-menu-btn {
+    display: none !important;
+  }
+
+  /* Hide mid-screen floating bubbles on < 768px so ZERO buttons ever overlap cards/forms */
+  .neom-float-dock {
+    display: none !important;
+  }
+
+  .mapp-header-icon-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: transform 160ms ease, background-color 180ms ease;
+  }
+
+  .mapp-header-icon-btn:active {
+    transform: scale(0.92);
+  }
+
+  .mapp-header-icon-btn--ai {
+    background: rgba(117, 206, 186, 0.12);
+    border: 1px solid rgba(117, 206, 186, 0.36);
+    color: var(--neom-mint);
+  }
+
+  .mapp-header-icon-btn--wa {
+    background: #1FA855;
+    border: 1px solid #35c96e;
+    color: #ffffff;
+    box-shadow: 0 6px 16px -6px rgba(31, 168, 85, 0.65);
+  }
+
+  /* ------------------------------------------------------------------------
+     21B. 3D Floating Liquid-Glass Capsule Bottom Dock (Thumb-Zone >= 48x54px)
+     ------------------------------------------------------------------------ */
   .aq-mobile-tabbar {
     display: block;
     position: fixed;
@@ -4176,13 +4264,12 @@ h3 em {
     right: 0;
     bottom: calc(var(--neom-mobile-dock-offset) + env(safe-area-inset-bottom, 0px));
     z-index: 135;
-    padding-inline: clamp(0.6rem, 3.2vw, 0.9rem);
+    padding-inline: 12px;
     pointer-events: none;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Sculpted 3D Liquid-Glass Floating Stadium Capsule */
   .aq-mobile-3ddock {
     position: relative;
     pointer-events: auto;
@@ -4196,9 +4283,9 @@ h3 em {
     align-items: stretch;
     background: linear-gradient(
       180deg,
-      rgba(19, 54, 56, 0.93) 0%,
-      rgba(8, 27, 31, 0.96) 52%,
-      rgba(4, 15, 19, 0.98) 100%
+      rgba(19, 54, 56, 0.94) 0%,
+      rgba(8, 27, 31, 0.97) 52%,
+      rgba(4, 15, 19, 0.99) 100%
     );
     backdrop-filter: saturate(195%) blur(24px);
     -webkit-backdrop-filter: saturate(195%) blur(24px);
@@ -4211,7 +4298,6 @@ h3 em {
       0 8px 18px -6px rgba(0, 0, 0, 0.58);
   }
 
-  /* Subtle top specular reflection arc across the 3D capsule dome */
   .aq-mobile-3ddock::before {
     content: '';
     position: absolute;
@@ -4231,7 +4317,6 @@ h3 em {
     z-index: 3;
   }
 
-  /* Convex 3D Molded Sliding Active Pill Cushion (like FB/IG 3D active bubble) */
   .aq-mobile-3ddock__glider {
     position: absolute;
     top: 5px;
@@ -4261,6 +4346,8 @@ h3 em {
     z-index: 2;
     appearance: none;
     -webkit-appearance: none;
+    min-width: 44px;
+    min-height: 52px;
     background: transparent;
     border: none;
     border-radius: 999px;
@@ -4271,14 +4358,13 @@ h3 em {
     align-items: center;
     justify-content: center;
     gap: 0.18rem;
-    color: rgba(236, 246, 243, 0.8);
+    color: rgba(236, 246, 243, 0.82);
     text-decoration: none;
     cursor: pointer;
     font-family: var(--neom-font-heading);
     transition: color 200ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Tactile 3D push-down spring feedback */
   .aq-mobile-tab:active {
     transform: scale(0.9) translateY(1px);
   }
@@ -4301,7 +4387,6 @@ h3 em {
     filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45));
   }
 
-  /* 5th Slot: 3D Circular NEOM Emblem Medallion with Live Status Dot */
   .aq-mobile-tab__medallion {
     position: relative;
     width: 27px;
@@ -4334,9 +4419,6 @@ h3 em {
 
   .aq-mobile-tab.is-active .aq-mobile-tab__medallion {
     border-color: rgba(3, 34, 27, 0.45);
-    box-shadow:
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.32),
-      0 4px 10px -2px rgba(3, 34, 27, 0.45);
   }
 
   .aq-mobile-tab__status-dot {
@@ -4352,7 +4434,7 @@ h3 em {
   }
 
   .aq-mobile-tab__label {
-    font-size: 0.61rem;
+    font-size: 0.62rem;
     font-weight: 600;
     letter-spacing: 0.01em;
     line-height: 1;
@@ -4364,77 +4446,11 @@ h3 em {
     color: #03221b;
   }
 
-  /* Lift right-side floating dock (Chatbot + WhatsApp) cleanly above floating 3D capsule */
-  .neom-float-dock {
-    right: calc(0.75rem + env(safe-area-inset-right, 0px)) !important;
-    bottom: calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 0.7rem + env(safe-area-inset-bottom, 0px)) !important;
-    gap: 0.5rem !important;
-  }
+  /* ========================================================================
+     22. CUSTOMER-FIRST MOBILE APP HOME VIEW (< 768px ONLY)
+     16px body readability · >= 44x44px tap targets · >= 8px gaps · Pure logos
+     ======================================================================== */
 
-  .neom-float-btn,
-  .neom-float-btn__icon {
-    width: 42px !important;
-    height: 42px !important;
-  }
-
-  /* Ensure full-screen modals sit cleanly above mobile 3D dock */
-  .neom-chat-backdrop {
-    z-index: 240 !important;
-    padding: 0.6rem 0.6rem calc(0.75rem + env(safe-area-inset-bottom, 0px)) 0.6rem !important;
-  }
-
-  .site-search-backdrop {
-    z-index: 260 !important;
-  }
-
-  /* Give mobile drawer & lower footer clean breathing room above the floating 3D capsule */
-  .mobile-drawer {
-    padding-bottom: calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 2.5rem + env(safe-area-inset-bottom, 0px)) !important;
-  }
-
-  .footer-monument {
-    padding-bottom: calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 1.25rem + env(safe-area-inset-bottom, 0px)) !important;
-  }
-}
-
-@media (max-width: 350px) {
-  :root {
-    --neom-mobile-tabbar-h: 60px;
-  }
-
-  .aq-mobile-tabbar {
-    padding-inline: 0.42rem;
-  }
-
-  .aq-mobile-tab__label {
-    font-size: 0.56rem;
-  }
-
-  .aq-mobile-tab__medallion {
-    width: 24px;
-    height: 24px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aq-mobile-3ddock__glider {
-    transition: none !important;
-  }
-}
-
-
-/* ==========================================================================
-   22. MOBILE-ONLY APPLICATION VIEW & CONTENT OPTIMIZATION (<= 768px ONLY)
-   Desktop (> 768px) remains 100% untouched.
-   ========================================================================== */
-
-.mapp-home,
-.mapp-footer-accordions {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  /* Swap heavy desktop homepage for sleek Mobile App Home View */
   .aq-desktop-home {
     display: none !important;
   }
@@ -4446,13 +4462,12 @@ h3 em {
     overflow-x: clip;
   }
 
-  /* 22A. Compact App Hero + Segmented Switcher */
   .mapp-hero {
-    padding: calc(4.65rem + env(safe-area-inset-top, 0px)) 1rem 1.25rem;
+    padding: calc(4.9rem + env(safe-area-inset-top, 0px)) 16px 1.45rem;
     background-color: var(--neom-deep);
     background-image:
       var(--aq-topo-dark),
-      radial-gradient(ellipse 85% 60% at 50% 18%, rgba(12, 70, 59, 0.56) 0%, rgba(4, 16, 20, 0.98) 76%);
+      radial-gradient(ellipse 88% 60% at 50% 16%, rgba(12, 70, 59, 0.58) 0%, rgba(4, 16, 20, 0.98) 78%);
     background-size: 480px 480px, 100% 100%;
     color: var(--neom-ink-light);
     border-bottom: 1px solid rgba(117, 206, 186, 0.18);
@@ -4461,25 +4476,25 @@ h3 em {
   .mapp-status-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.42rem;
-    padding: 0.28rem 0.68rem;
+    gap: 0.45rem;
+    padding: 0.34rem 0.75rem;
     border-radius: 999px;
-    background: rgba(12, 70, 59, 0.48);
-    border: 1px solid rgba(117, 206, 186, 0.34);
+    background: rgba(12, 70, 59, 0.5);
+    border: 1px solid rgba(117, 206, 186, 0.36);
     font-family: var(--neom-font-mono);
-    font-size: 0.61rem;
+    font-size: 0.68rem;
     font-weight: 600;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.08em;
     color: var(--neom-mint);
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
   }
 
   .mapp-hero__title {
-    margin: 0 0 0.4rem;
+    margin: 0 0 0.55rem;
     font-family: var(--neom-font-display);
-    font-size: clamp(1.9rem, 8.4vw, 2.35rem);
+    font-size: clamp(1.95rem, 8.2vw, 2.35rem);
     font-weight: 400;
-    line-height: 0.98;
+    line-height: 1.02;
     letter-spacing: 0.01em;
     text-transform: uppercase;
     display: flex;
@@ -4492,62 +4507,68 @@ h3 em {
   }
 
   .mapp-hero__sub {
-    margin: 0 0 0.85rem;
-    font-size: 0.84rem;
-    line-height: 1.45;
-    color: rgba(238, 246, 243, 0.76);
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    line-height: 1.54;
+    color: rgba(238, 246, 243, 0.84);
   }
 
-  .mapp-seg-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.25rem;
-    padding: 0.24rem;
-    border-radius: 13px;
-    background: rgba(4, 15, 19, 0.76);
-    border: 1px solid rgba(117, 206, 186, 0.24);
-    margin-bottom: 0.8rem;
+  /* Horizontal 44px+ Grade Selector Pills with >= 8px spacing */
+  .mapp-pill-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 1rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .mapp-seg-tab {
+  .mapp-pill-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mapp-grade-pill {
     appearance: none;
     -webkit-appearance: none;
-    border: none;
-    border-radius: 10px;
-    min-height: 34px;
-    padding: 0.3rem 0.2rem;
-    background: transparent;
-    color: rgba(238, 246, 243, 0.72);
+    flex: 0 0 auto;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(117, 206, 186, 0.3);
+    background: rgba(6, 24, 29, 0.82);
+    color: rgba(238, 246, 243, 0.88);
     font-family: var(--neom-font-heading);
-    font-size: 0.7rem;
+    font-size: 0.88rem;
     font-weight: 600;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     cursor: pointer;
-    transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
   }
 
-  .mapp-seg-tab.is-active {
-    background: linear-gradient(180deg, #9ef0dc 0%, #6dd0bb 100%);
+  .mapp-grade-pill.is-active {
+    background: linear-gradient(180deg, #a8f4e2 0%, #6fd0bb 100%);
+    border-color: #aef5e4;
     color: #03221b;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.75),
-      0 4px 10px -3px rgba(117, 206, 186, 0.45);
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.8),
+      0 6px 14px -4px rgba(117, 206, 186, 0.45);
   }
 
   .mapp-featured-card {
-    border-radius: 18px;
+    border-radius: 20px;
     overflow: hidden;
-    background: rgba(6, 25, 30, 0.92);
-    border: 1px solid rgba(117, 206, 186, 0.3);
-    box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.75);
+    background: rgba(6, 25, 30, 0.94);
+    border: 1px solid rgba(117, 206, 186, 0.32);
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.78);
   }
 
   .mapp-featured-card__media {
     position: relative;
     display: block;
-    aspect-ratio: 16 / 9.4;
+    aspect-ratio: 16 / 9.8;
     overflow: hidden;
     background: #072227;
   }
@@ -4561,92 +4582,128 @@ h3 em {
 
   .mapp-featured-card__badge {
     position: absolute;
-    top: 0.65rem;
-    left: 0.65rem;
-    padding: 0.25rem 0.62rem;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.3rem 0.7rem;
     border-radius: 999px;
-    background: rgba(4, 16, 20, 0.86);
-    border: 1px solid rgba(117, 206, 186, 0.45);
+    background: rgba(4, 16, 20, 0.88);
+    border: 1px solid rgba(117, 206, 186, 0.48);
     color: var(--neom-mint);
     font-family: var(--neom-font-mono);
-    font-size: 0.6rem;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     backdrop-filter: blur(8px);
   }
 
   .mapp-featured-card__body {
-    padding: 0.95rem 1rem 1.05rem;
+    padding: 1.15rem 1.15rem 1.2rem;
   }
 
   .mapp-featured-card__title {
-    margin: 0 0 0.25rem;
+    margin: 0 0 0.35rem;
     font-family: var(--neom-font-heading);
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-size: 1.2rem;
+    font-weight: 700;
     color: #ffffff;
     line-height: 1.25;
   }
 
   .mapp-featured-card__desc {
-    margin: 0 0 0.8rem;
-    font-size: 0.81rem;
-    line-height: 1.44;
-    color: rgba(238, 246, 243, 0.76);
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    line-height: 1.54;
+    color: rgba(238, 246, 243, 0.84);
   }
 
-  .mapp-featured-card__actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 0.55rem;
+  .mapp-featured-card__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
   .mapp-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.38rem;
-    min-height: 40px;
-    padding: 0.48rem 0.85rem;
+    gap: 0.45rem;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0.65rem 1.1rem;
     border-radius: 999px;
     font-family: var(--neom-font-heading);
-    font-size: 0.76rem;
+    font-size: 0.94rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
     text-decoration: none;
     white-space: nowrap;
   }
 
+  .mapp-btn--grow {
+    flex: 1 1 auto;
+  }
+
   .mapp-btn--mint {
-    background: linear-gradient(180deg, #a8f3e1 0%, #72d2bd 100%);
+    background: linear-gradient(180deg, #aef5e4 0%, #72d2bd 100%);
     color: #03211a;
     border: 1px solid #9beee0;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.78);
   }
 
-  .mapp-btn--ghost {
-    background: rgba(117, 206, 186, 0.1);
-    color: var(--neom-ink-light);
-    border: 1px solid rgba(117, 206, 186, 0.36);
+  /* Pure Brand-Logo Circular Buttons (48x48 / 44x44 — Zero written "WhatsApp" text!) */
+  .mapp-logo-btn {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+    transition: transform 160ms ease;
   }
 
-  .mapp-btn--full {
-    width: 100%;
+  .mapp-logo-btn:active {
+    transform: scale(0.92);
   }
 
-  /* 22B. Instagram-Style Quick Story Circles */
+  .mapp-logo-btn--wa {
+    background: #1FA855;
+    border: 1px solid #39cc72;
+    color: #ffffff;
+    box-shadow: 0 8px 18px -6px rgba(31, 168, 85, 0.65);
+  }
+
+  .mapp-logo-btn--wa-sm {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    background: #1FA855;
+    border: 1px solid #39cc72;
+    color: #ffffff;
+  }
+
+  .mapp-logo-btn--call {
+    background: rgba(117, 206, 186, 0.14);
+    border: 1px solid rgba(117, 206, 186, 0.42);
+    color: var(--neom-mint);
+  }
+
+  /* Story Circles (>= 68x78px tap targets with 12px gap) */
   .mapp-stories-band {
     background: #061b20;
     border-bottom: 1px solid rgba(117, 206, 186, 0.16);
-    padding: 0.85rem 0;
+    padding: 1rem 0;
   }
 
   .mapp-stories-track {
     display: flex;
     align-items: flex-start;
-    gap: 0.85rem;
+    gap: 12px;
     overflow-x: auto;
-    padding-inline: 1rem;
+    padding-inline: 16px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -4657,22 +4714,23 @@ h3 em {
 
   .mapp-story {
     flex: 0 0 auto;
-    width: 64px;
+    min-width: 68px;
+    min-height: 78px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.34rem;
+    gap: 0.4rem;
     text-decoration: none;
   }
 
   .mapp-story__ring {
-    width: 58px;
-    height: 58px;
+    width: 62px;
+    height: 62px;
     padding: 2.5px;
     border-radius: 999px;
     display: block;
     background: linear-gradient(135deg, #8ef0da 0%, #0e7c63 100%);
-    box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.65);
   }
 
   .mapp-story__ring--timber {
@@ -4690,17 +4748,17 @@ h3 em {
 
   .mapp-story__label {
     font-family: var(--neom-font-heading);
-    font-size: 0.66rem;
-    font-weight: 500;
-    color: rgba(238, 246, 243, 0.88);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: rgba(238, 246, 243, 0.9);
     text-align: center;
-    line-height: 1.15;
+    line-height: 1.2;
     white-space: nowrap;
   }
 
-  /* 22C. Swipeable Horizontal Product & Story Shelves */
+  /* Swipeable Shelves with Clear Peek Overflow Cue & Generous Vertical Spacing */
   .mapp-shelf {
-    padding: 1.35rem 0 1.45rem;
+    padding: 1.65rem 0 1.75rem;
   }
 
   .mapp-shelf--paper {
@@ -4712,21 +4770,21 @@ h3 em {
 
   .mapp-shelf__head {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding-inline: 1rem;
-    margin-bottom: 0.85rem;
+    gap: 12px;
+    padding-inline: 16px;
+    margin-bottom: 1rem;
   }
 
   .mapp-kicker {
     display: block;
     font-family: var(--neom-font-mono);
-    font-size: 0.6rem;
+    font-size: 0.68rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.11em;
     color: var(--neom-forest);
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.2rem;
   }
 
   .mapp-kicker--mint {
@@ -4736,10 +4794,10 @@ h3 em {
   .mapp-h2 {
     margin: 0;
     font-family: var(--neom-font-heading);
-    font-size: 1.2rem;
+    font-size: 1.32rem;
     font-weight: 700;
     color: var(--neom-ink);
-    line-height: 1.2;
+    line-height: 1.22;
   }
 
   .mapp-h2--light {
@@ -4747,11 +4805,18 @@ h3 em {
   }
 
   .mapp-see-all {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(12, 70, 59, 0.1);
+    border: 1px solid rgba(12, 70, 59, 0.22);
     display: inline-flex;
     align-items: center;
-    gap: 0.2rem;
+    justify-content: center;
+    gap: 0.25rem;
     font-family: var(--neom-font-heading);
-    font-size: 0.76rem;
+    font-size: 0.84rem;
     font-weight: 600;
     color: var(--neom-forest);
     text-decoration: none;
@@ -4760,11 +4825,11 @@ h3 em {
 
   .mapp-hscroll {
     display: flex;
-    gap: 0.8rem;
+    gap: 12px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1rem;
-    padding: 0.1rem 1rem 0.35rem;
+    scroll-padding-inline: 16px;
+    padding: 0.15rem 16px 0.45rem;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -4774,14 +4839,14 @@ h3 em {
   }
 
   .mapp-prod-card {
-    flex: 0 0 74%;
-    max-width: 272px;
+    flex: 0 0 80%;
+    max-width: 296px;
     scroll-snap-align: start;
-    border-radius: 16px;
+    border-radius: 18px;
     overflow: hidden;
     background: #ffffff;
     border: 1px solid rgba(12, 70, 59, 0.16);
-    box-shadow: 0 12px 26px -18px rgba(6, 36, 29, 0.32);
+    box-shadow: 0 14px 30px -20px rgba(6, 36, 29, 0.34);
     display: flex;
     flex-direction: column;
   }
@@ -4803,31 +4868,31 @@ h3 em {
 
   .mapp-prod-card__tag {
     position: absolute;
-    left: 0.55rem;
-    bottom: 0.55rem;
-    padding: 0.2rem 0.52rem;
+    left: 0.65rem;
+    bottom: 0.65rem;
+    padding: 0.25rem 0.62rem;
     border-radius: 999px;
-    background: rgba(4, 18, 22, 0.86);
-    border: 1px solid rgba(117, 206, 186, 0.42);
+    background: rgba(4, 18, 22, 0.88);
+    border: 1px solid rgba(117, 206, 186, 0.45);
     color: var(--neom-mint);
     font-family: var(--neom-font-mono);
-    font-size: 0.58rem;
+    font-size: 0.65rem;
     font-weight: 600;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
   }
 
   .mapp-prod-card__body {
-    padding: 0.8rem 0.88rem 0.9rem;
+    padding: 1rem 1.05rem 1.05rem;
     display: flex;
     flex-direction: column;
     flex: 1;
   }
 
   .mapp-prod-card__title {
-    margin: 0 0 0.18rem;
+    margin: 0 0 0.25rem;
     font-family: var(--neom-font-heading);
-    font-size: 0.96rem;
-    font-weight: 600;
+    font-size: 1.08rem;
+    font-weight: 700;
     line-height: 1.25;
   }
 
@@ -4837,9 +4902,9 @@ h3 em {
   }
 
   .mapp-prod-card__sub {
-    margin: 0 0 0.7rem;
-    font-size: 0.77rem;
-    line-height: 1.38;
+    margin: 0 0 0.95rem;
+    font-size: 0.96rem;
+    line-height: 1.48;
     color: var(--neom-muted);
     flex: 1;
   }
@@ -4847,62 +4912,61 @@ h3 em {
   .mapp-prod-card__row {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 10px;
   }
 
   .mapp-chip-link {
     flex: 1;
-    min-height: 33px;
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
     border-radius: 999px;
     background: var(--neom-forest);
     color: #ffffff;
     font-family: var(--neom-font-heading);
-    font-size: 0.72rem;
+    font-size: 0.88rem;
     font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.25rem;
+    gap: 0.35rem;
     text-decoration: none;
   }
 
-  .mapp-chip-link--outline {
-    background: rgba(12, 70, 59, 0.07);
-    color: var(--neom-forest);
-    border: 1px solid rgba(12, 70, 59, 0.24);
-  }
-
-  /* 22D. 2x2 Room / Space Quick Matcher */
+  /* Customer Space Matcher (48px+ tiles, 10px gap, 16px explanation) */
   .mapp-matcher {
-    padding: 1.35rem 1rem 1.45rem;
+    padding: 1.65rem 16px 1.75rem;
     background:
       var(--aq-topo-dark),
       linear-gradient(155deg, #0b3f35 0%, #051b20 100%);
     color: var(--neom-ink-light);
   }
 
+  .mapp-matcher__head {
+    margin-bottom: 1rem;
+  }
+
   .mapp-room-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
+    gap: 10px;
+    margin-bottom: 1rem;
   }
 
   .mapp-room-tile {
     appearance: none;
     -webkit-appearance: none;
-    min-height: 44px;
-    padding: 0.55rem 0.7rem;
-    border-radius: 13px;
-    border: 1px solid rgba(117, 206, 186, 0.26);
-    background: rgba(4, 17, 21, 0.58);
-    color: rgba(238, 246, 243, 0.84);
+    min-height: 48px;
+    padding: 0.65rem 0.8rem;
+    border-radius: 14px;
+    border: 1px solid rgba(117, 206, 186, 0.28);
+    background: rgba(4, 17, 21, 0.62);
+    color: rgba(238, 246, 243, 0.88);
     font-family: var(--neom-font-heading);
-    font-size: 0.76rem;
+    font-size: 0.88rem;
     font-weight: 600;
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.5rem;
     cursor: pointer;
     text-align: left;
   }
@@ -4913,11 +4977,11 @@ h3 em {
   }
 
   .mapp-room-tile.is-active {
-    background: linear-gradient(180deg, #a6f2e0 0%, #6fd0bb 100%);
+    background: linear-gradient(180deg, #aaf4e3 0%, #6fd0bb 100%);
     border-color: #b4f6e6;
     color: #03221b;
     box-shadow:
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.8),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.82),
       0 8px 18px -8px rgba(117, 206, 186, 0.55);
   }
 
@@ -4926,48 +4990,49 @@ h3 em {
   }
 
   .mapp-room-result {
-    border-radius: 16px;
-    padding: 0.95rem 1rem;
-    background: rgba(4, 16, 20, 0.76);
-    border: 1px solid rgba(117, 206, 186, 0.32);
+    border-radius: 18px;
+    padding: 1.15rem;
+    background: rgba(4, 16, 20, 0.8);
+    border: 1px solid rgba(117, 206, 186, 0.34);
   }
 
   .mapp-room-result__eyebrow {
     display: block;
     font-family: var(--neom-font-mono);
-    font-size: 0.58rem;
+    font-size: 0.66rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.11em;
     color: var(--neom-mint);
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.25rem;
   }
 
   .mapp-room-result__title {
     display: block;
     font-family: var(--neom-font-heading);
-    font-size: 0.98rem;
-    font-weight: 600;
+    font-size: 1.12rem;
+    font-weight: 700;
     color: #ffffff;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.35rem;
+    line-height: 1.28;
   }
 
   .mapp-room-result__desc {
-    margin: 0 0 0.75rem;
-    font-size: 0.79rem;
-    line-height: 1.44;
-    color: rgba(238, 246, 243, 0.78);
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    line-height: 1.54;
+    color: rgba(238, 246, 243, 0.84);
   }
 
-  /* 22E. Swipeable Highlight Story Cards + Direct Connect Card */
+  /* Swipeable Highlight Story Cards + Pure Logo Direct Connect Dock */
   .mapp-story-card {
     position: relative;
-    flex: 0 0 68%;
-    max-width: 248px;
-    height: 162px;
+    flex: 0 0 76%;
+    max-width: 274px;
+    height: 178px;
     scroll-snap-align: start;
-    border-radius: 16px;
+    border-radius: 18px;
     overflow: hidden;
-    padding: 0.75rem;
+    padding: 0.9rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -4991,8 +5056,8 @@ h3 em {
     background: linear-gradient(
       180deg,
       rgba(4, 16, 20, 0.45) 0%,
-      rgba(4, 16, 20, 0.2) 40%,
-      rgba(4, 16, 20, 0.92) 100%
+      rgba(4, 16, 20, 0.22) 40%,
+      rgba(4, 16, 20, 0.93) 100%
     );
   }
 
@@ -5006,14 +5071,14 @@ h3 em {
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    padding: 0.22rem 0.55rem;
+    gap: 0.35rem;
+    padding: 0.28rem 0.65rem;
     border-radius: 999px;
-    background: rgba(4, 18, 22, 0.84);
-    border: 1px solid rgba(117, 206, 186, 0.42);
+    background: rgba(4, 18, 22, 0.86);
+    border: 1px solid rgba(117, 206, 186, 0.45);
     color: var(--neom-mint);
     font-family: var(--neom-font-mono);
-    font-size: 0.56rem;
+    font-size: 0.64rem;
     font-weight: 600;
     letter-spacing: 0.06em;
   }
@@ -5022,23 +5087,23 @@ h3 em {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.6rem;
     color: #ffffff;
   }
 
   .mapp-story-card__bottom strong {
     font-family: var(--neom-font-heading);
-    font-size: 0.88rem;
+    font-size: 1rem;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.28;
   }
 
   .mapp-story-card__go {
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
     border-radius: 999px;
     background: rgba(117, 206, 186, 0.22);
-    border: 1px solid rgba(117, 206, 186, 0.5);
+    border: 1px solid rgba(117, 206, 186, 0.52);
     color: var(--neom-mint);
     display: inline-flex;
     align-items: center;
@@ -5047,142 +5112,332 @@ h3 em {
   }
 
   .mapp-connect-card {
-    margin: 1rem 1rem 0;
-    padding: 0.95rem 1rem;
-    border-radius: 16px;
+    margin: 1.2rem 16px 0;
+    padding: 1.15rem;
+    border-radius: 18px;
     background: linear-gradient(150deg, #062126 0%, #041317 100%);
-    border: 1px solid rgba(117, 206, 186, 0.3);
+    border: 1px solid rgba(117, 206, 186, 0.32);
     color: var(--neom-ink-light);
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.95rem;
   }
 
   .mapp-connect-card__text strong {
     display: block;
     font-family: var(--neom-font-heading);
-    font-size: 0.92rem;
+    font-size: 1.05rem;
     color: #ffffff;
-    margin-bottom: 0.12rem;
+    margin-bottom: 0.2rem;
   }
 
   .mapp-connect-card__text span {
     display: block;
-    font-size: 0.75rem;
-    color: rgba(238, 246, 243, 0.72);
+    font-size: 0.94rem;
+    line-height: 1.45;
+    color: rgba(238, 246, 243, 0.8);
   }
 
-  .mapp-connect-card__btns {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.45rem;
+  .mapp-logo-dock {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
 
-  .mapp-action-chip {
+  .mapp-dock-circle {
     appearance: none;
     -webkit-appearance: none;
-    min-height: 38px;
-    padding: 0.4rem 0.45rem;
-    border-radius: 11px;
-    border: 1px solid rgba(117, 206, 186, 0.32);
-    background: rgba(117, 206, 186, 0.1);
+    width: 48px;
+    height: 48px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(117, 206, 186, 0.36);
+    background: rgba(117, 206, 186, 0.12);
     color: #eef6f3;
-    font-family: var(--neom-font-heading);
-    font-size: 0.73rem;
-    font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.32rem;
     text-decoration: none;
     cursor: pointer;
+    transition: transform 160ms ease;
   }
 
-  .mapp-action-chip--wa {
-    background: rgba(31, 168, 85, 0.22);
-    border-color: rgba(58, 214, 118, 0.48);
-    color: #9ff5be;
+  .mapp-dock-circle:active {
+    transform: scale(0.92);
   }
 
-  .mapp-action-chip--ai {
-    background: linear-gradient(180deg, #a6f2e0 0%, #6fd0bb 100%);
+  .mapp-dock-circle--wa {
+    background: #1FA855;
+    border-color: #39cc72;
+    color: #ffffff;
+    box-shadow: 0 8px 18px -6px rgba(31, 168, 85, 0.65);
+  }
+
+  .mapp-dock-circle--ai {
+    background: linear-gradient(180deg, #aaf4e3 0%, #6fd0bb 100%);
     border-color: #aef5e4;
     color: #03221b;
   }
 
   /* ========================================================================
-     22F. INNER-PAGE & FOOTER CONTENT REDUCTION FOR LIGHTWEIGHT APP FEEL
+     22F. GLOBAL MOBILE (< 768px) UX ERGONOMICS ACROSS ALL INNER PAGES & FORMS
      ======================================================================== */
 
   .mapp-hide-mobile {
     display: none !important;
   }
 
-  /* Tighten vertical padding across inner pages on mobile */
+  /* 1. Minimum 44x44px touch targets & >= 8px spacing between clickable items */
+  .btn,
+  .btn-sm,
+  .chip-filter,
+  .aq-portfolio-pill,
+  .social-icon-btn,
+  .committee-icon-btn,
+  .aq-leader-card__toggle,
+  .site-search-close,
+  .neom-chat-icon-btn,
+  .aq-lightbox__close,
+  .aq-lightbox__nav {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  .btn-group,
+  .social-icon-row {
+    gap: 10px !important;
+  }
+
+  /* Convert WhatsApp & LinkedIn buttons on inner pages to pure 46x46 logo circles */
+  .mapp-wa-logo-btn {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    background: #1FA855 !important;
+    border: 1px solid #39cc72 !important;
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 46px !important;
+    box-shadow: 0 6px 16px -6px rgba(31, 168, 85, 0.6) !important;
+  }
+
+  .aq-leader-card__linkedin {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    background: rgba(12, 70, 59, 0.08);
+    border: 1px solid rgba(12, 70, 59, 0.2);
+    justify-content: center;
+    color: var(--neom-forest);
+  }
+
+  .aq-leader-card__profile-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* 2. 16px minimum typography on inputs (no iOS auto-zoom) & readable body copy */
+  input,
+  select,
+  textarea,
+  .form-input,
+  .form-select,
+  .form-textarea,
+  .site-search-input,
+  .neom-chat-input {
+    font-size: 16px !important;
+    min-height: 48px;
+  }
+
+  .form-textarea {
+    min-height: 112px !important;
+  }
+
+  p.lead,
+  .body-muted,
+  .aq-about-hero__lead,
+  .aq-light-muted,
+  .pdp-hero__lead {
+    font-size: 1rem !important;
+    line-height: 1.58 !important;
+  }
+
+  /* Proportional mobile heading scale with clean container wrapping */
+  .display-xl,
+  .aq-hero-disp {
+    font-size: clamp(1.85rem, 7.6vw, 2.3rem) !important;
+    line-height: 1.04 !important;
+    overflow-wrap: break-word;
+  }
+
+  .display-lg,
+  .aq-poppins-h2,
+  .aq-disp-h2 {
+    font-size: clamp(1.48rem, 6.2vw, 1.85rem) !important;
+    line-height: 1.16 !important;
+    overflow-wrap: break-word;
+  }
+
+  /* 3. Forms stacked 1-column full-width + Bottom-Sheet Modals */
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+  }
+
+  .form-field {
+    width: 100%;
+  }
+
+  .form-submit-btn,
+  form button[type="submit"].btn {
+    width: 100%;
+    min-height: 48px !important;
+  }
+
+  .product-modal-backdrop {
+    align-items: flex-end !important;
+    padding: 0 !important;
+    z-index: 250 !important;
+  }
+
+  .mapp-modal-sheet {
+    width: 100% !important;
+    max-height: 88dvh !important;
+    border-radius: 22px 22px 0 0 !important;
+    padding: 1.25rem 16px calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .neom-chat-backdrop {
+    z-index: 250 !important;
+    padding: 0 !important;
+    align-items: flex-end !important;
+  }
+
+  .neom-chat-drawer {
+    width: 100% !important;
+    height: min(88dvh, 640px) !important;
+    border-radius: 22px 22px 0 0 !important;
+  }
+
+  .site-search-backdrop {
+    z-index: 260 !important;
+  }
+
+  /* 4. Progressive Disclosure & Heavy Text Reduction on Inner Pages */
   .section {
-    padding-block: 2.1rem !important;
+    padding-block: 2.25rem !important;
   }
 
-  .page-hero {
-    padding-top: calc(4.85rem + env(safe-area-inset-top, 0px)) !important;
-    padding-bottom: 1.5rem !important;
+  .page-hero,
+  .aq-about-hero {
+    padding-top: calc(5rem + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 1.65rem !important;
   }
 
-  /* Remove decorative desktop telemetry clutter on small screens */
   .aq-hero-ruler,
   .aq-hero-reticle,
   .aq-corner-plus {
     display: none !important;
   }
 
-  /* Single-row horizontal scrollable filter strips on mobile */
+  /* Trim secondary duplicate paragraphs on About, Manufacturing & Industries */
+  .aq-about-overview__copy p.body-muted:nth-of-type(n+2),
+  #manufacturing p.aq-light-muted:nth-of-type(n+2) {
+    display: none !important;
+  }
+
+  .grid-split p.body-muted {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Horizontal scrollable filter & anchor bars with clear peek cue */
   .mapp-filter-strip,
-  .aq-portfolio-filters {
+  .aq-portfolio-filters,
+  .page-hero:not(.pdp-hero) .btn-group {
+    display: flex !important;
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
-    padding-bottom: 0.25rem;
+    gap: 8px !important;
+    padding-bottom: 4px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
 
   .mapp-filter-strip::-webkit-scrollbar,
-  .aq-portfolio-filters::-webkit-scrollbar {
+  .aq-portfolio-filters::-webkit-scrollbar,
+  .page-hero:not(.pdp-hero) .btn-group::-webkit-scrollbar {
     display: none;
   }
 
   .mapp-filter-strip > *,
-  .aq-portfolio-filters > * {
-    flex: 0 0 auto;
+  .aq-portfolio-filters > *,
+  .page-hero:not(.pdp-hero) .btn-group > * {
+    flex: 0 0 auto !important;
+    width: auto !important;
   }
 
-  /* Compact product card padding & image ratio on /products mobile */
+  /* Product Detail Hero CTA + WhatsApp Logo side-by-side on one visible row */
+  .pdp-hero__actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .pdp-hero__actions > a:first-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  /* Single-column / horizontal-peek containers for multi-card grids */
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.15rem !important;
+  }
+
   .media-card-img {
     aspect-ratio: 16 / 10 !important;
   }
 
   .media-card-body {
-    padding: 1rem !important;
+    padding: 1.15rem !important;
   }
 
   .mapp-compact-specbox {
-    padding: 0.55rem 0.75rem !important;
-    margin-bottom: 0.75rem !important;
+    padding: 0.65rem 0.85rem !important;
+    margin-bottom: 0.85rem !important;
+    font-size: 0.94rem !important;
   }
 
-  /* Turn multi-card matrices across /about, /products & /gallery into horizontal swipe shelves! */
   .aq-cap-grid,
   .aq-leaders-grid:not(.has-expanded),
   .aq-values-grid,
   .aq-mfg-steps,
   .aq-archive-grid,
   #starwood .grid-3,
+  #contract-manufacturing .grid-3,
+  #future-portfolio .grid-3,
   #governance .grid-4 {
     display: flex !important;
     flex-wrap: nowrap !important;
-    gap: 0.85rem !important;
+    gap: 12px !important;
     overflow-x: auto !important;
     scroll-snap-type: x mandatory;
-    padding-bottom: 0.4rem;
+    padding-bottom: 0.45rem;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -5193,6 +5448,8 @@ h3 em {
   .aq-mfg-steps::-webkit-scrollbar,
   .aq-archive-grid::-webkit-scrollbar,
   #starwood .grid-3::-webkit-scrollbar,
+  #contract-manufacturing .grid-3::-webkit-scrollbar,
+  #future-portfolio .grid-3::-webkit-scrollbar,
   #governance .grid-4::-webkit-scrollbar {
     display: none;
   }
@@ -5203,15 +5460,12 @@ h3 em {
   .aq-mfg-steps > *,
   .aq-archive-grid > *,
   #starwood .grid-3 > *,
+  #contract-manufacturing .grid-3 > *,
+  #future-portfolio .grid-3 > *,
   #governance .grid-4 > * {
-    flex: 0 0 80% !important;
-    max-width: 295px;
+    flex: 0 0 82% !important;
+    max-width: 304px;
     scroll-snap-align: start;
-  }
-
-  /* Keep About overview prose concise on mobile */
-  .aq-about-overview__copy p.body-muted:nth-of-type(3) {
-    display: none;
   }
 
   .aq-mfg-steps {
@@ -5221,12 +5475,12 @@ h3 em {
   }
 
   .aq-mfg-step {
-    background: rgba(4, 16, 20, 0.76);
-    border: 1px solid rgba(117, 206, 186, 0.24) !important;
-    border-radius: 14px;
+    background: rgba(4, 16, 20, 0.78);
+    border: 1px solid rgba(117, 206, 186, 0.26) !important;
+    border-radius: 16px;
   }
 
-  /* Collapsible App Accordion Footer on Mobile (cuts ~900px of stacked links!) */
+  /* 5. Collapsible App Accordion Footer + Safe Clearance Above 3D Bottom Dock */
   .footer-brand-desc,
   .footer-top-actions,
   .footer-grid {
@@ -5242,7 +5496,7 @@ h3 em {
     display: flex;
     flex-direction: column;
     border-top: 1px solid rgba(117, 206, 186, 0.16);
-    margin-bottom: 0.85rem;
+    margin-bottom: 1rem;
   }
 
   .mapp-footer-acc {
@@ -5251,13 +5505,13 @@ h3 em {
 
   .mapp-footer-acc__sum {
     list-style: none;
-    min-height: 44px;
-    padding: 0.65rem 0.15rem;
+    min-height: 48px;
+    padding: 0.75rem 0.2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-family: var(--neom-font-heading);
-    font-size: 0.82rem;
+    font-size: 0.88rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -5285,43 +5539,52 @@ h3 em {
   .mapp-footer-acc__list {
     list-style: none;
     margin: 0;
-    padding: 0 0.25rem 0.85rem;
+    padding: 0 0.25rem 0.9rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.45rem 0.75rem;
+    gap: 8px 12px;
   }
 
   .mapp-footer-acc__list a {
-    font-size: 0.78rem;
-    color: rgba(238, 246, 243, 0.76);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.88rem;
+    color: rgba(238, 246, 243, 0.84);
     text-decoration: none;
     line-height: 1.35;
   }
 
-  /* Slim vertical edge floating AI/WhatsApp triggers on mobile so buttons & cards never get covered */
-  .neom-float-dock {
-    right: calc(0.55rem + env(safe-area-inset-right, 0px)) !important;
-    bottom: calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 0.75rem + env(safe-area-inset-bottom, 0px)) !important;
-    flex-direction: column !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    gap: 0.42rem !important;
-    padding: 0 !important;
+  .mobile-drawer {
+    padding-bottom: calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 2.5rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 
-  .neom-float-btn,
-  .neom-float-btn__icon {
-    width: 38px !important;
-    height: 38px !important;
+  .footer-monument {
+    padding-bottom: calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 1.35rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 
-@media (max-width: 355px) {
-  .mapp-seg-tab {
-    font-size: 0.63rem;
-    padding: 0.25rem 0.1rem;
+@media (max-width: 350px) {
+  :root {
+    --neom-mobile-tabbar-h: 60px;
+  }
+
+  .aq-mobile-tabbar {
+    padding-inline: 8px;
+  }
+
+  .aq-mobile-tab__label {
+    font-size: 0.56rem;
+  }
+
+  .aq-mobile-tab__medallion {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aq-mobile-3ddock__glider {
+    transition: none !important;
   }
 }

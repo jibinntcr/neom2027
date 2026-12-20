@@ -477,7 +477,7 @@ export default async function ProductDetailPage({ params }) {
 
               <p className="lead pdp-hero__lead">{product.shortDesc}</p>
 
-              <p className="pdp-hero__summary">{product.description}</p>
+              <p className="pdp-hero__summary mapp-hide-mobile">{product.description}</p>
 
               <div className="btn-group pdp-hero__actions">
                 <Link
@@ -490,12 +490,13 @@ export default async function ProductDetailPage({ params }) {
                   href={getWhatsAppHref(product.whatsappType || 'product')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-outline-light"
+                  aria-label={`Chat on WhatsApp about ${product.name}`}
+                  className="btn btn-outline-light mapp-wa-logo-btn"
                 >
-                  <WhatsAppIcon size={16} />
-                  WhatsApp Desk
+                  <WhatsAppIcon size={18} />
+                  <span className="mapp-hide-mobile">WhatsApp Desk</span>
                 </a>
-                <a href="#specifications" className="text-link text-link--light">
+                <a href="#specifications" className="text-link text-link--light mapp-hide-mobile">
                   Specification Table
                 </a>
               </div>
@@ -646,10 +647,11 @@ export default async function ProductDetailPage({ params }) {
                     href={getWhatsAppHref(product.whatsappType || 'product')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-outline-light btn-sm"
+                    aria-label={`WhatsApp enquiry for ${product.name}`}
+                    className="btn btn-outline-light btn-sm mapp-wa-logo-btn"
                   >
-                    <WhatsAppIcon size={15} />
-                    WhatsApp
+                    <WhatsAppIcon size={18} />
+                    <span className="mapp-hide-mobile">WhatsApp</span>
                   </a>
                 </div>
               </div>
@@ -878,10 +880,11 @@ export default async function ProductDetailPage({ params }) {
                 href={getWhatsAppHref(product.whatsappType || 'product')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-outline-light"
+                aria-label={`WhatsApp desk for ${product.name}`}
+                className="btn btn-outline-light mapp-wa-logo-btn"
               >
-                <PhoneCall size={15} />
-                WhatsApp Desk
+                <WhatsAppIcon size={18} />
+                <span className="mapp-hide-mobile">WhatsApp Desk</span>
               </a>
               <Link href="/products" className="btn btn-outline-light">
                 <ArrowLeft size={15} />

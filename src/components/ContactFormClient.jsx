@@ -16,6 +16,7 @@ import {
   normalizeCategoryParam
 } from '@/lib/enquiry-config';
 import { getWhatsAppHref } from '@/lib/neom-data';
+import { WhatsAppIcon } from '@/components/BrandIcons';
 
 const CONDITIONAL_PRODUCT_CATEGORIES = new Set([
   'Product Enquiry',
@@ -256,9 +257,11 @@ export default function ContactFormClient() {
                 href={getWhatsAppHref('general')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-outline btn-sm"
+                aria-label="Chat on WhatsApp"
+                className="btn btn-outline btn-sm mapp-wa-logo-btn"
               >
-                <PhoneCall size={14} /> WhatsApp Desk
+                <WhatsAppIcon size={18} />
+                <span className="mapp-hide-mobile">WhatsApp Desk</span>
               </a>
             </div>
           </div>
@@ -358,6 +361,7 @@ export default function ContactFormClient() {
           <input
             id="contact-fullName"
             type="text"
+            autoComplete="name"
             required
             aria-invalid={Boolean(fieldErrors.fullName)}
             className="form-input"
@@ -378,6 +382,7 @@ export default function ContactFormClient() {
           <input
             id="contact-companyName"
             type="text"
+            autoComplete="organization"
             className="form-input"
             value={form.companyName}
             onChange={(e) => update('companyName', e.target.value)}
@@ -390,6 +395,8 @@ export default function ContactFormClient() {
           <input
             id="contact-email"
             type="email"
+            inputMode="email"
+            autoComplete="email"
             required
             aria-invalid={Boolean(fieldErrors.email)}
             className="form-input"
@@ -410,6 +417,8 @@ export default function ContactFormClient() {
           <input
             id="contact-phone"
             type="tel"
+            inputMode="tel"
+            autoComplete="tel"
             required
             aria-invalid={Boolean(fieldErrors.phone)}
             className="form-input"

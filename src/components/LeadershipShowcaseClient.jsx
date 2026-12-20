@@ -107,8 +107,8 @@ export default function LeadershipShowcaseClient() {
                       aria-label={`${leader.name} on LinkedIn`}
                       className="aq-leader-card__linkedin"
                     >
-                      <Linkedin size={14} />
-                      <span>LinkedIn</span>
+                      <Linkedin size={16} />
+                      <span className="mapp-hide-mobile">LinkedIn</span>
                     </a>
                   )}
                 </div>

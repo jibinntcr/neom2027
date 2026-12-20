@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PhoneCall } from 'lucide-react';
 import { INDUSTRIES_LIST, COMPANY_INFO, getWhatsAppHref } from '@/lib/neom-data';
+import { WhatsAppIcon } from '@/components/BrandIcons';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
@@ -53,7 +54,7 @@ export default function IndustriesPage() {
           </p>
 
           {/* Direct Jump Bar Retaining All 7 Anchors */}
-          <nav aria-label="Jump to industry section" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <nav className="mapp-filter-strip" aria-label="Jump to industry section" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             {INDUSTRIES_LIST.map((ind) => (
               <a key={ind.id} href={`#${ind.id}`} className="chip-filter">
                 <span style={{ color: 'var(--neom-brass-light)', marginRight: 6, fontSize: '0.76rem' }}>
@@ -454,10 +455,11 @@ export default function IndustriesPage() {
                     href={getWhatsAppHref('project')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-outline-light"
+                    aria-label="Message NEOM Project Desk on WhatsApp"
+                    className="btn btn-outline-light mapp-wa-logo-btn"
                   >
-                    <PhoneCall size={15} />
-                    WhatsApp Project Desk
+                    <WhatsAppIcon size={18} />
+                    <span className="mapp-hide-mobile">WhatsApp Project Desk</span>
                   </a>
                 </div>
               </div>
