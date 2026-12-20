@@ -450,7 +450,12 @@ export default async function ProductDetailPage({ params }) {
       {/* 01 · ARCHITECTURAL SPLIT PRODUCT HERO */}
       <section className="page-hero pdp-hero">
         <div className="container">
-          <nav className="breadcrumb-bar" aria-label="Breadcrumb">
+          <Link href="/products" className="mapp-only-mobile mapp-back-pill">
+            <ArrowLeft size={15} aria-hidden="true" />
+            <span>All Panels</span>
+          </Link>
+
+          <nav className="breadcrumb-bar mapp-hide-mobile" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
             <Link href="/products">Products &amp; Panel Solutions</Link>
@@ -484,7 +489,8 @@ export default async function ProductDetailPage({ params }) {
                   href={`/contact?${product.enquiryParams}`}
                   className="btn btn-light"
                 >
-                  Enquire for {product.name}
+                  <span className="mapp-hide-mobile">Enquire for {product.name}</span>
+                  <span className="mapp-only-mobile">Get Price &amp; Quote</span>
                 </Link>
                 <a
                   href={getWhatsAppHref(product.whatsappType || 'product')}
@@ -493,8 +499,15 @@ export default async function ProductDetailPage({ params }) {
                   aria-label={`Chat on WhatsApp about ${product.name}`}
                   className="btn btn-outline-light mapp-wa-logo-btn"
                 >
-                  <WhatsAppIcon size={18} />
+                  <WhatsAppIcon size={19} />
                   <span className="mapp-hide-mobile">WhatsApp Desk</span>
+                </a>
+                <a
+                  href={COMPANY_INFO.phoneHref}
+                  aria-label={`Call ${COMPANY_INFO.phoneDisplay}`}
+                  className="mapp-only-mobile mapp-call-logo-btn"
+                >
+                  <PhoneCall size={17} aria-hidden="true" />
                 </a>
                 <a href="#specifications" className="text-link text-link--light mapp-hide-mobile">
                   Specification Table

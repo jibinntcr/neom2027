@@ -38,6 +38,7 @@ export default function BrandLockup({
       }}
     >
       <img
+        className="neom-brand-lockup__icon"
         src="/assets/neom-icon-n.png"
         alt=""
         width={Math.round(iconHeight * (222 / 276))}
@@ -67,6 +68,7 @@ export default function BrandLockup({
         />
       ) : (
         <span
+          className="neom-brand-lockup__textcol"
           style={{
             display: 'inline-flex',
             flexDirection: 'column',
@@ -77,6 +79,7 @@ export default function BrandLockup({
           }}
         >
           <img
+            className="neom-brand-lockup__wordmark"
             src={wordmarkSrc}
             alt="NEOM Panels"
             width={Math.round(wordmarkWidth)}
@@ -89,6 +92,7 @@ export default function BrandLockup({
             }}
           />
           <span
+            className="neom-brand-lockup__tagline"
             style={{
               display: 'flex',
               justifyContent: 'space-between',

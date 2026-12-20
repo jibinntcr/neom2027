@@ -4156,40 +4156,99 @@ h3 em {
 
 
 /* ==========================================================================
-   21. 3D FLOATING CAPSULE MOBILE CONTROL (< 768px STRICT MOBILE SCOPE)
+   21. 3D FLOATING CAPSULE MOBILE CONTROL & SOCIAL-APP UI (< 768px STRICT)
    Desktop (>= 1024px) & Tablet (768px - 1023px) remain 100% untouched.
    ========================================================================== */
 
 .aq-mobile-tabbar,
 .mapp-header-icon-btn,
 .mapp-home,
-.mapp-footer-accordions {
+.mapp-footer-accordions,
+.mapp-only-mobile {
   display: none;
 }
 
 @media (max-width: 767.98px) {
   :root {
-    --neom-mobile-tabbar-h: 64px;
+    --neom-mobile-tabbar-h: 58px;
     --neom-mobile-dock-offset: 10px;
     --neom-page-pad: 16px;
+    --mapp-font: var(--neom-font-sans), -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif;
   }
 
-  /* Prevent any horizontal page overflow & enforce 16px horizontal screen padding */
+  /* Prevent horizontal overflow & establish crisp iOS / Instagram / WhatsApp base typography */
   html,
   body {
     overflow-x: hidden !important;
     max-width: 100vw;
   }
 
+  body {
+    font-family: var(--mapp-font) !important;
+    font-size: 14px !important;
+    line-height: 1.48 !important;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   .container {
     padding-inline: 16px !important;
   }
 
+  .mapp-hide-mobile {
+    display: none !important;
+  }
+
+  .mapp-only-mobile {
+    display: inline-flex;
+  }
+
   /* ------------------------------------------------------------------------
-     21A. Top Mobile App Bar: 44x44 Brand Logo Actions & Zero Overlap Glitches
+     21A. Sleek 56px Top App Bar (Instagram / WhatsApp Proportions & Air)
      ------------------------------------------------------------------------ */
+  .intl-header {
+    height: 56px !important;
+    min-height: 56px !important;
+    padding-block: 0 !important;
+    background: rgba(5, 20, 24, 0.92) !important;
+    backdrop-filter: saturate(185%) blur(20px) !important;
+    -webkit-backdrop-filter: saturate(185%) blur(20px) !important;
+    border-bottom: 1px solid rgba(117, 206, 186, 0.14) !important;
+  }
+
+  .intl-header__inner {
+    height: 56px !important;
+    min-height: 56px !important;
+    padding-block: 0 !important;
+  }
+
+  /* Compact, airy top-bar logo (12px top/bottom breathing room, no micro-subtext clutter) */
+  .intl-header .neom-brand-lockup {
+    gap: 7px !important;
+  }
+
+  .intl-header .neom-brand-lockup__icon {
+    height: 30px !important;
+    width: auto !important;
+  }
+
+  .intl-header .neom-brand-lockup__textcol {
+    width: auto !important;
+    gap: 0 !important;
+  }
+
+  .intl-header .neom-brand-lockup__wordmark {
+    height: 21px !important;
+    width: auto !important;
+  }
+
+  .intl-header .neom-brand-lockup__tagline {
+    display: none !important;
+  }
+
   .intl-header__actions {
-    gap: 8px !important;
+    gap: 6px !important;
   }
 
   .intl-search-trigger {
@@ -4199,22 +4258,16 @@ h3 em {
     min-height: 44px !important;
     padding: 0 !important;
     border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
   }
 
   .intl-search-placeholder,
-  .intl-search-kbd {
-    display: none !important;
-  }
-
-  /* Hide redundant top hamburger on < 768px (Menu lives in bottom 3D thumb dock) */
-  .mobile-menu-btn {
-    display: none !important;
-  }
-
-  /* Hide mid-screen floating bubbles on < 768px so ZERO buttons ever overlap cards/forms */
+  .intl-search-kbd,
+  .mobile-menu-btn,
   .neom-float-dock {
     display: none !important;
   }
@@ -4234,83 +4287,88 @@ h3 em {
     cursor: pointer;
     text-decoration: none;
     flex-shrink: 0;
-    transition: transform 160ms ease, background-color 180ms ease;
+    transition: transform 150ms ease, background-color 180ms ease;
   }
 
   .mapp-header-icon-btn:active {
-    transform: scale(0.92);
+    transform: scale(0.91);
   }
 
   .mapp-header-icon-btn--ai {
     background: rgba(117, 206, 186, 0.12);
-    border: 1px solid rgba(117, 206, 186, 0.36);
+    border: 1px solid rgba(117, 206, 186, 0.28);
     color: var(--neom-mint);
   }
 
   .mapp-header-icon-btn--wa {
-    background: #1FA855;
-    border: 1px solid #35c96e;
+    background: #20B858;
+    border: 1px solid #3ad473;
     color: #ffffff;
-    box-shadow: 0 6px 16px -6px rgba(31, 168, 85, 0.65);
+    box-shadow: 0 5px 14px -5px rgba(32, 184, 88, 0.6);
   }
 
   /* ------------------------------------------------------------------------
-     21B. 3D Floating Liquid-Glass Capsule Bottom Dock (Thumb-Zone >= 48x54px)
+     21B. 3D Floating Capsule Bottom Bar + Soft Viewport Fade Scrim
      ------------------------------------------------------------------------ */
   .aq-mobile-tabbar {
     display: block;
     position: fixed;
     left: 0;
     right: 0;
-    bottom: calc(var(--neom-mobile-dock-offset) + env(safe-area-inset-bottom, 0px));
+    bottom: 0;
+    padding: 14px 14px calc(var(--neom-mobile-dock-offset) + env(safe-area-inset-bottom, 0px));
     z-index: 135;
-    padding-inline: 12px;
     pointer-events: none;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+    background: linear-gradient(
+      180deg,
+      rgba(4, 16, 20, 0) 0%,
+      rgba(4, 16, 20, 0.52) 52%,
+      rgba(4, 16, 20, 0.86) 100%
+    );
   }
 
   .aq-mobile-3ddock {
     position: relative;
     pointer-events: auto;
-    max-width: 430px;
+    max-width: 410px;
     height: var(--neom-mobile-tabbar-h);
     margin: 0 auto;
-    padding: 5px;
+    padding: 4px;
     border-radius: 999px;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: stretch;
     background: linear-gradient(
       180deg,
-      rgba(19, 54, 56, 0.94) 0%,
-      rgba(8, 27, 31, 0.97) 52%,
-      rgba(4, 15, 19, 0.99) 100%
+      rgba(17, 48, 51, 0.95) 0%,
+      rgba(7, 24, 28, 0.98) 54%,
+      rgba(4, 14, 18, 0.99) 100%
     );
     backdrop-filter: saturate(195%) blur(24px);
     -webkit-backdrop-filter: saturate(195%) blur(24px);
-    border: 1px solid rgba(138, 226, 206, 0.34);
+    border: 1px solid rgba(138, 226, 206, 0.3);
     box-shadow:
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.32),
-      inset 0 -3px 5px rgba(0, 0, 0, 0.62),
-      inset 0 0 16px rgba(117, 206, 186, 0.1),
-      0 20px 38px -10px rgba(1, 9, 12, 0.82),
-      0 8px 18px -6px rgba(0, 0, 0, 0.58);
+      inset 0 1px 1px rgba(255, 255, 255, 0.28),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.55),
+      0 18px 34px -10px rgba(1, 9, 12, 0.82),
+      0 6px 14px -4px rgba(0, 0, 0, 0.5);
   }
 
   .aq-mobile-3ddock::before {
     content: '';
     position: absolute;
     top: 1px;
-    left: 11%;
-    right: 11%;
+    left: 13%;
+    right: 13%;
     height: 1px;
     background: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.48) 32%,
-      rgba(236, 196, 138, 0.68) 50%,
-      rgba(255, 255, 255, 0.48) 68%,
+      rgba(255, 255, 255, 0.42) 32%,
+      rgba(236, 196, 138, 0.6) 50%,
+      rgba(255, 255, 255, 0.42) 68%,
       transparent 100%
     );
     pointer-events: none;
@@ -4319,26 +4377,20 @@ h3 em {
 
   .aq-mobile-3ddock__glider {
     position: absolute;
-    top: 5px;
-    bottom: 5px;
-    left: 5px;
-    width: calc((100% - 10px) / 5);
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / 5);
     border-radius: 999px;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(
-      180deg,
-      #c6faec 0%,
-      #80dac6 46%,
-      #52b8a2 100%
-    );
+    background: linear-gradient(180deg, #c9fbf0 0%, #80dac6 48%, #54ba9f 100%);
     box-shadow:
-      inset 0 2px 1.5px rgba(255, 255, 255, 0.9),
-      inset 0 -2.5px 3.5px rgba(5, 58, 46, 0.46),
-      0 8px 18px -4px rgba(117, 206, 186, 0.52),
-      0 2px 6px rgba(0, 0, 0, 0.4);
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
+      inset 0 -2px 3px rgba(5, 58, 46, 0.42),
+      0 6px 14px -4px rgba(117, 206, 186, 0.5);
     transform: translate3d(calc(var(--dock-idx, 0) * 100%), 0, 0);
-    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .aq-mobile-tab {
@@ -4347,26 +4399,26 @@ h3 em {
     appearance: none;
     -webkit-appearance: none;
     min-width: 44px;
-    min-height: 52px;
+    min-height: 48px;
     background: transparent;
     border: none;
     border-radius: 999px;
-    padding: 0.25rem 0.1rem 0.2rem;
+    padding: 3px 2px 2px;
     margin: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.18rem;
+    gap: 2px;
     color: rgba(236, 246, 243, 0.82);
     text-decoration: none;
     cursor: pointer;
-    font-family: var(--neom-font-heading);
-    transition: color 200ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: var(--mapp-font);
+    transition: color 180ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .aq-mobile-tab:active {
-    transform: scale(0.9) translateY(1px);
+    transform: scale(0.91);
   }
 
   .aq-mobile-tab.is-active {
@@ -4374,39 +4426,27 @@ h3 em {
   }
 
   .aq-mobile-tab__icon {
-    height: 23px;
+    height: 21px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
-  }
-
-  .aq-mobile-tab.is-active .aq-mobile-tab__icon {
-    transform: translateY(-0.5px) scale(1.05);
-    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45));
   }
 
   .aq-mobile-tab__medallion {
     position: relative;
-    width: 27px;
-    height: 27px;
+    width: 25px;
+    height: 25px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     background: radial-gradient(circle at 32% 26%, #185e4e 0%, #05181c 82%);
-    border: 1.5px solid rgba(138, 228, 208, 0.62);
-    box-shadow:
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.3),
-      inset 0 -1.5px 2px rgba(0, 0, 0, 0.55),
-      0 3px 8px rgba(0, 0, 0, 0.45);
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+    border: 1.5px solid rgba(138, 228, 208, 0.6);
   }
 
   .aq-mobile-tab__medallion img {
-    width: 14px;
-    height: 17px;
+    width: 13px;
+    height: 16px;
     object-fit: contain;
     display: block;
   }
@@ -4417,27 +4457,23 @@ h3 em {
     border-color: rgba(4, 34, 27, 0.55);
   }
 
-  .aq-mobile-tab.is-active .aq-mobile-tab__medallion {
-    border-color: rgba(3, 34, 27, 0.45);
-  }
-
   .aq-mobile-tab__status-dot {
     position: absolute;
-    right: -1.5px;
+    right: -1px;
     bottom: -1px;
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 999px;
-    background: radial-gradient(circle at 35% 35%, #ffe0a8 0%, #e5a958 65%, #b87729 100%);
+    background: #f0b35e;
     border: 1.5px solid #061b20;
-    box-shadow: 0 0 6px rgba(235, 179, 102, 0.75);
   }
 
   .aq-mobile-tab__label {
-    font-size: 0.62rem;
+    font-family: var(--mapp-font);
+    font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 0.01em;
-    line-height: 1;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
     white-space: nowrap;
   }
 
@@ -4447,8 +4483,7 @@ h3 em {
   }
 
   /* ========================================================================
-     22. CUSTOMER-FIRST MOBILE APP HOME VIEW (< 768px ONLY)
-     16px body readability · >= 44x44px tap targets · >= 8px gaps · Pure logos
+     22. INSTAGRAM / FACEBOOK / WHATSAPP MOBILE HOME APP (< 768px ONLY)
      ======================================================================== */
 
   .aq-desktop-home {
@@ -4458,244 +4493,17 @@ h3 em {
   .mapp-home {
     display: flex;
     flex-direction: column;
-    background: var(--neom-deep);
+    background: #eef3f0;
+    color: #0b221d;
+    font-family: var(--mapp-font);
     overflow-x: clip;
   }
 
-  .mapp-hero {
-    padding: calc(4.9rem + env(safe-area-inset-top, 0px)) 16px 1.45rem;
-    background-color: var(--neom-deep);
-    background-image:
-      var(--aq-topo-dark),
-      radial-gradient(ellipse 88% 60% at 50% 16%, rgba(12, 70, 59, 0.58) 0%, rgba(4, 16, 20, 0.98) 78%);
-    background-size: 480px 480px, 100% 100%;
-    color: var(--neom-ink-light);
-    border-bottom: 1px solid rgba(117, 206, 186, 0.18);
-  }
-
-  .mapp-status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.34rem 0.75rem;
-    border-radius: 999px;
-    background: rgba(12, 70, 59, 0.5);
-    border: 1px solid rgba(117, 206, 186, 0.36);
-    font-family: var(--neom-font-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--neom-mint);
-    margin-bottom: 0.75rem;
-  }
-
-  .mapp-hero__title {
-    margin: 0 0 0.55rem;
-    font-family: var(--neom-font-display);
-    font-size: clamp(1.95rem, 8.2vw, 2.35rem);
-    font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
-    display: flex;
-    flex-direction: column;
-    color: #ffffff;
-  }
-
-  .mapp-hero__mint {
-    color: var(--neom-mint);
-  }
-
-  .mapp-hero__sub {
-    margin: 0 0 1rem;
-    font-size: 1rem;
-    line-height: 1.54;
-    color: rgba(238, 246, 243, 0.84);
-  }
-
-  /* Horizontal 44px+ Grade Selector Pills with >= 8px spacing */
-  .mapp-pill-strip {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    margin-bottom: 1rem;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .mapp-pill-strip::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mapp-grade-pill {
-    appearance: none;
-    -webkit-appearance: none;
-    flex: 0 0 auto;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0.55rem 1rem;
-    border-radius: 999px;
-    border: 1px solid rgba(117, 206, 186, 0.3);
-    background: rgba(6, 24, 29, 0.82);
-    color: rgba(238, 246, 243, 0.88);
-    font-family: var(--neom-font-heading);
-    font-size: 0.88rem;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
-  }
-
-  .mapp-grade-pill.is-active {
-    background: linear-gradient(180deg, #a8f4e2 0%, #6fd0bb 100%);
-    border-color: #aef5e4;
-    color: #03221b;
-    box-shadow:
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.8),
-      0 6px 14px -4px rgba(117, 206, 186, 0.45);
-  }
-
-  .mapp-featured-card {
-    border-radius: 20px;
-    overflow: hidden;
-    background: rgba(6, 25, 30, 0.94);
-    border: 1px solid rgba(117, 206, 186, 0.32);
-    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.78);
-  }
-
-  .mapp-featured-card__media {
-    position: relative;
-    display: block;
-    aspect-ratio: 16 / 9.8;
-    overflow: hidden;
-    background: #072227;
-  }
-
-  .mapp-featured-card__media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .mapp-featured-card__badge {
-    position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
-    padding: 0.3rem 0.7rem;
-    border-radius: 999px;
-    background: rgba(4, 16, 20, 0.88);
-    border: 1px solid rgba(117, 206, 186, 0.48);
-    color: var(--neom-mint);
-    font-family: var(--neom-font-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    backdrop-filter: blur(8px);
-  }
-
-  .mapp-featured-card__body {
-    padding: 1.15rem 1.15rem 1.2rem;
-  }
-
-  .mapp-featured-card__title {
-    margin: 0 0 0.35rem;
-    font-family: var(--neom-font-heading);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: #ffffff;
-    line-height: 1.25;
-  }
-
-  .mapp-featured-card__desc {
-    margin: 0 0 1rem;
-    font-size: 1rem;
-    line-height: 1.54;
-    color: rgba(238, 246, 243, 0.84);
-  }
-
-  .mapp-featured-card__bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .mapp-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    min-height: 48px;
-    min-width: 48px;
-    padding: 0.65rem 1.1rem;
-    border-radius: 999px;
-    font-family: var(--neom-font-heading);
-    font-size: 0.94rem;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .mapp-btn--grow {
-    flex: 1 1 auto;
-  }
-
-  .mapp-btn--mint {
-    background: linear-gradient(180deg, #aef5e4 0%, #72d2bd 100%);
-    color: #03211a;
-    border: 1px solid #9beee0;
-    box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.78);
-  }
-
-  /* Pure Brand-Logo Circular Buttons (48x48 / 44x44 — Zero written "WhatsApp" text!) */
-  .mapp-logo-btn {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    min-height: 48px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    text-decoration: none;
-    transition: transform 160ms ease;
-  }
-
-  .mapp-logo-btn:active {
-    transform: scale(0.92);
-  }
-
-  .mapp-logo-btn--wa {
-    background: #1FA855;
-    border: 1px solid #39cc72;
-    color: #ffffff;
-    box-shadow: 0 8px 18px -6px rgba(31, 168, 85, 0.65);
-  }
-
-  .mapp-logo-btn--wa-sm {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px;
-    background: #1FA855;
-    border: 1px solid #39cc72;
-    color: #ffffff;
-  }
-
-  .mapp-logo-btn--call {
-    background: rgba(117, 206, 186, 0.14);
-    border: 1px solid rgba(117, 206, 186, 0.42);
-    color: var(--neom-mint);
-  }
-
-  /* Story Circles (>= 68x78px tap targets with 12px gap) */
-  .mapp-stories-band {
-    background: #061b20;
+  /* 22A. Top Stories Tray + Search Bar + Filter Chips */
+  .mapp-top-stage {
+    padding: calc(56px + 10px + env(safe-area-inset-top, 0px)) 0 12px;
+    background: linear-gradient(180deg, #061d22 0%, #08252b 100%);
     border-bottom: 1px solid rgba(117, 206, 186, 0.16);
-    padding: 1rem 0;
   }
 
   .mapp-stories-track {
@@ -4703,7 +4511,7 @@ h3 em {
     align-items: flex-start;
     gap: 12px;
     overflow-x: auto;
-    padding-inline: 16px;
+    padding: 2px 16px 12px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -4712,29 +4520,45 @@ h3 em {
     display: none;
   }
 
-  .mapp-story {
+  .mapp-story-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
     flex: 0 0 auto;
-    min-width: 68px;
-    min-height: 78px;
+    min-width: 66px;
+    min-height: 82px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.4rem;
-    text-decoration: none;
+    gap: 6px;
+    cursor: pointer;
+    font-family: var(--mapp-font);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mapp-story-btn:active .mapp-story__ring {
+    transform: scale(0.93);
   }
 
   .mapp-story__ring {
-    width: 62px;
-    height: 62px;
+    width: 64px;
+    height: 64px;
     padding: 2.5px;
     border-radius: 999px;
     display: block;
-    background: linear-gradient(135deg, #8ef0da 0%, #0e7c63 100%);
-    box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.65);
+    background: linear-gradient(135deg, #98f5df 0%, #25D366 52%, #0e7c63 100%);
+    transition: transform 160ms ease;
   }
 
   .mapp-story__ring--timber {
-    background: linear-gradient(135deg, #f3cb8f 0%, #75ceba 100%);
+    background: linear-gradient(135deg, #f8d49a 0%, #e09f48 48%, #75ceba 100%);
+  }
+
+  .mapp-story__ring--live {
+    background: linear-gradient(135deg, #ff8a65 0%, #f6c467 50%, #7ef0d6 100%);
   }
 
   .mapp-story__ring img {
@@ -4742,306 +4566,578 @@ h3 em {
     height: 100%;
     border-radius: 999px;
     object-fit: cover;
-    border: 2px solid #061b20;
+    border: 2.5px solid #061d22;
     display: block;
   }
 
   .mapp-story__label {
-    font-family: var(--neom-font-heading);
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: rgba(238, 246, 243, 0.9);
-    text-align: center;
-    line-height: 1.2;
+    font-family: var(--mapp-font);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: rgba(240, 248, 245, 0.92);
+    line-height: 1.15;
     white-space: nowrap;
   }
 
-  /* Swipeable Shelves with Clear Peek Overflow Cue & Generous Vertical Spacing */
-  .mapp-shelf {
-    padding: 1.65rem 0 1.75rem;
+  /* Rounded Facebook / WhatsApp Instant Search Pill */
+  .mapp-search-wrap {
+    padding: 0 16px 10px;
   }
 
-  .mapp-shelf--paper {
-    background-color: #dbe9e3 !important;
-    background-image: var(--aq-topo-light);
-    background-size: 520px 520px;
-    color: var(--neom-ink);
-  }
-
-  .mapp-shelf__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-inline: 16px;
-    margin-bottom: 1rem;
-  }
-
-  .mapp-kicker {
-    display: block;
-    font-family: var(--neom-font-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.11em;
-    color: var(--neom-forest);
-    margin-bottom: 0.2rem;
-  }
-
-  .mapp-kicker--mint {
-    color: var(--neom-mint);
-  }
-
-  .mapp-h2 {
-    margin: 0;
-    font-family: var(--neom-font-heading);
-    font-size: 1.32rem;
-    font-weight: 700;
-    color: var(--neom-ink);
-    line-height: 1.22;
-  }
-
-  .mapp-h2--light {
-    color: #ffffff;
-  }
-
-  .mapp-see-all {
+  .mapp-search-pill {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
     min-height: 44px;
-    min-width: 44px;
-    padding: 0.45rem 0.85rem;
-    border-radius: 999px;
-    background: rgba(12, 70, 59, 0.1);
-    border: 1px solid rgba(12, 70, 59, 0.22);
-    display: inline-flex;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(117, 206, 186, 0.22);
+    background: rgba(255, 255, 255, 0.09);
+    color: rgba(235, 245, 242, 0.76);
+    font-family: var(--mapp-font);
+    font-size: 13.5px;
+    font-weight: 400;
+    letter-spacing: -0.008em;
+    display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.25rem;
-    font-family: var(--neom-font-heading);
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--neom-forest);
-    text-decoration: none;
-    white-space: nowrap;
+    gap: 9px;
+    text-align: left;
+    cursor: pointer;
   }
 
-  .mapp-hscroll {
+  .mapp-search-pill svg {
+    color: var(--neom-mint);
+    flex-shrink: 0;
+  }
+
+  /* Clean Filter Chip Strip */
+  .mapp-chip-bar {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 8px;
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 16px;
-    padding: 0.15rem 16px 0.45rem;
+    padding: 0 16px 2px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
 
-  .mapp-hscroll::-webkit-scrollbar {
+  .mapp-chip-bar::-webkit-scrollbar {
     display: none;
   }
 
-  .mapp-prod-card {
-    flex: 0 0 80%;
-    max-width: 296px;
-    scroll-snap-align: start;
-    border-radius: 18px;
-    overflow: hidden;
-    background: #ffffff;
-    border: 1px solid rgba(12, 70, 59, 0.16);
-    box-shadow: 0 14px 30px -20px rgba(6, 36, 29, 0.34);
+  .mapp-filter-chip {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(117, 206, 186, 0.24);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(238, 246, 243, 0.88);
+    font-family: var(--mapp-font);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+
+  .mapp-filter-chip.is-active {
+    background: #8eead5;
+    border-color: #9ff0dd;
+    color: #04241d;
+  }
+
+  /* 22B. Clean Instagram / Facebook Social Product Feed Cards */
+  .mapp-feed-section {
+    padding: 12px 12px 14px;
+    background: #e9f0ec;
+  }
+
+  .mapp-feed-list {
     display: flex;
     flex-direction: column;
+    gap: 12px;
   }
 
-  .mapp-prod-card__img {
-    position: relative;
-    display: block;
-    aspect-ratio: 16 / 10;
+  .mapp-post-card {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid rgba(12, 70, 59, 0.09);
+    box-shadow: 0 4px 16px -6px rgba(7, 34, 28, 0.1);
     overflow: hidden;
-    background: #c7ddd3;
   }
 
-  .mapp-prod-card__img img {
+  .mapp-post-card__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+  }
+
+  .mapp-post-card__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(12, 70, 59, 0.18);
+    background: #d7e6df;
+  }
+
+  .mapp-post-card__avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
 
-  .mapp-prod-card__tag {
-    position: absolute;
-    left: 0.65rem;
-    bottom: 0.65rem;
-    padding: 0.25rem 0.62rem;
-    border-radius: 999px;
-    background: rgba(4, 18, 22, 0.88);
-    border: 1px solid rgba(117, 206, 186, 0.45);
-    color: var(--neom-mint);
-    font-family: var(--neom-font-mono);
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-  }
-
-  .mapp-prod-card__body {
-    padding: 1rem 1.05rem 1.05rem;
-    display: flex;
-    flex-direction: column;
+  .mapp-post-card__titles {
     flex: 1;
+    min-width: 0;
   }
 
-  .mapp-prod-card__title {
-    margin: 0 0 0.25rem;
-    font-family: var(--neom-font-heading);
-    font-size: 1.08rem;
+  .mapp-post-card__name {
+    margin: 0;
+    font-family: var(--mapp-font);
+    font-size: 14.5px;
     font-weight: 700;
-    line-height: 1.25;
+    letter-spacing: -0.016em;
+    line-height: 1.22;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .mapp-prod-card__title a {
-    color: var(--neom-ink);
+  .mapp-post-card__name a {
+    color: #09201b;
     text-decoration: none;
   }
 
-  .mapp-prod-card__sub {
-    margin: 0 0 0.95rem;
-    font-size: 0.96rem;
-    line-height: 1.48;
-    color: var(--neom-muted);
-    flex: 1;
+  .mapp-post-card__meta {
+    display: block;
+    font-family: var(--mapp-font);
+    font-size: 12px;
+    font-weight: 500;
+    color: #526b64;
+    letter-spacing: -0.005em;
+    line-height: 1.28;
+    margin-top: 1px;
   }
 
-  .mapp-prod-card__row {
+  .mapp-post-card__badge {
+    flex-shrink: 0;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #e6f6ef;
+    color: #0c5c47;
+    font-family: var(--mapp-font);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+
+  .mapp-post-card__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #d5e4dd;
+    overflow: hidden;
+  }
+
+  .mapp-post-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mapp-post-card__body {
+    padding: 11px 13px 13px;
+  }
+
+  .mapp-post-card__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  .mapp-post-card__chips span {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #f1f6f4;
+    color: #154c3f;
+    font-family: var(--mapp-font);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+
+  .mapp-post-card__caption {
+    margin: 0 0 11px;
+    font-family: var(--mapp-font);
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.44;
+    letter-spacing: -0.006em;
+    color: #263d37;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .mapp-post-card__actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
-  .mapp-chip-link {
-    flex: 1;
+  .mapp-action-primary {
+    flex: 1 1 auto;
     min-height: 44px;
-    padding: 0.5rem 0.9rem;
+    padding: 0 16px;
     border-radius: 999px;
-    background: var(--neom-forest);
+    background: #0c463b;
     color: #ffffff;
-    font-family: var(--neom-font-heading);
-    font-size: 0.88rem;
+    font-family: var(--mapp-font);
+    font-size: 13.5px;
     font-weight: 600;
+    letter-spacing: -0.01em;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.35rem;
+    gap: 6px;
     text-decoration: none;
+    white-space: nowrap;
+    transition: transform 150ms ease;
   }
 
-  /* Customer Space Matcher (48px+ tiles, 10px gap, 16px explanation) */
-  .mapp-matcher {
-    padding: 1.65rem 16px 1.75rem;
-    background:
-      var(--aq-topo-dark),
-      linear-gradient(155deg, #0b3f35 0%, #051b20 100%);
-    color: var(--neom-ink-light);
+  .mapp-action-primary:active {
+    transform: scale(0.98);
   }
 
-  .mapp-matcher__head {
-    margin-bottom: 1rem;
+  .mapp-action-primary--mint {
+    background: linear-gradient(180deg, #9ef2de 0%, #6dd1bb 100%);
+    color: #04241d;
   }
 
-  .mapp-room-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 1rem;
-  }
-
-  .mapp-room-tile {
+  .mapp-icon-circle {
     appearance: none;
     -webkit-appearance: none;
-    min-height: 48px;
-    padding: 0.65rem 0.8rem;
-    border-radius: 14px;
-    border: 1px solid rgba(117, 206, 186, 0.28);
-    background: rgba(4, 17, 21, 0.62);
-    color: rgba(238, 246, 243, 0.88);
-    font-family: var(--neom-font-heading);
-    font-size: 0.88rem;
-    font-weight: 600;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(12, 70, 59, 0.16);
+    background: #f2f7f5;
+    color: #0c463b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 150ms ease;
+  }
+
+  .mapp-icon-circle:active {
+    transform: scale(0.91);
+  }
+
+  .mapp-icon-circle--wa {
+    background: #20B858;
+    border-color: #20B858;
+    color: #ffffff;
+    box-shadow: 0 5px 12px -4px rgba(32, 184, 88, 0.45);
+  }
+
+  .mapp-icon-circle--glass {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+
+  .mapp-feed-more {
+    margin-top: 12px;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 8px;
+  }
+
+  .mapp-more-pill {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 1;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(12, 70, 59, 0.18);
+    background: #ffffff;
+    color: #0c463b;
+    font-family: var(--mapp-font);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+  }
+
+  .mapp-more-link {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: rgba(12, 70, 59, 0.1);
+    color: #0c463b;
+    font-family: var(--mapp-font);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* 22C. WhatsApp-Style Interactive Panel Finder */
+  .mapp-wa-advisor {
+    padding: 4px 12px 14px;
+    background: #e9f0ec;
+  }
+
+  .mapp-wa-card {
+    border-radius: 18px;
+    padding: 14px;
+    background: linear-gradient(160deg, #07262a 0%, #05181c 100%);
+    border: 1px solid rgba(117, 206, 186, 0.24);
+    color: #eef6f3;
+  }
+
+  .mapp-wa-card__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 11px;
+    margin-bottom: 11px;
+    border-bottom: 1px solid rgba(117, 206, 186, 0.14);
+  }
+
+  .mapp-wa-card__avatar {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: #0c463b;
+    border: 1px solid rgba(117, 206, 186, 0.45);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .mapp-wa-card__online {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: #25D366;
+    border: 1.5px solid #061d21;
+  }
+
+  .mapp-wa-card__name {
+    margin: 0;
+    font-family: var(--mapp-font);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .mapp-wa-card__status {
+    display: block;
+    font-size: 12px;
+    color: rgba(158, 242, 222, 0.85);
+    margin-top: 1px;
+  }
+
+  .mapp-wa-bubble {
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.44;
+  }
+
+  .mapp-wa-bubble--in {
+    display: inline-block;
+    border-top-left-radius: 4px;
+    background: rgba(255, 255, 255, 0.09);
+    color: rgba(242, 249, 246, 0.94);
+    margin-bottom: 10px;
+  }
+
+  .mapp-wa-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .mapp-wa-chip {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 44px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    border: 1px solid rgba(117, 206, 186, 0.24);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(238, 246, 243, 0.9);
+    font-family: var(--mapp-font);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
     cursor: pointer;
     text-align: left;
   }
 
-  .mapp-room-tile svg {
+  .mapp-wa-chip svg {
     color: var(--neom-mint);
     flex-shrink: 0;
   }
 
-  .mapp-room-tile.is-active {
-    background: linear-gradient(180deg, #aaf4e3 0%, #6fd0bb 100%);
-    border-color: #b4f6e6;
-    color: #03221b;
-    box-shadow:
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.82),
-      0 8px 18px -8px rgba(117, 206, 186, 0.55);
+  .mapp-wa-chip.is-active {
+    background: #8eead5;
+    border-color: #9ff0dd;
+    color: #04241d;
   }
 
-  .mapp-room-tile.is-active svg {
-    color: #03221b;
+  .mapp-wa-chip.is-active svg {
+    color: #04241d;
   }
 
-  .mapp-room-result {
-    border-radius: 18px;
-    padding: 1.15rem;
-    background: rgba(4, 16, 20, 0.8);
-    border: 1px solid rgba(117, 206, 186, 0.34);
+  .mapp-wa-bubble--reply {
+    background: #0b3930;
+    border: 1px solid rgba(142, 234, 213, 0.3);
+    border-bottom-right-radius: 4px;
   }
 
-  .mapp-room-result__eyebrow {
-    display: block;
-    font-family: var(--neom-font-mono);
-    font-size: 0.66rem;
+  .mapp-wa-bubble__tag {
+    display: inline-block;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.11em;
-    color: var(--neom-mint);
-    margin-bottom: 0.25rem;
+    color: #8eead5;
+    margin-bottom: 2px;
   }
 
-  .mapp-room-result__title {
+  .mapp-wa-bubble__pick {
     display: block;
-    font-family: var(--neom-font-heading);
-    font-size: 1.12rem;
+    font-size: 15px;
     font-weight: 700;
+    letter-spacing: -0.016em;
     color: #ffffff;
-    margin-bottom: 0.35rem;
-    line-height: 1.28;
+    margin-bottom: 4px;
   }
 
-  .mapp-room-result__desc {
-    margin: 0 0 1rem;
-    font-size: 1rem;
-    line-height: 1.54;
-    color: rgba(238, 246, 243, 0.84);
+  .mapp-wa-bubble__text {
+    margin: 0 0 11px;
+    font-size: 13.2px;
+    line-height: 1.44;
+    color: rgba(236, 247, 243, 0.86);
   }
 
-  /* Swipeable Highlight Story Cards + Pure Logo Direct Connect Dock */
-  .mapp-story-card {
+  .mapp-wa-bubble__cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 22D. Instagram Reels-Style Vertical Shelf + Direct Support Strip */
+  .mapp-reels-section {
+    padding: 6px 0 16px;
+    background: #e9f0ec;
+  }
+
+  .mapp-sec-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 16px 10px;
+  }
+
+  .mapp-sec-title {
+    margin: 0;
+    font-family: var(--mapp-font);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    color: #09201b;
+    line-height: 1.2;
+  }
+
+  .mapp-sec-sub {
+    display: block;
+    font-size: 12px;
+    color: #536c65;
+    margin-top: 2px;
+  }
+
+  .mapp-sec-link {
+    min-height: 38px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba(12, 70, 59, 0.14);
+    color: #0c463b;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .mapp-reels-track {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    padding: 0 16px 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mapp-reels-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mapp-reel-card {
     position: relative;
-    flex: 0 0 76%;
-    max-width: 274px;
-    height: 178px;
+    flex: 0 0 148px;
+    height: 198px;
     scroll-snap-align: start;
-    border-radius: 18px;
+    border-radius: 16px;
     overflow: hidden;
-    padding: 0.9rem;
+    padding: 10px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     text-decoration: none;
-    background: #05161a;
-    border: 1px solid rgba(12, 70, 59, 0.24);
+    background: #072024;
   }
 
-  .mapp-story-card__bg {
+  .mapp-reel-card__img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -5050,100 +5146,86 @@ h3 em {
     object-position: center 22%;
   }
 
-  .mapp-story-card__scrim {
+  .mapp-reel-card__scrim {
     position: absolute;
     inset: 0;
     background: linear-gradient(
       180deg,
-      rgba(4, 16, 20, 0.45) 0%,
-      rgba(4, 16, 20, 0.22) 40%,
-      rgba(4, 16, 20, 0.93) 100%
+      rgba(4, 16, 20, 0.35) 0%,
+      rgba(4, 16, 20, 0.08) 38%,
+      rgba(4, 16, 20, 0.9) 100%
     );
   }
 
-  .mapp-story-card__pill,
-  .mapp-story-card__bottom {
+  .mapp-reel-card__tag,
+  .mapp-reel-card__foot {
     position: relative;
     z-index: 2;
   }
 
-  .mapp-story-card__pill {
+  .mapp-reel-card__tag {
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.28rem 0.65rem;
+    gap: 4px;
+    padding: 3px 8px;
     border-radius: 999px;
-    background: rgba(4, 18, 22, 0.86);
-    border: 1px solid rgba(117, 206, 186, 0.45);
-    color: var(--neom-mint);
-    font-family: var(--neom-font-mono);
-    font-size: 0.64rem;
+    background: rgba(4, 18, 22, 0.78);
+    color: #9ef2de;
+    font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    backdrop-filter: blur(6px);
   }
 
-  .mapp-story-card__bottom {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 0.6rem;
+  .mapp-reel-card__foot strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.014em;
+    line-height: 1.22;
     color: #ffffff;
   }
 
-  .mapp-story-card__bottom strong {
-    font-family: var(--neom-font-heading);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.28;
+  .mapp-reel-card__foot span {
+    display: block;
+    font-size: 11px;
+    color: rgba(235, 245, 242, 0.76);
+    margin-top: 2px;
   }
 
-  .mapp-story-card__go {
-    width: 34px;
-    height: 34px;
-    border-radius: 999px;
-    background: rgba(117, 206, 186, 0.22);
-    border: 1px solid rgba(117, 206, 186, 0.52);
-    color: var(--neom-mint);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .mapp-connect-card {
-    margin: 1.2rem 16px 0;
-    padding: 1.15rem;
+  .mapp-direct-strip {
+    margin: 14px 12px 0;
+    padding: 14px;
     border-radius: 18px;
-    background: linear-gradient(150deg, #062126 0%, #041317 100%);
-    border: 1px solid rgba(117, 206, 186, 0.32);
-    color: var(--neom-ink-light);
+    background: #ffffff;
+    border: 1px solid rgba(12, 70, 59, 0.1);
+    box-shadow: 0 4px 16px -6px rgba(7, 34, 28, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 0.95rem;
+    gap: 12px;
   }
 
-  .mapp-connect-card__text strong {
+  .mapp-direct-strip__head strong {
     display: block;
-    font-family: var(--neom-font-heading);
-    font-size: 1.05rem;
-    color: #ffffff;
-    margin-bottom: 0.2rem;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #09201b;
   }
 
-  .mapp-connect-card__text span {
+  .mapp-direct-strip__head span {
     display: block;
-    font-size: 0.94rem;
-    line-height: 1.45;
-    color: rgba(238, 246, 243, 0.8);
+    font-size: 12.5px;
+    color: #536c65;
+    margin-top: 2px;
+    line-height: 1.38;
   }
 
   .mapp-logo-dock {
     display: flex;
-    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
 
   .mapp-dock-circle {
@@ -5154,45 +5236,363 @@ h3 em {
     min-width: 44px;
     min-height: 44px;
     border-radius: 999px;
-    border: 1px solid rgba(117, 206, 186, 0.36);
-    background: rgba(117, 206, 186, 0.12);
-    color: #eef6f3;
+    border: 1px solid rgba(12, 70, 59, 0.14);
+    background: #f2f7f5;
+    color: #0c463b;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 160ms ease;
+    transition: transform 150ms ease;
   }
 
   .mapp-dock-circle:active {
-    transform: scale(0.92);
+    transform: scale(0.91);
   }
 
   .mapp-dock-circle--wa {
-    background: #1FA855;
-    border-color: #39cc72;
+    background: #20B858;
+    border-color: #20B858;
     color: #ffffff;
-    box-shadow: 0 8px 18px -6px rgba(31, 168, 85, 0.65);
+    box-shadow: 0 6px 14px -5px rgba(32, 184, 88, 0.55);
   }
 
   .mapp-dock-circle--ai {
-    background: linear-gradient(180deg, #aaf4e3 0%, #6fd0bb 100%);
-    border-color: #aef5e4;
-    color: #03221b;
+    background: #0c463b;
+    border-color: #0c463b;
+    color: #9ef2de;
+  }
+
+  /* 22E. Full-Screen Instagram Story Viewer Modal */
+  .mapp-story-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 340;
+    background: #020c0f;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+  }
+
+  .mapp-story-viewer__card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .mapp-story-viewer__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mapp-story-viewer__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(3, 12, 15, 0.72) 0%,
+      rgba(3, 12, 15, 0.14) 36%,
+      rgba(3, 12, 15, 0.76) 70%,
+      rgba(3, 12, 15, 0.96) 100%
+    );
+  }
+
+  .mapp-story-viewer__top,
+  .mapp-story-viewer__bottom {
+    position: relative;
+    z-index: 4;
+  }
+
+  .mapp-story-viewer__top {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 0;
+  }
+
+  .mapp-story-viewer__bars {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .mapp-story-viewer__bar {
+    height: 2.5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .mapp-story-viewer__bar.is-seen,
+  .mapp-story-viewer__bar.is-current {
+    background: #ffffff;
+  }
+
+  .mapp-story-viewer__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mapp-story-viewer__brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #ffffff;
+  }
+
+  .mapp-story-viewer__logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: rgba(6, 28, 32, 0.88);
+    border: 1.5px solid #8eead5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mapp-story-viewer__brand strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .mapp-story-viewer__brand span {
+    display: block;
+    font-size: 11.5px;
+    color: rgba(235, 245, 242, 0.78);
+  }
+
+  .mapp-story-viewer__close {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .mapp-story-viewer__navzones {
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 8px;
+  }
+
+  .mapp-story-viewer__zone {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 160px;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.65);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .mapp-story-viewer__bottom {
+    padding: 0 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    color: #ffffff;
+  }
+
+  .mapp-story-viewer__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .mapp-story-viewer__chips span {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(142, 234, 213, 0.18);
+    border: 1px solid rgba(142, 234, 213, 0.38);
+    color: #9ef2de;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .mapp-story-viewer__title {
+    margin: 0 0 5px;
+    font-family: var(--mapp-font);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  .mapp-story-viewer__desc {
+    margin: 0 0 14px;
+    font-size: 13.8px;
+    line-height: 1.46;
+    color: rgba(238, 246, 243, 0.86);
+  }
+
+  .mapp-story-viewer__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   /* ========================================================================
-     22F. GLOBAL MOBILE (< 768px) UX ERGONOMICS ACROSS ALL INNER PAGES & FORMS
+     22F. INNER-PAGE TYPOGRAPHY, PHOTO-FIRST PDP & ROUNDED MOBILE FORMS (< 768px)
      ======================================================================== */
 
-  .mapp-hide-mobile {
-    display: none !important;
-  }
-
-  /* 1. Minimum 44x44px touch targets & >= 8px spacing between clickable items */
+  /* Unified clean SF/Inter typography across all inner pages (except monument logo) */
+  h1,
+  h2,
+  h3,
+  h4,
+  .display-xl,
+  .display-lg,
+  .display-md,
+  .aq-hero-disp,
+  .aq-poppins-h2,
+  .aq-disp-h2,
+  .eyebrow,
+  .mono-label,
+  .aq-micro,
+  .aq-micro-forest,
+  .status-badge,
+  .pdp-metric__label,
   .btn,
   .btn-sm,
+  .chip-filter,
+  .aq-portfolio-pill,
+  .form-label,
+  .breadcrumb-bar {
+    font-family: var(--mapp-font) !important;
+  }
+
+  .display-xl,
+  .aq-hero-disp,
+  .pdp-hero__title {
+    font-size: 1.42rem !important;
+    font-weight: 700 !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.028em !important;
+    text-transform: none !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .display-lg,
+  .aq-poppins-h2,
+  .aq-disp-h2 {
+    font-size: 1.18rem !important;
+    font-weight: 700 !important;
+    line-height: 1.22 !important;
+    letter-spacing: -0.022em !important;
+    text-transform: none !important;
+  }
+
+  .display-lg em,
+  .display-md em {
+    font-style: normal !important;
+  }
+
+  .display-md,
+  .gallery-plate-title,
+  .pdp-highlight-card__title,
+  .aq-leader-card__name {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.016em !important;
+  }
+
+  .eyebrow,
+  .mono-label,
+  .aq-micro,
+  .aq-micro-forest,
+  .pdp-metric__label,
+  .aq-leader-card__role {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.03em !important;
+  }
+
+  p.lead,
+  .aq-about-hero__lead,
+  .pdp-hero__lead {
+    font-size: 0.88rem !important;
+    line-height: 1.48 !important;
+    letter-spacing: -0.006em !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .body-muted,
+  .aq-light-muted,
+  .gallery-plate-desc,
+  .pdp-highlight-card__desc,
+  .aq-leader-card__bio {
+    font-size: 13.5px !important;
+    line-height: 1.46 !important;
+    letter-spacing: -0.005em !important;
+  }
+
+  /* Clamp card descriptions & collapsed bios to 3 crisp lines so no card feels heavy */
+  .gallery-plate-desc,
+  .pdp-highlight-card__desc,
+  .aq-leader-card:not(.is-expanded) .aq-leader-card__bio {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  .aq-leader-card__portrait {
+    aspect-ratio: 4 / 3.45 !important;
+  }
+
+  .aq-leader-card__portrait img {
+    object-position: center 14% !important;
+  }
+
+  .aq-leader-card__body {
+    padding: 14px !important;
+    gap: 10px !important;
+  }
+
+  .aq-leader-card__focus {
+    font-size: 12.5px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Clean Pill Buttons (No screaming multi-line ALL CAPS) */
+  .btn,
+  .btn-sm {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 0.55rem 1.05rem !important;
+    border-radius: 999px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+    line-height: 1.2 !important;
+  }
+
   .chip-filter,
   .aq-portfolio-pill,
   .social-icon-btn,
@@ -5204,29 +5604,49 @@ h3 em {
   .aq-lightbox__nav {
     min-height: 44px !important;
     min-width: 44px !important;
+    font-size: 13px !important;
+    letter-spacing: -0.008em !important;
+    text-transform: none !important;
   }
 
   .btn-group,
   .social-icon-row {
-    gap: 10px !important;
+    gap: 8px !important;
   }
 
-  /* Convert WhatsApp & LinkedIn buttons on inner pages to pure 46x46 logo circles */
+  /* Pure Brand Logo Circles on Inner Pages */
   .mapp-wa-logo-btn {
-    width: 46px !important;
-    height: 46px !important;
-    min-width: 46px !important;
-    min-height: 46px !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
     padding: 0 !important;
     border-radius: 999px !important;
-    background: #1FA855 !important;
-    border: 1px solid #39cc72 !important;
+    background: #20B858 !important;
+    border: 1px solid #20B858 !important;
     color: #ffffff !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    flex: 0 0 46px !important;
-    box-shadow: 0 6px 16px -6px rgba(31, 168, 85, 0.6) !important;
+    flex: 0 0 44px !important;
+    box-shadow: 0 5px 14px -4px rgba(32, 184, 88, 0.55) !important;
+  }
+
+  .mapp-call-logo-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(117, 206, 186, 0.32) !important;
+    color: #eef6f3 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 44px !important;
+    text-decoration: none !important;
   }
 
   .aq-leader-card__linkedin {
@@ -5236,18 +5656,135 @@ h3 em {
     min-height: 44px;
     border-radius: 999px;
     background: rgba(12, 70, 59, 0.08);
-    border: 1px solid rgba(12, 70, 59, 0.2);
+    border: 1px solid rgba(12, 70, 59, 0.18);
     justify-content: center;
     color: var(--neom-forest);
   }
 
   .aq-leader-card__profile-link {
     min-height: 44px;
+    font-size: 12.5px !important;
+    letter-spacing: -0.005em !important;
+    text-transform: none !important;
     display: inline-flex;
     align-items: center;
   }
 
-  /* 2. 16px minimum typography on inputs (no iOS auto-zoom) & readable body copy */
+  /* Photo-First Mobile Product Detail Page (.pdp-hero) */
+  .section {
+    padding-block: 1.75rem !important;
+  }
+
+  .page-hero,
+  .aq-about-hero {
+    padding-top: calc(56px + 12px + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 1.35rem !important;
+  }
+
+  .mapp-back-pill {
+    min-height: 36px;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(117, 206, 186, 0.24);
+    color: #9ef2de;
+    font-size: 12.5px;
+    font-weight: 600;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+  }
+
+  .pdp-hero__grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  .pdp-hero__visual {
+    order: -1 !important;
+    width: 100% !important;
+  }
+
+  .pdp-hero__plate {
+    margin: 0 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+  }
+
+  .pdp-hero__plate > img {
+    aspect-ratio: 16 / 10 !important;
+    object-fit: cover !important;
+  }
+
+  .pdp-hero__plate-bar {
+    padding: 8px 12px !important;
+  }
+
+  .pdp-hero__plate-name {
+    font-size: 12.5px !important;
+  }
+
+  .pdp-hero__badges {
+    margin-bottom: 6px !important;
+    gap: 8px !important;
+  }
+
+  .pdp-hero__actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .pdp-hero__actions > a:first-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .pdp-hero__metrics {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding-top: 12px !important;
+    margin-top: 4px !important;
+  }
+
+  .pdp-metric {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(117, 206, 186, 0.16);
+    border-radius: 11px;
+    padding: 8px 9px !important;
+  }
+
+  .pdp-metric__value {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Rounded iOS / WhatsApp-Style Mobile Forms (16px input font = zero auto-zoom) */
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .form-field {
+    width: 100%;
+  }
+
+  .form-label,
+  form label {
+    display: block;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.005em !important;
+    text-transform: none !important;
+    margin-bottom: 5px !important;
+    color: #16362e;
+  }
+
   input,
   select,
   textarea,
@@ -5256,56 +5793,35 @@ h3 em {
   .form-textarea,
   .site-search-input,
   .neom-chat-input {
+    font-family: var(--mapp-font) !important;
     font-size: 16px !important;
-    min-height: 48px;
+    min-height: 46px !important;
+    border-radius: 12px !important;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    background: #f4f8f6 !important;
+    border: 1px solid rgba(12, 70, 59, 0.18) !important;
+    padding: 10px 13px !important;
   }
 
   .form-textarea {
-    min-height: 112px !important;
-  }
-
-  p.lead,
-  .body-muted,
-  .aq-about-hero__lead,
-  .aq-light-muted,
-  .pdp-hero__lead {
-    font-size: 1rem !important;
-    line-height: 1.58 !important;
-  }
-
-  /* Proportional mobile heading scale with clean container wrapping */
-  .display-xl,
-  .aq-hero-disp {
-    font-size: clamp(1.85rem, 7.6vw, 2.3rem) !important;
-    line-height: 1.04 !important;
-    overflow-wrap: break-word;
-  }
-
-  .display-lg,
-  .aq-poppins-h2,
-  .aq-disp-h2 {
-    font-size: clamp(1.48rem, 6.2vw, 1.85rem) !important;
-    line-height: 1.16 !important;
-    overflow-wrap: break-word;
-  }
-
-  /* 3. Forms stacked 1-column full-width + Bottom-Sheet Modals */
-  .form-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 1rem !important;
-  }
-
-  .form-field {
-    width: 100%;
+    min-height: 98px !important;
   }
 
   .form-submit-btn,
   form button[type="submit"].btn {
     width: 100%;
     min-height: 48px !important;
+    border-radius: 999px !important;
+    font-size: 14px !important;
   }
 
-  .product-modal-backdrop {
+  /* Bottom-Sheet Modals & Mobile Menu Drawer */
+  .product-modal-backdrop,
+  .neom-chat-backdrop {
     align-items: flex-end !important;
     padding: 0 !important;
     z-index: 250 !important;
@@ -5315,13 +5831,7 @@ h3 em {
     width: 100% !important;
     max-height: 88dvh !important;
     border-radius: 22px 22px 0 0 !important;
-    padding: 1.25rem 16px calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important;
-  }
-
-  .neom-chat-backdrop {
-    z-index: 250 !important;
-    padding: 0 !important;
-    align-items: flex-end !important;
+    padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   .neom-chat-drawer {
@@ -5334,24 +5844,40 @@ h3 em {
     z-index: 260 !important;
   }
 
-  /* 4. Progressive Disclosure & Heavy Text Reduction on Inner Pages */
-  .section {
-    padding-block: 2.25rem !important;
+  .mobile-drawer {
+    top: 56px !important;
+    padding: 14px 16px calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 2.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    font-family: var(--mapp-font) !important;
   }
 
-  .page-hero,
-  .aq-about-hero {
-    padding-top: calc(5rem + env(safe-area-inset-top, 0px)) !important;
-    padding-bottom: 1.65rem !important;
+  .mobile-drawer-group-label {
+    font-family: var(--mapp-font) !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    margin-top: 14px !important;
   }
 
+  .mobile-drawer-link {
+    min-height: 44px !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.012em !important;
+    padding-block: 10px !important;
+  }
+
+  .mobile-subchip {
+    min-height: 36px !important;
+    padding: 7px 12px !important;
+    border-radius: 999px !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+  }
+
+  /* Progressive Disclosure & Clean Horizontal Carousels on Inner Pages */
   .aq-hero-ruler,
   .aq-hero-reticle,
-  .aq-corner-plus {
-    display: none !important;
-  }
-
-  /* Trim secondary duplicate paragraphs on About, Manufacturing & Industries */
+  .aq-corner-plus,
   .aq-about-overview__copy p.body-muted:nth-of-type(n+2),
   #manufacturing p.aq-light-muted:nth-of-type(n+2) {
     display: none !important;
@@ -5364,7 +5890,6 @@ h3 em {
     overflow: hidden;
   }
 
-  /* Horizontal scrollable filter & anchor bars with clear peek cue */
   .mapp-filter-strip,
   .aq-portfolio-filters,
   .page-hero:not(.pdp-hero) .btn-group {
@@ -5390,37 +5915,34 @@ h3 em {
     width: auto !important;
   }
 
-  /* Product Detail Hero CTA + WhatsApp Logo side-by-side on one visible row */
-  .pdp-hero__actions {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    gap: 10px !important;
-  }
-
-  .pdp-hero__actions > a:first-child {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-  }
-
-  /* Single-column / horizontal-peek containers for multi-card grids */
   .grid-2 {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 1.15rem !important;
+    gap: 12px !important;
   }
 
-  .media-card-img {
+  .media-card,
+  .gallery-plate,
+  .pdp-highlight-card,
+  .aq-leader-card {
+    border-radius: 16px !important;
+  }
+
+  .media-card-img,
+  .gallery-plate-media {
     aspect-ratio: 16 / 10 !important;
   }
 
-  .media-card-body {
-    padding: 1.15rem !important;
+  .media-card-body,
+  .gallery-plate-body,
+  .pdp-highlight-card {
+    padding: 14px !important;
   }
 
   .mapp-compact-specbox {
-    padding: 0.65rem 0.85rem !important;
-    margin-bottom: 0.85rem !important;
-    font-size: 0.94rem !important;
+    padding: 9px 11px !important;
+    margin-bottom: 10px !important;
+    font-size: 13px !important;
+    border-radius: 10px !important;
   }
 
   .aq-cap-grid,
@@ -5437,7 +5959,7 @@ h3 em {
     gap: 12px !important;
     overflow-x: auto !important;
     scroll-snap-type: x mandatory;
-    padding-bottom: 0.45rem;
+    padding-bottom: 6px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -5463,24 +5985,24 @@ h3 em {
   #contract-manufacturing .grid-3 > *,
   #future-portfolio .grid-3 > *,
   #governance .grid-4 > * {
-    flex: 0 0 82% !important;
-    max-width: 304px;
+    flex: 0 0 80% !important;
+    max-width: 292px;
     scroll-snap-align: start;
   }
 
   .aq-mfg-steps {
     border: none !important;
     background: transparent !important;
-    margin-bottom: 1.5rem !important;
+    margin-bottom: 1.25rem !important;
   }
 
   .aq-mfg-step {
-    background: rgba(4, 16, 20, 0.78);
-    border: 1px solid rgba(117, 206, 186, 0.26) !important;
+    background: rgba(4, 16, 20, 0.8);
+    border: 1px solid rgba(117, 206, 186, 0.24) !important;
     border-radius: 16px;
   }
 
-  /* 5. Collapsible App Accordion Footer + Safe Clearance Above 3D Bottom Dock */
+  /* Compact App Accordion Footer + Clearance Above Floating Dock */
   .footer-brand-desc,
   .footer-top-actions,
   .footer-grid {
@@ -5488,33 +6010,32 @@ h3 em {
   }
 
   .footer-top {
-    padding-bottom: 0.85rem !important;
-    margin-bottom: 0.35rem !important;
+    padding-bottom: 0.75rem !important;
+    margin-bottom: 0.25rem !important;
   }
 
   .mapp-footer-accordions {
     display: flex;
     flex-direction: column;
-    border-top: 1px solid rgba(117, 206, 186, 0.16);
-    margin-bottom: 1rem;
+    border-top: 1px solid rgba(117, 206, 186, 0.14);
+    margin-bottom: 0.85rem;
   }
 
   .mapp-footer-acc {
-    border-bottom: 1px solid rgba(117, 206, 186, 0.14);
+    border-bottom: 1px solid rgba(117, 206, 186, 0.12);
   }
 
   .mapp-footer-acc__sum {
     list-style: none;
-    min-height: 48px;
-    padding: 0.75rem 0.2rem;
+    min-height: 46px;
+    padding: 0.65rem 0.15rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: var(--neom-font-heading);
-    font-size: 0.88rem;
+    font-family: var(--mapp-font);
+    font-size: 13.5px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: -0.01em;
     color: var(--neom-ink-light);
     cursor: pointer;
   }
@@ -5529,7 +6050,7 @@ h3 em {
 
   .mapp-footer-acc__sum svg {
     color: var(--neom-mint);
-    transition: transform 200ms ease;
+    transition: transform 180ms ease;
   }
 
   .mapp-footer-acc[open] .mapp-footer-acc__sum svg {
@@ -5539,34 +6060,31 @@ h3 em {
   .mapp-footer-acc__list {
     list-style: none;
     margin: 0;
-    padding: 0 0.25rem 0.9rem;
+    padding: 0 0.15rem 0.8rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 12px;
+    gap: 6px 12px;
   }
 
   .mapp-footer-acc__list a {
-    min-height: 44px;
+    min-height: 40px;
     display: inline-flex;
     align-items: center;
-    font-size: 0.88rem;
-    color: rgba(238, 246, 243, 0.84);
+    font-family: var(--mapp-font);
+    font-size: 13px;
+    color: rgba(238, 246, 243, 0.82);
     text-decoration: none;
-    line-height: 1.35;
-  }
-
-  .mobile-drawer {
-    padding-bottom: calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 2.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    line-height: 1.3;
   }
 
   .footer-monument {
-    padding-bottom: calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 1.35rem + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(var(--neom-mobile-tabbar-h) + var(--neom-mobile-dock-offset) + 1.5rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 
 @media (max-width: 350px) {
   :root {
-    --neom-mobile-tabbar-h: 60px;
+    --neom-mobile-tabbar-h: 54px;
   }
 
   .aq-mobile-tabbar {
@@ -5574,12 +6092,12 @@ h3 em {
   }
 
   .aq-mobile-tab__label {
-    font-size: 0.56rem;
+    font-size: 9.5px;
   }
 
   .aq-mobile-tab__medallion {
-    width: 24px;
-    height: 24px;
+    width: 23px;
+    height: 23px;
   }
 }
 

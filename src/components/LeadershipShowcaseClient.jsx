@@ -13,7 +13,7 @@ export default function LeadershipShowcaseClient() {
       {LEADERSHIP_PROFILES.map((leader, idx) => {
         const isExpanded = expandedId === leader.id;
         return (
-          <article key={leader.id} className="leader-card aq-leader-card">
+          <article key={leader.id} className={`leader-card aq-leader-card${isExpanded ? ' is-expanded' : ''}`}>
             <div className="leader-portrait aq-leader-card__portrait">
               <img
                 src={leader.photo}
@@ -53,8 +53,11 @@ export default function LeadershipShowcaseClient() {
                   aria-expanded={isExpanded}
                   className="aq-leader-card__toggle"
                 >
-                  <span>
+                  <span className="mapp-hide-mobile">
                     {isExpanded ? 'Hide Responsibilities & Background' : 'Inspect Responsibilities & Background'}
+                  </span>
+                  <span className="mapp-only-mobile">
+                    {isExpanded ? 'Show Less' : 'Role & Bio Details'}
                   </span>
                   {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                 </button>

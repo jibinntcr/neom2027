@@ -120,11 +120,14 @@ export default function Navbar() {
         setSearchOpen(false);
       }
     };
+    const onOpenSearch = () => setSearchOpen(true);
     document.addEventListener('mousedown', onClickOutside);
     document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('neom:open-search', onOpenSearch);
     return () => {
       document.removeEventListener('mousedown', onClickOutside);
       document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('neom:open-search', onOpenSearch);
     };
   }, []);
 
